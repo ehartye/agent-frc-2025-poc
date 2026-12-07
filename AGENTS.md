@@ -1,15 +1,16 @@
 # Agent instructions
 
-<!-- agent-frc:design-checks:start -->
+<!-- design-checks:start -->
 ## Design checks
 
 What a coding agent runs for which change to a design. The agent's design tool wrote this block and keeps it current; write the project's own instructions outside it. The block is instruction only: the project runs none of it.
 
 | The change touches | What the agent runs |
 | --- | --- |
-| Geometry, a motion, a tolerance or reserve, a fixture, a trial, a mass or voltage budget | The layout check, on the phases the change affects |
+| Geometry, a motion or a fixture in the design source | Regenerate the solids with the design library, then the layout check |
+| A tolerance or reserve, a trial, a mass or voltage budget | The layout check |
 | The review page, a title, a colour, a name, a version label, a status word, a document | A view-only rebuild when the page shows it, then the publication check. Never the layout check |
-| A draft being published | The publication check. A draft is published on its own layout check |
+| A draft being published | Run the layout check on the design, build the review from its issued evidence, then run the publication check |
 | A design being marked effective | The command that marks it effective. It runs the stage gate itself: the full layout check on the committed design, once. Commit the design's inputs first |
 | The physics of an effective design | Do not edit it in place. Open the next minor version as a draft |
 
@@ -20,4 +21,4 @@ What a coding agent runs for which change to a design. The agent's design tool w
 - When a run is heading past its guideline, stop and tell the owner what is slow and why. Agree a budget before going on.
 - Do not repeat a run whose inputs have not changed.
 - Read what each command prints: it says what ran, what did not and what a push will do.
-<!-- agent-frc:design-checks:end -->
+<!-- design-checks:end -->

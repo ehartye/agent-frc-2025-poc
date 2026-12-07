@@ -1,27 +1,4 @@
-* text eol=lf
-*.jar binary
-shared/** -text
-cad/** -text
-config.json -text
-historical/agent-frc-0.12/operational/** -text whitespace=-blank-at-eof
-
-docs/robot/cad/*.png binary
-docs/robot/*.png binary
-docs/robot/cad/*.gz binary
-
+* text=auto eol=lf
 *.f3d binary
-*.webm binary
-
-experiments/swerve-drive/retention/capture.png binary
-
-# Preliminary design releases and their inputs are digest-pinned; keep exact bytes.
-cad/preliminary-design/** -text
-docs/preliminary-design/** -text
-
-# The detailed design tree is published and audited byte for byte, including its archive of withdrawn files.
-docs/detailed-design/** -text
-
-# Migrated Red 2 design source: records pin exact bytes.
-iterations/** -text
-iterations/**/*.png binary
-iterations/**/*.step binary
+*.step binary
+*.png binary
