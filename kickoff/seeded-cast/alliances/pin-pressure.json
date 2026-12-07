@@ -1,0 +1,29 @@
+{
+  "schema": "agent-frc/concept-alliance@1",
+  "id": "pin-pressure",
+  "name": "Scorer + Pin-and-Release Defender",
+  "authors": [
+    "Seeded Baseline"
+  ],
+  "basis": "Dedicates one slot to legal pin-clock pressure cycling against opposing scorers.",
+  "members": [
+    {
+      "slot": 1,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    {
+      "slot": 2,
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/pin-defender.json",
+      "driver": "veteran"
+    },
+    {
+      "slot": 3,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    }
+  ]
+}
