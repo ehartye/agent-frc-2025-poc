@@ -1,0 +1,28 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "weak",
+  "name": "Weak Partners (Kit + Rookie)",
+  "basis": "Two conservative kit-workhorse partners with rookie drivers.",
+  "slots": {
+    "B2": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "rookie"
+    },
+    "R2": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "rookie"
+    },
+    "B3": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "rookie"
+    },
+    "R3": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "rookie"
+    }
+  }
+}

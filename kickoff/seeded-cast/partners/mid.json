@@ -1,0 +1,28 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "mid",
+  "name": "Mid Partners (Regional Cyclers + Veteran)",
+  "basis": "Two median regional cyclers with veteran drivers.",
+  "slots": {
+    "B2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    "R2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    "R3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    }
+  }
+}

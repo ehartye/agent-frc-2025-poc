@@ -1,0 +1,28 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "mixed",
+  "name": "Mixed Partners (One Strong + One Weak)",
+  "basis": "One strong championship cycler (elite) paired with one kit workhorse (rookie).",
+  "slots": {
+    "B2": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "elite"
+    },
+    "R2": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "elite"
+    },
+    "B3": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "rookie"
+    },
+    "R3": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "rookie"
+    }
+  }
+}

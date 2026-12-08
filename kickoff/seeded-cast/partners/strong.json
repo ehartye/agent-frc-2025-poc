@@ -1,0 +1,28 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "strong",
+  "name": "Strong Partners (Championship Cyclers + Elite)",
+  "basis": "Two high-tempo championship cyclers with elite drivers.",
+  "slots": {
+    "B2": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "elite"
+    },
+    "R2": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "elite"
+    },
+    "B3": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "elite"
+    },
+    "R3": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "elite"
+    }
+  }
+}
