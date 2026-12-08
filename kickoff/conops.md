@@ -11,7 +11,7 @@ Score CORAL on our REEF from the CORAL STATIONS for the whole match, take REEF A
 | Period | What the robot does | Evidence |
 | --- | --- | --- |
 | AUTO (15 s) | Leave the starting line and place the preloaded CORAL on L4 (L3 for the sprinter). | Every match in the rerun pays `ach.leave` and `ach.coral-scored-in-auto` for the preload. |
-| TELEOP | Cycle a CORAL STATION drop to the nearest open REEF face, highest open BRANCH first. The reef-and-net candidate also pulls REEF ALGAE (1.05 m and 1.35 m) and places it in the NET from its side of the BARGE. | Native supply: 2 stations × 29 CORAL every 2.5 s, 6 marks and 12 REEF ALGAE per alliance. |
+| TELEOP | Cycle a CORAL STATION drop to the nearest open REEF face, highest open BRANCH first. The reef-and-net candidate also pulls REEF ALGAE (1.05 m and 1.35 m) and places it in the NET from its side of the BARGE. | Native supply (rechecked on `bd608d1`): per alliance, 2 stations × 29 CORAL every 2.5 s. Across the field, 6 CORAL and 6 ALGAE on the marks and 12 REEF ALGAE. |
 | Endgame (last ~16 s) | Drive to a free CAGE on our side of the BARGE and climb to a DEEP CAGE. | `ach.on-deep-cage` paid in the rerun's matches, latched at 144–149 s in the seeded match. |
 
 ## Operating conditions
