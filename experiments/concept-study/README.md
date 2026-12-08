@@ -22,7 +22,7 @@
 
 ## A. Ranking and break-even points
 
-[Study](study-a-break-even.json) · [results](results-a-break-even.json) · [page](results-a-break-even.html). Mid partners, 4 seeds, 72 matches, 50 min on 8 workers.
+[Study](study-a-break-even.json) · [results](results-a-break-even.json) · [page](results-a-break-even.html). Mid partners, 4 seeds, 72 matches, 50 min on 8 workers; refined by study D.
 
 | Rank | Candidate | Mean margin | 95% interval | Pareto |
 | --- | --- | --- | --- | --- |
@@ -30,18 +30,20 @@
 | 2 | `all-rounder` | +27.5 | 21.2 to 33.8 | no |
 | 3 | `l4-express` | +12.8 | 5.8 to 19.7 | no |
 
-**The ranking is fragile.** Three one-at-a-time variants hand the lead to the `all-rounder`: its own CORAL placement at 2.4 s (instead of 3.6), or the sprinter's at 3.4 s or 4.6 s.
+**The ranking is fragile, and ranks 1 and 2 overlap.** The sprinter's and all-rounder's 95% intervals overlap at 4 seeds. Three one-at-a-time variants hand the lead to the `all-rounder`: its own CORAL placement at 2.4 s (instead of 3.6), or the sprinter's at 3.4 s or 4.6 s.
+
+**How to read a break-even.** The study reports the first swept value at which a candidate stops being competitive, so the true crossing lies between that value and the last competitive one. Study D ([study](study-d-break-even-fine.json) · [results](results-d-break-even-fine.json), 28 matches) swept finer around the two crossings that matter.
 
 | Candidate and quantity | Base | Competitive range | Break-even (95% interval) | Reading |
 | --- | --- | --- | --- | --- |
-| sprinter, CORAL placement time | 2.2 s | 1.2–2.2 s | **3.4 s** (3.4–4.6 s; none in 19% of resamples) | Stays first until its placement is about 1.2 s slower |
-| sprinter, top speed | 4.8 m/s | 3.6–5.6 m/s, all | none | Drive speed does not decide anything: the station feed and the REEF bound the cycle |
-| all-rounder, CORAL placement time | 3.6 s | not competitive at base | overtakes at **2.4 s** | Needs a 1.2 s faster CORAL placement to lead |
+| sprinter, CORAL placement time | 2.2 s | 1.2–2.6 s | **between 2.6 and 3.0 s, interpolated about 2.65 s** (study D; study A's coarse grid said 3.4) | Stays first only while its placement is under about 2.65 s: a margin of about 0.45 s |
+| sprinter, top speed | 4.8 m/s | 3.6–5.6 m/s, all | none | Flat. The plugin's own reading of a flat speed sweep is that short routes never reach top speed; acceleration was not swept |
+| all-rounder, CORAL placement time | 3.6 s | not competitive at base | overtakes **between 2.4 and 2.8 s** (study A +35.5 at 2.4 s; study D +23.5 at 2.8, +28.8 at 3.2, all below +32.3) | Needs a CORAL placement about 1 s faster to lead; study D's values are not monotonic, so seed noise (SE about 3.4) is as large as the steps |
 | all-rounder, NET time | 2.0 s | not competitive | none in 1.0–4.0 s | ALGAE speed is not what holds it back |
 | l4-express, CORAL placement time | 3.0 s | not competitive | none in 2.0–6.0 s (best +26 at 2.0 s) | Never leads in this context |
 | l4-express, intake time | 1.2 s | not competitive | none in 0.8–2.4 s | Flat |
 
-**Why.** In every match the blue L2–L4 branches fill before the end and the alliance is limited by the CORAL STATION feed (one CORAL per 2.5 s per station). Scoring is a race for scarce CORAL, so cycle count wins and the extra L4 points matter less: partners take L4 first, and the sprinter fills the L2–L3 branches they leave. The model charges no extra time to reach L4, so the `l4-express` is if anything favoured, and still trails.
+**Why, from the native logs** ([run extracts](../run-extracts.json), one seed each). The 24 L3 and L4 branches fill in every match whoever is in B1, because the partners (and the AI's priorities) go there first. The CORAL STATION feed is not the limit: blue used 36–42 of about 63 CORAL available. What differs is how many CORAL the focal robot places: the sprinter 22, the `l4-express` 16, the `all-rounder` 15 plus 8 ALGAE in the NET by its alliance. The sprinter's extra cycles fill L2 (12 of 12, against 10 and 2) and start on L1. The model charges no extra time to reach L4, so the `l4-express` is if anything favoured, and still trails: its L4 reach adds little when partners fill L4 anyway.
 
 ## B. Performance across alliance partners
 
@@ -63,8 +65,8 @@ Mean margin (lift over the mid reference in the same partners, ± paired SE):
 **What it shows.**
 
 - **`low-reef-sprinter`** leads with mid, strong, mixed and ALGAE partners, but **with two kit partners it is no better than a mid robot** (lift 0): kit bots cannot reach L4 either, so nobody on the alliance scores L4. It needs one partner with L4.
-- **`all-rounder`** is the best partner for a weak alliance (+26 over the reference) and the best "three of us" robot, but it **collides with an ALGAE specialist** (−22: two robots chasing 9 ALGAE). It is the most partner-sensitive (spread 75, signal-to-noise 1.9, so the spread is real).
-- **`l4-express`** is the steadiest (spread 34, signal-to-noise about 1: its differences across partners are within seed noise), never the best and never the worst.
+- **`all-rounder`** is the best partner for a weak alliance (+26 over the reference) and the best "three of us" robot, but it **collides with an ALGAE specialist** (−22 ± 20: two robots chasing 9 ALGAE; noisy, but it is the only negative lift). It is the most partner-sensitive (spread 75, signal-to-noise 1.9, so the spread is real).
+- **`l4-express`** is the steadiest (spread 34, signal-to-noise about 1: its differences across partners are within seed noise). It is never first, and it is last of the three with mid partners. Its lowest lift is with mid partners (+9); its lowest margin is with weak partners (+0.7).
 
 ## C. Station feed stand-in
 
@@ -74,9 +76,9 @@ Mean margin (lift over the mid reference in the same partners, ± paired SE):
 | --- | --- | --- | --- |
 | 2.0 pieces/s (not binding) | +12.8 | +27.5 | **+32.3** |
 | 0.5 pieces/s | +17.3 | +9.8 | **+25.8** |
-| 0.25 pieces/s | **+17.8** | −10.5 | +15.3 |
+| 0.25 pieces/s | *+17.8* | *−10.5* | *+15.3* |
 
-The sprinter stays first down to 0.5 pieces/s and loses the lead to the `l4-express` at 0.25 (break-even 0.25 pieces/s, but no break-even in 60% of resamples, so this is weak evidence). When CORAL is scarce, scoring each one high matters more than cycling fast. The `all-rounder` falls furthest because its ALGAE intake is throttled too.
+The sprinter stays first down to 0.5 pieces/s. **The 0.25 row is not valid:** at that ceiling every intake takes 4.0 s, equal to the behaviors' `confirm_s`, and a check match logged 3–15 confirm timeouts per robot ([run extracts](../run-extracts.json), `check-intake-ceiling-0.25-l4-express`). Its apparent flip to the `l4-express` is that artifact, not scarcity. The `all-rounder` falls furthest at 0.5 because its ALGAE intake is throttled too.
 
 ## Endgame
 
@@ -84,9 +86,9 @@ The deep CAGE is not paid in rehearsal. Priced from each candidate's own scoring
 
 ## Three candidates for the team
 
-1. **`low-reef-sprinter`**: the leader in most contexts and the lightest (38–44 kg), but fragile on its placement time (break-even 3.4 s) and dependent on a partner who scores L4. Measure first: real L1–L3 placement time.
-2. **`all-rounder`**: second, the best with weak partners and as three of a kind, overtakes the sprinter if its CORAL placement reaches 2.4 s; heaviest (up to the R103 limit) and avoids ALGAE-specialist partners. Measure first: CORAL placement time with an ALGAE roller on the carriage, and mass.
-3. **`l4-express`**: third here, but the most partner-independent and the only one that scores L4 at full speed with weak partners. It would rise if L4 were less contested or if placement height cost time (which the model cannot show).
+1. **`low-reef-sprinter`**: first in most contexts and the lightest (38–44 kg), but its lead over the `all-rounder` is within the intervals, it holds only while its placement stays under about 2.65 s, and it is no better than a mid robot when no partner can score L4. Measure first: real L1–L3 placement time.
+2. **`all-rounder`**: a close second, the best with weak partners and as three of a kind, and would lead with a CORAL placement about 1 s faster (2.4–2.8 s). Heaviest (up to the R103 limit) and a poor match for an ALGAE-specialist partner. Measure first: CORAL placement time with an ALGAE roller on the carriage, and mass.
+3. **`l4-express`**: third with mid partners and never first, but the most partner-independent and the one that keeps L4 at full speed with weak partners. It would rise if L4 were less contested or if placement height cost time (which the model cannot show).
 
 ## Limits of this evidence
 
@@ -94,3 +96,5 @@ The deep CAGE is not paid in rehearsal. Priced from each candidate's own scoring
 - CAGE points are not paid; the BARGE and CORAL ranking points are not compared.
 - A project intake shim and project scenario premises (both CORAL STATION feeds, REEF ALGAE) are part of every result.
 - One context for the break-even study; 3–4 seeds per cell; the reference cast is calibrated to a strong-regional level.
+- Defence was not tested: the scenario's corridor graph has no choke points, so a corridor warden affects nobody.
+- Tier-2 (`physics3d`) rehearsal was tried and does not complete a 2025 CORAL placement (20 s check, [run extracts](../run-extracts.json)), so no result here is confirmed in 3D.

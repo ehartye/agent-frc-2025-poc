@@ -10,7 +10,7 @@
 | `all-rounder` | 15 (CORAL and ALGAE) | 0.098 | 3.5 | 0.34 |
 | `low-reef-sprinter` | 22 CORAL | 0.144 | 3.5 | 0.50 |
 
-In every match the blue L2–L4 branches were full before the end (`ach.alliance-coral-l4` 12 per alliance, L3 12), so the last cycles can only score L1 at 2 points. The rates above therefore overstate what the last 20 s are worth.
+In every match the blue L3 and L4 branches were full before the end (12 each); L2 filled only beside the sprinter (blue L2: 10, 2 and 12 of 12 for the three candidates). The last cycles therefore score L2 (3) or L1 (2), below the 3.5 average, so the rates above overstate what the last 20 s are worth and the break-even climb times are, if anything, longer.
 
 ## Break-even climb time
 

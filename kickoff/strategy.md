@@ -23,13 +23,13 @@ The seeded cast from `kickoff:seed-cast` is kept in [`seeded-cast/`](seeded-cast
 
 What it says, within this model:
 
-- **Scoring beats defence.** Trading a CORAL cycler for a corridor warden costs about 46 points a match; the model's defence does not slow two cyclers enough to repay a lost scorer.
+- **Defence was not actually tested.** The alliance with a corridor warden lost by 46 points a match, but a check match shows the warden holding a corridor that no opponent used: every red robot placed its normal 10–11 CORAL. The scenario's corridor graph has no choke points, so this measures two scorers against three. Whether a defender could pay for itself is open.
 - **A dedicated ALGAE robot adds nothing over a third CORAL robot** (−4.2 vs −0.3). With 9 ALGAE on the field per alliance (3 staged, 6 on the REEF, a project premise), an ALGAE role runs out of pieces.
-- **One strong all-rounder carries an alliance** (+51). Its edge is cycle count: the alliance is limited by the CORAL STATION feed (one CORAL per 2.5 s per station, native) and by the 36 L2–L4 branches, which fill before the end.
+- **One strong all-rounder carries an alliance** (+51). Its edge is cycle count. The CORAL STATION feed is not the limit (alliances used 32–42 of about 63 CORAL available); the 24 L3–L4 branches fill every match, so later cycles go to L2 and L1 and the robot that cycles most adds the most.
 
 ## Provisional role
 
-**Alliance CORAL scorer**: cycle CORAL from the stations every phase, take whatever reef level is open, and climb a deep CAGE at the end. Fallback: PARK and keep cycling. Overturned if: a defended or feed-starved context makes a single fast scorer lose to a scorer-plus-defender alliance, or a REEF ALGAE count that blocks branches (not modelled) makes clearing ALGAE a prerequisite for scoring L2–L3.
+**Alliance CORAL scorer**: cycle CORAL from the stations every phase, take whatever reef level is open, and climb a deep CAGE at the end. Fallback: PARK and keep cycling. Overturned if: a scenario with real choke points shows a defender slowing opponents by more than a scorer adds, or a REEF ALGAE count that blocks branches (not modelled) makes clearing ALGAE a prerequisite for scoring L2–L3.
 
 The [concept of operations](conops.md) and the [concept study](../experiments/concept-study/README.md) follow from this role.
 

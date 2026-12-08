@@ -1,0 +1,84 @@
+{
+ "schema": "agent-frc/concept-study@2",
+ "id": "reefscape-2025-break-even-fine",
+ "side": "blue",
+ "mode": "kinematic",
+ "seeds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "kernelRevision": "8bd82dfef428e8c203dbe37a765f139448c4a141",
+ "roles": [
+  {
+   "id": "l4-express",
+   "basis": "Station-fed CORAL specialist that reaches L4 quickly.",
+   "concept": {
+    "file": "../../kickoff/concepts/l4-express.json",
+    "sha256": "4520877f049a6e2950c86b4634e4a0b208217c8ce0a63a31f603cda8ad64b89a"
+   },
+   "behavior": {
+    "file": "../../kickoff/cast/behaviors/reef-cycler.json",
+    "sha256": "1efbd83168ab3553ec961de2fb4ae1d393cc0ae368f619d72c8b7d34f1f512be"
+   }
+  },
+  {
+   "id": "all-rounder",
+   "basis": "CORAL on every level plus REEF ALGAE into the NET.",
+   "concept": {
+    "file": "../../kickoff/concepts/all-rounder.json",
+    "sha256": "360f625fe3d688fca23eb112f224714757c0d759a9412c7d00fa074a4b21ba75"
+   },
+   "behavior": {
+    "file": "../../kickoff/cast/behaviors/reef-and-algae.json",
+    "sha256": "904befb95e079e9e2807cb8e1f24faf7a1a4125e866d2d4b39001b48bef1a701"
+   }
+  },
+  {
+   "id": "low-reef-sprinter",
+   "basis": "Fast L1-L3 CORAL cycler without an L4 stage.",
+   "concept": {
+    "file": "../../kickoff/concepts/low-reef-sprinter.json",
+    "sha256": "b83cce2f4efefe195ce9bba0b1a5b1caaa5e6d035ed3509365303db57dcb7f7d"
+   },
+   "behavior": {
+    "file": "../../kickoff/cast/behaviors/reef-cycler.json",
+    "sha256": "1efbd83168ab3553ec961de2fb4ae1d393cc0ae368f619d72c8b7d34f1f512be"
+   }
+  }
+ ],
+ "contexts": [
+  {
+   "id": "regional-mid",
+   "scenario": "../../kickoff/scenario/reefscape.json",
+   "slot": "B1",
+   "basis": "Regional qualification on the native 2025 field: B2-B3 and R1-R3 are mid CORAL cyclers."
+  }
+ ],
+ "conceptSweeps": {
+  "defaults": false,
+  "axes": {
+   "low-reef-sprinter": [
+    {
+     "pointer": "/outputs/0/secondsPerPiece/value",
+     "values": [
+      2.2,
+      2.6,
+      3.0
+     ]
+    }
+   ],
+   "all-rounder": [
+    {
+     "pointer": "/outputs/0/secondsPerPiece/value",
+     "values": [
+      2.8,
+      3.2,
+      3.6
+     ]
+    }
+   ]
+  }
+ }
+}

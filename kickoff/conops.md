@@ -16,7 +16,7 @@ Score CORAL on the REEF every cycle of the match, from AUTO to the last seconds,
 | Step | Where | Time and energy | Shared resource |
 | --- | --- | --- | --- |
 | Approach | From the REEF face to a CORAL STATION drop, about 3.5 m | about 1.2 s at 4.4 m/s with 5 m/s² | Lane past the REEF shared with two partners |
-| Capture | Funnel at the station drop | 1.0–1.4 s hand-off and settle | The HUMAN PLAYER feeds one CORAL every 2.5 s per station (native interval) |
+| Capture | Funnel at the station drop | 1.0–1.4 s hand-off and settle | The HUMAN PLAYER feeds one CORAL every 2.5 s per station (native interval); in the studies the feed was not the limit |
 | Retain and transfer | Funnel into the end effector | 0.1 s | — |
 | Travel loaded | Station to the chosen REEF face | about 1.2 s | REEF faces shared; the AI avoids a face a partner holds |
 | Place | Raise, align, place, stow | 2.2–3.6 s by candidate, **the same at every level in the model** | One branch per CORAL; L4 has 12 per alliance |
