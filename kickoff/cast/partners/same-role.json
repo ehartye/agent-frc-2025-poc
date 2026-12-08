@@ -1,0 +1,9 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "same-role",
+  "name": "Same-Role Overlap Partners",
+  "basis": "Fills non-focal partner slots on the focal alliance with the focal candidate's own concept and behavior.",
+  "sameAsFocal": true,
+  "driver": "veteran",
+  "slots": {}
+}

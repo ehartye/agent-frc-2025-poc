@@ -1,0 +1,109 @@
+{
+  "nodes": [
+    {
+      "id": "blue_home",
+      "x_m": 5.703,
+      "y_m": 0.0,
+      "region": "blue"
+    },
+    {
+      "id": "blue_top",
+      "x_m": 5.089,
+      "y_m": 2.335,
+      "region": "blue"
+    },
+    {
+      "id": "blue_bot",
+      "x_m": 5.089,
+      "y_m": -2.335,
+      "region": "blue"
+    },
+    {
+      "id": "mid_top",
+      "x_m": 0.0,
+      "y_m": 2.496,
+      "region": "neutral"
+    },
+    {
+      "id": "mid_center",
+      "x_m": 0.0,
+      "y_m": -0.83,
+      "region": "neutral"
+    },
+    {
+      "id": "mid_bot",
+      "x_m": 0.0,
+      "y_m": -2.496,
+      "region": "neutral"
+    },
+    {
+      "id": "red_top",
+      "x_m": -5.089,
+      "y_m": 2.335,
+      "region": "red"
+    },
+    {
+      "id": "red_home",
+      "x_m": -5.703,
+      "y_m": 0.0,
+      "region": "red"
+    },
+    {
+      "id": "red_bot",
+      "x_m": -5.089,
+      "y_m": -2.335,
+      "region": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "blue_home",
+      "to": "blue_top"
+    },
+    {
+      "from": "blue_home",
+      "to": "blue_bot"
+    },
+    {
+      "from": "blue_top",
+      "to": "mid_top"
+    },
+    {
+      "from": "blue_bot",
+      "to": "mid_bot"
+    },
+    {
+      "from": "blue_home",
+      "to": "mid_center"
+    },
+    {
+      "from": "mid_top",
+      "to": "mid_center"
+    },
+    {
+      "from": "mid_center",
+      "to": "mid_bot"
+    },
+    {
+      "from": "mid_top",
+      "to": "red_top"
+    },
+    {
+      "from": "mid_bot",
+      "to": "red_bot"
+    },
+    {
+      "from": "mid_center",
+      "to": "red_home"
+    },
+    {
+      "from": "red_top",
+      "to": "red_home"
+    },
+    {
+      "from": "red_bot",
+      "to": "red_home"
+    }
+  ],
+  "ceiling_zones": []
+}
