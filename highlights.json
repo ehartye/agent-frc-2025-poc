@@ -1,0 +1,29 @@
+{
+  "schema": "agent-frc/robot-highlights@1",
+  "stage": "analysis",
+  "title": "2025 REEFSCAPE: three concept candidates",
+  "role": "Provisional role, for the owner to confirm: an alliance CORAL scorer that cycles CORAL from the stations every phase and climbs a deep CAGE at the end. No concept is selected and there is no CAD yet.",
+  "revision": "conceptual-design-reboot 3e367de (Agent FRC 0.169.0, kernel 8bd82df + project intake shim)",
+  "sources": [
+    {"id": "study-a", "label": "Study A: ranking and break-even sweeps (72 matches)", "revision": "3e367de", "file": "experiments/concept-study/results-a-break-even.json", "shareable": true},
+    {"id": "study-b", "label": "Study B: six partner sets, lift over a mid robot (72 matches)", "revision": "3e367de", "file": "experiments/concept-study/results-b-partners.json", "shareable": true},
+    {"id": "study-c", "label": "Study C: intake-ceiling sweep (36 matches)", "revision": "3e367de", "file": "experiments/concept-study/results-c-intake-ceiling.json", "shareable": true},
+    {"id": "study-d", "label": "Study D: finer break-even sweep (28 matches)", "revision": "3e367de", "file": "experiments/concept-study/results-d-break-even-fine.json", "shareable": true},
+    {"id": "runs", "label": "Check matches: smoke test, calibration, rates, warden, intake ceiling, physics3d", "revision": "3e367de", "file": "experiments/run-extracts.json", "shareable": true},
+    {"id": "meta", "label": "Kickoff meta matrix (four alliances)", "revision": "3e367de", "file": "kickoff/meta/meta-matrix.json", "shareable": true},
+    {"id": "sprinter", "label": "Concept: low-reef sprinter", "revision": "3e367de", "file": "kickoff/concepts/low-reef-sprinter.json", "shareable": true},
+    {"id": "all-rounder", "label": "Concept: CORAL and ALGAE all-rounder", "revision": "3e367de", "file": "kickoff/concepts/all-rounder.json", "shareable": true},
+    {"id": "l4-express", "label": "Concept: L4 express", "revision": "3e367de", "file": "kickoff/concepts/l4-express.json", "shareable": true}
+  ],
+  "results": [
+    {"basis": "modeled", "claim": "Low-reef sprinter leads with mid partners: +32.3 points a match (95% interval 25.6 to 38.9)", "conditions": "B1 with two mid CORAL partners against three mid CORAL cyclers, kinematic, seeds 1-4. It places about 22 CORAL a match against 15-16 for the others and fills L2 after partners fill L3 and L4.", "limit": "Its lead over the all-rounder (+27.5) is inside the intervals, and it holds only while its placement stays under about 2.65 s (crossing between 2.6 and 3.0 s).", "source": "study-d"},
+    {"basis": "modeled", "claim": "The sprinter is no better than a mid robot with two kit partners", "conditions": "Weak partner set: kit bots that cannot reach L4. Margin -17.3, the same as the mid reference robot (lift 0 +/- 6).", "limit": "Three seeds. It needs one partner that scores L4.", "source": "study-b"},
+    {"basis": "modeled", "claim": "The all-rounder is the best partner for a weak alliance and the best three-of-a-kind", "conditions": "Lift over a mid robot +26 with kit partners and +53 as three all-rounders; mean margin +27.5 with mid partners; would lead with a CORAL placement of 2.4-2.8 s instead of 3.6 s.", "limit": "Worst beside an ALGAE specialist (lift -22 +/- 20: two robots chasing 9 ALGAE) and the most partner-sensitive (spread 75). Mass budget is up to the 52.16 kg R103 limit.", "source": "study-b"},
+    {"basis": "modeled", "claim": "The L4 express is the steadiest across partners but never first", "conditions": "Lift over a mid robot between +9 and +43 across six partner sets, spread within seed noise (signal-to-noise 0.97). +12.8 with mid partners.", "limit": "Last of the three with mid partners; not competitive at any swept placement time from 2.0 to 6.0 s. The model charges no extra time for L4, so it is if anything favoured.", "source": "study-a"},
+    {"basis": "modeled", "claim": "A dedicated ALGAE robot adds nothing over a third CORAL robot", "conditions": "Meta matrix over four alliances: two CORAL cyclers plus an ALGAE specialist averaged -4.2 against -0.3 for three CORAL cyclers.", "limit": "One seed. The REEF ALGAE count (6 per REEF) is a project premise; ALGAE do not block branches in the model.", "source": "meta"},
+    {"basis": "open", "claim": "Defence", "conditions": "A corridor warden held a corridor for 135 s of a match while every opponent placed its normal 10-11 CORAL.", "limit": "The scenario's corridor graph has no choke points, so the -46 the defender alliance lost measures two scorers against three. Untested.", "source": "runs"},
+    {"basis": "open", "claim": "Deep CAGE climb", "conditions": "Rehearsal latches robots but never pays CAGE points in Agent FRC 0.169.0. Priced outside the model, the climb pays for every candidate unless it takes more than about 20-30 s.", "limit": "Non-native estimate from one match per candidate; the BARGE ranking point is not judged.", "source": "runs"},
+    {"basis": "open", "claim": "3D confirmation", "conditions": "A 20 s physics3d check paid LEAVE but completed no CORAL placement.", "limit": "Every result here is kinematic only.", "source": "runs"}
+  ],
+  "workflow": {"revisionUrl": "https://github.com/ehartye/agent-frc-2025-poc/blob/3e367de9c50e47157befae6a9cc0fbc3355949f9"}
+}

@@ -1,2 +1,6 @@
 /artifacts/*
 !/artifacts/.gitkeep
+/docs/showcase/replays/
+/docs/showcase/studies/
+/docs/showcase/results/
+/.playwright-mcp/
