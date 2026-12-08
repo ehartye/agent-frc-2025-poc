@@ -1,0 +1,33 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "quals-rookie-pressure",
+  "name": "Week-1 Qualification Pressure (regional-mix)",
+  "basis": "Tests B1 with the emergent role structure under rookie/erratic human execution faults.",
+  "slots": {
+    "B2": {
+      "bot": "../../cast/bots/mid-reef.json",
+      "behavior": "../../cast/behaviors/reef-cycler.json",
+      "driver": "erratic"
+    },
+    "B3": {
+      "bot": "../../cast/bots/kit-reef.json",
+      "behavior": "../../cast/behaviors/reef-cycler.json",
+      "driver": "rookie"
+    },
+    "R1": {
+      "bot": "../../cast/bots/mid-reef.json",
+      "behavior": "../../cast/behaviors/reef-cycler.json",
+      "driver": "rookie"
+    },
+    "R2": {
+      "bot": "../../cast/bots/mid-reef.json",
+      "behavior": "../../cast/behaviors/reef-cycler.json",
+      "driver": "rookie"
+    },
+    "R3": {
+      "bot": "../../cast/bots/mid-reef.json",
+      "behavior": "../../cast/behaviors/reef-cycler.json",
+      "driver": "rookie"
+    }
+  }
+}

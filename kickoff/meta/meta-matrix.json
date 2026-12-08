@@ -1,0 +1,181 @@
+{
+  "schema": "agent-frc/meta-discovery-report@1",
+  "scenario": "kickoff\\scenario\\reefscape.json",
+  "seeds": 1,
+  "pressures": [
+    {
+      "pressure": "default",
+      "alliances": [
+        "coral-plus-algae",
+        "coral-plus-defense",
+        "regional-mix",
+        "three-coral"
+      ],
+      "payoffMatrix": [
+        [
+          0.0,
+          29.0,
+          -47.0,
+          5.5
+        ],
+        [
+          -29.0,
+          0.0,
+          -73.5,
+          -37.0
+        ],
+        [
+          47.0,
+          73.5,
+          0.0,
+          32.5
+        ],
+        [
+          -5.5,
+          37.0,
+          -32.5,
+          0.0
+        ]
+      ],
+      "leaderboard": [
+        {
+          "id": "regional-mix",
+          "name": "Strong captain, mid and kit partners",
+          "authors": [
+            "2025 rerun"
+          ],
+          "basis": "Strong captain, mid and kit partners",
+          "nashWeight": 1.0,
+          "meanMargin": 51.0,
+          "worstMargin": 32.5,
+          "maxRegret": 0.0,
+          "wins": 3,
+          "losses": 0,
+          "ties": 0,
+          "roleClass": "meta-staple",
+          "bestCounter": {
+            "id": "three-coral",
+            "margin": 32.5
+          },
+          "bestPrey": {
+            "id": "coral-plus-defense",
+            "margin": 73.5
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 0.0,
+            "meanDoubleCommits": 0.1,
+            "meanCorridorBlocks": 0.0
+          },
+          "rank": 1,
+          "recordRank": 1
+        },
+        {
+          "id": "three-coral",
+          "name": "Three CORAL cyclers",
+          "authors": [
+            "2025 rerun"
+          ],
+          "basis": "Three CORAL cyclers",
+          "nashWeight": 0.0,
+          "meanMargin": -0.33,
+          "worstMargin": -32.5,
+          "maxRegret": 52.5,
+          "wins": 1,
+          "losses": 2,
+          "ties": 0,
+          "roleClass": "dominated",
+          "bestCounter": {
+            "id": "regional-mix",
+            "margin": -32.5
+          },
+          "bestPrey": {
+            "id": "coral-plus-defense",
+            "margin": 37.0
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 0.0,
+            "meanDoubleCommits": 0.1,
+            "meanCorridorBlocks": 0.0
+          },
+          "rank": 2,
+          "recordRank": 3
+        },
+        {
+          "id": "coral-plus-algae",
+          "name": "Two CORAL cyclers and an ALGAE specialist",
+          "authors": [
+            "2025 rerun"
+          ],
+          "basis": "Two CORAL cyclers and an ALGAE specialist",
+          "nashWeight": 0.0,
+          "meanMargin": -4.17,
+          "worstMargin": -47.0,
+          "maxRegret": 47.0,
+          "wins": 2,
+          "losses": 1,
+          "ties": 0,
+          "roleClass": "dominated",
+          "bestCounter": {
+            "id": "regional-mix",
+            "margin": -47.0
+          },
+          "bestPrey": {
+            "id": "coral-plus-defense",
+            "margin": 29.0
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 0.0,
+            "meanDoubleCommits": 0.05,
+            "meanCorridorBlocks": 0.0
+          },
+          "rank": 3,
+          "recordRank": 2
+        },
+        {
+          "id": "coral-plus-defense",
+          "name": "Two CORAL cyclers and a corridor defender",
+          "authors": [
+            "2025 rerun"
+          ],
+          "basis": "Two CORAL cyclers and a corridor defender",
+          "nashWeight": 0.0,
+          "meanMargin": -46.5,
+          "worstMargin": -73.5,
+          "maxRegret": 76.0,
+          "wins": 0,
+          "losses": 3,
+          "ties": 0,
+          "roleClass": "dominated",
+          "bestCounter": {
+            "id": "regional-mix",
+            "margin": -73.5
+          },
+          "bestPrey": {
+            "id": "coral-plus-algae",
+            "margin": -29.0
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 44.9,
+            "meanDoubleCommits": 0.0,
+            "meanCorridorBlocks": 449.33
+          },
+          "rank": 4,
+          "recordRank": 4
+        }
+      ],
+      "activeMetaCycle": false,
+      "championId": "regional-mix",
+      "topCounterId": "three-coral"
+    }
+  ],
+  "exportedEcosystems": [
+    "emergent-champion-mirror.json",
+    "emergent-best-counter.json",
+    "quals-rookie-pressure.json"
+  ],
+  "packedReplayDir": null
+}
