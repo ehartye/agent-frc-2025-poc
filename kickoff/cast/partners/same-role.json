@@ -1,0 +1,9 @@
+{
+ "schema": "agent-frc/concept-ecosystem@1",
+ "id": "same-role",
+ "name": "Two copies of the focal concept",
+ "basis": "Role overlap: B2 and B3 play the focal concept and behavior.",
+ "sameAsFocal": true,
+ "driver": "veteran",
+ "slots": {}
+}

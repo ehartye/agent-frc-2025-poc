@@ -1,0 +1,18 @@
+{
+ "schema": "agent-frc/concept-ecosystem@1",
+ "id": "strong",
+ "name": "Two strong all-rounders, elite drivers",
+ "basis": "Two strong all-rounders, elite drivers; opponents unchanged (three mid CORAL cyclers).",
+ "slots": {
+  "B2": {
+   "bot": "../bots/strong-reef.json",
+   "behavior": "../behaviors/reef-and-algae.json",
+   "driver": "elite"
+  },
+  "B3": {
+   "bot": "../bots/strong-reef.json",
+   "behavior": "../behaviors/reef-and-algae.json",
+   "driver": "elite"
+  }
+ }
+}

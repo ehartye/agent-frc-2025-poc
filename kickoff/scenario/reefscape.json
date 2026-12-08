@@ -149,7 +149,7 @@
    "at": [
     5.035,
     0.0,
-    0.91
+    0.25
    ],
    "area": "zone.reef-zone blue 1"
   },
@@ -159,7 +159,7 @@
    "at": [
     4.659,
     0.65,
-    1.31
+    0.25
    ],
    "area": "zone.reef-zone blue 1"
   },
@@ -169,7 +169,7 @@
    "at": [
     3.911,
     0.65,
-    0.91
+    0.25
    ],
    "area": "zone.reef-zone blue 1"
   },
@@ -179,7 +179,7 @@
    "at": [
     3.535,
     0.0,
-    1.31
+    0.25
    ],
    "area": "zone.reef-zone blue 1"
   },
@@ -189,7 +189,7 @@
    "at": [
     3.91,
     -0.65,
-    0.91
+    0.25
    ],
    "area": "zone.reef-zone blue 1"
   },
@@ -199,7 +199,7 @@
    "at": [
     4.659,
     -0.65,
-    1.31
+    0.25
    ],
    "area": "zone.reef-zone blue 1"
   },
@@ -209,7 +209,7 @@
    "at": [
     -5.035,
     0.0,
-    0.91
+    0.25
    ],
    "area": "zone.reef-zone red 1"
   },
@@ -219,7 +219,7 @@
    "at": [
     -4.659,
     -0.65,
-    1.31
+    0.25
    ],
    "area": "zone.reef-zone red 1"
   },
@@ -229,7 +229,7 @@
    "at": [
     -3.911,
     -0.65,
-    0.91
+    0.25
    ],
    "area": "zone.reef-zone red 1"
   },
@@ -239,7 +239,7 @@
    "at": [
     -3.535,
     0.0,
-    1.31
+    0.25
    ],
    "area": "zone.reef-zone red 1"
   },
@@ -249,7 +249,7 @@
    "at": [
     -3.911,
     0.65,
-    0.91
+    0.25
    ],
    "area": "zone.reef-zone red 1"
   },
@@ -259,7 +259,7 @@
    "at": [
     -4.659,
     0.65,
-    1.31
+    0.25
    ],
    "area": "zone.reef-zone red 1"
   }
@@ -330,8 +330,8 @@
    "id": "B1",
    "alliance": "BLUE",
    "slot": 1,
-   "bot": "../seeded-cast/bots/median-cycler.json",
-   "behavior": "../seeded-cast/behaviors/independent-cycler.json",
+   "bot": "../cast/bots/mid-reef.json",
+   "behavior": "../cast/behaviors/reef-cycler.json",
    "driver": "veteran",
    "startXY": [
     1.2,
@@ -343,8 +343,8 @@
    "id": "B2",
    "alliance": "BLUE",
    "slot": 2,
-   "bot": "../seeded-cast/bots/median-cycler.json",
-   "behavior": "../seeded-cast/behaviors/independent-cycler.json",
+   "bot": "../cast/bots/mid-reef.json",
+   "behavior": "../cast/behaviors/reef-cycler.json",
    "driver": "veteran",
    "startXY": [
     1.2,
@@ -356,8 +356,8 @@
    "id": "B3",
    "alliance": "BLUE",
    "slot": 3,
-   "bot": "../seeded-cast/bots/median-cycler.json",
-   "behavior": "../seeded-cast/behaviors/independent-cycler.json",
+   "bot": "../cast/bots/mid-reef.json",
+   "behavior": "../cast/behaviors/reef-cycler.json",
    "driver": "veteran",
    "startXY": [
     1.2,
@@ -369,8 +369,8 @@
    "id": "R1",
    "alliance": "RED",
    "slot": 1,
-   "bot": "../seeded-cast/bots/median-cycler.json",
-   "behavior": "../seeded-cast/behaviors/independent-cycler.json",
+   "bot": "../cast/bots/mid-reef.json",
+   "behavior": "../cast/behaviors/reef-cycler.json",
    "driver": "veteran",
    "startXY": [
     -1.2,
@@ -382,8 +382,8 @@
    "id": "R2",
    "alliance": "RED",
    "slot": 2,
-   "bot": "../seeded-cast/bots/median-cycler.json",
-   "behavior": "../seeded-cast/behaviors/independent-cycler.json",
+   "bot": "../cast/bots/mid-reef.json",
+   "behavior": "../cast/behaviors/reef-cycler.json",
    "driver": "veteran",
    "startXY": [
     -1.2,
@@ -395,8 +395,8 @@
    "id": "R3",
    "alliance": "RED",
    "slot": 3,
-   "bot": "../seeded-cast/bots/median-cycler.json",
-   "behavior": "../seeded-cast/behaviors/independent-cycler.json",
+   "bot": "../cast/bots/mid-reef.json",
+   "behavior": "../cast/behaviors/reef-cycler.json",
    "driver": "veteran",
    "startXY": [
     -1.2,
@@ -2090,6 +2090,7 @@
  "projectPremises": {
   "reefStandoffM": 1.4,
   "robotClearanceM": 0.45,
+  "maxEdgeM": 3.0,
   "startX": 1.2,
   "startY": [
    2.0,

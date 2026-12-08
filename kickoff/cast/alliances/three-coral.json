@@ -1,0 +1,29 @@
+{
+ "schema": "agent-frc/concept-alliance@1",
+ "id": "three-coral",
+ "name": "Three CORAL cyclers",
+ "authors": [
+  "2025 rerun"
+ ],
+ "basis": "Three CORAL cyclers",
+ "members": [
+  {
+   "slot": 1,
+   "bot": "../bots/mid-reef.json",
+   "behavior": "../behaviors/reef-cycler.json",
+   "driver": "veteran"
+  },
+  {
+   "slot": 2,
+   "bot": "../bots/mid-reef.json",
+   "behavior": "../behaviors/reef-cycler.json",
+   "driver": "veteran"
+  },
+  {
+   "slot": 3,
+   "bot": "../bots/mid-reef.json",
+   "behavior": "../behaviors/reef-cycler.json",
+   "driver": "veteran"
+  }
+ ]
+}

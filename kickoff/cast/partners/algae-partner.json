@@ -1,0 +1,18 @@
+{
+ "schema": "agent-frc/concept-ecosystem@1",
+ "id": "algae-partner",
+ "name": "A mid CORAL cycler and an ALGAE specialist",
+ "basis": "A mid CORAL cycler and an ALGAE specialist; opponents unchanged (three mid CORAL cyclers).",
+ "slots": {
+  "B2": {
+   "bot": "../bots/mid-reef.json",
+   "behavior": "../behaviors/reef-cycler.json",
+   "driver": "veteran"
+  },
+  "B3": {
+   "bot": "../bots/algae-spec.json",
+   "behavior": "../behaviors/algae-cycler.json",
+   "driver": "veteran"
+  }
+ }
+}

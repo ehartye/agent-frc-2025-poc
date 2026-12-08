@@ -27,6 +27,7 @@ OUT = ROOT / "kickoff" / "scenario"
 PREMISES = {
     "reefStandoffM": 1.40,  # robot centre to REEF centre when placing (0.83 m keepout + half a bumpered frame)
     "robotClearanceM": 0.45,  # corridor edge clearance from a keepout pillar
+    "maxEdgeM": 3.0,  # longest corridor edge; shorter edges keep route planning cheap
     "startX": 1.20,  # on the ROBOT STARTING LINE (G303-D: bumpers overlap the line)
     "startY": [2.0, 0.0, -2.0],
     "processorStandoffM": 0.75,  # robot centre to the PROCESSOR opening plane
@@ -155,7 +156,8 @@ def build():
         for st in items[("thing.coral-station", side)]:
             x0, x1, y0, y1, _, _ = _bbox(st)
             sx_, sy_ = (x0 + x1) / 2, (y0 + y1) / 2
-            nodes.append({"id": f"{side}_station{st.copy}", "x_m": _r(sx_ - sgn * 1.05), "y_m": _r(sy_ - math.copysign(0.55, sy_)), "region": side})
+            # Outside the station keepout pillar plus corridor clearance, so the node connects.
+            nodes.append({"id": f"{side}_station{st.copy}", "x_m": _r(sx_ - sgn * 1.35), "y_m": _r(sy_ - math.copysign(0.9, sy_)), "region": side})
         for mk in items[("thing.coral-mark", side)]:
             mx, my, _ = _centre(mk)
             nodes.append({"id": f"{side}_mark{mk.copy}", "x_m": _r(mx - sgn * 0.6), "y_m": _r(my), "region": side})
@@ -180,7 +182,7 @@ def build():
     for i, a in enumerate(nodes):
         for b in nodes[i + 1:]:
             d = math.hypot(a["x_m"] - b["x_m"], a["y_m"] - b["y_m"])
-            if d <= 4.5 and clear(a, b):
+            if d <= PREMISES["maxEdgeM"] and clear(a, b):
                 tag = "barge-crossing" if a["x_m"] * b["x_m"] < 0 else ""
                 e = {"id": f"{a['id']}--{b['id']}", "from": a["id"], "to": b["id"]}
                 if tag:
@@ -198,8 +200,10 @@ def build():
             fy = (_centre(br)[1] + _centre(br2)[1]) / 2 - ry
             n = math.hypot(fx, fy)
             k = PREMISES["reefAlgaeInsetM"]
+            # Staged at a proxy 0.25 m: the kernel AI ignores stock above 0.30 m. The intake shim
+            # (scripts/kernel_shim) applies the true height, PREMISES["reefAlgaeHeightsM"][face % 2].
             stock_extra.append({"id": f"reef-algae-{side}-{face + 1}", "kind": "piece.algae",
-                                "at": [_r(rx + k * fx / n), _r(ry + k * fy / n), PREMISES["reefAlgaeHeightsM"][face % 2]],
+                                "at": [_r(rx + k * fx / n), _r(ry + k * fy / n), 0.25],
                                 "area": f"zone.reef-zone {side} 1"})
         stations = sorted(items[("thing.coral-station", side)], key=lambda i: i.copy)
         per = PREMISES["stationCoralPerAlliance"]
@@ -219,8 +223,8 @@ def build():
         for slot, y in enumerate(PREMISES["startY"], start=1):
             robots.append({
                 "id": f"{al[0]}{slot}", "alliance": al, "slot": slot,
-                "bot": "../seeded-cast/bots/median-cycler.json",
-                "behavior": "../seeded-cast/behaviors/independent-cycler.json", "driver": "veteran",
+                "bot": "../cast/bots/mid-reef.json",
+                "behavior": "../cast/behaviors/reef-cycler.json", "driver": "veteran",
                 "startXY": [_r(sgn * PREMISES["startX"]), _r(sgn * y)],
                 "startYawRad": 0.0 if side == "blue" else math.pi,
             })
@@ -250,6 +254,17 @@ def build():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "corridor-graph.json").write_text(json.dumps({"nodes": nodes, "edges": edges}, indent=1) + "\n", encoding="utf-8")
     (OUT / "reefscape.json").write_text(json.dumps(scenario, indent=1) + "\n", encoding="utf-8")
+    # Every node must reach every other: an isolated node makes routes to it "disconnected".
+    adj = {n["id"]: set() for n in nodes}
+    for e in edges:
+        adj[e["from"]].add(e["to"]); adj[e["to"]].add(e["from"])
+    seen, stack = set(), [nodes[0]["id"]]
+    while stack:
+        x = stack.pop()
+        if x not in seen:
+            seen.add(x); stack.extend(adj[x] - seen)
+    if len(seen) != len(nodes):
+        raise SystemExit(f"corridor graph is disconnected: {sorted(set(adj) - seen)}")
     print(f"{len(nodes)} nodes, {len(edges)} edges, {sum(len(v) for v in scoring.values())} scoring targets")
 
 

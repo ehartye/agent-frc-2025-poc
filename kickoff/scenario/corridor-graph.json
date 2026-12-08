@@ -68,14 +68,14 @@
   },
   {
    "id": "blue_station1",
-   "x_m": 6.986,
-   "y_m": 2.992,
+   "x_m": 6.686,
+   "y_m": 2.642,
    "region": "blue"
   },
   {
    "id": "blue_station2",
-   "x_m": 6.987,
-   "y_m": -2.992,
+   "x_m": 6.687,
+   "y_m": -2.642,
    "region": "blue"
   },
   {
@@ -218,14 +218,14 @@
   },
   {
    "id": "red_station1",
-   "x_m": -6.987,
-   "y_m": 2.992,
+   "x_m": -6.687,
+   "y_m": 2.642,
    "region": "red"
   },
   {
    "id": "red_station2",
-   "x_m": -6.986,
-   "y_m": -2.992,
+   "x_m": -6.686,
+   "y_m": -2.642,
    "region": "red"
   },
   {
@@ -315,6 +315,16 @@
  ],
  "edges": [
   {
+   "id": "blue_reef_f0--blue_station1",
+   "from": "blue_reef_f0",
+   "to": "blue_station1"
+  },
+  {
+   "id": "blue_reef_f0--blue_station2",
+   "from": "blue_reef_f0",
+   "to": "blue_station2"
+  },
+  {
    "id": "blue_reef_f0--blue_mark1",
    "from": "blue_reef_f0",
    "to": "blue_mark1"
@@ -345,9 +355,9 @@
    "to": "blue_lane4"
   },
   {
-   "id": "blue_reef_f1--blue_processor",
+   "id": "blue_reef_f1--blue_station1",
    "from": "blue_reef_f1",
-   "to": "blue_processor"
+   "to": "blue_station1"
   },
   {
    "id": "blue_reef_f1--blue_mark1",
@@ -375,34 +385,9 @@
    "to": "blue_lane4"
   },
   {
-   "id": "blue_reef_f1--blue_start0",
-   "from": "blue_reef_f1",
-   "to": "blue_start0"
-  },
-  {
    "id": "blue_reef_f2--blue_processor",
    "from": "blue_reef_f2",
    "to": "blue_processor"
-  },
-  {
-   "id": "blue_reef_f2--blue_net",
-   "from": "blue_reef_f2",
-   "to": "blue_net"
-  },
-  {
-   "id": "blue_reef_f2--blue_cage1",
-   "from": "blue_reef_f2",
-   "to": "blue_cage1"
-  },
-  {
-   "id": "blue_reef_f2--blue_cage2",
-   "from": "blue_reef_f2",
-   "to": "blue_cage2"
-  },
-  {
-   "id": "blue_reef_f2--blue_mark1",
-   "from": "blue_reef_f2",
-   "to": "blue_mark1"
   },
   {
    "id": "blue_reef_f2--blue_lane0",
@@ -430,34 +415,6 @@
    "to": "blue_start1"
   },
   {
-   "id": "blue_reef_f2--red_net",
-   "from": "blue_reef_f2",
-   "to": "red_net",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_reef_f2--red_cage1",
-   "from": "blue_reef_f2",
-   "to": "red_cage1",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_reef_f2--red_cage2",
-   "from": "blue_reef_f2",
-   "to": "red_cage2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_reef_f2--mid0",
-   "from": "blue_reef_f2",
-   "to": "mid0"
-  },
-  {
-   "id": "blue_reef_f3--blue_processor",
-   "from": "blue_reef_f3",
-   "to": "blue_processor"
-  },
-  {
    "id": "blue_reef_f3--blue_net",
    "from": "blue_reef_f3",
    "to": "blue_net"
@@ -471,11 +428,6 @@
    "id": "blue_reef_f3--blue_cage2",
    "from": "blue_reef_f3",
    "to": "blue_cage2"
-  },
-  {
-   "id": "blue_reef_f3--blue_cage3",
-   "from": "blue_reef_f3",
-   "to": "blue_cage3"
   },
   {
    "id": "blue_reef_f3--blue_lane0",
@@ -508,34 +460,6 @@
    "to": "blue_start2"
   },
   {
-   "id": "blue_reef_f3--red_net",
-   "from": "blue_reef_f3",
-   "to": "red_net",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_reef_f3--red_cage1",
-   "from": "blue_reef_f3",
-   "to": "red_cage1",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_reef_f3--red_cage2",
-   "from": "blue_reef_f3",
-   "to": "red_cage2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_reef_f3--mid0",
-   "from": "blue_reef_f3",
-   "to": "mid0"
-  },
-  {
-   "id": "blue_reef_f3--mid1",
-   "from": "blue_reef_f3",
-   "to": "mid1"
-  },
-  {
    "id": "blue_reef_f4--blue_net",
    "from": "blue_reef_f4",
    "to": "blue_net"
@@ -549,16 +473,6 @@
    "id": "blue_reef_f4--blue_cage2",
    "from": "blue_reef_f4",
    "to": "blue_cage2"
-  },
-  {
-   "id": "blue_reef_f4--blue_cage3",
-   "from": "blue_reef_f4",
-   "to": "blue_cage3"
-  },
-  {
-   "id": "blue_reef_f4--blue_mark3",
-   "from": "blue_reef_f4",
-   "to": "blue_mark3"
   },
   {
    "id": "blue_reef_f4--blue_lane1",
@@ -586,19 +500,9 @@
    "to": "blue_start2"
   },
   {
-   "id": "blue_reef_f4--mid1",
-   "from": "blue_reef_f4",
-   "to": "mid1"
-  },
-  {
-   "id": "blue_reef_f5--blue_net",
+   "id": "blue_reef_f5--blue_station2",
    "from": "blue_reef_f5",
-   "to": "blue_net"
-  },
-  {
-   "id": "blue_reef_f5--blue_cage2",
-   "from": "blue_reef_f5",
-   "to": "blue_cage2"
+   "to": "blue_station2"
   },
   {
    "id": "blue_reef_f5--blue_mark2",
@@ -626,69 +530,14 @@
    "to": "blue_lane4"
   },
   {
-   "id": "blue_reef_f5--blue_start2",
-   "from": "blue_reef_f5",
-   "to": "blue_start2"
-  },
-  {
-   "id": "blue_processor--blue_mark1",
-   "from": "blue_processor",
-   "to": "blue_mark1"
-  },
-  {
    "id": "blue_processor--blue_lane0",
    "from": "blue_processor",
    "to": "blue_lane0"
   },
   {
-   "id": "blue_processor--blue_lane2",
-   "from": "blue_processor",
-   "to": "blue_lane2"
-  },
-  {
-   "id": "blue_processor--blue_lane5",
-   "from": "blue_processor",
-   "to": "blue_lane5"
-  },
-  {
    "id": "blue_processor--blue_start0",
    "from": "blue_processor",
    "to": "blue_start0"
-  },
-  {
-   "id": "blue_processor--blue_start1",
-   "from": "blue_processor",
-   "to": "blue_start1"
-  },
-  {
-   "id": "blue_processor--red_net",
-   "from": "blue_processor",
-   "to": "red_net",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_processor--red_cage1",
-   "from": "blue_processor",
-   "to": "red_cage1",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_processor--red_cage2",
-   "from": "blue_processor",
-   "to": "red_cage2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_processor--red_cage3",
-   "from": "blue_processor",
-   "to": "red_cage3",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_processor--red_start2",
-   "from": "blue_processor",
-   "to": "red_start2",
-   "tag": "barge-crossing"
   },
   {
    "id": "blue_processor--mid0",
@@ -721,11 +570,6 @@
    "to": "blue_lane5"
   },
   {
-   "id": "blue_net--blue_start0",
-   "from": "blue_net",
-   "to": "blue_start0"
-  },
-  {
    "id": "blue_net--blue_start1",
    "from": "blue_net",
    "to": "blue_start1"
@@ -734,36 +578,6 @@
    "id": "blue_net--blue_start2",
    "from": "blue_net",
    "to": "blue_start2"
-  },
-  {
-   "id": "blue_net--red_reef_f2",
-   "from": "blue_net",
-   "to": "red_reef_f2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_net--red_reef_f3",
-   "from": "blue_net",
-   "to": "red_reef_f3",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_net--red_processor",
-   "from": "blue_net",
-   "to": "red_processor",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_net--red_lane0",
-   "from": "blue_net",
-   "to": "red_lane0",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_net--red_lane5",
-   "from": "blue_net",
-   "to": "red_lane5",
-   "tag": "barge-crossing"
   },
   {
    "id": "blue_net--red_start0",
@@ -793,11 +607,6 @@
    "to": "blue_cage3"
   },
   {
-   "id": "blue_cage1--blue_lane0",
-   "from": "blue_cage1",
-   "to": "blue_lane0"
-  },
-  {
    "id": "blue_cage1--blue_lane1",
    "from": "blue_cage1",
    "to": "blue_lane1"
@@ -808,11 +617,6 @@
    "to": "blue_lane5"
   },
   {
-   "id": "blue_cage1--blue_start0",
-   "from": "blue_cage1",
-   "to": "blue_start0"
-  },
-  {
    "id": "blue_cage1--blue_start1",
    "from": "blue_cage1",
    "to": "blue_start1"
@@ -821,30 +625,6 @@
    "id": "blue_cage1--blue_start2",
    "from": "blue_cage1",
    "to": "blue_start2"
-  },
-  {
-   "id": "blue_cage1--red_reef_f2",
-   "from": "blue_cage1",
-   "to": "red_reef_f2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage1--red_reef_f3",
-   "from": "blue_cage1",
-   "to": "red_reef_f3",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage1--red_processor",
-   "from": "blue_cage1",
-   "to": "red_processor",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage1--red_lane0",
-   "from": "blue_cage1",
-   "to": "red_lane0",
-   "tag": "barge-crossing"
   },
   {
    "id": "blue_cage1--red_start0",
@@ -873,11 +653,6 @@
    "to": "blue_lane5"
   },
   {
-   "id": "blue_cage2--blue_start0",
-   "from": "blue_cage2",
-   "to": "blue_start0"
-  },
-  {
    "id": "blue_cage2--blue_start1",
    "from": "blue_cage2",
    "to": "blue_start1"
@@ -888,45 +663,9 @@
    "to": "blue_start2"
   },
   {
-   "id": "blue_cage2--red_reef_f2",
-   "from": "blue_cage2",
-   "to": "red_reef_f2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage2--red_reef_f3",
-   "from": "blue_cage2",
-   "to": "red_reef_f3",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage2--red_processor",
-   "from": "blue_cage2",
-   "to": "red_processor",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage2--red_lane0",
-   "from": "blue_cage2",
-   "to": "red_lane0",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage2--red_lane5",
-   "from": "blue_cage2",
-   "to": "red_lane5",
-   "tag": "barge-crossing"
-  },
-  {
    "id": "blue_cage2--red_start0",
    "from": "blue_cage2",
    "to": "red_start0",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage2--red_start1",
-   "from": "blue_cage2",
-   "to": "red_start1",
    "tag": "barge-crossing"
   },
   {
@@ -940,37 +679,9 @@
    "to": "blue_lane1"
   },
   {
-   "id": "blue_cage3--blue_lane5",
-   "from": "blue_cage3",
-   "to": "blue_lane5"
-  },
-  {
-   "id": "blue_cage3--blue_start1",
-   "from": "blue_cage3",
-   "to": "blue_start1"
-  },
-  {
    "id": "blue_cage3--blue_start2",
    "from": "blue_cage3",
    "to": "blue_start2"
-  },
-  {
-   "id": "blue_cage3--red_processor",
-   "from": "blue_cage3",
-   "to": "red_processor",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage3--red_lane0",
-   "from": "blue_cage3",
-   "to": "red_lane0",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_cage3--red_lane5",
-   "from": "blue_cage3",
-   "to": "red_lane5",
-   "tag": "barge-crossing"
   },
   {
    "id": "blue_cage3--red_start0",
@@ -979,15 +690,49 @@
    "tag": "barge-crossing"
   },
   {
-   "id": "blue_cage3--red_start1",
-   "from": "blue_cage3",
-   "to": "red_start1",
-   "tag": "barge-crossing"
-  },
-  {
    "id": "blue_cage3--mid1",
    "from": "blue_cage3",
    "to": "mid1"
+  },
+  {
+   "id": "blue_station1--blue_mark1",
+   "from": "blue_station1",
+   "to": "blue_mark1"
+  },
+  {
+   "id": "blue_station1--blue_mark2",
+   "from": "blue_station1",
+   "to": "blue_mark2"
+  },
+  {
+   "id": "blue_station1--blue_lane2",
+   "from": "blue_station1",
+   "to": "blue_lane2"
+  },
+  {
+   "id": "blue_station1--blue_lane4",
+   "from": "blue_station1",
+   "to": "blue_lane4"
+  },
+  {
+   "id": "blue_station2--blue_mark2",
+   "from": "blue_station2",
+   "to": "blue_mark2"
+  },
+  {
+   "id": "blue_station2--blue_mark3",
+   "from": "blue_station2",
+   "to": "blue_mark3"
+  },
+  {
+   "id": "blue_station2--blue_lane3",
+   "from": "blue_station2",
+   "to": "blue_lane3"
+  },
+  {
+   "id": "blue_station2--blue_lane4",
+   "from": "blue_station2",
+   "to": "blue_lane4"
   },
   {
    "id": "blue_mark1--blue_mark2",
@@ -995,19 +740,9 @@
    "to": "blue_mark2"
   },
   {
-   "id": "blue_mark1--blue_mark3",
-   "from": "blue_mark1",
-   "to": "blue_mark3"
-  },
-  {
    "id": "blue_mark1--blue_lane2",
    "from": "blue_mark1",
    "to": "blue_lane2"
-  },
-  {
-   "id": "blue_mark1--blue_lane3",
-   "from": "blue_mark1",
-   "to": "blue_lane3"
   },
   {
    "id": "blue_mark1--blue_lane4",
@@ -1035,11 +770,6 @@
    "to": "blue_lane4"
   },
   {
-   "id": "blue_mark3--blue_lane2",
-   "from": "blue_mark3",
-   "to": "blue_lane2"
-  },
-  {
    "id": "blue_mark3--blue_lane3",
    "from": "blue_mark3",
    "to": "blue_lane3"
@@ -1048,11 +778,6 @@
    "id": "blue_mark3--blue_lane4",
    "from": "blue_mark3",
    "to": "blue_lane4"
-  },
-  {
-   "id": "blue_lane0--blue_lane2",
-   "from": "blue_lane0",
-   "to": "blue_lane2"
   },
   {
    "id": "blue_lane0--blue_lane5",
@@ -1070,44 +795,9 @@
    "to": "blue_start1"
   },
   {
-   "id": "blue_lane0--red_net",
-   "from": "blue_lane0",
-   "to": "red_net",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane0--red_cage1",
-   "from": "blue_lane0",
-   "to": "red_cage1",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane0--red_cage2",
-   "from": "blue_lane0",
-   "to": "red_cage2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane0--red_cage3",
-   "from": "blue_lane0",
-   "to": "red_cage3",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane0--red_start2",
-   "from": "blue_lane0",
-   "to": "red_start2",
-   "tag": "barge-crossing"
-  },
-  {
    "id": "blue_lane0--mid0",
    "from": "blue_lane0",
    "to": "mid0"
-  },
-  {
-   "id": "blue_lane1--blue_lane3",
-   "from": "blue_lane1",
-   "to": "blue_lane3"
   },
   {
    "id": "blue_lane1--blue_lane5",
@@ -1123,12 +813,6 @@
    "id": "blue_lane1--blue_start2",
    "from": "blue_lane1",
    "to": "blue_start2"
-  },
-  {
-   "id": "blue_lane1--red_start0",
-   "from": "blue_lane1",
-   "to": "red_start0",
-   "tag": "barge-crossing"
   },
   {
    "id": "blue_lane1--mid1",
@@ -1161,54 +845,9 @@
    "to": "blue_start2"
   },
   {
-   "id": "blue_lane5--red_net",
-   "from": "blue_lane5",
-   "to": "red_net",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane5--red_cage2",
-   "from": "blue_lane5",
-   "to": "red_cage2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane5--red_cage3",
-   "from": "blue_lane5",
-   "to": "red_cage3",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane5--red_start0",
-   "from": "blue_lane5",
-   "to": "red_start0",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane5--red_start2",
-   "from": "blue_lane5",
-   "to": "red_start2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_lane5--mid0",
-   "from": "blue_lane5",
-   "to": "mid0"
-  },
-  {
-   "id": "blue_lane5--mid1",
-   "from": "blue_lane5",
-   "to": "mid1"
-  },
-  {
    "id": "blue_start0--blue_start1",
    "from": "blue_start0",
    "to": "blue_start1"
-  },
-  {
-   "id": "blue_start0--blue_start2",
-   "from": "blue_start0",
-   "to": "blue_start2"
   },
   {
    "id": "blue_start0--red_net",
@@ -1235,24 +874,6 @@
    "tag": "barge-crossing"
   },
   {
-   "id": "blue_start0--red_lane1",
-   "from": "blue_start0",
-   "to": "red_lane1",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_start0--red_lane5",
-   "from": "blue_start0",
-   "to": "red_lane5",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_start0--red_start1",
-   "from": "blue_start0",
-   "to": "red_start1",
-   "tag": "barge-crossing"
-  },
-  {
    "id": "blue_start0--red_start2",
    "from": "blue_start0",
    "to": "red_start2",
@@ -1275,73 +896,25 @@
    "tag": "barge-crossing"
   },
   {
-   "id": "blue_start1--red_cage2",
-   "from": "blue_start1",
-   "to": "red_cage2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_start1--red_cage3",
-   "from": "blue_start1",
-   "to": "red_cage3",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_start1--red_start0",
-   "from": "blue_start1",
-   "to": "red_start0",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_start1--red_start2",
-   "from": "blue_start1",
-   "to": "red_start2",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_start1--mid0",
-   "from": "blue_start1",
-   "to": "mid0"
-  },
-  {
-   "id": "blue_start1--mid1",
-   "from": "blue_start1",
-   "to": "mid1"
-  },
-  {
-   "id": "blue_start2--red_processor",
-   "from": "blue_start2",
-   "to": "red_processor",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_start2--red_lane0",
-   "from": "blue_start2",
-   "to": "red_lane0",
-   "tag": "barge-crossing"
-  },
-  {
-   "id": "blue_start2--red_lane5",
-   "from": "blue_start2",
-   "to": "red_lane5",
-   "tag": "barge-crossing"
-  },
-  {
    "id": "blue_start2--red_start0",
    "from": "blue_start2",
    "to": "red_start0",
    "tag": "barge-crossing"
   },
   {
-   "id": "blue_start2--red_start1",
-   "from": "blue_start2",
-   "to": "red_start1",
-   "tag": "barge-crossing"
-  },
-  {
    "id": "blue_start2--mid1",
    "from": "blue_start2",
    "to": "mid1"
+  },
+  {
+   "id": "red_reef_f0--red_station1",
+   "from": "red_reef_f0",
+   "to": "red_station1"
+  },
+  {
+   "id": "red_reef_f0--red_station2",
+   "from": "red_reef_f0",
+   "to": "red_station2"
   },
   {
    "id": "red_reef_f0--red_mark1",
@@ -1374,9 +947,9 @@
    "to": "red_lane4"
   },
   {
-   "id": "red_reef_f1--red_processor",
+   "id": "red_reef_f1--red_station2",
    "from": "red_reef_f1",
-   "to": "red_processor"
+   "to": "red_station2"
   },
   {
    "id": "red_reef_f1--red_mark2",
@@ -1404,34 +977,9 @@
    "to": "red_lane4"
   },
   {
-   "id": "red_reef_f1--red_start0",
-   "from": "red_reef_f1",
-   "to": "red_start0"
-  },
-  {
    "id": "red_reef_f2--red_processor",
    "from": "red_reef_f2",
    "to": "red_processor"
-  },
-  {
-   "id": "red_reef_f2--red_net",
-   "from": "red_reef_f2",
-   "to": "red_net"
-  },
-  {
-   "id": "red_reef_f2--red_cage1",
-   "from": "red_reef_f2",
-   "to": "red_cage1"
-  },
-  {
-   "id": "red_reef_f2--red_cage2",
-   "from": "red_reef_f2",
-   "to": "red_cage2"
-  },
-  {
-   "id": "red_reef_f2--red_mark3",
-   "from": "red_reef_f2",
-   "to": "red_mark3"
   },
   {
    "id": "red_reef_f2--red_lane0",
@@ -1459,16 +1007,6 @@
    "to": "red_start1"
   },
   {
-   "id": "red_reef_f2--mid1",
-   "from": "red_reef_f2",
-   "to": "mid1"
-  },
-  {
-   "id": "red_reef_f3--red_processor",
-   "from": "red_reef_f3",
-   "to": "red_processor"
-  },
-  {
    "id": "red_reef_f3--red_net",
    "from": "red_reef_f3",
    "to": "red_net"
@@ -1482,11 +1020,6 @@
    "id": "red_reef_f3--red_cage2",
    "from": "red_reef_f3",
    "to": "red_cage2"
-  },
-  {
-   "id": "red_reef_f3--red_cage3",
-   "from": "red_reef_f3",
-   "to": "red_cage3"
   },
   {
    "id": "red_reef_f3--red_lane0",
@@ -1519,16 +1052,6 @@
    "to": "red_start2"
   },
   {
-   "id": "red_reef_f3--mid0",
-   "from": "red_reef_f3",
-   "to": "mid0"
-  },
-  {
-   "id": "red_reef_f3--mid1",
-   "from": "red_reef_f3",
-   "to": "mid1"
-  },
-  {
    "id": "red_reef_f4--red_net",
    "from": "red_reef_f4",
    "to": "red_net"
@@ -1542,16 +1065,6 @@
    "id": "red_reef_f4--red_cage2",
    "from": "red_reef_f4",
    "to": "red_cage2"
-  },
-  {
-   "id": "red_reef_f4--red_cage3",
-   "from": "red_reef_f4",
-   "to": "red_cage3"
-  },
-  {
-   "id": "red_reef_f4--red_mark1",
-   "from": "red_reef_f4",
-   "to": "red_mark1"
   },
   {
    "id": "red_reef_f4--red_lane1",
@@ -1579,19 +1092,9 @@
    "to": "red_start2"
   },
   {
-   "id": "red_reef_f4--mid0",
-   "from": "red_reef_f4",
-   "to": "mid0"
-  },
-  {
-   "id": "red_reef_f5--red_net",
+   "id": "red_reef_f5--red_station1",
    "from": "red_reef_f5",
-   "to": "red_net"
-  },
-  {
-   "id": "red_reef_f5--red_cage2",
-   "from": "red_reef_f5",
-   "to": "red_cage2"
+   "to": "red_station1"
   },
   {
    "id": "red_reef_f5--red_mark1",
@@ -1619,39 +1122,14 @@
    "to": "red_lane4"
   },
   {
-   "id": "red_reef_f5--red_start2",
-   "from": "red_reef_f5",
-   "to": "red_start2"
-  },
-  {
-   "id": "red_processor--red_mark3",
-   "from": "red_processor",
-   "to": "red_mark3"
-  },
-  {
    "id": "red_processor--red_lane0",
    "from": "red_processor",
    "to": "red_lane0"
   },
   {
-   "id": "red_processor--red_lane2",
-   "from": "red_processor",
-   "to": "red_lane2"
-  },
-  {
-   "id": "red_processor--red_lane5",
-   "from": "red_processor",
-   "to": "red_lane5"
-  },
-  {
    "id": "red_processor--red_start0",
    "from": "red_processor",
    "to": "red_start0"
-  },
-  {
-   "id": "red_processor--red_start1",
-   "from": "red_processor",
-   "to": "red_start1"
   },
   {
    "id": "red_processor--mid1",
@@ -1684,11 +1162,6 @@
    "to": "red_lane5"
   },
   {
-   "id": "red_net--red_start0",
-   "from": "red_net",
-   "to": "red_start0"
-  },
-  {
    "id": "red_net--red_start1",
    "from": "red_net",
    "to": "red_start1"
@@ -1714,11 +1187,6 @@
    "to": "red_cage3"
   },
   {
-   "id": "red_cage1--red_lane0",
-   "from": "red_cage1",
-   "to": "red_lane0"
-  },
-  {
    "id": "red_cage1--red_lane1",
    "from": "red_cage1",
    "to": "red_lane1"
@@ -1727,11 +1195,6 @@
    "id": "red_cage1--red_lane5",
    "from": "red_cage1",
    "to": "red_lane5"
-  },
-  {
-   "id": "red_cage1--red_start0",
-   "from": "red_cage1",
-   "to": "red_start0"
   },
   {
    "id": "red_cage1--red_start1",
@@ -1764,11 +1227,6 @@
    "to": "red_lane5"
   },
   {
-   "id": "red_cage2--red_start0",
-   "from": "red_cage2",
-   "to": "red_start0"
-  },
-  {
    "id": "red_cage2--red_start1",
    "from": "red_cage2",
    "to": "red_start1"
@@ -1789,16 +1247,6 @@
    "to": "red_lane1"
   },
   {
-   "id": "red_cage3--red_lane5",
-   "from": "red_cage3",
-   "to": "red_lane5"
-  },
-  {
-   "id": "red_cage3--red_start1",
-   "from": "red_cage3",
-   "to": "red_start1"
-  },
-  {
    "id": "red_cage3--red_start2",
    "from": "red_cage3",
    "to": "red_start2"
@@ -1809,19 +1257,49 @@
    "to": "mid0"
   },
   {
-   "id": "red_mark1--red_mark2",
-   "from": "red_mark1",
+   "id": "red_station1--red_mark1",
+   "from": "red_station1",
+   "to": "red_mark1"
+  },
+  {
+   "id": "red_station1--red_mark2",
+   "from": "red_station1",
    "to": "red_mark2"
   },
   {
-   "id": "red_mark1--red_mark3",
-   "from": "red_mark1",
+   "id": "red_station1--red_lane3",
+   "from": "red_station1",
+   "to": "red_lane3"
+  },
+  {
+   "id": "red_station1--red_lane4",
+   "from": "red_station1",
+   "to": "red_lane4"
+  },
+  {
+   "id": "red_station2--red_mark2",
+   "from": "red_station2",
+   "to": "red_mark2"
+  },
+  {
+   "id": "red_station2--red_mark3",
+   "from": "red_station2",
    "to": "red_mark3"
   },
   {
-   "id": "red_mark1--red_lane2",
-   "from": "red_mark1",
+   "id": "red_station2--red_lane2",
+   "from": "red_station2",
    "to": "red_lane2"
+  },
+  {
+   "id": "red_station2--red_lane4",
+   "from": "red_station2",
+   "to": "red_lane4"
+  },
+  {
+   "id": "red_mark1--red_mark2",
+   "from": "red_mark1",
+   "to": "red_mark2"
   },
   {
    "id": "red_mark1--red_lane3",
@@ -1859,19 +1337,9 @@
    "to": "red_lane2"
   },
   {
-   "id": "red_mark3--red_lane3",
-   "from": "red_mark3",
-   "to": "red_lane3"
-  },
-  {
    "id": "red_mark3--red_lane4",
    "from": "red_mark3",
    "to": "red_lane4"
-  },
-  {
-   "id": "red_lane0--red_lane2",
-   "from": "red_lane0",
-   "to": "red_lane2"
   },
   {
    "id": "red_lane0--red_lane5",
@@ -1892,11 +1360,6 @@
    "id": "red_lane0--mid1",
    "from": "red_lane0",
    "to": "mid1"
-  },
-  {
-   "id": "red_lane1--red_lane3",
-   "from": "red_lane1",
-   "to": "red_lane3"
   },
   {
    "id": "red_lane1--red_lane5",
@@ -1944,24 +1407,9 @@
    "to": "red_start2"
   },
   {
-   "id": "red_lane5--mid0",
-   "from": "red_lane5",
-   "to": "mid0"
-  },
-  {
-   "id": "red_lane5--mid1",
-   "from": "red_lane5",
-   "to": "mid1"
-  },
-  {
    "id": "red_start0--red_start1",
    "from": "red_start0",
    "to": "red_start1"
-  },
-  {
-   "id": "red_start0--red_start2",
-   "from": "red_start0",
-   "to": "red_start2"
   },
   {
    "id": "red_start0--mid1",
@@ -1972,16 +1420,6 @@
    "id": "red_start1--red_start2",
    "from": "red_start1",
    "to": "red_start2"
-  },
-  {
-   "id": "red_start1--mid0",
-   "from": "red_start1",
-   "to": "mid0"
-  },
-  {
-   "id": "red_start1--mid1",
-   "from": "red_start1",
-   "to": "mid1"
   },
   {
    "id": "red_start2--mid0",
