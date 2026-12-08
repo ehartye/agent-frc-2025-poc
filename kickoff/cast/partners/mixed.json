@@ -5,7 +5,7 @@
   "basis": "One strong championship cycler (elite) paired with one kit workhorse (rookie).",
   "slots": {
     "B2": {
-      "bot": "../../seeded-cast/bots/strong-cycler.json",
+      "bot": "../bots/strong-cycler.json",
       "behavior": "../behaviors/independent-cycler-climb.json",
       "driver": "elite"
     },

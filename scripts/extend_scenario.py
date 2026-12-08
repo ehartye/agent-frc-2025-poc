@@ -85,6 +85,10 @@ def fix_cast(copies: list[str]) -> dict[str, bool]:
     2. No seeded behavior has an endgame module, so a bot's endgame block never runs. Each
        scoring behavior gets a climbing copy for bots with an endgame block; bots without one
        (the kit workhorse) keep the original, since the module needs a climber.
+    3. The seeded strong cycler's back intake takes the ALGAE stacked on each CORAL mark, but
+       its ALGAE output releases at most 1.867 m, under the NET (1.93 m), and the PROCESSOR
+       takes only ranged shots. Holding a piece it cannot score, and with no way to eject it,
+       the robot stops for the rest of the match. The repaired copy releases ALGAE up to 2.10 m.
     Returns which seeded bots can climb.
     """
     climbs = {}
@@ -98,6 +102,11 @@ def fix_cast(copies: list[str]) -> dict[str, bool]:
         if any(b["module"] == "score_target" for b in data["behaviors"]):
             climb = dict(data, label=data["label"] + " + CAGE climb", behaviors=data["behaviors"] + [ENDGAME])
             _write(CAST / "behaviors" / beh.name.replace(".json", "-climb.json"), climb)
+    strong = json.loads((SEEDED / "bots" / "strong-cycler.json").read_text(encoding="utf-8"))
+    strong["body"]["maxHeight"].update(value=2.15, basis="Project repair: reach over the NET (1.93 m)")
+    algae_out = next(o for o in strong["outputs"] if "algae" in o["pieces"])
+    algae_out["place"]["releaseHeight"].update(max=2.10, basis="Project repair: release ALGAE over the NET (1.93 m)")
+    _write(CAST / "bots" / "strong-cycler.json", strong)
     for folder, key in (("alliances", "members"), ("partners", "slots")):
         for src in (SEEDED / folder).glob("*.json"):
             data = json.loads(src.read_text(encoding="utf-8"))
@@ -115,7 +124,8 @@ def cast_paths(bot: str, behavior: str, climbs: dict[str, bool], up: str) -> tup
     if climbs.get(bot_name) and (CAST / "behaviors" / climb_name).exists():
         beh_name = climb_name
     beh_up = "../cast" if up == ".." else ".."
-    return f"{up}/seeded-cast/bots/{bot_name}", f"{beh_up}/behaviors/{beh_name}"
+    bot_path = f"{beh_up}/bots/{bot_name}" if (CAST / "bots" / bot_name).exists() else f"{up}/seeded-cast/bots/{bot_name}"
+    return bot_path, f"{beh_up}/behaviors/{beh_name}"
 
 
 def build():

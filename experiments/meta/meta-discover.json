@@ -1,0 +1,225 @@
+{
+  "schema": "agent-frc/meta-discovery-report@1",
+  "scenario": "kickoff\\scenario\\reefscape.json",
+  "seeds": 1,
+  "pressures": [
+    {
+      "pressure": "default",
+      "alliances": [
+        "baseline-cyclers",
+        "choke-control",
+        "feeder-synergy",
+        "pin-pressure",
+        "split-lane-offense"
+      ],
+      "payoffMatrix": [
+        [
+          0.0,
+          32.0,
+          0.0,
+          36.0,
+          0.0
+        ],
+        [
+          -32.0,
+          0.0,
+          -32.0,
+          13.0,
+          -32.0
+        ],
+        [
+          -0.0,
+          32.0,
+          0.0,
+          36.0,
+          0.0
+        ],
+        [
+          -36.0,
+          -13.0,
+          -36.0,
+          0.0,
+          -36.0
+        ],
+        [
+          -0.0,
+          32.0,
+          -0.0,
+          36.0,
+          0.0
+        ]
+      ],
+      "leaderboard": [
+        {
+          "id": "baseline-cyclers",
+          "name": "Baseline Independent Cyclers",
+          "authors": [
+            "Seeded Baseline"
+          ],
+          "basis": "Symmetric control alliance where every robot runs the same independent scoring cycle.",
+          "nashWeight": 0.3333,
+          "meanMargin": 17.0,
+          "worstMargin": 0.0,
+          "maxRegret": 0.0,
+          "wins": 2,
+          "losses": 0,
+          "ties": 2,
+          "roleClass": "meta-staple",
+          "bestCounter": {
+            "id": "feeder-synergy",
+            "margin": 0.0
+          },
+          "bestPrey": {
+            "id": "pin-pressure",
+            "margin": 36.0
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 0.0,
+            "meanDoubleCommits": 0.48,
+            "meanCorridorBlocks": 0.0
+          },
+          "rank": 1,
+          "recordRank": 1
+        },
+        {
+          "id": "feeder-synergy",
+          "name": "Scorer + Ferry Feeder",
+          "authors": [
+            "Seeded Baseline"
+          ],
+          "basis": "Assigns one partner to ferry stock toward the scoring side while the remaining slot(s) cycle rapidly.",
+          "nashWeight": 0.3333,
+          "meanMargin": 17.0,
+          "worstMargin": -0.0,
+          "maxRegret": 0.0,
+          "wins": 2,
+          "losses": 0,
+          "ties": 2,
+          "roleClass": "meta-staple",
+          "bestCounter": {
+            "id": "baseline-cyclers",
+            "margin": -0.0
+          },
+          "bestPrey": {
+            "id": "pin-pressure",
+            "margin": 36.0
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 0.0,
+            "meanDoubleCommits": 0.48,
+            "meanCorridorBlocks": 0.0
+          },
+          "rank": 2,
+          "recordRank": 2
+        },
+        {
+          "id": "split-lane-offense",
+          "name": "Split-Lane Offense",
+          "authors": [
+            "Seeded Baseline"
+          ],
+          "basis": "Divides collection areas between partners to test whether lane separation reduces double-commits and waits.",
+          "nashWeight": 0.3333,
+          "meanMargin": 17.0,
+          "worstMargin": -0.0,
+          "maxRegret": 0.0,
+          "wins": 2,
+          "losses": 0,
+          "ties": 2,
+          "roleClass": "meta-staple",
+          "bestCounter": {
+            "id": "baseline-cyclers",
+            "margin": -0.0
+          },
+          "bestPrey": {
+            "id": "pin-pressure",
+            "margin": 36.0
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 0.0,
+            "meanDoubleCommits": 0.48,
+            "meanCorridorBlocks": 0.0
+          },
+          "rank": 3,
+          "recordRank": 3
+        },
+        {
+          "id": "choke-control",
+          "name": "Scorer + Corridor Warden",
+          "authors": [
+            "Seeded Baseline"
+          ],
+          "basis": "Dedicates one slot to anchoring the primary narrow passage against opponent transit.",
+          "nashWeight": 0.0,
+          "meanMargin": -20.75,
+          "worstMargin": -32.0,
+          "maxRegret": 32.0,
+          "wins": 1,
+          "losses": 3,
+          "ties": 0,
+          "roleClass": "dominated",
+          "bestCounter": {
+            "id": "baseline-cyclers",
+            "margin": -32.0
+          },
+          "bestPrey": {
+            "id": "pin-pressure",
+            "margin": 13.0
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 44.9,
+            "meanDoubleCommits": 0.0,
+            "meanCorridorBlocks": 449.33
+          },
+          "rank": 4,
+          "recordRank": 4
+        },
+        {
+          "id": "pin-pressure",
+          "name": "Scorer + Pin-and-Release Defender",
+          "authors": [
+            "Seeded Baseline"
+          ],
+          "basis": "Dedicates one slot to legal pin-clock pressure cycling against opposing scorers.",
+          "nashWeight": 0.0,
+          "meanMargin": -30.25,
+          "worstMargin": -36.0,
+          "maxRegret": 45.0,
+          "wins": 0,
+          "losses": 4,
+          "ties": 0,
+          "roleClass": "dominated",
+          "bestCounter": {
+            "id": "baseline-cyclers",
+            "margin": -36.0
+          },
+          "bestPrey": {
+            "id": "choke-control",
+            "margin": -13.0
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 44.9,
+            "meanDoubleCommits": 0.04,
+            "meanCorridorBlocks": 0.0
+          },
+          "rank": 5,
+          "recordRank": 5
+        }
+      ],
+      "activeMetaCycle": true,
+      "championId": "baseline-cyclers",
+      "topCounterId": "feeder-synergy"
+    }
+  ],
+  "exportedEcosystems": [
+    "emergent-champion-mirror.json",
+    "emergent-best-counter.json",
+    "quals-rookie-pressure.json"
+  ],
+  "packedReplayDir": null
+}

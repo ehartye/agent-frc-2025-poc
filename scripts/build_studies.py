@@ -101,9 +101,10 @@ def main():
         partnerSets=[
             {"id": "weak", "basis": "Two kit workhorses, rookie drivers, no climb", "ecosystem": pin(P / "weak.json")},
             {"id": "mid", "basis": "Two median cyclers", "ecosystem": pin(P / "mid.json")},
-            {"id": "strong", "basis": "Two strong CORAL and ALGAE cyclers, elite drivers", "ecosystem": pin(P / "strong.json")},
+            {"id": "strong", "basis": "Two strong CORAL and ALGAE cyclers (ALGAE release repaired to reach the NET), elite drivers", "ecosystem": pin(P / "strong.json")},
             {"id": "mixed", "basis": "One strong cycler, one kit workhorse", "ecosystem": pin(P / "mixed.json")},
-            {"id": "ferry", "basis": "A median cycler and a ferry feeder", "ecosystem": pin(P / "ferry.json")},
+            # The seeded ferry set is left out: 2025 has no ferry target, so its ferry feeder
+            # just cycles and the set repeats "mid" match for match (first study B run).
             {"id": "same-role", "basis": "Two copies of the focal concept (role overlap)", "sameAsFocal": True},
         ]))
     write("study-c-supply.json", study(

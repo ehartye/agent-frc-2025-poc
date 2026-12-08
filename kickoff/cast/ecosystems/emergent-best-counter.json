@@ -1,0 +1,33 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "emergent-best-counter",
+  "name": "Emergent Best Counter (baseline-cyclers vs feeder-synergy)",
+  "basis": "Tests B1 inside baseline-cyclers's partner structure against its strongest empirical counter (feeder-synergy).",
+  "slots": {
+    "B2": {
+      "bot": "../../seeded-cast/bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler-climb.json",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../../seeded-cast/bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler-climb.json",
+      "driver": "veteran"
+    },
+    "R1": {
+      "bot": "../../seeded-cast/bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler-climb.json",
+      "driver": "veteran"
+    },
+    "R2": {
+      "bot": "../../seeded-cast/bots/median-cycler.json",
+      "behavior": "../behaviors/ferry-feeder-climb.json",
+      "driver": "veteran"
+    },
+    "R3": {
+      "bot": "../../seeded-cast/bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler-climb.json",
+      "driver": "veteran"
+    }
+  }
+}

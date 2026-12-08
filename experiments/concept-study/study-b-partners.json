@@ -91,10 +91,10 @@
   },
   {
    "id": "strong",
-   "basis": "Two strong CORAL and ALGAE cyclers, elite drivers",
+   "basis": "Two strong CORAL and ALGAE cyclers (ALGAE release repaired to reach the NET), elite drivers",
    "ecosystem": {
     "file": "../../kickoff/cast/partners/strong.json",
-    "sha256": "eed81ed9f0f0e669b9f68520b72cad45fa97ff064b6b2a500601f0fad2ef21d1"
+    "sha256": "0e97656b7a2cb9638bf017538a1c8604e825604975e31d8de41ab01ea7c5ad69"
    }
   },
   {
@@ -102,15 +102,7 @@
    "basis": "One strong cycler, one kit workhorse",
    "ecosystem": {
     "file": "../../kickoff/cast/partners/mixed.json",
-    "sha256": "a3d866bb988e911d4846e2791dbc9ccf9966a89fb9dff2e501fa3e80aeddd541"
-   }
-  },
-  {
-   "id": "ferry",
-   "basis": "A median cycler and a ferry feeder",
-   "ecosystem": {
-    "file": "../../kickoff/cast/partners/ferry.json",
-    "sha256": "51e62d73803a205cbee1608d29a28451607bfd0b10536eaa5d91c157314de2d3"
+    "sha256": "2f07005524fdd9c0a1cd346be2f45ec04e721c00cabcd0b64648064dfb14975e"
    }
   },
   {
