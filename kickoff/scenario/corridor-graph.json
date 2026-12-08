@@ -1,0 +1,964 @@
+{
+ "nodes": [
+  {
+   "id": "blue_reef_f0",
+   "x_m": 5.685,
+   "y_m": 0.0
+  },
+  {
+   "id": "blue_reef_f1",
+   "x_m": 4.983,
+   "y_m": 1.213
+  },
+  {
+   "id": "blue_reef_f2",
+   "x_m": 3.586,
+   "y_m": 1.213
+  },
+  {
+   "id": "blue_reef_f3",
+   "x_m": 2.885,
+   "y_m": 0.0
+  },
+  {
+   "id": "blue_reef_f4",
+   "x_m": 3.586,
+   "y_m": -1.213
+  },
+  {
+   "id": "blue_reef_f5",
+   "x_m": 4.983,
+   "y_m": -1.213
+  },
+  {
+   "id": "blue_processor",
+   "x_m": 2.787,
+   "y_m": 3.276
+  },
+  {
+   "id": "blue_net",
+   "x_m": 0.8,
+   "y_m": -2.018
+  },
+  {
+   "id": "blue_cage1",
+   "x_m": 0.8,
+   "y_m": -1.052
+  },
+  {
+   "id": "blue_cage2",
+   "x_m": 0.8,
+   "y_m": -2.143
+  },
+  {
+   "id": "blue_cage3",
+   "x_m": 0.8,
+   "y_m": -3.241
+  },
+  {
+   "id": "blue_station1",
+   "x_m": 6.686,
+   "y_m": 2.642
+  },
+  {
+   "id": "blue_station2",
+   "x_m": 6.687,
+   "y_m": -2.642
+  },
+  {
+   "id": "blue_lane0",
+   "x_m": 2.4,
+   "y_m": 2.6
+  },
+  {
+   "id": "blue_lane1",
+   "x_m": 2.4,
+   "y_m": -2.6
+  },
+  {
+   "id": "blue_lane2",
+   "x_m": 6.3,
+   "y_m": 2.4
+  },
+  {
+   "id": "blue_lane3",
+   "x_m": 6.3,
+   "y_m": -2.4
+  },
+  {
+   "id": "blue_lane4",
+   "x_m": 6.6,
+   "y_m": 0.0
+  },
+  {
+   "id": "blue_lane5",
+   "x_m": 2.2,
+   "y_m": 0.0
+  },
+  {
+   "id": "red_reef_f0",
+   "x_m": -5.685,
+   "y_m": 0.0
+  },
+  {
+   "id": "red_reef_f1",
+   "x_m": -4.983,
+   "y_m": -1.213
+  },
+  {
+   "id": "red_reef_f2",
+   "x_m": -3.586,
+   "y_m": -1.213
+  },
+  {
+   "id": "red_reef_f3",
+   "x_m": -2.885,
+   "y_m": 0.0
+  },
+  {
+   "id": "red_reef_f4",
+   "x_m": -3.586,
+   "y_m": 1.213
+  },
+  {
+   "id": "red_reef_f5",
+   "x_m": -4.983,
+   "y_m": 1.213
+  },
+  {
+   "id": "red_processor",
+   "x_m": -2.787,
+   "y_m": -3.276
+  },
+  {
+   "id": "red_net",
+   "x_m": -0.8,
+   "y_m": 2.018
+  },
+  {
+   "id": "red_cage1",
+   "x_m": -0.8,
+   "y_m": 1.053
+  },
+  {
+   "id": "red_cage2",
+   "x_m": -0.8,
+   "y_m": 2.136
+  },
+  {
+   "id": "red_cage3",
+   "x_m": -0.8,
+   "y_m": 3.227
+  },
+  {
+   "id": "red_station1",
+   "x_m": -6.687,
+   "y_m": 2.642
+  },
+  {
+   "id": "red_station2",
+   "x_m": -6.686,
+   "y_m": -2.642
+  },
+  {
+   "id": "red_lane0",
+   "x_m": -2.4,
+   "y_m": -2.6
+  },
+  {
+   "id": "red_lane1",
+   "x_m": -2.4,
+   "y_m": 2.6
+  },
+  {
+   "id": "red_lane2",
+   "x_m": -6.3,
+   "y_m": -2.4
+  },
+  {
+   "id": "red_lane3",
+   "x_m": -6.3,
+   "y_m": 2.4
+  },
+  {
+   "id": "red_lane4",
+   "x_m": -6.6,
+   "y_m": -0.0
+  },
+  {
+   "id": "red_lane5",
+   "x_m": -2.2,
+   "y_m": -0.0
+  },
+  {
+   "id": "start_B1",
+   "x_m": 1.392,
+   "y_m": -1.738
+  },
+  {
+   "id": "start_B2",
+   "x_m": 1.392,
+   "y_m": 0.0
+  },
+  {
+   "id": "start_B3",
+   "x_m": 1.392,
+   "y_m": 1.738
+  },
+  {
+   "id": "start_R1",
+   "x_m": -1.392,
+   "y_m": -1.738
+  },
+  {
+   "id": "start_R2",
+   "x_m": -1.392,
+   "y_m": 0.0
+  },
+  {
+   "id": "start_R3",
+   "x_m": -1.392,
+   "y_m": 1.738
+  },
+  {
+   "id": "mid0",
+   "x_m": 0.0,
+   "y_m": 3.2
+  },
+  {
+   "id": "mid1",
+   "x_m": 0.0,
+   "y_m": -3.2
+  }
+ ],
+ "edges": [
+  {
+   "from": "blue_reef_f0",
+   "to": "blue_station1"
+  },
+  {
+   "from": "blue_reef_f0",
+   "to": "blue_station2"
+  },
+  {
+   "from": "blue_reef_f0",
+   "to": "blue_lane2"
+  },
+  {
+   "from": "blue_reef_f0",
+   "to": "blue_lane3"
+  },
+  {
+   "from": "blue_reef_f0",
+   "to": "blue_lane4"
+  },
+  {
+   "from": "blue_reef_f1",
+   "to": "blue_station1"
+  },
+  {
+   "from": "blue_reef_f1",
+   "to": "blue_lane0"
+  },
+  {
+   "from": "blue_reef_f1",
+   "to": "blue_lane2"
+  },
+  {
+   "from": "blue_reef_f1",
+   "to": "blue_lane4"
+  },
+  {
+   "from": "blue_reef_f2",
+   "to": "blue_processor"
+  },
+  {
+   "from": "blue_reef_f2",
+   "to": "blue_lane0"
+  },
+  {
+   "from": "blue_reef_f2",
+   "to": "blue_lane2"
+  },
+  {
+   "from": "blue_reef_f2",
+   "to": "blue_lane5"
+  },
+  {
+   "from": "blue_reef_f2",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_reef_f2",
+   "to": "start_B3"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "blue_net"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "blue_cage1"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "blue_cage2"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "blue_lane0"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "blue_lane1"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "blue_lane5"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "start_B1"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_reef_f3",
+   "to": "start_B3"
+  },
+  {
+   "from": "blue_reef_f4",
+   "to": "blue_net"
+  },
+  {
+   "from": "blue_reef_f4",
+   "to": "blue_cage1"
+  },
+  {
+   "from": "blue_reef_f4",
+   "to": "blue_cage2"
+  },
+  {
+   "from": "blue_reef_f4",
+   "to": "blue_lane1"
+  },
+  {
+   "from": "blue_reef_f4",
+   "to": "blue_lane3"
+  },
+  {
+   "from": "blue_reef_f4",
+   "to": "blue_lane5"
+  },
+  {
+   "from": "blue_reef_f4",
+   "to": "start_B1"
+  },
+  {
+   "from": "blue_reef_f4",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_reef_f5",
+   "to": "blue_station2"
+  },
+  {
+   "from": "blue_reef_f5",
+   "to": "blue_lane1"
+  },
+  {
+   "from": "blue_reef_f5",
+   "to": "blue_lane3"
+  },
+  {
+   "from": "blue_reef_f5",
+   "to": "blue_lane4"
+  },
+  {
+   "from": "blue_processor",
+   "to": "blue_lane0"
+  },
+  {
+   "from": "blue_processor",
+   "to": "start_B3"
+  },
+  {
+   "from": "blue_processor",
+   "to": "mid0"
+  },
+  {
+   "from": "blue_net",
+   "to": "blue_cage1"
+  },
+  {
+   "from": "blue_net",
+   "to": "blue_cage2"
+  },
+  {
+   "from": "blue_net",
+   "to": "blue_cage3"
+  },
+  {
+   "from": "blue_net",
+   "to": "blue_lane1"
+  },
+  {
+   "from": "blue_net",
+   "to": "blue_lane5"
+  },
+  {
+   "from": "blue_net",
+   "to": "start_B1"
+  },
+  {
+   "from": "blue_net",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_net",
+   "to": "start_R1"
+  },
+  {
+   "from": "blue_net",
+   "to": "start_R2"
+  },
+  {
+   "from": "blue_net",
+   "to": "mid1"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "blue_cage2"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "blue_cage3"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "blue_lane1"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "blue_lane5"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "start_B1"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "start_B3"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "start_R1"
+  },
+  {
+   "from": "blue_cage1",
+   "to": "mid1"
+  },
+  {
+   "from": "blue_cage2",
+   "to": "blue_cage3"
+  },
+  {
+   "from": "blue_cage2",
+   "to": "blue_lane1"
+  },
+  {
+   "from": "blue_cage2",
+   "to": "blue_lane5"
+  },
+  {
+   "from": "blue_cage2",
+   "to": "start_B1"
+  },
+  {
+   "from": "blue_cage2",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_cage2",
+   "to": "start_R1"
+  },
+  {
+   "from": "blue_cage2",
+   "to": "mid1"
+  },
+  {
+   "from": "blue_cage3",
+   "to": "blue_lane1"
+  },
+  {
+   "from": "blue_cage3",
+   "to": "start_B1"
+  },
+  {
+   "from": "blue_cage3",
+   "to": "start_R1"
+  },
+  {
+   "from": "blue_cage3",
+   "to": "mid1"
+  },
+  {
+   "from": "blue_station1",
+   "to": "blue_lane2"
+  },
+  {
+   "from": "blue_station1",
+   "to": "blue_lane4"
+  },
+  {
+   "from": "blue_station2",
+   "to": "blue_lane3"
+  },
+  {
+   "from": "blue_station2",
+   "to": "blue_lane4"
+  },
+  {
+   "from": "blue_lane0",
+   "to": "blue_lane5"
+  },
+  {
+   "from": "blue_lane0",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_lane0",
+   "to": "start_B3"
+  },
+  {
+   "from": "blue_lane0",
+   "to": "mid0"
+  },
+  {
+   "from": "blue_lane1",
+   "to": "blue_lane5"
+  },
+  {
+   "from": "blue_lane1",
+   "to": "start_B1"
+  },
+  {
+   "from": "blue_lane1",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_lane1",
+   "to": "mid1"
+  },
+  {
+   "from": "blue_lane2",
+   "to": "blue_lane4"
+  },
+  {
+   "from": "blue_lane3",
+   "to": "blue_lane4"
+  },
+  {
+   "from": "blue_lane5",
+   "to": "start_B1"
+  },
+  {
+   "from": "blue_lane5",
+   "to": "start_B2"
+  },
+  {
+   "from": "blue_lane5",
+   "to": "start_B3"
+  },
+  {
+   "from": "red_reef_f0",
+   "to": "red_station1"
+  },
+  {
+   "from": "red_reef_f0",
+   "to": "red_station2"
+  },
+  {
+   "from": "red_reef_f0",
+   "to": "red_lane2"
+  },
+  {
+   "from": "red_reef_f0",
+   "to": "red_lane3"
+  },
+  {
+   "from": "red_reef_f0",
+   "to": "red_lane4"
+  },
+  {
+   "from": "red_reef_f1",
+   "to": "red_station2"
+  },
+  {
+   "from": "red_reef_f1",
+   "to": "red_lane0"
+  },
+  {
+   "from": "red_reef_f1",
+   "to": "red_lane2"
+  },
+  {
+   "from": "red_reef_f1",
+   "to": "red_lane4"
+  },
+  {
+   "from": "red_reef_f2",
+   "to": "red_processor"
+  },
+  {
+   "from": "red_reef_f2",
+   "to": "red_lane0"
+  },
+  {
+   "from": "red_reef_f2",
+   "to": "red_lane2"
+  },
+  {
+   "from": "red_reef_f2",
+   "to": "red_lane5"
+  },
+  {
+   "from": "red_reef_f2",
+   "to": "start_R1"
+  },
+  {
+   "from": "red_reef_f2",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "red_net"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "red_cage1"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "red_cage2"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "red_lane0"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "red_lane1"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "red_lane5"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "start_R1"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_reef_f3",
+   "to": "start_R3"
+  },
+  {
+   "from": "red_reef_f4",
+   "to": "red_net"
+  },
+  {
+   "from": "red_reef_f4",
+   "to": "red_cage1"
+  },
+  {
+   "from": "red_reef_f4",
+   "to": "red_cage2"
+  },
+  {
+   "from": "red_reef_f4",
+   "to": "red_lane1"
+  },
+  {
+   "from": "red_reef_f4",
+   "to": "red_lane3"
+  },
+  {
+   "from": "red_reef_f4",
+   "to": "red_lane5"
+  },
+  {
+   "from": "red_reef_f4",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_reef_f4",
+   "to": "start_R3"
+  },
+  {
+   "from": "red_reef_f5",
+   "to": "red_station1"
+  },
+  {
+   "from": "red_reef_f5",
+   "to": "red_lane1"
+  },
+  {
+   "from": "red_reef_f5",
+   "to": "red_lane3"
+  },
+  {
+   "from": "red_reef_f5",
+   "to": "red_lane4"
+  },
+  {
+   "from": "red_processor",
+   "to": "red_lane0"
+  },
+  {
+   "from": "red_processor",
+   "to": "start_R1"
+  },
+  {
+   "from": "red_processor",
+   "to": "mid1"
+  },
+  {
+   "from": "red_net",
+   "to": "red_cage1"
+  },
+  {
+   "from": "red_net",
+   "to": "red_cage2"
+  },
+  {
+   "from": "red_net",
+   "to": "red_cage3"
+  },
+  {
+   "from": "red_net",
+   "to": "red_lane1"
+  },
+  {
+   "from": "red_net",
+   "to": "red_lane5"
+  },
+  {
+   "from": "red_net",
+   "to": "start_B2"
+  },
+  {
+   "from": "red_net",
+   "to": "start_B3"
+  },
+  {
+   "from": "red_net",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_net",
+   "to": "start_R3"
+  },
+  {
+   "from": "red_net",
+   "to": "mid0"
+  },
+  {
+   "from": "red_cage1",
+   "to": "red_cage2"
+  },
+  {
+   "from": "red_cage1",
+   "to": "red_cage3"
+  },
+  {
+   "from": "red_cage1",
+   "to": "red_lane1"
+  },
+  {
+   "from": "red_cage1",
+   "to": "red_lane5"
+  },
+  {
+   "from": "red_cage1",
+   "to": "start_B3"
+  },
+  {
+   "from": "red_cage1",
+   "to": "start_R1"
+  },
+  {
+   "from": "red_cage1",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_cage1",
+   "to": "start_R3"
+  },
+  {
+   "from": "red_cage1",
+   "to": "mid0"
+  },
+  {
+   "from": "red_cage2",
+   "to": "red_cage3"
+  },
+  {
+   "from": "red_cage2",
+   "to": "red_lane1"
+  },
+  {
+   "from": "red_cage2",
+   "to": "red_lane5"
+  },
+  {
+   "from": "red_cage2",
+   "to": "start_B3"
+  },
+  {
+   "from": "red_cage2",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_cage2",
+   "to": "start_R3"
+  },
+  {
+   "from": "red_cage2",
+   "to": "mid0"
+  },
+  {
+   "from": "red_cage3",
+   "to": "red_lane1"
+  },
+  {
+   "from": "red_cage3",
+   "to": "start_B3"
+  },
+  {
+   "from": "red_cage3",
+   "to": "start_R3"
+  },
+  {
+   "from": "red_cage3",
+   "to": "mid0"
+  },
+  {
+   "from": "red_station1",
+   "to": "red_lane3"
+  },
+  {
+   "from": "red_station1",
+   "to": "red_lane4"
+  },
+  {
+   "from": "red_station2",
+   "to": "red_lane2"
+  },
+  {
+   "from": "red_station2",
+   "to": "red_lane4"
+  },
+  {
+   "from": "red_lane0",
+   "to": "red_lane5"
+  },
+  {
+   "from": "red_lane0",
+   "to": "start_R1"
+  },
+  {
+   "from": "red_lane0",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_lane0",
+   "to": "mid1"
+  },
+  {
+   "from": "red_lane1",
+   "to": "red_lane5"
+  },
+  {
+   "from": "red_lane1",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_lane1",
+   "to": "start_R3"
+  },
+  {
+   "from": "red_lane1",
+   "to": "mid0"
+  },
+  {
+   "from": "red_lane2",
+   "to": "red_lane4"
+  },
+  {
+   "from": "red_lane3",
+   "to": "red_lane4"
+  },
+  {
+   "from": "red_lane5",
+   "to": "start_R1"
+  },
+  {
+   "from": "red_lane5",
+   "to": "start_R2"
+  },
+  {
+   "from": "red_lane5",
+   "to": "start_R3"
+  },
+  {
+   "from": "start_B1",
+   "to": "start_B2"
+  },
+  {
+   "from": "start_B1",
+   "to": "start_R1"
+  },
+  {
+   "from": "start_B1",
+   "to": "mid1"
+  },
+  {
+   "from": "start_B2",
+   "to": "start_B3"
+  },
+  {
+   "from": "start_B3",
+   "to": "start_R3"
+  },
+  {
+   "from": "start_B3",
+   "to": "mid0"
+  },
+  {
+   "from": "start_R1",
+   "to": "start_R2"
+  },
+  {
+   "from": "start_R1",
+   "to": "mid1"
+  },
+  {
+   "from": "start_R2",
+   "to": "start_R3"
+  },
+  {
+   "from": "start_R3",
+   "to": "mid0"
+  }
+ ]
+}

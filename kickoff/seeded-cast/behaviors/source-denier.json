@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "label": "Source Denier",
+  "arbiter": {
+    "decision_interval_s": 0.25,
+    "commitment_s": 0.45,
+    "confirm_s": 1.2,
+    "recovery_s": 1.0,
+    "cooldown_s": 1.5
+  },
+  "behaviors": [
+    {
+      "module": "source_denier",
+      "priority": 4.0,
+      "when": {
+        "phases": [
+          "DRIVER_OPERATED"
+        ]
+      },
+      "params": {
+        "engage_radius_m": 3.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+ "schema": "agent-frc/concept-study@2",
+ "id": "reefscape-2025-partners",
+ "side": "blue",
+ "mode": "kinematic",
+ "seeds": [
+  1,
+  2
+ ],
+ "kernelRevision": "bb374cc43f2bc6d25daae05d3ebeaee505c95b23",
+ "roles": [
+  {
+   "id": "l4-express",
+   "basis": "CORAL-only cycler with a fast elevator to L4 and a DEEP CAGE climb.",
+   "concept": {
+    "file": "../../kickoff/concepts/l4-express.json",
+    "sha256": "b2f9b70755b63d55d39358fed2a889d0c9a55dd3764f038d50e29b5613ea6bde"
+   },
+   "behavior": {
+    "file": "../../kickoff/cast/behaviors/independent-cycler-climb.json",
+    "sha256": "007da86d7b6b9c3f94201a3d3b977b8776d0303e039571a24ca3a697ea127b40"
+   }
+  },
+  {
+   "id": "reef-and-net",
+   "basis": "CORAL on every level plus REEF ALGAE into the NET, and a DEEP CAGE climb.",
+   "concept": {
+    "file": "../../kickoff/concepts/reef-and-net.json",
+    "sha256": "e1d227d7b358c7ca6dbb406c74979259941a050c01848a23931da92f4ace2601"
+   },
+   "behavior": {
+    "file": "../../kickoff/cast/behaviors/independent-cycler-climb.json",
+    "sha256": "007da86d7b6b9c3f94201a3d3b977b8776d0303e039571a24ca3a697ea127b40"
+   }
+  },
+  {
+   "id": "low-reef-sprinter",
+   "basis": "Short, fast L1-L3 CORAL cycler with a DEEP CAGE climb.",
+   "concept": {
+    "file": "../../kickoff/concepts/low-reef-sprinter.json",
+    "sha256": "e0adfe24d25aa3bb40fbeef301daf60876e9e38dec3676fd26b4a7557c984fba"
+   },
+   "behavior": {
+    "file": "../../kickoff/cast/behaviors/independent-cycler-climb.json",
+    "sha256": "007da86d7b6b9c3f94201a3d3b977b8776d0303e039571a24ca3a697ea127b40"
+   }
+  },
+  {
+   "id": "median-reference",
+   "basis": "The seeded median cycler, as a yardstick.",
+   "concept": {
+    "file": "../../kickoff/seeded-cast/bots/median-cycler.json",
+    "sha256": "8681350341d76afe4bd2da32b343facceac582d4a47dee1e19203a8218e0c213"
+   },
+   "behavior": {
+    "file": "../../kickoff/cast/behaviors/independent-cycler-climb.json",
+    "sha256": "007da86d7b6b9c3f94201a3d3b977b8776d0303e039571a24ca3a697ea127b40"
+   }
+  }
+ ],
+ "contexts": [
+  {
+   "id": "regional-mid",
+   "scenario": "../../kickoff/scenario/reefscape.json",
+   "slot": "B1",
+   "basis": "Regional qualification on the native 2025 field; the other five robots are seeded median cyclers."
+  }
+ ],
+ "conceptSweeps": {
+  "defaults": false,
+  "axes": {}
+ },
+ "referenceCandidate": "median-reference",
+ "partnerSets": [
+  {
+   "id": "weak",
+   "basis": "Two kit workhorses, rookie drivers, no climb",
+   "ecosystem": {
+    "file": "../../kickoff/cast/partners/weak.json",
+    "sha256": "445bbf6f1f8bdca74fd55263a67022aaab37bb8aa7d7d2ecf75b653c5b7dfd50"
+   }
+  },
+  {
+   "id": "mid",
+   "basis": "Two median cyclers",
+   "ecosystem": {
+    "file": "../../kickoff/cast/partners/mid.json",
+    "sha256": "b43347cef06589d781e57f82134e2f7409248a72824353281d4828d04c99b676"
+   }
+  },
+  {
+   "id": "strong",
+   "basis": "Two strong CORAL and ALGAE cyclers, elite drivers",
+   "ecosystem": {
+    "file": "../../kickoff/cast/partners/strong.json",
+    "sha256": "4a0f9cd7e0f1db50e58352a32d6232969312b51454ce7887afd18f056e871f21"
+   }
+  },
+  {
+   "id": "mixed",
+   "basis": "One strong cycler, one kit workhorse",
+   "ecosystem": {
+    "file": "../../kickoff/cast/partners/mixed.json",
+    "sha256": "16985f89249e54b31291167a4ae910f754b3ee00995249309de16291600195cb"
+   }
+  },
+  {
+   "id": "ferry",
+   "basis": "A median cycler and a ferry feeder",
+   "ecosystem": {
+    "file": "../../kickoff/cast/partners/ferry.json",
+    "sha256": "f81278f59c045779bda840f4ecdd949610e3ea54f45c0795c040ccb7e12e773d"
+   }
+  },
+  {
+   "id": "same-role",
+   "basis": "Two copies of the focal concept (role overlap)",
+   "sameAsFocal": true
+  }
+ ]
+}

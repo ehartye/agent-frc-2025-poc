@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "label": "Ferry Feeder",
+  "arbiter": {
+    "decision_interval_s": 0.25,
+    "commitment_s": 0.45,
+    "confirm_s": 1.2,
+    "recovery_s": 1.0,
+    "cooldown_s": 1.5
+  },
+  "behaviors": [
+    {
+      "module": "ferry_stock",
+      "priority": 3.5,
+      "params": {
+        "min_batch": 1,
+        "only_when_window_closed": false
+      }
+    },
+    {
+      "module": "score_target",
+      "priority": 2.5,
+      "params": {
+        "min_batch": 1,
+        "when_closed": "defer"
+      }
+    },
+    {
+      "module": "collect_stock",
+      "priority": 2.0,
+      "params": {
+        "fill_target": 1
+      }
+    }
+  ],
+  "stock_selector": {
+    "module": "nearest",
+    "areas": {
+      "zone.alliance-area blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.alliance-area red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.alliance-side-beyond-barge blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.alliance-side-beyond-barge red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.barge-zone blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.barge-zone red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.bumper-zone blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.bumper-zone red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.chute blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.chute blue 2": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.chute red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.chute red 2": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.coral-station-area blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.coral-station-area blue 2": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.coral-station-area red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.coral-station-area red 2": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.processor-area blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.processor-area red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.reef-zone blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.reef-zone red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.robot-starting-line blue 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      },
+      "zone.robot-starting-line red 1": {
+        "priority": 2.0,
+        "max_route_m": 28.0
+      }
+    }
+  }
+}
