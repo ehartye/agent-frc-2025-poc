@@ -80,12 +80,12 @@ def fix_cast(copies: list[str]) -> dict[str, bool]:
     1. The seeded stock selectors name bare zones ("zone.reef-zone"), but the kernel tags stock
        with native copy keys ("zone.reef-zone blue 1"), so seeded collect_stock never finds a
        piece. They also omit zone.alliance-side-beyond-barge, where the native season stages
-       every CORAL mark and both CORAL STATION feeds. Name every copy of each seeded zone plus
-       that one; the kernel drops the opponent's copies itself.
+       every CORAL mark and both CORAL STATION feeds. Name every copy of each seeded zone, with
+       that zone's own policy, plus that one; the kernel drops the opponent's copies itself.
     2. No seeded behavior has an endgame module, so a bot's endgame block never runs. Each
        scoring behavior gets a climbing copy for bots with an endgame block; bots without one
        (the kit workhorse) keep the original, since the module needs a climber.
-    3. The seeded strong cycler's back intake takes the ALGAE stacked on each CORAL mark, but
+    3. The seeded strong cycler's back intake takes REEF ALGAE in passing (seen in the frames), but
        its ALGAE output releases at most 1.867 m, under the NET (1.93 m), and the PROCESSOR
        takes only ranged shots. Holding a piece it cannot score, and with no way to eject it,
        the robot stops for the rest of the match. The repaired copy releases ALGAE up to 2.10 m.
@@ -97,7 +97,14 @@ def fix_cast(copies: list[str]) -> dict[str, bool]:
     for beh in (SEEDED / "behaviors").glob("*.json"):
         data = json.loads(beh.read_text(encoding="utf-8"))
         if "stock_selector" in data:
-            data["stock_selector"]["areas"] = {k: {"priority": 2.0, "max_route_m": 28.0} for k in copies}
+            # Expand each bare zone to its copy keys, keeping that zone's own policy (the lane
+            # cyclers weight one zone 3.0 and the rest 1.0); the added CORAL zone takes the
+            # behavior's lowest priority.
+            areas = data["stock_selector"]["areas"]
+            floor = min(v["priority"] for v in areas.values())
+            policy = dict(areas)
+            policy.setdefault("zone.alliance-side-beyond-barge", {"priority": floor, "max_route_m": 28.0})
+            data["stock_selector"]["areas"] = {k: dict(policy[k.split()[0]]) for k in copies}
         _write(CAST / "behaviors" / beh.name, data)
         if any(b["module"] == "score_target" for b in data["behaviors"]):
             climb = dict(data, label=data["label"] + " + CAGE climb", behaviors=data["behaviors"] + [ENDGAME])

@@ -10,13 +10,13 @@ The owner has not chosen a role. This page records what the rerun's evidence say
 
 ## Role discovery
 
-`meta:discover` over the five seeded alliances, repaired to play 2025 ([meta-discover.md](../experiments/meta/meta-discover.md), one seed, 25 matches):
+`meta:discover` over the five seeded alliances, repaired to play 2025 ([meta-discover.md](../experiments/meta/meta-discover.md), one seed, 25 matches, run twice with the same result):
 
 | Alliance | Mean margin | Nash weight | Reading |
 | --- | --- | --- | --- |
 | baseline-cyclers | +17.0 | 33 % | Three independent scorers |
 | feeder-synergy | +17.0 | 33 % | Same matches as the baseline: 2025 has no ferry target, so the feeder only cycles |
-| split-lane-offense | +17.0 | 33 % | Same as the baseline: the lane split does not change 2025 play |
+| split-lane-offense | +17.0 | 33 % | Same as the baseline. Its lane cyclers weight `zone.alliance-area` or `zone.bumper-zone`, which hold no 2025 stock, so they collect the same pieces. The rerun kept each lane's own area weights. |
 | choke-control | −20.8 | 0 % | A corridor warden gives up a scorer's points |
 | pin-pressure | −30.2 | 0 % | A pin defender costs more than it denies |
 
