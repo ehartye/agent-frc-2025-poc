@@ -14,11 +14,11 @@
    "basis": "CORAL-only cycler with a fast elevator to L4 and a DEEP CAGE climb.",
    "concept": {
     "file": "../../kickoff/concepts/l4-express.json",
-    "sha256": "b2f9b70755b63d55d39358fed2a889d0c9a55dd3764f038d50e29b5613ea6bde"
+    "sha256": "f0775e0a7f254857022af9535e88308cbf2e5a1d7fb6da8d0108ddb3ffb05869"
    },
    "behavior": {
     "file": "../../kickoff/cast/behaviors/independent-cycler-climb.json",
-    "sha256": "007da86d7b6b9c3f94201a3d3b977b8776d0303e039571a24ca3a697ea127b40"
+    "sha256": "1702133ded039cef0c4a54c9fd7d04eff817879d07a1d43191a754d3da92092b"
    }
   },
   {
@@ -26,11 +26,11 @@
    "basis": "CORAL on every level plus REEF ALGAE into the NET, and a DEEP CAGE climb.",
    "concept": {
     "file": "../../kickoff/concepts/reef-and-net.json",
-    "sha256": "e1d227d7b358c7ca6dbb406c74979259941a050c01848a23931da92f4ace2601"
+    "sha256": "64f08efbbf50d9ace70d39609fb1712adfe16e1d14fff593e84d684a483e702c"
    },
    "behavior": {
     "file": "../../kickoff/cast/behaviors/independent-cycler-climb.json",
-    "sha256": "007da86d7b6b9c3f94201a3d3b977b8776d0303e039571a24ca3a697ea127b40"
+    "sha256": "1702133ded039cef0c4a54c9fd7d04eff817879d07a1d43191a754d3da92092b"
    }
   },
   {
@@ -38,11 +38,11 @@
    "basis": "Short, fast L1-L3 CORAL cycler with a DEEP CAGE climb.",
    "concept": {
     "file": "../../kickoff/concepts/low-reef-sprinter.json",
-    "sha256": "e0adfe24d25aa3bb40fbeef301daf60876e9e38dec3676fd26b4a7557c984fba"
+    "sha256": "50f18939ad1580b86f9a0755c07bf87b8e5cbd356296f8c4ae2d7732756a2c79"
    },
    "behavior": {
     "file": "../../kickoff/cast/behaviors/independent-cycler-climb.json",
-    "sha256": "007da86d7b6b9c3f94201a3d3b977b8776d0303e039571a24ca3a697ea127b40"
+    "sha256": "1702133ded039cef0c4a54c9fd7d04eff817879d07a1d43191a754d3da92092b"
    }
   },
   {
@@ -54,7 +54,7 @@
    },
    "behavior": {
     "file": "../../kickoff/cast/behaviors/independent-cycler-climb.json",
-    "sha256": "007da86d7b6b9c3f94201a3d3b977b8776d0303e039571a24ca3a697ea127b40"
+    "sha256": "1702133ded039cef0c4a54c9fd7d04eff817879d07a1d43191a754d3da92092b"
    }
   }
  ],
@@ -77,7 +77,7 @@
    "basis": "Two kit workhorses, rookie drivers, no climb",
    "ecosystem": {
     "file": "../../kickoff/cast/partners/weak.json",
-    "sha256": "445bbf6f1f8bdca74fd55263a67022aaab37bb8aa7d7d2ecf75b653c5b7dfd50"
+    "sha256": "3e7c0e047db343f087930b849ec7a6c4bba09aa0373c38d5d3fae1637ccc05e0"
    }
   },
   {
@@ -85,7 +85,7 @@
    "basis": "Two median cyclers",
    "ecosystem": {
     "file": "../../kickoff/cast/partners/mid.json",
-    "sha256": "b43347cef06589d781e57f82134e2f7409248a72824353281d4828d04c99b676"
+    "sha256": "f52995c76c52d69f8b17db6c3e2f17f16d57f823500b02d7b931614f488e7b3a"
    }
   },
   {
@@ -93,7 +93,7 @@
    "basis": "Two strong CORAL and ALGAE cyclers, elite drivers",
    "ecosystem": {
     "file": "../../kickoff/cast/partners/strong.json",
-    "sha256": "4a0f9cd7e0f1db50e58352a32d6232969312b51454ce7887afd18f056e871f21"
+    "sha256": "eed81ed9f0f0e669b9f68520b72cad45fa97ff064b6b2a500601f0fad2ef21d1"
    }
   },
   {
@@ -101,7 +101,7 @@
    "basis": "One strong cycler, one kit workhorse",
    "ecosystem": {
     "file": "../../kickoff/cast/partners/mixed.json",
-    "sha256": "16985f89249e54b31291167a4ae910f754b3ee00995249309de16291600195cb"
+    "sha256": "a3d866bb988e911d4846e2791dbc9ccf9966a89fb9dff2e501fa3e80aeddd541"
    }
   },
   {
@@ -109,7 +109,7 @@
    "basis": "A median cycler and a ferry feeder",
    "ecosystem": {
     "file": "../../kickoff/cast/partners/ferry.json",
-    "sha256": "f81278f59c045779bda840f4ecdd949610e3ea54f45c0795c040ccb7e12e773d"
+    "sha256": "51e62d73803a205cbee1608d29a28451607bfd0b10536eaa5d91c157314de2d3"
    }
   },
   {

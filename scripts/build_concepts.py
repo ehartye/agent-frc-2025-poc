@@ -102,7 +102,7 @@ def low_reef_sprinter():
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for c in (l4_express(), reef_and_net(), low_reef_sprinter()):
-        (OUT / f"{c['id']}.json").write_text(json.dumps(c, indent=2) + "\n", encoding="utf-8")
+        (OUT / f"{c['id']}.json").write_text(json.dumps(c, indent=2) + "\n", encoding="utf-8", newline="\n")
         print("wrote", c["id"])
 
 

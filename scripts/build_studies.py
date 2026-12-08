@@ -60,7 +60,7 @@ def study(sid, roles, seeds=SEEDS, **extra):
 
 def write(name, doc):
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    (OUT / name).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():

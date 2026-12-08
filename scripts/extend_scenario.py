@@ -71,7 +71,7 @@ ENDGAME = {"module": "endgame_climb", "priority": 5.0,
 
 def _write(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def fix_cast(copies: list[str]) -> dict[str, bool]:
@@ -236,8 +236,8 @@ def build():
     for r in scenario["robots"]:
         r["bot"], r["behavior"] = cast_paths(r["bot"], r["behavior"], climbs, "..")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "corridor-graph.json").write_text(json.dumps({"nodes": nodes, "edges": edges}, indent=1) + "\n", encoding="utf-8")
-    (OUT / "reefscape.json").write_text(json.dumps(scenario, indent=1) + "\n", encoding="utf-8")
+    (OUT / "corridor-graph.json").write_text(json.dumps({"nodes": nodes, "edges": edges}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (OUT / "reefscape.json").write_text(json.dumps(scenario, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(nodes)} nodes, {len(edges)} edges, {sum(len(v) for v in scoring.values())} scoring targets")
 
 
