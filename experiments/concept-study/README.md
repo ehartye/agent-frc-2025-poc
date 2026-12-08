@@ -26,7 +26,7 @@ The leader is separated from the runner-up. The ranking is flagged fragile, and 
 
 | Quantity (base) | Values: mean margin | Break-even |
 | --- | --- | --- |
-| reef-and-net ALGAE intake, s per piece (0.6) | 0.6: −2.8, 3: −18.6, 6: −42.5, 10: −45.2 | Interpolated **2.4 s**, bracket 0.6–3 s. l4-express leads from 6 s (confirmed) and is within noise at 3 s. |
+| reef-and-net ALGAE intake, s per piece (0.6) | 0.6: −2.8, 3: −18.6, 6: −42.5, 10: −45.2 | **Between 0.6 and 6 s**: tied with l4-express at 3 s (within noise), l4-express leads from 6 s (confirmed). The tool's 2.4 s interpolation sits below its own 3–6 s bootstrap interval. |
 | reef-and-net NET placement, s per piece (0.6) | 0.6: −2.8, 3: −11.9, 6: −19.9 | Interpolated **4.0 s**, bracket 3–6 s; no break-even in 21 % of resamples |
 | l4-express lift rate, m/s (2.2) | 0.7: −17.3, 1.4: −9.0, 2.2: −14.7 | Never overtakes; the differences are within seed noise |
 | l4-express climb time, s (4) | 4: −14.7, 9: −19.7, 14: −25.7 | Never overtakes; each extra 5 s costs about 5–6 points |
@@ -37,7 +37,7 @@ The seed spread is 21–30 points, so single steps under about 5 points are nois
 
 ## B: partner versatility ([study](study-b-partners.json), [results](results-b.json), 4 seeds)
 
-Lift is the candidate's margin minus the median reference's margin with the same partners. **Bold** marks a resolved lift, where the paired 95 % interval excludes zero.
+Lift is the candidate's margin minus the median reference's margin with the same partners. Identical alliances are not symmetric here: the median reference with mid partners averages −6, not 0. The cause was not found, since the seeded starts are point-symmetric as a set. **Bold** marks a resolved lift, where the paired 95 % interval excludes zero.
 
 | Partner set | reef-and-net | l4-express | low-reef-sprinter |
 | --- | --- | --- | --- |
@@ -65,8 +65,8 @@ reef-and-net stays the leader over the whole range, with no break-even. Its lead
 
 ## Reading
 
-- **reef-and-net** leads in A and C. Its deciding assumptions are an ALGAE pickup under about 2.4 s and a NET placement under about 4 s. It has the widest partner swing (+20 to −9 lift), and only 0.66 kg of mass margin.
-- **l4-express** is second. It is the most partner-proof and the simplest high-reach robot, and its climb time matters more than its lift rate.
+- **reef-and-net** leads study A overall (separated from the runner-up), but the lead comes from the mid-partner context (+13.2 against −6.0). With weak partners it is −18.7 against l4-express's −23.3, not separated in study C, and −1.2 lift over the reference (unresolved). It pulls clearly ahead only with median partners (+20 lift, resolved) or when CORAL is scarce (6–9 s between drops: 13–20 points ahead). Its deciding assumptions: an ALGAE pickup well under 6 s (tied at 3 s), and a NET placement under about 4 s (bracket 3–6 s). It has the widest partner swing (+20 to −9 lift), and only 0.66 kg of mass margin.
+- **l4-express** is second and indistinguishable from the median reference in every partner set except three of a kind. It is the most partner-proof and the simplest high-reach robot, and its climb time matters more than its lift rate.
 - **low-reef-sprinter** is cheapest and lightest. It is good beside L4-capable partners and very poor without them.
 
 ## Limits of this evidence
