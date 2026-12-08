@@ -5,7 +5,9 @@
  "mode": "kinematic",
  "seeds": [
   1,
-  2
+  2,
+  3,
+  4
  ],
  "kernelRevision": "bb374cc43f2bc6d25daae05d3ebeaee505c95b23",
  "roles": [
@@ -48,10 +50,14 @@
  ],
  "contexts": [
   {
-   "id": "regional-mid",
+   "id": "regional-weak-partners",
    "scenario": "../../kickoff/scenario/reefscape.json",
    "slot": "B1",
-   "basis": "Regional qualification on the native 2025 field; the other five robots are seeded median cyclers."
+   "basis": "Regional qualification on the native 2025 field; B2-B3 are rookie kit workhorses, R1-R3 seeded median cyclers.",
+   "ecosystem": {
+    "file": "../../kickoff/cast/partners/weak.json",
+    "sha256": "3e7c0e047db343f087930b849ec7a6c4bba09aa0373c38d5d3fae1637ccc05e0"
+   }
   }
  ],
  "conceptSweeps": {
