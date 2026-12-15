@@ -1,11 +1,10 @@
 # Project workflow
 
-| Agent FRC skill | Project output | Supporting evidence |
+| Stage / Skill | Project output | Supporting evidence |
 | --- | --- | --- |
-| frc-project-setup | [README.md](../README.md) | [reboot-note.md](reboot-note.md) |
-| frc-season-meta | [strategy.md](../kickoff/strategy.md) | [meta-discover.md](../experiments/meta/meta-discover.md) |
-| frc-conceptual-design | [conops.md](../kickoff/conops.md) | [reefscape.json](../kickoff/scenario/reefscape.json) |
-| frc-conceptual-design | [l4-express.json](../kickoff/concepts/l4-express.json) | [l4-express check](../experiments/concept-check/l4-express.json) |
-| frc-conceptual-design | [reef-and-net.json](../kickoff/concepts/reef-and-net.json) | [reef-and-net check](../experiments/concept-check/reef-and-net.json) |
-| frc-conceptual-design | [low-reef-sprinter.json](../kickoff/concepts/low-reef-sprinter.json) | [low-reef-sprinter check](../experiments/concept-check/low-reef-sprinter.json) |
-| frc-conceptual-design | [Concept study write-up](../experiments/concept-study/README.md) | [results-a.json](../experiments/concept-study/results-a.json) |
+| Project setup | [README.md](../README.md) | [reboot-note.md](reboot-note.md) |
+| Season meta & strategy | [strategy.md](../kickoff/strategy.md) | [meta-discover.md](../experiments/meta/meta-discover.md) |
+| Conceptual design & ConOps | [conceptual-design.md](../kickoff/conceptual-design.md), [conops.md](../kickoff/conops.md) | [reefscape.json](../kickoff/scenario/reefscape.json), [solo-evaluation.md](../kickoff/solo-evaluation.md) |
+| Concept specifications | [l4-express.json](../kickoff/concepts/l4-express.json), [reef-and-net.json](../kickoff/concepts/reef-and-net.json), [low-reef-sprinter.json](../kickoff/concepts/low-reef-sprinter.json), [reef-and-net-shallow.json](../kickoff/concepts/reef-and-net-shallow.json) | [experiments/concept-check/](../experiments/concept-check/l4-express.json) |
+| Solo & opportunity 3D studies | [solo-scoring.json](../kickoff/studies/solo-scoring.json), [reef-levels-coral-rp.json](../kickoff/studies/reef-levels-coral-rp.json), [algae-net-vs-processor.json](../kickoff/studies/algae-net-vs-processor.json), [barge-climb-levels.json](../kickoff/studies/barge-climb-levels.json), [coral-station-routes.json](../kickoff/studies/coral-station-routes.json) | [kickoff/results/](../kickoff/results/solo-scoring.html) |
+| Comparative ranking & sweeps | [ranking.json](../kickoff/studies/ranking.json), [break-even.json](../kickoff/studies/break-even.json), [partners.json](../kickoff/studies/partners.json), [supply.json](../kickoff/studies/supply.json) | [ranking.html](../kickoff/results/ranking.html), [showcase](../artifacts/showcase/index.html) |

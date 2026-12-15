@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "label": "CORAL STATION chute-feed cycler",
+  "arbiter": {
+    "decision_interval_s": 0.25,
+    "commitment_s": 0.45,
+    "confirm_s": 1.2,
+    "recovery_s": 1.0,
+    "cooldown_s": 1.5
+  },
+  "behaviors": [
+    {
+      "module": "endgame_climb",
+      "priority": 4.0,
+      "params": {
+        "start_remaining_s": 16.0,
+        "expected_points": 12.0,
+        "cycle_points": 4.0
+      }
+    },
+    {
+      "module": "score_target",
+      "priority": 3.0,
+      "params": {
+        "min_batch": 1,
+        "when_closed": "stage"
+      }
+    },
+    {
+      "module": "collect_stock",
+      "priority": 2.0,
+      "params": {
+        "fill_target": 1
+      }
+    },
+    {
+      "module": "defend_zone",
+      "priority": 0.6,
+      "when": {
+        "phases": [
+          "DRIVER_OPERATED"
+        ]
+      },
+      "params": {
+        "pin_margin_frac": 0.65
+      }
+    }
+  ],
+  "stock_selector": {
+    "module": "area-weighted",
+    "areas": {
+      "zone.alliance-side-beyond-barge blue 1": {
+        "priority": 3.5,
+        "max_route_m": 28.0
+      },
+      "zone.alliance-side-beyond-barge red 1": {
+        "priority": 3.5,
+        "max_route_m": 28.0
+      }
+    }
+  }
+}

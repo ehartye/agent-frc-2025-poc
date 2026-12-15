@@ -1,7 +1,7 @@
 {
   "valid": true,
   "concept": "reef-and-net",
-  "digest": "abeaa179faad816145742bf99c0795ade33a78f04d7ebda3e4a2b4ecdd6cc055",
+  "digest": "a874787d2e2e4005a23f399d1954c537da5fbfbdf2ae875744b27c9625c19db2",
   "labels": {
     "required": 0,
     "assumed": 38,
@@ -9,7 +9,7 @@
   },
   "limits": {
     "basis": {
-      "kernelRevision": "bd608d1046a208a0a5c50d6d10b6d6a8c8f57f1e",
+      "kernelRevision": "2418630d644f0159671d6830879f1d8c727abe6e",
       "season": "2025",
       "edition": [
         {

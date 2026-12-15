@@ -6,12 +6,12 @@
   "slots": {
     "B2": {
       "bot": "../bots/kit-workhorse.json",
-      "behavior": "../../seeded-cast/behaviors/kit-cycler.json",
+      "behavior": "../../behaviors/kit-cycler.json",
       "driver": "rookie"
     },
     "B3": {
       "bot": "../bots/kit-workhorse.json",
-      "behavior": "../../seeded-cast/behaviors/kit-cycler.json",
+      "behavior": "../../behaviors/kit-cycler.json",
       "driver": "rookie"
     }
   }

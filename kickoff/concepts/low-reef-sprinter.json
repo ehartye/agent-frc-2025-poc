@@ -197,7 +197,7 @@
       "value": 0.75,
       "unit": "m",
       "label": "assumed",
-      "basis": "Seeded endgame reach height"
+      "basis": "Reaches 0.689 m DEEP CAGE with margin"
     }
   }
 }

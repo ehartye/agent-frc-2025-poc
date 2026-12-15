@@ -1,7 +1,7 @@
 {
   "valid": true,
   "concept": "l4-express",
-  "digest": "785d4160ca83d44df113de07a31c1afa8b42989a87f9362a02ab6968c349988b",
+  "digest": "28da66934fd53cbd52cdc85ee7ff9c71aec78d058bc9a71d1f91d93c4150ab1b",
   "labels": {
     "required": 0,
     "assumed": 26,
@@ -9,7 +9,7 @@
   },
   "limits": {
     "basis": {
-      "kernelRevision": "bd608d1046a208a0a5c50d6d10b6d6a8c8f57f1e",
+      "kernelRevision": "2418630d644f0159671d6830879f1d8c727abe6e",
       "season": "2025",
       "edition": [
         {

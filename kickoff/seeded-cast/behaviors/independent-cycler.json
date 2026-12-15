@@ -23,7 +23,8 @@
       "priority": 3.0,
       "params": {
         "min_batch": 1,
-        "when_closed": "stage"
+        "when_closed": "defer",
+        "stage_lead_s": 2.5
       }
     },
     {
@@ -32,10 +33,32 @@
       "params": {
         "fill_target": 1
       }
+    },
+    {
+      "module": "ferry_stock",
+      "priority": 1.8,
+      "params": {
+        "min_batch": 1,
+        "only_when_window_closed": true,
+        "min_next_window_s": 7.5
+      }
+    },
+    {
+      "module": "defend_zone",
+      "priority": 1.2,
+      "when": {
+        "phases": [
+          "DRIVER_OPERATED"
+        ],
+        "window_open": false
+      },
+      "params": {
+        "pin_margin_frac": 0.78
+      }
     }
   ],
   "stock_selector": {
-    "module": "nearest",
+    "module": "area-weighted",
     "areas": {
       "zone.above-net blue 1": {
         "priority": 2.0,

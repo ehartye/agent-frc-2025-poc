@@ -1,7 +1,7 @@
 {
   "valid": true,
   "concept": "low-reef-sprinter",
-  "digest": "3dbd2b9f6e02515b40ea5c59abfdcd0a7b2022998b9e7b4538c1a0499c513b82",
+  "digest": "c98ee5ec6f55343f2a4de446e2f329f6e32d65420c65d36628d747c10b3c664f",
   "labels": {
     "required": 0,
     "assumed": 26,
@@ -9,7 +9,7 @@
   },
   "limits": {
     "basis": {
-      "kernelRevision": "bd608d1046a208a0a5c50d6d10b6d6a8c8f57f1e",
+      "kernelRevision": "2418630d644f0159671d6830879f1d8c727abe6e",
       "season": "2025",
       "edition": [
         {

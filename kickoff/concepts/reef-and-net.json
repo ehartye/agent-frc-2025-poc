@@ -2,7 +2,7 @@
   "schema": "frc-design-kernel/concept@1",
   "id": "reef-and-net",
   "name": "Reef and Net",
-  "basis": "CORAL on every level plus REEF ALGAE pulled and placed in the NET, and a DEEP CAGE climb.",
+  "basis": "CORAL on every level plus REEF ALGAE pulled and placed in the NET or PROCESSOR, and a DEEP CAGE climb.",
   "body": {
     "frameLength": {
       "value": 0.7,
@@ -57,22 +57,22 @@
   "drive": {
     "type": "swerve",
     "topSpeed": {
-      "value": 4.2,
+      "value": 4.0,
       "unit": "m/s",
       "label": "assumed",
-      "basis": "Heavier robot with two mechanisms on the elevator"
+      "basis": "Heavier robot (47-51.5 kg) with two mechanisms on the elevator"
     },
     "accel": {
-      "value": 4.5,
+      "value": 4.2,
       "unit": "m/s2",
       "label": "assumed",
-      "basis": "Seeded swerve acceleration"
+      "basis": "Conservative acceleration for high-CG two-mechanism robot"
     },
     "rotation": {
-      "value": 280.0,
+      "value": 240.0,
       "unit": "deg/s",
       "label": "assumed",
-      "basis": "Seeded yaw rate"
+      "basis": "Conservative yaw rate for tall two-mechanism robot"
     }
   },
   "inputs": [
@@ -171,10 +171,10 @@
       }
     },
     "transferTime": {
-      "value": 0.15,
+      "value": 0.65,
       "unit": "s",
       "label": "assumed",
-      "basis": "Seeded internal transfer latency"
+      "basis": "Internal CORAL/ALGAE handoff latency on shared two-mechanism carriage"
     }
   },
   "outputs": [
@@ -186,10 +186,10 @@
         "coral"
       ],
       "secondsPerPiece": {
-        "value": 0.45,
+        "value": 0.35,
         "unit": "s",
         "label": "assumed",
-        "basis": "Seeded placement cadence"
+        "basis": "Fast coral spit-roller placement"
       },
       "requiresStop": true,
       "successFraction": {
@@ -220,10 +220,10 @@
           "basis": "Coral end effector from L1 TROUGH to above L4"
         },
         "liftRate": {
-          "value": 1.8,
+          "value": 3.0,
           "unit": "m/s",
           "label": "assumed",
-          "basis": "Shared elevator carries the heavier algae arm"
+          "basis": "Two-stage continuous elevator (~0.40 s to L4)"
         }
       }
     },
@@ -238,14 +238,14 @@
         "value": 0.6,
         "unit": "s",
         "label": "assumed",
-        "basis": "Algae arm flick into the NET"
+        "basis": "Algae arm flick into the NET or PROCESSOR"
       },
       "requiresStop": true,
       "successFraction": {
         "value": 0.92,
         "unit": "1",
         "label": "assumed",
-        "basis": "NET placement from the BARGE line"
+        "basis": "NET/PROCESSOR placement reliability"
       },
       "place": {
         "standOff": {
@@ -253,23 +253,23 @@
           "max": 0.35,
           "unit": "m",
           "label": "assumed",
-          "basis": "Robot against its side of the BARGE"
+          "basis": "Robot against the BARGE or PROCESSOR"
         },
         "headingTolerance": {
           "value": 15.0,
           "unit": "deg",
           "label": "assumed",
-          "basis": "Square to the BARGE"
+          "basis": "Square to the BARGE or PROCESSOR"
         },
         "releaseHeight": {
           "min": 0.3,
           "max": 2.3,
           "unit": "m",
           "label": "assumed",
-          "basis": "Arm lifts ALGAE over the NET (2.20 m)"
+          "basis": "Arm spans PROCESSOR (0.43 m) through NET (2.20 m)"
         },
         "liftRate": {
-          "value": 1.8,
+          "value": 2.4,
           "unit": "m/s",
           "label": "assumed",
           "basis": "Shared elevator"
@@ -291,7 +291,7 @@
       "value": 0.75,
       "unit": "m",
       "label": "assumed",
-      "basis": "Seeded endgame reach height"
+      "basis": "Reaches 0.689 m DEEP CAGE with margin"
     }
   }
 }

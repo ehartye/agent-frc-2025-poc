@@ -1,0 +1,72 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "id": "coral-station-routes",
+  "basis": "3D MuJoCo study of CORAL STATION human-chute delivery routes and human-player QC invariants.",
+  "side": "blue",
+  "mode": "physics3d",
+  "seconds": 156,
+  "seeds": [
+    1,
+    2
+  ],
+  "kernelRevision": "2418630d644f0159671d6830879f1d8c727abe6e",
+  "roles": [
+    {
+      "id": "l4-express",
+      "basis": "L4 Express cycling human-dropped CORAL from CORAL STATION chutes.",
+      "concept": {
+        "file": "../concepts/l4-express.json",
+        "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
+      },
+      "behavior": {
+        "file": "../behaviors/coral-station-cycler.json",
+        "sha256": "cebc7588ace76fc47e61ed7d72129d3596d37727b608502786adf1b6517a8698"
+      }
+    },
+    {
+      "id": "low-reef-sprinter",
+      "basis": "Low Reef Sprinter cycling CORAL STATION chutes at 5.0 m/s.",
+      "concept": {
+        "file": "../concepts/low-reef-sprinter.json",
+        "sha256": "93d2de3a1319b78e8de2597c464db847bc95168023b60c4aeae3562653b847d1"
+      },
+      "behavior": {
+        "file": "../behaviors/coral-station-cycler.json",
+        "sha256": "cebc7588ace76fc47e61ed7d72129d3596d37727b608502786adf1b6517a8698"
+      }
+    },
+    {
+      "id": "median-reference",
+      "basis": "Median Reference cycling CORAL STATION chutes with baseline swerve.",
+      "concept": {
+        "file": "../cast/bots/median-cycler.json",
+        "sha256": "39ee8b7fe5d7ef792218f4b20b9d7c05892770eddeacc186c518d06486f649e1"
+      },
+      "behavior": {
+        "file": "../behaviors/coral-station-cycler.json",
+        "sha256": "cebc7588ace76fc47e61ed7d72129d3596d37727b608502786adf1b6517a8698"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "chute-feed",
+      "scenario": "../scenario/scenario-coral-station.json",
+      "slot": "B1",
+      "basis": "Isolates CORAL STATION chute feeding (no floor CORAL marks) with aligned human players."
+    },
+    {
+      "id": "solo",
+      "scenario": "../scenario/solo-scenario.json",
+      "slot": "B1",
+      "basis": "Solo B1 capability evaluation on the full native 2025 field with no partners or opponents."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {}
+  },
+  "referenceCandidate": "l4-express",
+  "strictQc": true,
+  "packAllContexts": true
+}

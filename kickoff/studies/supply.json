@@ -1,0 +1,100 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "id": "supply",
+  "basis": "CORAL STATION drop interval sensitivity (native 2.1 s vs 4.0/6.0/9.0 s) with weak partners (seeds 1-4), gated by solo foundation.",
+  "side": "blue",
+  "mode": "kinematic",
+  "seconds": 156,
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "kernelRevision": "2418630d644f0159671d6830879f1d8c727abe6e",
+  "roles": [
+    {
+      "id": "l4-express",
+      "basis": "CORAL-only cycler with a fast two-stage elevator to L4 (1.83 m) and a DEEP CAGE climb.",
+      "concept": {
+        "file": "../concepts/l4-express.json",
+        "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
+      },
+      "behavior": {
+        "file": "../behaviors/independent-cycler.json",
+        "sha256": "1aef5af977f6910ab0767948c3362bad9781b563e3478efb6d920e2f1e1c160b"
+      }
+    },
+    {
+      "id": "reef-and-net",
+      "basis": "CORAL on every level plus REEF ALGAE placed in the NET/PROCESSOR, and a DEEP CAGE climb.",
+      "concept": {
+        "file": "../concepts/reef-and-net.json",
+        "sha256": "e1cb0951f698008c6a27076b5d015b754c365254d7d2f26b6d140d44aa7ae23c"
+      },
+      "behavior": {
+        "file": "../behaviors/independent-cycler.json",
+        "sha256": "1aef5af977f6910ab0767948c3362bad9781b563e3478efb6d920e2f1e1c160b"
+      }
+    },
+    {
+      "id": "low-reef-sprinter",
+      "basis": "Short, light, fast L1-L3 CORAL cycler with a DEEP CAGE climb.",
+      "concept": {
+        "file": "../concepts/low-reef-sprinter.json",
+        "sha256": "93d2de3a1319b78e8de2597c464db847bc95168023b60c4aeae3562653b847d1"
+      },
+      "behavior": {
+        "file": "../behaviors/independent-cycler.json",
+        "sha256": "1aef5af977f6910ab0767948c3362bad9781b563e3478efb6d920e2f1e1c160b"
+      }
+    },
+    {
+      "id": "median-reference",
+      "basis": "The project cast's repaired median cycler (L4 reach, 1 CORAL, DEEP CAGE), as a yardstick.",
+      "concept": {
+        "file": "../cast/bots/median-cycler.json",
+        "sha256": "39ee8b7fe5d7ef792218f4b20b9d7c05892770eddeacc186c518d06486f649e1"
+      },
+      "behavior": {
+        "file": "../behaviors/independent-cycler.json",
+        "sha256": "1aef5af977f6910ab0767948c3362bad9781b563e3478efb6d920e2f1e1c160b"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "regional-weak-partners",
+      "scenario": "../scenario/reefscape.json",
+      "slot": "B1",
+      "ecosystem": {
+        "file": "../cast/partners/weak.json",
+        "sha256": "efaad477dc8b3860873e0ac4bf4194bb2e2c9c14e4c9dc83eadbf23823671bef"
+      },
+      "basis": "Regional qualification with two rookie kit workhorse partners (B2-B3); RED is three median cyclers."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {}
+  },
+  "referenceCandidate": "median-reference",
+  "soloFoundation": [
+    "../results/solo-scoring.json"
+  ],
+  "requireSoloFoundation": true,
+  "strictQc": true,
+  "scenarioSweeps": [
+    {
+      "id": "station-interval",
+      "kind": "staffedSupplyInterval",
+      "base": 2.1,
+      "values": [
+        4.0,
+        6.0,
+        9.0
+      ],
+      "basis": "Seconds between CORAL STATION drops per station (native 2.1 s): slower human player or contested station."
+    }
+  ]
+}

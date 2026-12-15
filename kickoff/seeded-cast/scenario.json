@@ -190,1960 +190,2426 @@
   "scoringTargets": {
     "BLUE": [
       {
-        "mode": "place",
-        "supportKey": "thing.anchor blue 1",
-        "centerXYZ": [
-          0.0,
-          -1.069,
-          1.664
-        ],
-        "shootXY": [
-          0.708,
-          -0.937
-        ],
-        "afterScore": "rest",
-        "priority": 1.0,
-        "ferryXY": [
-          4.826,
-          1.409
-        ]
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.anchor blue 2",
-        "centerXYZ": [
-          0.0,
-          -2.16,
-          1.664
-        ],
-        "shootXY": [
-          0.673,
-          -1.905
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.anchor blue 3",
-        "centerXYZ": [
-          -0.0,
-          -3.251,
-          1.664
-        ],
-        "shootXY": [
-          0.626,
-          -2.894
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 1",
-        "centerXYZ": [
-          5.017,
-          -0.164,
-          0.81
-        ],
-        "shootXY": [
-          5.717,
-          0.003
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 10",
-        "centerXYZ": [
-          4.061,
-          -0.718,
-          0.81
-        ],
-        "shootXY": [
-          5.569,
-          -0.299
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 11",
-        "centerXYZ": [
-          4.509,
-          -0.716,
-          0.81
-        ],
-        "shootXY": [
-          5.473,
-          -0.752
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 12",
-        "centerXYZ": [
-          4.794,
-          -0.553,
-          0.81
-        ],
-        "shootXY": [
-          5.569,
-          -0.182
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 2",
-        "centerXYZ": [
-          5.018,
-          0.165,
-          0.81
-        ],
-        "shootXY": [
-          5.718,
-          -0.004
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 3",
-        "centerXYZ": [
-          4.793,
-          0.552,
-          0.81
-        ],
-        "shootXY": [
-          5.569,
-          0.185
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 4",
-        "centerXYZ": [
-          4.509,
-          0.718,
-          0.81
-        ],
-        "shootXY": [
-          5.47,
-          0.756
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 5",
-        "centerXYZ": [
-          4.061,
-          0.716,
-          0.81
-        ],
-        "shootXY": [
-          4.081,
-          1.363
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 6",
-        "centerXYZ": [
-          3.775,
-          0.553,
-          0.81
-        ],
-        "shootXY": [
-          3.603,
-          -1.089
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 7",
-        "centerXYZ": [
-          3.553,
-          0.164,
-          0.81
-        ],
-        "shootXY": [
-          3.673,
-          1.129
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 8",
-        "centerXYZ": [
-          3.551,
-          -0.165,
-          0.81
-        ],
-        "shootXY": [
-          3.676,
-          -1.131
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 blue 9",
-        "centerXYZ": [
-          3.777,
-          -0.552,
-          0.81
-        ],
-        "shootXY": [
-          5.569,
-          0.064
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 1",
-        "centerXYZ": [
-          5.017,
-          -0.164,
-          1.213
-        ],
-        "shootXY": [
-          5.717,
-          0.003
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 10",
-        "centerXYZ": [
-          4.061,
-          -0.718,
-          1.213
-        ],
-        "shootXY": [
-          5.569,
-          -0.299
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 11",
-        "centerXYZ": [
-          4.509,
-          -0.716,
-          1.213
-        ],
-        "shootXY": [
-          5.473,
-          -0.752
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 12",
-        "centerXYZ": [
-          4.794,
-          -0.553,
-          1.213
-        ],
-        "shootXY": [
-          5.569,
-          -0.182
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 2",
-        "centerXYZ": [
-          5.018,
-          0.165,
-          1.213
-        ],
-        "shootXY": [
-          5.718,
-          -0.004
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 3",
-        "centerXYZ": [
-          4.793,
-          0.552,
-          1.213
-        ],
-        "shootXY": [
-          5.569,
-          0.185
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 4",
-        "centerXYZ": [
-          4.509,
-          0.718,
-          1.213
-        ],
-        "shootXY": [
-          5.47,
-          0.756
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 5",
-        "centerXYZ": [
-          4.061,
-          0.716,
-          1.213
-        ],
-        "shootXY": [
-          4.081,
-          1.363
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 6",
-        "centerXYZ": [
-          3.775,
-          0.553,
-          1.213
-        ],
-        "shootXY": [
-          3.603,
-          -1.089
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 7",
-        "centerXYZ": [
-          3.553,
-          0.164,
-          1.213
-        ],
-        "shootXY": [
-          3.673,
-          1.129
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 8",
-        "centerXYZ": [
-          3.551,
-          -0.165,
-          1.213
-        ],
-        "shootXY": [
-          3.676,
-          -1.131
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 blue 9",
-        "centerXYZ": [
-          3.777,
-          -0.552,
-          1.213
-        ],
-        "shootXY": [
-          5.569,
-          0.064
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 1",
         "centerXYZ": [
           5.064,
           -0.165,
           1.829
         ],
         "shootXY": [
-          5.762,
-          0.015
+          5.639,
+          -1.161
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            5.639,
+            -1.161
+          ],
+          [
+            5.639,
+            0.831
+          ],
+          [
+            6.214,
+            -0.165
+          ]
+        ],
+        "ferryXY": [
+          4.826,
+          1.409
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 10",
         "centerXYZ": [
           4.037,
           -0.758,
           1.829
         ],
         "shootXY": [
-          5.569,
-          -0.282
+          3.041,
+          -1.333
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 10",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            3.041,
+            -1.333
+          ],
+          [
+            4.037,
+            -1.908
+          ],
+          [
+            5.033,
+            -1.333
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 11",
         "centerXYZ": [
           4.532,
           -0.757,
           1.829
         ],
         "shootXY": [
-          5.475,
-          -0.749
+          3.536,
+          -1.332
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 11",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            3.536,
+            -1.332
+          ],
+          [
+            4.532,
+            -1.907
+          ],
+          [
+            5.528,
+            -1.332
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 12",
         "centerXYZ": [
           4.817,
           -0.594,
           1.829
         ],
         "shootXY": [
-          5.569,
-          -0.201
+          4.242,
+          -1.59
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 12",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            4.242,
+            -1.59
+          ],
+          [
+            5.392,
+            -1.59
+          ],
+          [
+            5.813,
+            -0.019
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 2",
         "centerXYZ": [
           5.065,
           0.164,
           1.829
         ],
         "shootXY": [
-          5.763,
-          -0.015
+          6.215,
+          0.164
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 2",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            6.215,
+            0.164
+          ],
+          [
+            5.065,
+            1.314
+          ],
+          [
+            5.64,
+            -0.832
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 3",
         "centerXYZ": [
           4.817,
           0.593,
           1.829
         ],
         "shootXY": [
-          5.569,
-          0.203
+          4.242,
+          1.589
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 3",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            4.242,
+            1.589
+          ],
+          [
+            5.813,
+            1.168
+          ],
+          [
+            5.813,
+            0.018
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 4",
         "centerXYZ": [
           4.533,
           0.758,
           1.829
         ],
         "shootXY": [
-          5.474,
-          0.75
+          5.683,
+          0.758
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 4",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            5.683,
+            0.758
+          ],
+          [
+            4.533,
+            1.908
+          ],
+          [
+            3.537,
+            1.333
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 5",
         "centerXYZ": [
           4.038,
           0.757,
           1.829
         ],
         "shootXY": [
-          4.063,
-          1.354
+          2.888,
+          0.757
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 5",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.888,
+            0.757
+          ],
+          [
+            4.038,
+            1.907
+          ],
+          [
+            5.034,
+            1.332
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 6",
         "centerXYZ": [
           3.752,
           0.594,
           1.829
         ],
         "shootXY": [
-          3.635,
-          -1.107
+          2.756,
+          0.019
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 6",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.756,
+            0.019
+          ],
+          [
+            3.752,
+            1.744
+          ],
+          [
+            2.756,
+            1.169
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 7",
         "centerXYZ": [
           3.505,
           0.165,
           1.829
         ],
         "shootXY": [
-          3.637,
-          1.109
+          2.509,
+          -0.41
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 7",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.509,
+            -0.41
+          ],
+          [
+            3.505,
+            1.315
+          ],
+          [
+            2.509,
+            0.74
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 8",
         "centerXYZ": [
           3.504,
           -0.164,
           1.829
         ],
         "shootXY": [
-          3.651,
-          -1.116
+          2.508,
+          0.411
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 8",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.508,
+            0.411
+          ],
+          [
+            3.504,
+            -1.314
+          ],
+          [
+            2.508,
+            -0.739
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 blue 9",
         "centerXYZ": [
           3.753,
           -0.593,
           1.829
         ],
         "shootXY": [
-          5.569,
-          0.078
+          2.757,
+          -1.168
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 blue 9",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.757,
+            -1.168
+          ],
+          [
+            3.753,
+            -1.743
+          ],
+          [
+            2.757,
+            -0.018
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage blue 1",
         "centerXYZ": [
-          0.0,
-          -1.052,
-          0.689
+          5.017,
+          -0.164,
+          1.213
         ],
         "shootXY": [
-          0.708,
-          -0.922
+          6.167,
+          -0.164
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            6.167,
+            -0.164
+          ],
+          [
+            5.017,
+            -1.314
+          ],
+          [
+            5.592,
+            0.832
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage blue 2",
         "centerXYZ": [
-          0.0,
-          -2.143,
-          1.375
+          4.061,
+          -0.718,
+          1.213
         ],
         "shootXY": [
-          0.674,
-          -1.89
+          3.065,
+          -1.293
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 10",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            3.065,
+            -1.293
+          ],
+          [
+            4.061,
+            -1.868
+          ],
+          [
+            5.057,
+            -1.293
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage blue 3",
         "centerXYZ": [
-          -0.007,
-          -3.241,
-          0.689
+          4.509,
+          -0.716,
+          1.213
         ],
         "shootXY": [
-          0.619,
-          -2.885
+          3.513,
+          -1.291
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 11",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            3.513,
+            -1.291
+          ],
+          [
+            4.509,
+            -1.866
+          ],
+          [
+            5.505,
+            -1.291
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage-chain blue 1",
         "centerXYZ": [
-          -0.0,
-          -1.053,
-          1.428
+          4.794,
+          -0.553,
+          1.213
         ],
         "shootXY": [
-          0.708,
-          -0.922
+          5.944,
+          -0.553
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 12",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            5.944,
+            -0.553
+          ],
+          [
+            4.794,
+            -1.703
+          ],
+          [
+            4.219,
+            -1.549
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage-chain blue 3",
         "centerXYZ": [
-          0.0,
-          -3.234,
-          1.428
+          5.018,
+          0.165,
+          1.213
         ],
         "shootXY": [
-          0.626,
-          -2.879
+          6.168,
+          0.165
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 2",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            6.168,
+            0.165
+          ],
+          [
+            5.018,
+            1.315
+          ],
+          [
+            5.593,
+            -0.831
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.coral-mark blue 1",
         "centerXYZ": [
-          7.555,
-          1.829,
-          0.25
+          4.793,
+          0.552,
+          1.213
         ],
         "shootXY": [
-          7.043,
-          1.323
+          5.943,
+          0.552
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 3",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            5.943,
+            0.552
+          ],
+          [
+            4.793,
+            1.702
+          ],
+          [
+            5.789,
+            1.127
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.coral-mark blue 2",
         "centerXYZ": [
-          7.555,
-          0.0,
-          0.25
+          4.509,
+          0.718,
+          1.213
         ],
         "shootXY": [
-          6.835,
-          0.0
+          3.934,
+          1.714
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 4",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            3.934,
+            1.714
+          ],
+          [
+            5.505,
+            1.293
+          ],
+          [
+            3.513,
+            1.293
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.coral-mark blue 3",
         "centerXYZ": [
-          7.555,
-          -1.829,
-          0.25
+          4.061,
+          0.716,
+          1.213
         ],
         "shootXY": [
-          7.043,
-          -1.323
+          2.911,
+          0.716
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 5",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.911,
+            0.716
+          ],
+          [
+            4.061,
+            1.866
+          ],
+          [
+            5.057,
+            1.291
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.human-starting-line blue 1",
         "centerXYZ": [
-          9.458,
-          0.013,
-          0.25
+          3.775,
+          0.553,
+          1.213
         ],
         "shootXY": [
-          8.308,
-          0.01
+          2.779,
+          1.128
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 6",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.779,
+            1.128
+          ],
+          [
+            3.775,
+            1.703
+          ],
+          [
+            2.779,
+            -0.022
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.net blue 1",
         "centerXYZ": [
-          0.0,
-          -2.065,
-          2.2
+          3.553,
+          0.164,
+          1.213
         ],
         "shootXY": [
-          0.677,
-          -1.82
+          2.557,
+          -0.411
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 7",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.557,
+            -0.411
+          ],
+          [
+            3.553,
+            1.314
+          ],
+          [
+            2.557,
+            0.739
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.processor blue 1",
         "centerXYZ": [
-          2.367,
-          4.3,
-          1.445
+          3.551,
+          -0.165,
+          1.213
         ],
         "shootXY": [
-          2.809,
-          3.547
+          2.555,
+          -0.74
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 8",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.555,
+            -0.74
+          ],
+          [
+            3.551,
+            -1.315
+          ],
+          [
+            2.976,
+            0.831
+          ]
+        ]
       },
       {
-        "openingKey": "thing.processor-opening blue 1",
+        "centerXYZ": [
+          3.777,
+          -0.552,
+          1.213
+        ],
+        "shootXY": [
+          2.781,
+          -1.127
+        ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 blue 9",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.781,
+            -1.127
+          ],
+          [
+            3.777,
+            -1.702
+          ],
+          [
+            2.781,
+            0.023
+          ]
+        ]
+      },
+      {
         "centerXYZ": [
           2.787,
           4.026,
           0.432
         ],
         "shootXY": [
-          4.587,
-          3.474
+          2.787,
+          3.276
         ],
-        "priority": 1.0
+        "priority": 6.0,
+        "mode": "place",
+        "openingKey": "thing.processor-opening blue 1",
+        "afterScore": "supply:coral-behind-coral-stations-blue-1",
+        "pieceKinds": [
+          "piece.algae"
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-base blue 1",
         "centerXYZ": [
-          4.285,
-          0.0,
-          0.794
-        ],
-        "shootXY": [
-          5.369,
-          0.854
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 1",
-        "centerXYZ": [
-          4.909,
-          -0.165,
-          1.829
-        ],
-        "shootXY": [
-          5.614,
-          -0.018
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 10",
-        "centerXYZ": [
-          4.114,
-          -0.624,
-          1.829
-        ],
-        "shootXY": [
-          5.569,
-          -0.355
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 11",
-        "centerXYZ": [
-          4.454,
-          -0.623,
-          1.829
-        ],
-        "shootXY": [
-          5.458,
-          -0.771
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 12",
-        "centerXYZ": [
-          4.74,
-          -0.46,
-          1.829
-        ],
-        "shootXY": [
-          5.569,
-          -0.142
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 2",
-        "centerXYZ": [
-          4.91,
-          0.164,
-          1.829
-        ],
-        "shootXY": [
-          5.615,
-          0.018
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 3",
-        "centerXYZ": [
-          4.739,
-          0.458,
-          1.829
-        ],
-        "shootXY": [
-          5.569,
-          0.159
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 4",
-        "centerXYZ": [
-          4.455,
-          0.622,
-          1.829
-        ],
-        "shootXY": [
-          5.458,
-          0.771
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 5",
-        "centerXYZ": [
-          4.115,
-          0.623,
-          1.829
-        ],
-        "shootXY": [
-          4.12,
-          1.38
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 6",
-        "centerXYZ": [
-          3.83,
-          0.46,
-          1.829
-        ],
-        "shootXY": [
-          3.001,
-          0.013
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 7",
-        "centerXYZ": [
-          3.662,
-          0.164,
-          1.829
-        ],
-        "shootXY": [
-          4.929,
-          1.11
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 8",
-        "centerXYZ": [
-          3.661,
+          5.017,
           -0.164,
-          1.829
+          0.81
         ],
         "shootXY": [
-          4.943,
-          -1.102
+          6.167,
+          -0.164
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            6.167,
+            -0.164
+          ],
+          [
+            5.017,
+            -1.314
+          ],
+          [
+            5.592,
+            0.832
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe blue 9",
         "centerXYZ": [
-          3.831,
-          -0.457,
-          1.829
+          4.061,
+          -0.718,
+          0.81
         ],
         "shootXY": [
-          5.569,
-          0.019
+          3.065,
+          -1.293
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 10",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            3.065,
+            -1.293
+          ],
+          [
+            4.061,
+            -1.868
+          ],
+          [
+            5.057,
+            -1.293
+          ]
+        ]
       },
       {
+        "centerXYZ": [
+          4.509,
+          -0.716,
+          0.81
+        ],
+        "shootXY": [
+          3.513,
+          -1.291
+        ],
+        "priority": 4.0,
         "mode": "place",
-        "supportKey": "thing.trough blue 1",
+        "supportKey": "thing.branch-l2 blue 11",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            3.513,
+            -1.291
+          ],
+          [
+            4.509,
+            -1.866
+          ],
+          [
+            5.505,
+            -1.291
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          4.794,
+          -0.553,
+          0.81
+        ],
+        "shootXY": [
+          5.944,
+          -0.553
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 12",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            5.944,
+            -0.553
+          ],
+          [
+            4.794,
+            -1.703
+          ],
+          [
+            4.219,
+            -1.549
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          5.018,
+          0.165,
+          0.81
+        ],
+        "shootXY": [
+          6.168,
+          0.165
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 2",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            6.168,
+            0.165
+          ],
+          [
+            5.018,
+            1.315
+          ],
+          [
+            5.593,
+            -0.831
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          4.793,
+          0.552,
+          0.81
+        ],
+        "shootXY": [
+          5.943,
+          0.552
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 3",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            5.943,
+            0.552
+          ],
+          [
+            4.793,
+            1.702
+          ],
+          [
+            5.789,
+            1.127
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          4.509,
+          0.718,
+          0.81
+        ],
+        "shootXY": [
+          3.934,
+          1.714
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 4",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            3.934,
+            1.714
+          ],
+          [
+            5.505,
+            1.293
+          ],
+          [
+            3.513,
+            1.293
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          4.061,
+          0.716,
+          0.81
+        ],
+        "shootXY": [
+          2.911,
+          0.716
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 5",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.911,
+            0.716
+          ],
+          [
+            4.061,
+            1.866
+          ],
+          [
+            5.057,
+            1.291
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          3.775,
+          0.553,
+          0.81
+        ],
+        "shootXY": [
+          2.779,
+          1.128
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 6",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.779,
+            1.128
+          ],
+          [
+            3.775,
+            1.703
+          ],
+          [
+            2.779,
+            -0.022
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          3.553,
+          0.164,
+          0.81
+        ],
+        "shootXY": [
+          2.557,
+          -0.411
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 7",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.557,
+            -0.411
+          ],
+          [
+            3.553,
+            1.314
+          ],
+          [
+            2.557,
+            0.739
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          3.551,
+          -0.165,
+          0.81
+        ],
+        "shootXY": [
+          2.555,
+          -0.74
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 8",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.555,
+            -0.74
+          ],
+          [
+            3.551,
+            -1.315
+          ],
+          [
+            2.976,
+            0.831
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          3.777,
+          -0.552,
+          0.81
+        ],
+        "shootXY": [
+          2.781,
+          -1.127
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 blue 9",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            2.781,
+            -1.127
+          ],
+          [
+            3.777,
+            -1.702
+          ],
+          [
+            2.781,
+            0.023
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          0.0,
+          -2.065,
+          2.262
+        ],
+        "shootXY": [
+          -0.72,
+          -2.065
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.net blue 1",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.algae"
+        ]
+      },
+      {
         "centerXYZ": [
           4.285,
           0.0,
           0.457
         ],
         "shootXY": [
-          5.369,
-          0.854
+          3.565,
+          0.0
         ],
+        "priority": 3.0,
+        "mode": "place",
+        "supportKey": "thing.trough blue 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ]
       }
     ],
     "RED": [
       {
-        "mode": "place",
-        "supportKey": "thing.anchor red 1",
-        "centerXYZ": [
-          -0.0,
-          1.069,
-          1.664
-        ],
-        "shootXY": [
-          -0.708,
-          0.937
-        ],
-        "afterScore": "rest",
-        "priority": 1.0,
-        "ferryXY": [
-          -4.826,
-          1.409
-        ]
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.anchor red 2",
-        "centerXYZ": [
-          -0.0,
-          2.16,
-          1.664
-        ],
-        "shootXY": [
-          -0.673,
-          1.905
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.anchor red 3",
-        "centerXYZ": [
-          -0.0,
-          3.251,
-          1.664
-        ],
-        "shootXY": [
-          -0.626,
-          2.894
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 1",
-        "centerXYZ": [
-          -5.017,
-          0.164,
-          0.81
-        ],
-        "shootXY": [
-          -5.717,
-          -0.003
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 10",
-        "centerXYZ": [
-          -4.061,
-          0.718,
-          0.81
-        ],
-        "shootXY": [
-          -5.569,
-          0.299
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 11",
-        "centerXYZ": [
-          -4.509,
-          0.716,
-          0.81
-        ],
-        "shootXY": [
-          -5.473,
-          0.753
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 12",
-        "centerXYZ": [
-          -4.794,
-          0.553,
-          0.81
-        ],
-        "shootXY": [
-          -5.569,
-          0.182
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 2",
-        "centerXYZ": [
-          -5.018,
-          -0.165,
-          0.81
-        ],
-        "shootXY": [
-          -5.718,
-          0.004
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 3",
-        "centerXYZ": [
-          -4.793,
-          -0.552,
-          0.81
-        ],
-        "shootXY": [
-          -5.569,
-          -0.185
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 4",
-        "centerXYZ": [
-          -4.509,
-          -0.718,
-          0.81
-        ],
-        "shootXY": [
-          -5.47,
-          -0.756
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 5",
-        "centerXYZ": [
-          -4.061,
-          -0.716,
-          0.81
-        ],
-        "shootXY": [
-          -4.081,
-          -1.363
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 6",
-        "centerXYZ": [
-          -3.775,
-          -0.553,
-          0.81
-        ],
-        "shootXY": [
-          -3.603,
-          1.089
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 7",
-        "centerXYZ": [
-          -3.553,
-          -0.164,
-          0.81
-        ],
-        "shootXY": [
-          -3.673,
-          -1.129
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 8",
-        "centerXYZ": [
-          -3.551,
-          0.165,
-          0.81
-        ],
-        "shootXY": [
-          -3.676,
-          1.131
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l2 red 9",
-        "centerXYZ": [
-          -3.777,
-          0.552,
-          0.81
-        ],
-        "shootXY": [
-          -5.569,
-          -0.064
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 1",
-        "centerXYZ": [
-          -5.017,
-          0.164,
-          1.213
-        ],
-        "shootXY": [
-          -5.717,
-          -0.003
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 10",
-        "centerXYZ": [
-          -4.061,
-          0.718,
-          1.213
-        ],
-        "shootXY": [
-          -5.569,
-          0.299
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 11",
-        "centerXYZ": [
-          -4.509,
-          0.716,
-          1.213
-        ],
-        "shootXY": [
-          -5.473,
-          0.753
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 12",
-        "centerXYZ": [
-          -4.794,
-          0.553,
-          1.213
-        ],
-        "shootXY": [
-          -5.569,
-          0.182
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 2",
-        "centerXYZ": [
-          -5.018,
-          -0.165,
-          1.213
-        ],
-        "shootXY": [
-          -5.718,
-          0.004
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 3",
-        "centerXYZ": [
-          -4.793,
-          -0.552,
-          1.213
-        ],
-        "shootXY": [
-          -5.569,
-          -0.185
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 4",
-        "centerXYZ": [
-          -4.509,
-          -0.718,
-          1.213
-        ],
-        "shootXY": [
-          -5.47,
-          -0.756
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 5",
-        "centerXYZ": [
-          -4.061,
-          -0.716,
-          1.213
-        ],
-        "shootXY": [
-          -4.081,
-          -1.363
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 6",
-        "centerXYZ": [
-          -3.775,
-          -0.553,
-          1.213
-        ],
-        "shootXY": [
-          -3.603,
-          1.089
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 7",
-        "centerXYZ": [
-          -3.553,
-          -0.164,
-          1.213
-        ],
-        "shootXY": [
-          -3.673,
-          -1.129
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 8",
-        "centerXYZ": [
-          -3.551,
-          0.165,
-          1.213
-        ],
-        "shootXY": [
-          -3.676,
-          1.131
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l3 red 9",
-        "centerXYZ": [
-          -3.777,
-          0.552,
-          1.213
-        ],
-        "shootXY": [
-          -5.569,
-          -0.064
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 1",
         "centerXYZ": [
           -5.064,
           0.165,
           1.829
         ],
         "shootXY": [
-          -5.761,
-          -0.015
+          -5.639,
+          1.161
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.639,
+            1.161
+          ],
+          [
+            -6.06,
+            -0.41
+          ],
+          [
+            -5.639,
+            -0.831
+          ]
+        ],
+        "ferryXY": [
+          -4.826,
+          1.409
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 10",
         "centerXYZ": [
           -4.037,
           0.758,
           1.829
         ],
         "shootXY": [
-          -5.569,
-          0.282
+          -3.041,
+          1.333
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 10",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -3.041,
+            1.333
+          ],
+          [
+            -4.037,
+            1.908
+          ],
+          [
+            -5.033,
+            1.333
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 11",
         "centerXYZ": [
           -4.532,
           0.758,
           1.829
         ],
         "shootXY": [
-          -5.475,
-          0.749
+          -5.107,
+          1.754
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 11",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.107,
+            1.754
+          ],
+          [
+            -3.536,
+            1.333
+          ],
+          [
+            -5.682,
+            0.758
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 12",
         "centerXYZ": [
           -4.817,
           0.594,
           1.829
         ],
         "shootXY": [
-          -5.569,
-          0.201
+          -5.813,
+          0.019
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 12",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.813,
+            0.019
+          ],
+          [
+            -4.817,
+            1.744
+          ],
+          [
+            -5.813,
+            1.169
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 2",
         "centerXYZ": [
           -5.065,
           -0.164,
           1.829
         ],
         "shootXY": [
-          -5.763,
-          0.015
+          -6.215,
+          -0.164
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 2",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -6.215,
+            -0.164
+          ],
+          [
+            -5.065,
+            -1.314
+          ],
+          [
+            -5.64,
+            0.832
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 3",
         "centerXYZ": [
           -4.817,
           -0.593,
           1.829
         ],
         "shootXY": [
-          -5.569,
-          -0.203
+          -5.813,
+          -1.168
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 3",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.813,
+            -1.168
+          ],
+          [
+            -4.817,
+            -1.743
+          ],
+          [
+            -5.813,
+            -0.018
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 4",
         "centerXYZ": [
           -4.533,
           -0.758,
           1.829
         ],
         "shootXY": [
-          -5.474,
-          -0.75
+          -5.683,
+          -0.758
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 4",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.683,
+            -0.758
+          ],
+          [
+            -4.533,
+            -1.908
+          ],
+          [
+            -3.537,
+            -1.333
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 5",
         "centerXYZ": [
           -4.038,
           -0.757,
           1.829
         ],
         "shootXY": [
-          -4.063,
-          -1.354
+          -5.034,
+          -1.332
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 5",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.034,
+            -1.332
+          ],
+          [
+            -4.038,
+            -1.907
+          ],
+          [
+            -3.042,
+            -1.332
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 6",
         "centerXYZ": [
           -3.752,
           -0.594,
           1.829
         ],
         "shootXY": [
-          -3.635,
-          1.107
+          -2.756,
+          -1.169
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 6",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.756,
+            -1.169
+          ],
+          [
+            -3.752,
+            -1.744
+          ],
+          [
+            -2.756,
+            -0.019
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 7",
         "centerXYZ": [
           -3.505,
           -0.165,
           1.829
         ],
         "shootXY": [
-          -3.637,
-          -1.109
+          -2.509,
+          -0.74
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 7",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.509,
+            -0.74
+          ],
+          [
+            -3.505,
+            -1.315
+          ],
+          [
+            -2.93,
+            0.831
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 8",
         "centerXYZ": [
           -3.504,
           0.164,
           1.829
         ],
         "shootXY": [
-          -3.651,
-          1.116
+          -2.508,
+          -0.411
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 8",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.508,
+            -0.411
+          ],
+          [
+            -3.504,
+            1.314
+          ],
+          [
+            -2.508,
+            0.739
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.branch-l4 red 9",
         "centerXYZ": [
           -3.753,
           0.593,
           1.829
         ],
         "shootXY": [
-          -5.569,
-          -0.077
+          -4.328,
+          1.589
         ],
+        "priority": 7.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l4 red 9",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -4.328,
+            1.589
+          ],
+          [
+            -2.757,
+            0.018
+          ],
+          [
+            -2.757,
+            1.168
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage red 1",
         "centerXYZ": [
-          0.0,
-          1.053,
-          0.689
+          -5.017,
+          0.164,
+          1.213
         ],
         "shootXY": [
-          -0.708,
-          0.922
+          -6.167,
+          0.164
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -6.167,
+            0.164
+          ],
+          [
+            -5.017,
+            1.314
+          ],
+          [
+            -5.592,
+            -0.832
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage red 2",
         "centerXYZ": [
-          -0.007,
-          2.136,
-          1.375
+          -4.061,
+          0.718,
+          1.213
         ],
         "shootXY": [
-          -0.681,
-          1.884
+          -4.636,
+          1.714
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 10",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -4.636,
+            1.714
+          ],
+          [
+            -3.065,
+            1.293
+          ],
+          [
+            -5.057,
+            1.293
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage red 3",
         "centerXYZ": [
-          -0.007,
-          3.227,
-          0.689
+          -4.509,
+          0.716,
+          1.213
         ],
         "shootXY": [
-          -0.633,
-          2.872
+          -5.084,
+          1.712
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 11",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.084,
+            1.712
+          ],
+          [
+            -3.934,
+            1.712
+          ],
+          [
+            -5.659,
+            0.716
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage-chain red 1",
         "centerXYZ": [
-          0.0,
-          1.052,
-          1.428
+          -4.794,
+          0.553,
+          1.213
         ],
         "shootXY": [
-          -0.708,
-          0.922
+          -5.944,
+          0.553
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 12",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.944,
+            0.553
+          ],
+          [
+            -4.794,
+            1.703
+          ],
+          [
+            -5.79,
+            -0.022
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.cage-chain red 3",
         "centerXYZ": [
-          0.0,
-          3.234,
-          1.428
+          -5.018,
+          -0.165,
+          1.213
         ],
         "shootXY": [
-          -0.626,
-          2.879
+          -6.168,
+          -0.165
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 2",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -6.168,
+            -0.165
+          ],
+          [
+            -5.018,
+            -1.315
+          ],
+          [
+            -5.593,
+            0.831
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.coral-mark red 1",
         "centerXYZ": [
-          -7.555,
-          1.829,
-          0.25
+          -4.793,
+          -0.552,
+          1.213
         ],
         "shootXY": [
-          -7.043,
-          1.323
+          -5.943,
+          -0.552
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 3",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.943,
+            -0.552
+          ],
+          [
+            -4.793,
+            -1.702
+          ],
+          [
+            -5.789,
+            -1.127
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.coral-mark red 2",
         "centerXYZ": [
-          -7.555,
-          0.0,
-          0.25
+          -4.509,
+          -0.718,
+          1.213
         ],
         "shootXY": [
-          -6.835,
-          0.0
+          -5.505,
+          -1.293
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 4",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.505,
+            -1.293
+          ],
+          [
+            -4.509,
+            -1.868
+          ],
+          [
+            -3.513,
+            -1.293
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.coral-mark red 3",
         "centerXYZ": [
-          -7.555,
-          -1.829,
-          0.25
+          -4.061,
+          -0.716,
+          1.213
         ],
         "shootXY": [
-          -7.043,
-          -1.323
+          -5.057,
+          -1.291
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 5",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.057,
+            -1.291
+          ],
+          [
+            -4.061,
+            -1.866
+          ],
+          [
+            -3.065,
+            -1.291
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.human-starting-line red 1",
         "centerXYZ": [
-          -9.458,
-          0.013,
-          0.25
+          -3.775,
+          -0.553,
+          1.213
         ],
         "shootXY": [
-          -8.308,
-          0.01
+          -2.779,
+          -1.128
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 6",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.779,
+            -1.128
+          ],
+          [
+            -3.775,
+            -1.703
+          ],
+          [
+            -2.779,
+            0.022
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.net red 1",
         "centerXYZ": [
-          0.055,
-          2.268,
-          2.2
+          -3.553,
+          -0.164,
+          1.213
         ],
         "shootXY": [
-          -0.615,
-          2.005
+          -2.557,
+          -0.739
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 7",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.557,
+            -0.739
+          ],
+          [
+            -3.553,
+            -1.314
+          ],
+          [
+            -2.978,
+            0.832
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.processor red 1",
         "centerXYZ": [
-          -2.367,
-          -4.3,
-          1.445
+          -3.551,
+          0.165,
+          1.213
         ],
         "shootXY": [
-          -2.809,
-          -3.547
+          -2.555,
+          -0.41
         ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 8",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.555,
+            -0.41
+          ],
+          [
+            -3.551,
+            1.315
+          ],
+          [
+            -2.555,
+            0.74
+          ]
+        ]
       },
       {
-        "openingKey": "thing.processor-opening red 1",
+        "centerXYZ": [
+          -3.777,
+          0.552,
+          1.213
+        ],
+        "shootXY": [
+          -2.781,
+          -0.023
+        ],
+        "priority": 6.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l3 red 9",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.781,
+            -0.023
+          ],
+          [
+            -3.777,
+            1.702
+          ],
+          [
+            -2.781,
+            1.127
+          ]
+        ]
+      },
+      {
         "centerXYZ": [
           -2.787,
           -4.026,
           0.432
         ],
         "shootXY": [
-          -4.587,
-          -3.474
+          -2.787,
+          -3.276
         ],
-        "priority": 1.0
+        "priority": 6.0,
+        "mode": "place",
+        "openingKey": "thing.processor-opening red 1",
+        "afterScore": "supply:coral-behind-coral-stations-red-1",
+        "pieceKinds": [
+          "piece.algae"
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-base red 1",
         "centerXYZ": [
-          -4.285,
-          0.0,
-          0.794
-        ],
-        "shootXY": [
-          -5.369,
-          -0.854
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 1",
-        "centerXYZ": [
-          -4.909,
+          -5.017,
           0.164,
-          1.829
+          0.81
         ],
         "shootXY": [
-          -5.614,
-          0.018
+          -6.167,
+          0.164
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -6.167,
+            0.164
+          ],
+          [
+            -5.017,
+            1.314
+          ],
+          [
+            -5.592,
+            -0.832
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 10",
         "centerXYZ": [
-          -4.114,
-          0.624,
-          1.829
+          -4.061,
+          0.718,
+          0.81
         ],
         "shootXY": [
-          -5.569,
-          0.355
+          -4.636,
+          1.714
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 10",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -4.636,
+            1.714
+          ],
+          [
+            -3.065,
+            1.293
+          ],
+          [
+            -5.057,
+            1.293
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 11",
         "centerXYZ": [
-          -4.454,
-          0.622,
-          1.829
+          -4.509,
+          0.716,
+          0.81
         ],
         "shootXY": [
-          -5.458,
-          0.771
+          -5.084,
+          1.712
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 11",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.084,
+            1.712
+          ],
+          [
+            -3.934,
+            1.712
+          ],
+          [
+            -5.659,
+            0.716
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 12",
         "centerXYZ": [
-          -4.74,
-          0.46,
-          1.829
+          -4.794,
+          0.553,
+          0.81
         ],
         "shootXY": [
-          -5.569,
-          0.142
+          -5.944,
+          0.553
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 12",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.944,
+            0.553
+          ],
+          [
+            -4.794,
+            1.703
+          ],
+          [
+            -5.79,
+            -0.022
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 2",
         "centerXYZ": [
-          -4.91,
+          -5.018,
+          -0.165,
+          0.81
+        ],
+        "shootXY": [
+          -6.168,
+          -0.165
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 2",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -6.168,
+            -0.165
+          ],
+          [
+            -5.018,
+            -1.315
+          ],
+          [
+            -5.593,
+            0.831
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          -4.793,
+          -0.552,
+          0.81
+        ],
+        "shootXY": [
+          -5.943,
+          -0.552
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 3",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.943,
+            -0.552
+          ],
+          [
+            -4.793,
+            -1.702
+          ],
+          [
+            -5.789,
+            -1.127
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          -4.509,
+          -0.718,
+          0.81
+        ],
+        "shootXY": [
+          -5.505,
+          -1.293
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 4",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.505,
+            -1.293
+          ],
+          [
+            -4.509,
+            -1.868
+          ],
+          [
+            -3.513,
+            -1.293
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          -4.061,
+          -0.716,
+          0.81
+        ],
+        "shootXY": [
+          -5.057,
+          -1.291
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 5",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -5.057,
+            -1.291
+          ],
+          [
+            -4.061,
+            -1.866
+          ],
+          [
+            -3.065,
+            -1.291
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          -3.775,
+          -0.553,
+          0.81
+        ],
+        "shootXY": [
+          -2.779,
+          -1.128
+        ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 6",
+        "afterScore": "rest",
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.779,
+            -1.128
+          ],
+          [
+            -3.775,
+            -1.703
+          ],
+          [
+            -2.779,
+            0.022
+          ]
+        ]
+      },
+      {
+        "centerXYZ": [
+          -3.553,
           -0.164,
-          1.829
+          0.81
         ],
         "shootXY": [
-          -5.615,
-          -0.018
+          -2.557,
+          -0.739
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 7",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.557,
+            -0.739
+          ],
+          [
+            -3.553,
+            -1.314
+          ],
+          [
+            -2.978,
+            0.832
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 3",
         "centerXYZ": [
-          -4.739,
-          -0.459,
-          1.829
+          -3.551,
+          0.165,
+          0.81
         ],
         "shootXY": [
-          -5.569,
-          -0.159
+          -2.555,
+          -0.41
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 8",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.555,
+            -0.41
+          ],
+          [
+            -3.551,
+            1.315
+          ],
+          [
+            -2.555,
+            0.74
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 4",
         "centerXYZ": [
-          -4.455,
-          -0.623,
-          1.829
+          -3.777,
+          0.552,
+          0.81
         ],
         "shootXY": [
-          -5.458,
-          -0.772
+          -2.781,
+          -0.023
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.branch-l2 red 9",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ],
+        "shootPosesXY": [
+          [
+            -2.781,
+            -0.023
+          ],
+          [
+            -3.777,
+            1.702
+          ],
+          [
+            -2.781,
+            1.127
+          ]
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 5",
         "centerXYZ": [
-          -4.115,
-          -0.623,
-          1.829
+          0.055,
+          2.268,
+          2.262
         ],
         "shootXY": [
-          -4.126,
-          -1.382
+          -0.665,
+          2.268
         ],
+        "priority": 4.0,
+        "mode": "place",
+        "supportKey": "thing.net red 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.algae"
+        ]
       },
       {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 6",
-        "centerXYZ": [
-          -3.83,
-          -0.46,
-          1.829
-        ],
-        "shootXY": [
-          -3.001,
-          -0.013
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 7",
-        "centerXYZ": [
-          -3.662,
-          -0.164,
-          1.829
-        ],
-        "shootXY": [
-          -4.929,
-          -1.11
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 8",
-        "centerXYZ": [
-          -3.661,
-          0.164,
-          1.829
-        ],
-        "shootXY": [
-          -4.943,
-          1.102
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.reef-pipe red 9",
-        "centerXYZ": [
-          -3.831,
-          0.457,
-          1.829
-        ],
-        "shootXY": [
-          -5.569,
-          -0.019
-        ],
-        "afterScore": "rest",
-        "priority": 1.0
-      },
-      {
-        "mode": "place",
-        "supportKey": "thing.trough red 1",
         "centerXYZ": [
           -4.285,
           0.0,
           0.457
         ],
         "shootXY": [
-          -5.369,
-          -0.854
+          -3.565,
+          0.0
         ],
+        "priority": 3.0,
+        "mode": "place",
+        "supportKey": "thing.trough red 1",
         "afterScore": "rest",
-        "priority": 1.0
+        "pieceKinds": [
+          "piece.coral"
+        ]
       }
     ]
   },
@@ -2220,6 +2686,54 @@
             0.689
           ]
         ]
+      },
+      {
+        "key": "thing.cage-chain blue 1",
+        "approachXY": [
+          0.688,
+          -0.925
+        ],
+        "targetXYZ": [
+          -0.0,
+          -1.053,
+          1.428
+        ],
+        "endsXYZ": [
+          [
+            -0.0,
+            -1.403,
+            1.428
+          ],
+          [
+            -0.0,
+            -0.703,
+            1.428
+          ]
+        ]
+      },
+      {
+        "key": "thing.cage-chain blue 3",
+        "approachXY": [
+          0.609,
+          -2.888
+        ],
+        "targetXYZ": [
+          0.0,
+          -3.234,
+          1.428
+        ],
+        "endsXYZ": [
+          [
+            0.0,
+            -3.584,
+            1.428
+          ],
+          [
+            0.0,
+            -2.884,
+            1.428
+          ]
+        ]
       }
     ],
     "RED": [
@@ -2292,6 +2806,54 @@
             -0.007,
             3.577,
             0.689
+          ]
+        ]
+      },
+      {
+        "key": "thing.cage-chain red 1",
+        "approachXY": [
+          -0.688,
+          0.925
+        ],
+        "targetXYZ": [
+          0.0,
+          1.052,
+          1.428
+        ],
+        "endsXYZ": [
+          [
+            0.0,
+            0.702,
+            1.428
+          ],
+          [
+            0.0,
+            1.402,
+            1.428
+          ]
+        ]
+      },
+      {
+        "key": "thing.cage-chain red 3",
+        "approachXY": [
+          -0.609,
+          2.888
+        ],
+        "targetXYZ": [
+          0.0,
+          3.234,
+          1.428
+        ],
+        "endsXYZ": [
+          [
+            0.0,
+            2.884,
+            1.428
+          ],
+          [
+            0.0,
+            3.584,
+            1.428
           ]
         ]
       }
