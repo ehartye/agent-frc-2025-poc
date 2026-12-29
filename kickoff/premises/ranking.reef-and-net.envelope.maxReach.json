@@ -1,0 +1,28 @@
+{
+  "id": "ranking.reef-and-net.envelope.maxReach",
+  "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents.",
+  "scenarioId": "ranking",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope max horizontal reach 0.25 m (250 mm), labelled assumed: Seeded intake/mechanism horizontal reach.",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      250
+    ]
+  },
+  "observes": "envelope.maxReachMm",
+  "betterDirection": "lower",
+  "base": 250,
+  "authored": {
+    "value": 0.25,
+    "unit": "m"
+  }
+}

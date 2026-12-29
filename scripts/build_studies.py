@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIES = ROOT / "kickoff" / "studies"
-KERNEL = "a52d8fc8b7bbe454fcaf7cacadb247ecffe8efa3"
+KERNEL = "972af0a4a0eeb21f1cde0302032cf483f664017f"
 SECONDS = 156
 
 

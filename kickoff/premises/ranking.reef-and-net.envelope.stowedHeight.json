@@ -1,0 +1,28 @@
+{
+  "id": "ranking.reef-and-net.envelope.stowedHeight",
+  "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents.",
+  "scenarioId": "ranking",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope stowed height 0.62 m (620 mm), labelled assumed: Within starting height limit (1.067 m).",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      620
+    ]
+  },
+  "observes": "envelope.stowedHeightMm",
+  "betterDirection": "lower",
+  "base": 620,
+  "authored": {
+    "value": 0.62,
+    "unit": "m"
+  }
+}

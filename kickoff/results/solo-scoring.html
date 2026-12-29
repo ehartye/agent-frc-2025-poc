@@ -236,38 +236,38 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <div class="scroll"><table id="ranking"><thead><tr><th>Rank</th><th>Candidate</th><th>Concept</th><th>Mean margin</th><th>Worst margin</th><th>Max regret</th><th>Mean RP</th>
 <th>Mass max (lb)</th><th>Input ports</th><th>Output ports</th><th>Ranged</th><th>Turret</th><th>Adjustable elevation</th><th>Fires moving</th><th>Assumed</th><th>Features</th><th>Pareto</th><th>Limits</th></tr></thead>
 <tbody><tr><td class="n">1</td><th scope="row">reef-and-net</th><td>reef-and-net</td>
-<td class="n">161.667</td><td class="n">161.667</td><td class="n">0</td><td class="n">3</td>
+<td class="n">158</td><td class="n">158</td><td class="n">0</td><td class="n">3</td>
 <td class="n">113.538</td><td class="n">2</td><td class="n">2</td>
 <td>no</td><td>no</td><td>no</td><td>no</td>
 <td class="n">100%</td><td class="n">4</td><td>yes</td><td><a href="#robot-limits-reef-and-net">319 open</a></td></tr>
-<tr><td class="n">2</td><th scope="row">l4-express</th><td>l4-express</td>
-<td class="n">129.333</td><td class="n">129.333</td><td class="n">32.333</td><td class="n">3</td>
-<td class="n">112.436</td><td class="n">1</td><td class="n">1</td>
-<td>no</td><td>no</td><td>no</td><td>no</td>
-<td class="n">100%</td><td class="n">2</td><td>yes</td><td><a href="#robot-limits-l4-express">319 open</a></td></tr>
-<tr><td class="n">3</td><th scope="row">median-reference</th><td>median-cycler</td>
-<td class="n">127</td><td class="n">127</td><td class="n">34.667</td><td class="n">3</td>
+<tr><td class="n">2</td><th scope="row">median-reference</th><td>median-cycler</td>
+<td class="n">130.667</td><td class="n">130.667</td><td class="n">27.333</td><td class="n">3</td>
 <td class="n">105.794</td><td class="n">1</td><td class="n">1</td>
 <td>no</td><td>no</td><td>no</td><td>no</td>
 <td class="n">100%</td><td class="n">2</td><td>yes</td><td><a href="#robot-limits-median-reference">319 open</a></td></tr>
+<tr><td class="n">3</td><th scope="row">l4-express</th><td>l4-express</td>
+<td class="n">129</td><td class="n">129</td><td class="n">29</td><td class="n">3</td>
+<td class="n">112.436</td><td class="n">1</td><td class="n">1</td>
+<td>no</td><td>no</td><td>no</td><td>no</td>
+<td class="n">100%</td><td class="n">2</td><td>no</td><td><a href="#robot-limits-l4-express">319 open</a></td></tr>
 <tr><td class="n">4</td><th scope="row">low-reef-sprinter</th><td>low-reef-sprinter</td>
-<td class="n">104</td><td class="n">104</td><td class="n">57.667</td><td class="n">3</td>
+<td class="n">108</td><td class="n">108</td><td class="n">50</td><td class="n">3</td>
 <td class="n">101.413</td><td class="n">1</td><td class="n">1</td>
 <td>no</td><td>no</td><td>no</td><td>no</td>
 <td class="n">100%</td><td class="n">2</td><td>yes</td><td><a href="#robot-limits-low-reef-sprinter">319 open</a></td></tr></tbody></table></div>
 <p class="muted">Margins are alliance points minus opponent points in paid match points, averaged over the contexts. Regret is against the best base candidate in each context. Pareto: no other candidate has an equal or higher mean margin with an equal or lower maximum mass and feature count and is better in one of them.</p>
 <section id="scoring-opportunities"><h2>Scoring opportunities, Ranking Points &amp; routes</h2>
 <div class="scroll"><table class="opp-table"><thead><tr><th>Candidate</th><th>Mean RP</th><th>Bonus RP attainment</th><th>Awards (mean)</th><th>Delivery routes &amp; banking</th><th>Climbs (period:level)</th></tr></thead>
-<tbody><tr><th scope="row">reef-and-net</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 2<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 7<br><code>coral-l4-teleop</code>: 55<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 18.667<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">l4-express</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 1<br><code>coral-l3-teleop</code>: 45.333<br><code>coral-l4-auto</code>: 28<br><code>coral-l4-teleop</code>: 40<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">median-reference</th><td class="n">3</td><td>—</td><td><code>coral-l3-teleop</code>: 44<br><code>coral-l4-auto</code>: 28<br><code>coral-l4-teleop</code>: 40<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">low-reef-sprinter</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 33<br><code>coral-l3-auto</code>: 24<br><code>coral-l3-teleop</code>: 32<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">reef-and-net</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 4<br><code>coral-l3-teleop</code>: 46.667<br><code>coral-l4-auto</code>: 7<br><code>coral-l4-teleop</code>: 55<br><code>deep-cage</code>: 12<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 17.333<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">median-reference</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 1<br><code>coral-l3-teleop</code>: 46.667<br><code>coral-l4-auto</code>: 28<br><code>coral-l4-teleop</code>: 40<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">l4-express</th><td class="n">3</td><td>—</td><td><code>coral-l3-teleop</code>: 45.333<br><code>coral-l4-auto</code>: 30.333<br><code>coral-l4-teleop</code>: 38.333<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">low-reef-sprinter</th><td class="n">3</td><td>—</td><td><code>coral-l1-teleop</code>: 2<br><code>coral-l2-teleop</code>: 35<br><code>coral-l3-auto</code>: 24<br><code>coral-l3-teleop</code>: 32<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div>
 <details style="margin-top:.75rem"><summary>Per-context opportunity breakdown (4 cells)</summary>
 <div class="scroll"><table class="opp-table"><thead><tr><th>Context</th><th>Candidate</th><th>Mean RP</th><th>Bonus RP attainment</th><th>Awards (mean)</th><th>Delivery routes &amp; banking</th><th>Climbs</th></tr></thead>
-<tbody><tr><td>solo</td><th scope="row">l4-express</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 1<br><code>coral-l3-teleop</code>: 45.333<br><code>coral-l4-auto</code>: 28<br><code>coral-l4-teleop</code>: 40<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>solo</td><th scope="row">reef-and-net</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 2<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 7<br><code>coral-l4-teleop</code>: 55<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 18.667<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>solo</td><th scope="row">low-reef-sprinter</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 33<br><code>coral-l3-auto</code>: 24<br><code>coral-l3-teleop</code>: 32<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>solo</td><th scope="row">median-reference</th><td class="n">3</td><td>—</td><td><code>coral-l3-teleop</code>: 44<br><code>coral-l4-auto</code>: 28<br><code>coral-l4-teleop</code>: 40<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div></details>
+<tbody><tr><td>solo</td><th scope="row">l4-express</th><td class="n">3</td><td>—</td><td><code>coral-l3-teleop</code>: 45.333<br><code>coral-l4-auto</code>: 30.333<br><code>coral-l4-teleop</code>: 38.333<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>solo</td><th scope="row">reef-and-net</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 4<br><code>coral-l3-teleop</code>: 46.667<br><code>coral-l4-auto</code>: 7<br><code>coral-l4-teleop</code>: 55<br><code>deep-cage</code>: 12<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 17.333<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>solo</td><th scope="row">low-reef-sprinter</th><td class="n">3</td><td>—</td><td><code>coral-l1-teleop</code>: 2<br><code>coral-l2-teleop</code>: 35<br><code>coral-l3-auto</code>: 24<br><code>coral-l3-teleop</code>: 32<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>solo</td><th scope="row">median-reference</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 1<br><code>coral-l3-teleop</code>: 46.667<br><code>coral-l4-auto</code>: 28<br><code>coral-l4-teleop</code>: 40<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div></details>
 </section>
 <section id="official-limits"><h2>Official robot-limit screening</h2>
 <p>Each candidate carries native findings and evidence coverage. The team reviews both when it records a choice.</p><details id="robot-limits-l4-express"><summary><strong>l4-express</strong> · 319 open</summary>
@@ -5524,76 +5524,76 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <details><summary>68 grouped undecided referee tests</summary>
 <div class="scroll"><table><thead><tr><th>Rule / test</th><th>Fact</th><th>Missing observation</th><th>Trials</th><th>Ticks</th></tr></thead>
 <tbody><tr><td><code>ach.alliance-algae-net</code></td><td>definition</td><td>ach.alliance-algae-net: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">9</td><td class="n">18</td></tr>
-<tr><td><code>ach.alliance-coral-l1</code></td><td>definition</td><td>ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">24</td></tr>
-<tr><td><code>ach.alliance-coral-l2</code></td><td>conditions.1</td><td>ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">658</td></tr>
-<tr><td><code>ach.alliance-coral-l3</code></td><td>conditions.1</td><td>ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">328</td></tr>
-<tr><td><code>ach.alliance-coral-l4</code></td><td>conditions.1</td><td>ach.branch-l4-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">192</td></tr>
-<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">305</td></tr>
-<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">305</td></tr>
-<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">9</td><td class="n">236</td></tr>
-<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l4-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">3</td><td class="n">69</td></tr>
-<tr><td><code>ach.leave-not-bypassed</code></td><td>conditions.2</td><td>ach.bypassed: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">380</td></tr>
+<tr><td><code>ach.alliance-coral-l1</code></td><td>definition</td><td>ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">11</td><td class="n">22</td></tr>
+<tr><td><code>ach.alliance-coral-l2</code></td><td>conditions.1</td><td>ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">656</td></tr>
+<tr><td><code>ach.alliance-coral-l3</code></td><td>conditions.1</td><td>ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">326</td></tr>
+<tr><td><code>ach.alliance-coral-l4</code></td><td>conditions.1</td><td>ach.branch-l4-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">202</td></tr>
+<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">312</td></tr>
+<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">312</td></tr>
+<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">9</td><td class="n">238</td></tr>
+<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l4-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">3</td><td class="n">74</td></tr>
+<tr><td><code>ach.leave-not-bypassed</code></td><td>conditions.2</td><td>ach.bypassed: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">388</td></tr>
 <tr><td><code>limit.6.2-drive-team</code></td><td>measure</td><td>the COUNT of thing.drive-team as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">12</td></tr>
-<tr><td><code>limit.g302-i</code></td><td>measure</td><td>the COUNT of ach.equipment-connected leaving out thing.arena-equipment-ppe</td><td class="n">12</td><td class="n">356</td></tr>
-<tr><td><code>limit.g302-ii</code></td><td>measure</td><td>the COUNT of ach.equipment-on-other-member leaving out thing.arena-equipment-ppe</td><td class="n">12</td><td class="n">356</td></tr>
-<tr><td><code>limit.g302-iii</code></td><td>measure</td><td>the COUNT of ach.equipment-communicates-outside as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">356</td></tr>
-<tr><td><code>limit.g302-iv</code></td><td>measure</td><td>the COUNT of ach.equipment-communicates-technician as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">356</td></tr>
-<tr><td><code>limit.g302-v</code></td><td>measure</td><td>the COUNT of ach.equipment-wireless leaving out thing.arena-equipment-disability</td><td class="n">12</td><td class="n">356</td></tr>
-<tr><td><code>limit.g302-vi</code></td><td>measure</td><td>the COUNT of ach.equipment-affects-outcome as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">356</td></tr>
+<tr><td><code>limit.g302-i</code></td><td>measure</td><td>the COUNT of ach.equipment-connected leaving out thing.arena-equipment-ppe</td><td class="n">12</td><td class="n">364</td></tr>
+<tr><td><code>limit.g302-ii</code></td><td>measure</td><td>the COUNT of ach.equipment-on-other-member leaving out thing.arena-equipment-ppe</td><td class="n">12</td><td class="n">364</td></tr>
+<tr><td><code>limit.g302-iii</code></td><td>measure</td><td>the COUNT of ach.equipment-communicates-outside as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">364</td></tr>
+<tr><td><code>limit.g302-iv</code></td><td>measure</td><td>the COUNT of ach.equipment-communicates-technician as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">364</td></tr>
+<tr><td><code>limit.g302-v</code></td><td>measure</td><td>the COUNT of ach.equipment-wireless leaving out thing.arena-equipment-disability</td><td class="n">12</td><td class="n">364</td></tr>
+<tr><td><code>limit.g302-vi</code></td><td>measure</td><td>the COUNT of ach.equipment-affects-outcome as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">364</td></tr>
 <tr><td><code>limit.g303-e</code></td><td>measure</td><td>the COUNT of ach.team-item-on-field as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">12</td></tr>
-<tr><td><code>limit.g409-coral</code></td><td>measure</td><td>the COUNT of ach.coral-controlled leaving out ach.scored-l1-coral-pushed</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g409-excessive-3</code></td><td>measure</td><td>the COUNT of ach.coral-controlled leaving out ach.scored-l1-coral-pushed</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g413-b</code></td><td>measure</td><td>a count of ach.bumper-segment-detached</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g413-c</code></td><td>measure</td><td>a count of ach.perimeter-corner-exposed</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g413-e-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g413-e-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g414-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g414-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g415</code></td><td>measure</td><td>the EXTENSION of thing.robot</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g421</code></td><td>measure</td><td>the COUNT of ach.on-opponent-side as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g435</code></td><td>measure</td><td>the COUNT of ach.algae-stored-in-processor-area as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g435-holders</code></td><td>measure</td><td>the COUNT of ach.algae-in-processor-holder as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g435-locations</code></td><td>measure</td><td>the COUNT of ach.algae-stored-elsewhere as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>limit.g435-ramp</code></td><td>measure</td><td>the COUNT of ach.algae-at-exit-ramp-end as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">344</td></tr>
+<tr><td><code>limit.g409-coral</code></td><td>measure</td><td>the COUNT of ach.coral-controlled leaving out ach.scored-l1-coral-pushed</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g409-excessive-3</code></td><td>measure</td><td>the COUNT of ach.coral-controlled leaving out ach.scored-l1-coral-pushed</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g413-b</code></td><td>measure</td><td>a count of ach.bumper-segment-detached</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g413-c</code></td><td>measure</td><td>a count of ach.perimeter-corner-exposed</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g413-e-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g413-e-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g414-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g414-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g415</code></td><td>measure</td><td>the EXTENSION of thing.robot</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g421</code></td><td>measure</td><td>the COUNT of ach.on-opponent-side as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g435</code></td><td>measure</td><td>the COUNT of ach.algae-stored-in-processor-area as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g435-holders</code></td><td>measure</td><td>the COUNT of ach.algae-in-processor-holder as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g435-locations</code></td><td>measure</td><td>the COUNT of ach.algae-stored-elsewhere as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>limit.g435-ramp</code></td><td>measure</td><td>the COUNT of ach.algae-at-exit-ramp-end as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">352</td></tr>
 <tr><td><code>limit.table-6-1-coach</code></td><td>measure</td><td>the COUNT of thing.coach as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">12</td></tr>
 <tr><td><code>limit.table-6-1-drivers-hps</code></td><td>measure</td><td>the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">12</td></tr>
 <tr><td><code>limit.table-6-1-technician</code></td><td>measure</td><td>the COUNT of thing.technician as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">12</td></tr>
-<tr><td><code>req.g103-b</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">380</td></tr>
+<tr><td><code>req.g103-b</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">388</td></tr>
 <tr><td><code>req.g303-a</code></td><td>demands.1</td><td>ach.robot-hazard: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">12</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">12</td><td class="n">12</td></tr>
-<tr><td><code>req.g401-contact</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">63</td></tr>
-<tr><td><code>req.g401-stay-behind-hsl</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">63</td></tr>
-<tr><td><code>req.g401-stay-coral-station-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">63</td></tr>
-<tr><td><code>req.g401-stay-processor-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">63</td></tr>
-<tr><td><code>req.g401-stay-technician-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">63</td></tr>
+<tr><td><code>req.g401-contact</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">64</td></tr>
+<tr><td><code>req.g401-stay-behind-hsl</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">64</td></tr>
+<tr><td><code>req.g401-stay-coral-station-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">64</td></tr>
+<tr><td><code>req.g401-stay-processor-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">64</td></tr>
+<tr><td><code>req.g401-stay-technician-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">64</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-18 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-19 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-18 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-19 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">9</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">5</td><td class="n">5</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">12</td><td class="n">12</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">12</td><td class="n">344</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-18 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-19 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-18 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-19 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">9</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">5</td><td class="n">5</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">12</td><td class="n">12</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g413-d-color</code></td><td>demands.1</td><td>ach.alliance-color-indeterminate: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g413-d-number</code></td><td>demands.1</td><td>ach.team-number-indeterminate: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g413-f</code></td><td>demands.1</td><td>ach.robot-dangerous: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g426</code></td><td>conditions.1</td><td>ach.closing-off-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g429-a</code></td><td>actor</td><td>facts about thing.drivers-and-coaches (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g429-b</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g429-c</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g429-d</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g431</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">344</td></tr>
-<tr><td><code>req.g434</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">344</td></tr></tbody></table></div></details></section>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g413-d-color</code></td><td>demands.1</td><td>ach.alliance-color-indeterminate: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g413-d-number</code></td><td>demands.1</td><td>ach.team-number-indeterminate: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g413-f</code></td><td>demands.1</td><td>ach.robot-dangerous: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g426</code></td><td>conditions.1</td><td>ach.closing-off-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g429-a</code></td><td>actor</td><td>facts about thing.drivers-and-coaches (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g429-b</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g429-c</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g429-d</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g431</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">352</td></tr>
+<tr><td><code>req.g434</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">352</td></tr></tbody></table></div></details></section>
 <h2>Margin by context</h2>
-<div class="scroll"><table id="contexts"><thead><tr><th>Context</th><th>reef-and-net</th><th>l4-express</th><th>median-reference</th><th>low-reef-sprinter</th><th>Basis</th></tr></thead>
-<tbody><tr><th scope="row">solo</th><td class="n">161.667</td><td class="n">129.333</td><td class="n">127</td><td class="n">104</td><td>Solo B1 capability evaluation on the full native 2025 field with no partners or opponents.</td></tr></tbody></table></div>
+<div class="scroll"><table id="contexts"><thead><tr><th>Context</th><th>reef-and-net</th><th>median-reference</th><th>l4-express</th><th>low-reef-sprinter</th><th>Basis</th></tr></thead>
+<tbody><tr><th scope="row">solo</th><td class="n">158</td><td class="n">130.667</td><td class="n">129</td><td class="n">108</td><td>Solo B1 capability evaluation on the full native 2025 field with no partners or opponents.</td></tr></tbody></table></div>
 <h2>Swept assumptions</h2>
 <p class="muted">Each curve changes one quantity of one candidate; every other quantity is held at base. The shaded band is the competitive range around the base value (vertical line), the dashed line the runner-up's mean margin and red dashed lines the break-even values.</p>
 <div class="sweeps" id="sweeps"></div>

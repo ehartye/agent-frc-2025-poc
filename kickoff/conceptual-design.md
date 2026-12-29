@@ -1,6 +1,6 @@
 # 2025 REEFSCAPE Conceptual Design: Candidate Pool & Evaluation
 
-Season `2025` REEFSCAPE conceptual design review refreshed for kernel `2418630d644f0159671d6830879f1d8c727abe6e`. All studies, 3D MuJoCo replays, and interactive pages are built from [`scripts/build_scenario.py`](../scripts/build_scenario.py), [`scripts/build_graph.py`](../scripts/build_graph.py), [`scripts/build_concepts.py`](../scripts/build_concepts.py), and [`scripts/build_studies.py`](../scripts/build_studies.py) and published in [`artifacts/showcase/index.html`](../artifacts/showcase/index.html).
+Season `2025` REEFSCAPE conceptual design review locked through `CP1–CP4` (`reef-and-net` selected in [`concept-selection.json`](concept-selection.json), ready for `concept:promote` to Preliminary Design 1.0) on kernel `972af0a4a0eeb21f1cde0302032cf483f664017f`. All studies, 3D MuJoCo replays, and interactive pages are built from [`scripts/build_scenario.py`](../scripts/build_scenario.py), [`scripts/build_graph.py`](../scripts/build_graph.py), [`scripts/build_concepts.py`](../scripts/build_concepts.py), and [`scripts/build_studies.py`](../scripts/build_studies.py) and published in [`docs/concept/index.html`](../docs/concept/index.html).
 
 ---
 
@@ -42,14 +42,14 @@ Across the five 3D MuJoCo studies, **`0` rule violations** occurred and **`soloE
 
 ### 3.1 Solo 3D Foundation ([`results/solo-scoring.json`](results/solo-scoring.json), [page](results/solo-scoring.html))
 
-`12` matches (`4` candidates × `3` seeds), **`12/12` QC PASS**, `0` violations, `4/4` `soloExpectation` PASS:
+`12` matches (`4` candidates × `3` seeds) on kernel `972af0a4a0eeb21f1cde0302032cf483f664017f`, **`12/12` QC PASS**, `0` violations, `4/4` `soloExpectation` PASS:
 
 | Rank | Candidate | Solo 3D mean margin | 95% CI | Mean RP | Highlights |
 | ---: | --- | ---: | --- | ---: | --- |
-| 1 | `reef-and-net` | **+161.67** | 151.63 to 171.71 | 3.0 | `L4` + `L3` `CORAL`, `NET` `ALGAE`, `DEEP CAGE` (`164.0` in `s1`) |
-| 2 | `l4-express` | **+129.33** | 119.29 to 139.37 | 3.0 | Pure `CORAL` `L4`/`L3` + `DEEP CAGE` (`127.0` in `s3`) |
-| 3 | `median-reference` | **+127.00** | 117.06 to 136.94 | 3.0 | Repaired `median-cycler` baseline (`127.0` in `s3`) |
-| 4 | `low-reef-sprinter` | **+104.00** | 96.55 to 111.45 | 3.0 | `L1–L3` `CORAL` + `DEEP CAGE` (`104.0` in `s3`) |
+| 1 | `reef-and-net` | **+158.00** | 146.61 to 169.39 | 3.0 | `L4` + `L3` `CORAL`, `NET` `ALGAE`, `DEEP CAGE` (`fragile: false`) |
+| 2 | `median-reference` | **+130.67** | 121.94 to 139.39 | 3.0 | Repaired `median-cycler` baseline |
+| 3 | `l4-express` | **+129.00** | 120.39 to 137.61 | 3.0 | Pure `CORAL` `L4`/`L3` + `DEEP CAGE` |
+| 4 | `low-reef-sprinter` | **+108.00** | 96.61 to 119.39 | 3.0 | `L1–L3` `CORAL` + `DEEP CAGE` |
 
 ### 3.2 Reef Levels & CORAL RP ([`results/reef-levels-coral-rp.json`](results/reef-levels-coral-rp.json), [page](results/reef-levels-coral-rp.html))
 
@@ -96,16 +96,16 @@ Across the five 3D MuJoCo studies, **`0` rule violations** occurred and **`soloE
 
 All four comparative studies are gated on `--solo-foundation kickoff/results/solo-scoring.json --require-solo-foundation --strict-qc` (`soloFoundation.verified: true`, `0` rule violations).
 
-### 4.1 Multi-Context Ranking ([`results/ranking.json`](results/ranking.json), [page](results/ranking.html), `72` matches, `65/72` QC PASS, `4/4` 3D replays QC PASS)
+### 4.1 Multi-Context Ranking ([`results/ranking.json`](results/ranking.json), [page](results/ranking.html), `72` matches, `70/72` QC PASS, `0` violations, `4/4` 3D replays QC PASS)
 
 | Rank | Candidate | Mean margin | `95% CI` | Weak partners | Mid partners | Strong opponents | Mean RP | `CORAL` / `BARGE` RP | Pareto |
 | ---: | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | `reef-and-net` | **+20.83** | +10.22 to +31.44 | **+22.17** | **+43.00** | **−2.67** | **4.00** | `100%` / `66.7%` | `true` |
-| 2 | `median-reference` | **−16.22** | −28.60 to −3.84 | +6.67 | −7.67 | −47.67 | 2.83 | `100%` / `66.7%` | `true` |
-| 3 | `l4-express` | **−17.17** | −30.62 to −3.71 | +6.33 | −6.00 | −51.83 | 2.67 | `100%` / `66.7%` | `false` |
-| 4 | `low-reef-sprinter` | **−21.11** | −30.39 to −11.84 | −30.67 | +2.00 | −34.67 | 1.89 | `66.7%` / `66.7%` | `true` |
+| 1 | `reef-and-net` | **+15.83** | +6.62 to +25.05 | **+20.67** | **+32.50** | **−5.67** | **4.06** | `100%` / `66.7%` | `true` |
+| 2 | `l4-express` | **−8.11** | −18.74 to +2.52 | +8.33 | +2.67 | −35.33 | 2.83 | `100%` / `66.7%` | `true` |
+| 3 | `median-reference` | **−9.56** | −19.22 to +0.10 | +3.67 | +1.00 | −33.33 | 2.95 | `100%` / `66.7%` | `true` |
+| 4 | `low-reef-sprinter` | **−24.06** | −35.13 to −12.98 | −30.33 | +3.33 | −45.17 | 2.06 | `66.7%` / `66.7%` | `true` |
 
-`reef-and-net` is the **statistically separated `#1` candidate** (`95% CI [+10.22, +31.44]` well above `#2` `[−28.60, −3.84]`), earning `4.00` mean RP (`+1.17` RP over `median-reference`).
+`reef-and-net` is the **statistically separated `#1` candidate** (`95% CI [+6.62, +25.05]` well above `#2` `[−18.74, +2.52]`), earning `4.06` mean RP (`+1.11` RP over `median-reference`, `fragile: false`).
 
 ### 4.2 Break-Even Parameter Sweeps ([`results/break-even.json`](results/break-even.json), [page](results/break-even.html), `72` matches, `66/72` QC PASS)
 
@@ -140,6 +140,6 @@ All four comparative studies are gated on `--solo-foundation kickoff/results/sol
 
 ---
 
-## 5. Recommendation
+## 5. CP4 Selection (`reef-and-net` — Approved for Preliminary Design)
 
-**`#1 reef-and-net`** leads `solo-scoring` (`+161.67`), `ranking` (`+20.83`, `95% CI [+10.22, +31.44]`, `4.00` RP), `break-even` (`+32.25`), `partners` (`+33.38`, `4.75` RP), `supply` (`+25.25`), `reef-levels-coral-rp` (`+93.00`), and `algae-net-vs-processor` (`+171.25`), while its `1.38 m` shallow-cage variant leads `barge-climb-levels` (`+113.75`). Prototype packaging under `52.16 kg` and `ALGAE` pickup/place cycle times first before locking preliminary design.
+The `2025 Strategy Subteam` locked **`#1 reef-and-net`** in [`kickoff/concept-selection.json`](concept-selection.json) (`CP1–CP4` `approved` on kernel `972af0a4a0eeb21f1cde0302032cf483f664017f`, `8` accepted preliminary-design premises in [`kickoff/premises/`](premises/), ready for `concept:promote` to Preliminary Design 1.0). `reef-and-net` leads `solo-scoring` (`+158.00`, `12/12` strict-qc PASS), `ranking` (`+15.83`, `95% CI [+6.62, +25.05]`, `4.06` RP), `break-even` (`+32.25`), `partners` (`+33.38`, `4.75` RP), `supply` (`+25.25` to `+4.50` across all 4 chute intervals), `reef-levels-coral-rp` (`+93.00`), and `algae-net-vs-processor` (`+171.25`), while its `1.38 m` shallow-cage variant leads `barge-climb-levels` (`+113.75`). Primary preliminary-design premise to hold and prototype first: the `47.0–51.5 kg` mass envelope (`0.66 kg` headroom under `52.16 kg` `limit.r103`) alongside dual-stream `CORAL` + `REEF` `ALGAE` packaging and `ALGAE` pickup/`NET` cycle times.
