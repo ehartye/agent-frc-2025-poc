@@ -1,0 +1,158 @@
+{
+  "schema": "agent-frc/kickoff-archetype-approval@1",
+  "status": "approved",
+  "recordedAt": "2026-12-29T12:32:30.513Z",
+  "actor": {
+    "kind": "students",
+    "who": "2025 Strategy Subteam"
+  },
+  "upstreamMotionScope": {
+    "file": "motion-scope.json",
+    "sha256": "3cd5dbc7feae8dc2ad3dc0b8ba0c973e5097a6001ac8d845412991c2ed59762e"
+  },
+  "motionNarratives": {
+    "file": "motion-narratives.json",
+    "sha256": "1b9ad43f702cfa91276cf2559218de1d40da8dbfc59ccb12ba14486da88c18d5"
+  },
+  "rationale": "Approved 5 calibrated REEFSCAPE 2025 robot archetypes grounded in 8 verified Tier-1 circuit sensitivity knees (L4 lift knee 1.3 m/s, L3 lift saturation 1.6 m/s, L2 top-speed knee 3.6 m/s, L1 cadence monotonic to 0.25 s, REEF ALGAE intake knee 1.2 s, PROCESSOR delivery monotonic to 0.4 s, flat CAGE climb curves 2-10 s) and 5 packed whole-match kinematic combination traces.",
+  "archetypes": [
+    {
+      "id": "reef-and-net-hybrid",
+      "name": "Reef & Net Hybrid (Deep Cage)",
+      "roleSummary": "Dual-stream CORAL (L1-L4) + REEF ALGAE (NET/PROCESSOR) scorer with DEEP CAGE endgame; maximizes solo and contested-supply output.",
+      "bot": {
+        "file": "concepts/reef-and-net.json",
+        "sha256": "e1cb0951f698008c6a27076b5d015b754c365254d7d2f26b6d140d44aa7ae23c"
+      },
+      "behavior": {
+        "file": "behaviors/algae-cycler.json",
+        "sha256": "707d2f94c43a0c0c9e9e10d1a8c8e82d823cc21910536300ed72c99034086d23"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 4,
+        "liftRateMps": 3,
+        "algaeIntakeS": 0.6,
+        "climbTimeS": 4.5,
+        "massMaxKg": 51.5
+      },
+      "kneeCitations": [
+        "l4-lift-rate@1.3",
+        "net-algae-intake@1.2",
+        "deep-cage-climb-time@10"
+      ],
+      "soloScorePts": 146,
+      "replayRunId": "cp2-combo-reef-and-net-deep"
+    },
+    {
+      "id": "reef-and-net-shallow",
+      "name": "Reef & Net Hybrid (Shallow Cage Reach)",
+      "roleSummary": "Same dual-stream CORAL + ALGAE architecture with extended 1.38 m hook reach clearing the 1.602 m NET skirt for SHALLOW CAGE fallback.",
+      "bot": {
+        "file": "concepts/reef-and-net-shallow.json",
+        "sha256": "a31f576010e865d0fdf61c522a4e9e4d4b1891697eaa68d6b4827922028c2945"
+      },
+      "behavior": {
+        "file": "behaviors/shallow-climb-cycler.json",
+        "sha256": "838c304a354a84a6d4dddd27df677c2ac93e316dbf102204e454352d00316ee2"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 4,
+        "liftRateMps": 3,
+        "algaeIntakeS": 0.6,
+        "reachHeightM": 1.38,
+        "climbTimeS": 4.5
+      },
+      "kneeCitations": [
+        "net-algae-intake@1.2",
+        "shallow-cage-climb-time@10"
+      ],
+      "soloScorePts": 146,
+      "replayRunId": "cp2-combo-reef-and-net-shallow"
+    },
+    {
+      "id": "l4-coral-specialist",
+      "name": "L4 Coral Specialist (CORAL STATION)",
+      "roleSummary": "Pure CORAL robot with fast two-stage L4 elevator (2.2 m/s), lighter carriage handoff (0.15 s), and extra mass margin under 52.16 kg.",
+      "bot": {
+        "file": "concepts/l4-express.json",
+        "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
+      },
+      "behavior": {
+        "file": "behaviors/coral-station-cycler.json",
+        "sha256": "c98be58e15bd0e991c05a8971ee94b25010894756c67adb9630c078c7d441152"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 4.4,
+        "liftRateMps": 2.2,
+        "coralPlaceS": 0.4,
+        "climbTimeS": 4,
+        "massMaxKg": 51
+      },
+      "kneeCitations": [
+        "l4-lift-rate@1.3",
+        "l2-top-speed@3.6",
+        "deep-cage-climb-time@10"
+      ],
+      "soloScorePts": 147,
+      "replayRunId": "cp2-combo-l4-express-coral"
+    },
+    {
+      "id": "low-reef-sprinter",
+      "name": "Low Reef Sprinter (L1-L3)",
+      "roleSummary": "Lightweight, low-CG single-stage L1-L3 CORAL cycler optimized for rapid short-hop cycles and reliability with L4-capable partners.",
+      "bot": {
+        "file": "concepts/low-reef-sprinter.json",
+        "sha256": "93d2de3a1319b78e8de2597c464db847bc95168023b60c4aeae3562653b847d1"
+      },
+      "behavior": {
+        "file": "behaviors/reef-l1-sprinter.json",
+        "sha256": "7b8fa7a370463914195f1bbd025d8038db8abd6bad51d72aa4b80ef299480b07"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 5,
+        "liftRateMps": 1.6,
+        "coralPlaceS": 0.35,
+        "climbTimeS": 4,
+        "massMaxKg": 46
+      },
+      "kneeCitations": [
+        "l3-lift-rate@1.6",
+        "l1-place-cadence@0.25",
+        "l2-top-speed@3.6"
+      ],
+      "soloScorePts": 133,
+      "replayRunId": "cp2-combo-low-reef-sprinter"
+    },
+    {
+      "id": "processor-hybrid",
+      "name": "Processor-Priority Hybrid",
+      "roleSummary": "Dual-stream variant prioritizing the 6-pt REEF -> PROCESSOR ALGAE loop for Coopertition bonus RP and peak uncontested score (183 pts).",
+      "bot": {
+        "file": "concepts/reef-and-net.json",
+        "sha256": "e1cb0951f698008c6a27076b5d015b754c365254d7d2f26b6d140d44aa7ae23c"
+      },
+      "behavior": {
+        "file": "behaviors/algae-cycler.json",
+        "sha256": "707d2f94c43a0c0c9e9e10d1a8c8e82d823cc21910536300ed72c99034086d23"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 4,
+        "algaeOutS": 0.6,
+        "algaeIntakeS": 0.6,
+        "climbTimeS": 4.5
+      },
+      "kneeCitations": [
+        "processor-algae-out@0.4",
+        "net-algae-intake@1.2",
+        "deep-cage-climb-time@10"
+      ],
+      "soloScorePts": 183,
+      "replayRunId": "cp2-combo-processor-hybrid"
+    }
+  ]
+}

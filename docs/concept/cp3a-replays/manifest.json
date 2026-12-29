@@ -1,0 +1,142 @@
+{
+  "schema": "agent-frc/concept-replay-manifest@1",
+  "seasonLabel": "Kickoff Alliance Tournament",
+  "runs": [
+    {
+      "id": "choke-control-vs-baseline-cyclers",
+      "title": "Featured Match: choke-control (BLUE) vs baseline-cyclers (RED)",
+      "mode": "kinematic",
+      "trace": "choke-control-vs-baseline-cyclers.trace.json",
+      "native": "choke-control-vs-baseline-cyclers.native.json",
+      "score": {
+        "blue": 238.0,
+        "red": 227.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "B2"
+          ]
+        }
+      ],
+      "qcPassed": true,
+      "peakPitchDeg": 0.0,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 5.0,
+        "red": 2.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ],
+        "RED": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.4,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "B2": [],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 3",
+            "levelRank": 1,
+            "latchedAtS": 142.4,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.0,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 3",
+            "levelRank": 1,
+            "latchedAtS": 145.0,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    }
+  ]
+}

@@ -1,14 +1,18 @@
 # REEFSCAPE 2025 robot project
 
-A design-first FRC project for the `2025` game **REEFSCAPE**, refreshed on kernel `a52d8fc8b7bbe454fcaf7cacadb247ecffe8efa3`.
+A design-first FRC project for the `2025` game **REEFSCAPE**, refreshed with the `CP1–CP3b` Kickoff storyboard on kernel `18d1e92a9a3e8de2bd193a49623382cdd374efeb`.
 
-**Where it stands:** **conceptual design refreshed — `#1 reef-and-net` leads `ranking` (`+20.83` mean margin, `4.00` RP) and passes `solo-scoring` `12/12` in 3D MuJoCo (`soloExpectation.allPassed: true`).** Three primary candidates (`reef-and-net`, `l4-express`, `low-reef-sprinter`), the `reef-and-net-shallow` endgame variant, and `median-reference` pass `concept:check` (`5/5` `valid: true`) and are evaluated across `9` studies and `28` packed 3D MuJoCo replays in the showcase.
+**Where it stands:** **Kickoff & Concept Workbench at `CP1 → CP2 → CP3a → CP3b` `approved` (`CP4` next up / in review) — `#1 reef-and-net` leads `ranking` (`+20.83` mean margin, `4.00` RP) and passes `solo-scoring` `12/12` in 3D MuJoCo (`soloExpectation.allPassed: true`).** Three primary candidates (`reef-and-net`, `l4-express`, `low-reef-sprinter`), the `reef-and-net-shallow` endgame variant, and `median-reference` (`median-cycler`) pass `concept:check` (`5/5` `valid: true, feasible: true` at kernel `18d1e92a9a3e8de2bd193a49623382cdd374efeb`) and are published across `9` studies, `40` packed runs in `docs/concept/replays/manifest.json` (`18` 3D MuJoCo + `17` `cp1-*` rough cuts + `5` `cp2-combo-*` routine combinations), and the featured CP3a championship replay (`docs/concept/cp3a-replays/`).
 
-- [Strategy brief (provisional role)](kickoff/strategy.md)
+- [Kickoff storyboard: CP1 motion scope (`17` catalog motions: `8` analyze, `8` defer, `1` exclude)](kickoff/motion-scope.json)
+- [CP2 motion narratives (`8` verified circuit sweeps + `5` routine combinations) & approved archetypes (`5` cards)](kickoff/archetype-approval.json)
+- [CP3a meta discovery matrix (`4` alliances × `2` seeds, `28` matches)](kickoff/meta-matrix.md) & [role selection (`reef-and-net-hybrid`, fallback `l4-coral-specialist`)](kickoff/role-selection.json)
+- [CP3b candidate pool (`5/5` valid & feasible)](kickoff/candidate-pool.json)
+- [Strategy brief](kickoff/strategy.md)
 - [Concept of operations](kickoff/conops.md)
 - [Conceptual design: candidate pool, 3D opportunity studies, ranking & sweeps](kickoff/conceptual-design.md)
 - [Solo 3D expected-vs-actual audit (`soloExpectation.allPassed: true`)](kickoff/solo-evaluation.md)
-- [Interactive conceptual showcase](docs/concept/index.html) ([published site](https://ehartye.github.io/agent-frc-2025-poc/))
+- [Interactive Kickoff & Concept Workbench](docs/concept/index.html) ([published site](https://ehartye.github.io/agent-frc-2025-poc/))
 - [Workflow index](docs/workflow.md)
 
 ## How the evidence was produced
