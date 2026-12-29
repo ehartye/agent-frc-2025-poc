@@ -9,8 +9,8 @@
       "trace": "solo-reef-and-net-s2.trace.json",
       "native": "solo-reef-and-net-s2.native.json",
       "score": {
-        "blue": 158.0,
-        "red": 0.0
+        "blue": 158,
+        "red": 0
       },
       "candidates": [
         {
@@ -37,8 +37,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -75,11 +75,11 @@
           93.2,
           173.2
         ],
-        "actualTotalPts": 158.0,
+        "actualTotalPts": 158,
         "deltaPts": 24.8,
-        "autoPts": 19.0,
-        "teleopPts": 139.0,
-        "climbPts": 12.0,
+        "autoPts": 19,
+        "teleopPts": 139,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 32,
         "shots": 33,
@@ -112,8 +112,8 @@
       "trace": "solo-median-reference-s1.trace.json",
       "native": "solo-median-reference-s1.native.json",
       "score": {
-        "blue": 134.0,
-        "red": 0.0
+        "blue": 134,
+        "red": 0
       },
       "candidates": [
         {
@@ -140,8 +140,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -178,11 +178,11 @@
           80.4,
           149.2
         ],
-        "actualTotalPts": 134.0,
+        "actualTotalPts": 134,
         "deltaPts": 19.2,
-        "autoPts": 28.0,
-        "teleopPts": 106.0,
-        "climbPts": 12.0,
+        "autoPts": 28,
+        "teleopPts": 106,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 24,
         "shots": 25,
@@ -215,8 +215,8 @@
       "trace": "solo-l4-express-s3.trace.json",
       "native": "solo-l4-express-s3.native.json",
       "score": {
-        "blue": 125.0,
-        "red": 0.0
+        "blue": 125,
+        "red": 0
       },
       "candidates": [
         {
@@ -243,8 +243,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -281,11 +281,11 @@
           83.4,
           154.8
         ],
-        "actualTotalPts": 125.0,
+        "actualTotalPts": 125,
         "deltaPts": 5.9,
-        "autoPts": 35.0,
-        "teleopPts": 90.0,
-        "climbPts": 12.0,
+        "autoPts": 35,
+        "teleopPts": 90,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 21,
         "shots": 22,
@@ -318,8 +318,8 @@
       "trace": "solo-low-reef-sprinter-s3.trace.json",
       "native": "solo-low-reef-sprinter-s3.native.json",
       "score": {
-        "blue": 107.0,
-        "red": 0.0
+        "blue": 107,
+        "red": 0
       },
       "candidates": [
         {
@@ -346,8 +346,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -384,11 +384,11 @@
           71.7,
           133.3
         ],
-        "actualTotalPts": 107.0,
+        "actualTotalPts": 107,
         "deltaPts": 4.5,
-        "autoPts": 24.0,
-        "teleopPts": 83.0,
-        "climbPts": 12.0,
+        "autoPts": 24,
+        "teleopPts": 83,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 23,
         "shots": 24,
@@ -421,8 +421,8 @@
       "trace": "reef-and-net-net-priority-s1.trace.json",
       "native": "reef-and-net-net-priority-s1.native.json",
       "score": {
-        "blue": 161.0,
-        "red": 0.0
+        "blue": 161,
+        "red": 0
       },
       "candidates": [
         {
@@ -449,8 +449,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -487,11 +487,11 @@
           93.2,
           173.2
         ],
-        "actualTotalPts": 161.0,
+        "actualTotalPts": 161,
         "deltaPts": 27.8,
-        "autoPts": 23.0,
-        "teleopPts": 138.0,
-        "climbPts": 12.0,
+        "autoPts": 23,
+        "teleopPts": 138,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 32,
         "shots": 33,
@@ -524,8 +524,8 @@
       "trace": "reef-and-net-processor-priority-s2.trace.json",
       "native": "reef-and-net-processor-priority-s2.native.json",
       "score": {
-        "blue": 182.0,
-        "red": 0.0
+        "blue": 182,
+        "red": 0
       },
       "candidates": [
         {
@@ -552,8 +552,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -587,14 +587,14 @@
         "botId": "B1",
         "expectedTotalPts": 155.7,
         "expectedRangePts": [
-          109.0,
+          109,
           202.4
         ],
-        "actualTotalPts": 182.0,
+        "actualTotalPts": 182,
         "deltaPts": 26.3,
-        "autoPts": 31.0,
-        "teleopPts": 151.0,
-        "climbPts": 12.0,
+        "autoPts": 31,
+        "teleopPts": 151,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 33,
         "shots": 34,
@@ -627,8 +627,8 @@
       "trace": "l4-express-net-priority-s2.trace.json",
       "native": "l4-express-net-priority-s2.native.json",
       "score": {
-        "blue": 129.0,
-        "red": 0.0
+        "blue": 129,
+        "red": 0
       },
       "candidates": [
         {
@@ -655,8 +655,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -693,11 +693,11 @@
           83.4,
           154.8
         ],
-        "actualTotalPts": 129.0,
+        "actualTotalPts": 129,
         "deltaPts": 9.9,
-        "autoPts": 35.0,
-        "teleopPts": 94.0,
-        "climbPts": 12.0,
+        "autoPts": 35,
+        "teleopPts": 94,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 22,
         "shots": 23,
@@ -730,8 +730,8 @@
       "trace": "l4-express-processor-priority-s1.trace.json",
       "native": "l4-express-processor-priority-s1.native.json",
       "score": {
-        "blue": 129.0,
-        "red": 0.0
+        "blue": 129,
+        "red": 0
       },
       "candidates": [
         {
@@ -758,8 +758,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -796,11 +796,11 @@
           83.4,
           154.8
         ],
-        "actualTotalPts": 129.0,
+        "actualTotalPts": 129,
         "deltaPts": 9.9,
-        "autoPts": 35.0,
-        "teleopPts": 94.0,
-        "climbPts": 12.0,
+        "autoPts": 35,
+        "teleopPts": 94,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 22,
         "shots": 23,
@@ -833,8 +833,8 @@
       "trace": "median-reference-chute-feed-s2.trace.json",
       "native": "median-reference-chute-feed-s2.native.json",
       "score": {
-        "blue": 119.0,
-        "red": 0.0
+        "blue": 119,
+        "red": 0
       },
       "candidates": [
         {
@@ -861,8 +861,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -899,11 +899,11 @@
           80.4,
           149.2
         ],
-        "actualTotalPts": 119.0,
+        "actualTotalPts": 119,
         "deltaPts": 4.2,
-        "autoPts": 14.0,
-        "teleopPts": 105.0,
-        "climbPts": 12.0,
+        "autoPts": 14,
+        "teleopPts": 105,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 21,
         "shots": 22,
@@ -936,8 +936,8 @@
       "trace": "median-reference-solo-s2.trace.json",
       "native": "median-reference-solo-s2.native.json",
       "score": {
-        "blue": 134.0,
-        "red": 0.0
+        "blue": 134,
+        "red": 0
       },
       "candidates": [
         {
@@ -964,8 +964,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -1002,11 +1002,11 @@
           80.4,
           149.2
         ],
-        "actualTotalPts": 134.0,
+        "actualTotalPts": 134,
         "deltaPts": 19.2,
-        "autoPts": 28.0,
-        "teleopPts": 106.0,
-        "climbPts": 12.0,
+        "autoPts": 28,
+        "teleopPts": 106,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 24,
         "shots": 25,
@@ -1039,8 +1039,8 @@
       "trace": "l4-express-chute-feed-s1.trace.json",
       "native": "l4-express-chute-feed-s1.native.json",
       "score": {
-        "blue": 119.0,
-        "red": 0.0
+        "blue": 119,
+        "red": 0
       },
       "candidates": [
         {
@@ -1067,8 +1067,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -1105,11 +1105,11 @@
           83.4,
           154.8
         ],
-        "actualTotalPts": 119.0,
+        "actualTotalPts": 119,
         "deltaPts": -0.1,
-        "autoPts": 14.0,
-        "teleopPts": 105.0,
-        "climbPts": 12.0,
+        "autoPts": 14,
+        "teleopPts": 105,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 22,
         "shots": 22,
@@ -1142,8 +1142,8 @@
       "trace": "l4-express-solo-s2.trace.json",
       "native": "l4-express-solo-s2.native.json",
       "score": {
-        "blue": 129.0,
-        "red": 0.0
+        "blue": 129,
+        "red": 0
       },
       "candidates": [
         {
@@ -1170,8 +1170,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -1208,11 +1208,11 @@
           83.4,
           154.8
         ],
-        "actualTotalPts": 129.0,
+        "actualTotalPts": 129,
         "deltaPts": 9.9,
-        "autoPts": 35.0,
-        "teleopPts": 94.0,
-        "climbPts": 12.0,
+        "autoPts": 35,
+        "teleopPts": 94,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 22,
         "shots": 23,
@@ -1245,8 +1245,8 @@
       "trace": "low-reef-sprinter-chute-feed-s2.trace.json",
       "native": "low-reef-sprinter-chute-feed-s2.native.json",
       "score": {
-        "blue": 97.0,
-        "red": 0.0
+        "blue": 97,
+        "red": 0
       },
       "candidates": [
         {
@@ -1273,8 +1273,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -1311,11 +1311,11 @@
           69.2,
           128.4
         ],
-        "actualTotalPts": 97.0,
+        "actualTotalPts": 97,
         "deltaPts": -1.8,
-        "autoPts": 12.0,
-        "teleopPts": 85.0,
-        "climbPts": 12.0,
+        "autoPts": 12,
+        "teleopPts": 85,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 21,
         "shots": 22,
@@ -1348,8 +1348,8 @@
       "trace": "low-reef-sprinter-solo-s2.trace.json",
       "native": "low-reef-sprinter-solo-s2.native.json",
       "score": {
-        "blue": 111.0,
-        "red": 0.0
+        "blue": 111,
+        "red": 0
       },
       "candidates": [
         {
@@ -1376,8 +1376,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -1414,11 +1414,11 @@
           71.7,
           133.3
         ],
-        "actualTotalPts": 111.0,
+        "actualTotalPts": 111,
         "deltaPts": 8.5,
-        "autoPts": 24.0,
-        "teleopPts": 87.0,
-        "climbPts": 12.0,
+        "autoPts": 24,
+        "teleopPts": 87,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 25,
         "shots": 26,
@@ -1451,8 +1451,8 @@
       "trace": "reef-and-net-s4.trace.json",
       "native": "reef-and-net-s4.native.json",
       "score": {
-        "blue": 229.0,
-        "red": 205.0
+        "blue": 229,
+        "red": 205
       },
       "candidates": [
         {
@@ -1520,8 +1520,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 4.0,
-        "red": 1.0
+        "blue": 4,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -1537,7 +1537,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 1",
             "levelRank": 1,
-            "latchedAtS": 141.0,
+            "latchedAtS": 141,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -1559,7 +1559,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage red 3",
             "levelRank": 1,
-            "latchedAtS": 146.0,
+            "latchedAtS": 146,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -1587,8 +1587,8 @@
       "trace": "median-reference-s2.trace.json",
       "native": "median-reference-s2.native.json",
       "score": {
-        "blue": 195.0,
-        "red": 191.0
+        "blue": 195,
+        "red": 191
       },
       "candidates": [
         {
@@ -1650,8 +1650,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 1.0
+        "blue": 3,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -1715,8 +1715,8 @@
       "trace": "l4-express-s3.trace.json",
       "native": "l4-express-s3.native.json",
       "score": {
-        "blue": 203.0,
-        "red": 197.0
+        "blue": 203,
+        "red": 197
       },
       "candidates": [
         {
@@ -1784,8 +1784,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 4.0,
-        "red": 1.0
+        "blue": 4,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -1801,7 +1801,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 3",
             "levelRank": 1,
-            "latchedAtS": 143.0,
+            "latchedAtS": 143,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -1813,7 +1813,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage red 3",
             "levelRank": 1,
-            "latchedAtS": 144.0,
+            "latchedAtS": 144,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -1851,8 +1851,8 @@
       "trace": "low-reef-sprinter-s3.trace.json",
       "native": "low-reef-sprinter-s3.native.json",
       "score": {
-        "blue": 167.0,
-        "red": 195.0
+        "blue": 167,
+        "red": 195
       },
       "candidates": [
         {
@@ -1920,8 +1920,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 0.0,
-        "red": 4.0
+        "blue": 0,
+        "red": 4
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -1976,6 +1976,708 @@
         "ALLOWED": {},
         "UNRESOLVED": {},
         "VIOLATION": {}
+      }
+    },
+    {
+      "id": "cp1-score-scored-in-processor-reef",
+      "title": "scored in PROCESSOR (REEF <-> PROCESSOR)",
+      "mode": "sketch",
+      "trace": "cp1-score-scored-in-processor-reef.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-scored-in-processor-processor-area",
+      "title": "scored in PROCESSOR (PROCESSOR AREA <-> PROCESSOR)",
+      "mode": "sketch",
+      "trace": "cp1-score-scored-in-processor-processor-area.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-coral-scored-in-trough-l1-coral-station",
+      "title": "CORAL scored in trough (L1) (CORAL STATION <-> L1)",
+      "mode": "sketch",
+      "trace": "cp1-score-coral-scored-in-trough-l1-coral-station.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-coral-scored-in-trough-l1-alliance-area",
+      "title": "CORAL scored in trough (L1) (ALLIANCE AREA <-> L1)",
+      "mode": "sketch",
+      "trace": "cp1-score-coral-scored-in-trough-l1-alliance-area.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-coral-scored-on-l2-branch-coral-station",
+      "title": "CORAL scored on L2 BRANCH (CORAL STATION <-> L2)",
+      "mode": "sketch",
+      "trace": "cp1-score-coral-scored-on-l2-branch-coral-station.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-coral-scored-on-l2-branch-alliance-area",
+      "title": "CORAL scored on L2 BRANCH (ALLIANCE AREA <-> L2)",
+      "mode": "sketch",
+      "trace": "cp1-score-coral-scored-on-l2-branch-alliance-area.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-coral-scored-on-l3-branch-coral-station",
+      "title": "CORAL scored on L3 BRANCH (CORAL STATION <-> L3)",
+      "mode": "sketch",
+      "trace": "cp1-score-coral-scored-on-l3-branch-coral-station.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-coral-scored-on-l3-branch-alliance-area",
+      "title": "CORAL scored on L3 BRANCH (ALLIANCE AREA <-> L3)",
+      "mode": "sketch",
+      "trace": "cp1-score-coral-scored-on-l3-branch-alliance-area.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-coral-scored-on-l4-branch-coral-station",
+      "title": "CORAL scored on L4 BRANCH (CORAL STATION <-> L4)",
+      "mode": "sketch",
+      "trace": "cp1-score-coral-scored-on-l4-branch-coral-station.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-coral-scored-on-l4-branch-alliance-area",
+      "title": "CORAL scored on L4 BRANCH (ALLIANCE AREA <-> L4)",
+      "mode": "sketch",
+      "trace": "cp1-score-coral-scored-on-l4-branch-alliance-area.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-scored-in-net-reef",
+      "title": "scored in NET (REEF <-> NET)",
+      "mode": "sketch",
+      "trace": "cp1-score-scored-in-net-reef.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-score-scored-in-net-processor-area",
+      "title": "scored in NET (PROCESSOR AREA <-> NET)",
+      "mode": "sketch",
+      "trace": "cp1-score-scored-in-net-processor-area.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-endgame-leave",
+      "title": "LEAVE",
+      "mode": "sketch",
+      "trace": "cp1-endgame-leave.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-endgame-park-in-the-barge-zone",
+      "title": "PARK in the BARGE ZONE",
+      "mode": "sketch",
+      "trace": "cp1-endgame-park-in-the-barge-zone.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-endgame-off-the-ground-via-deep-cage",
+      "title": "off-the-ground via deep CAGE",
+      "mode": "sketch",
+      "trace": "cp1-endgame-off-the-ground-via-deep-cage.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-endgame-off-the-ground-via-shallow-cage",
+      "title": "off-the-ground via shallow CAGE",
+      "mode": "sketch",
+      "trace": "cp1-endgame-off-the-ground-via-shallow-cage.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp1-traverse-processor-exit-ramp-end",
+      "title": "Route regime: Drive over end of the PROCESSOR exit ramp",
+      "mode": "sketch",
+      "trace": "cp1-traverse-processor-exit-ramp-end.trace.json",
+      "solo": true,
+      "score": {
+        "blue": null,
+        "red": null
+      }
+    },
+    {
+      "id": "cp2-combo-reef-and-net-deep",
+      "title": "CP2 Combo: Reef & Net (L4/L3 + NET ALGAE + Deep Cage)",
+      "mode": "kinematic",
+      "trace": "cp2-combo-reef-and-net-deep.trace.json",
+      "native": "cp2-combo-reef-and-net-deep.native.json",
+      "score": {
+        "blue": 146,
+        "red": 0
+      },
+      "candidates": [
+        {
+          "id": "reef-and-net",
+          "name": "Reef and Net",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Whole-match 1-robot routine combining CORAL L1-L4 cycles, REEF ALGAE extraction to NET, and DEEP CAGE climb.",
+      "roleId": "reef-and-net",
+      "contextId": "solo",
+      "studyId": "cp2-combinations",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 0,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3,
+        "red": 0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.1,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "cp2-combo-reef-and-net-deep",
+        "studyId": "cp2-combinations",
+        "contextId": "solo",
+        "candidateId": "reef-and-net",
+        "botId": "B1",
+        "expectedTotalPts": 133.2,
+        "expectedRangePts": [
+          93.2,
+          173.2
+        ],
+        "actualTotalPts": 146,
+        "deltaPts": 12.8,
+        "autoPts": 19,
+        "teleopPts": 127,
+        "climbPts": 12,
+        "humanPts": 0,
+        "captured": 30,
+        "shots": 31,
+        "placed": 31,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 0,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.971,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 146.0 pts vs expected 133.2 [93.2, 173.2] (direct)."
+      }
+    },
+    {
+      "id": "cp2-combo-reef-and-net-shallow",
+      "title": "CP2 Combo: Reef & Net Shallow (L4/L3 + NET + Shallow Cage)",
+      "mode": "kinematic",
+      "trace": "cp2-combo-reef-and-net-shallow.trace.json",
+      "native": "cp2-combo-reef-and-net-shallow.native.json",
+      "score": {
+        "blue": 146,
+        "red": 0
+      },
+      "candidates": [
+        {
+          "id": "reef-and-net-shallow",
+          "name": "Reef and Net (Shallow Cage Reach)",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Whole-match 1-robot routine testing SHALLOW CAGE (1.38 m hook reach) tradeoff vs DEEP CAGE.",
+      "roleId": "reef-and-net-shallow",
+      "contextId": "solo",
+      "studyId": "cp2-combinations",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 0,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3,
+        "red": 0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 2",
+            "levelRank": 1,
+            "latchedAtS": 141.2,
+            "unlatchedAtS": null,
+            "awardId": "award.shallow-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "cp2-combo-reef-and-net-shallow",
+        "studyId": "cp2-combinations",
+        "contextId": "solo",
+        "candidateId": "reef-and-net-shallow",
+        "botId": "B1",
+        "expectedTotalPts": 132.2,
+        "expectedRangePts": [
+          92.5,
+          171.9
+        ],
+        "actualTotalPts": 146,
+        "deltaPts": 13.8,
+        "autoPts": 19,
+        "teleopPts": 127,
+        "climbPts": 12,
+        "humanPts": 0,
+        "captured": 30,
+        "shots": 31,
+        "placed": 31,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 0,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.971,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 146.0 pts vs expected 132.2 [92.5, 171.9] (direct)."
+      }
+    },
+    {
+      "id": "cp2-combo-l4-express-coral",
+      "title": "CP2 Combo: L4 Express (Coral Station L4 Loop + Deep Cage)",
+      "mode": "kinematic",
+      "trace": "cp2-combo-l4-express-coral.trace.json",
+      "native": "cp2-combo-l4-express-coral.native.json",
+      "score": {
+        "blue": 147,
+        "red": 0
+      },
+      "candidates": [
+        {
+          "id": "l4-express",
+          "name": "L4 Express",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Whole-match 1-robot routine testing pure CORAL STATION chute cycling to L4 with DEEP CAGE.",
+      "roleId": "l4-express",
+      "contextId": "solo",
+      "studyId": "cp2-combinations",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 0,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3,
+        "red": 0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 3",
+            "levelRank": 1,
+            "latchedAtS": 143.4,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "cp2-combo-l4-express-coral",
+        "studyId": "cp2-combinations",
+        "contextId": "solo",
+        "candidateId": "l4-express",
+        "botId": "B1",
+        "expectedTotalPts": 119.1,
+        "expectedRangePts": [
+          83.4,
+          154.8
+        ],
+        "actualTotalPts": 147,
+        "deltaPts": 27.9,
+        "autoPts": 21,
+        "teleopPts": 126,
+        "climbPts": 12,
+        "humanPts": 0,
+        "captured": 29,
+        "shots": 30,
+        "placed": 30,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 0,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.971,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 147.0 pts vs expected 119.1 [83.4, 154.8] (direct)."
+      }
+    },
+    {
+      "id": "cp2-combo-low-reef-sprinter",
+      "title": "CP2 Combo: Low Reef Sprinter (Fast L1-L3 + Deep Cage)",
+      "mode": "kinematic",
+      "trace": "cp2-combo-low-reef-sprinter.trace.json",
+      "native": "cp2-combo-low-reef-sprinter.native.json",
+      "score": {
+        "blue": 133,
+        "red": 0
+      },
+      "candidates": [
+        {
+          "id": "low-reef-sprinter",
+          "name": "Low Reef Sprinter",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Whole-match 1-robot routine testing high-speed L1-L3 single-stage CORAL cycling with DEEP CAGE.",
+      "roleId": "low-reef-sprinter",
+      "contextId": "solo",
+      "studyId": "cp2-combinations",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 0,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3,
+        "red": 0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.2,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "cp2-combo-low-reef-sprinter",
+        "studyId": "cp2-combinations",
+        "contextId": "solo",
+        "candidateId": "low-reef-sprinter",
+        "botId": "B1",
+        "expectedTotalPts": 102.5,
+        "expectedRangePts": [
+          71.7,
+          133.3
+        ],
+        "actualTotalPts": 133,
+        "deltaPts": 30.5,
+        "autoPts": 30,
+        "teleopPts": 103,
+        "climbPts": 12,
+        "humanPts": 0,
+        "captured": 35,
+        "shots": 36,
+        "placed": 36,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 0,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.971,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 133.0 pts vs expected 102.5 [71.7, 133.3] (direct)."
+      }
+    },
+    {
+      "id": "cp2-combo-processor-hybrid",
+      "title": "CP2 Combo: Processor Hybrid (Reef ALGAE -> PROCESSOR + Deep Cage)",
+      "mode": "kinematic",
+      "trace": "cp2-combo-processor-hybrid.trace.json",
+      "native": "cp2-combo-processor-hybrid.native.json",
+      "score": {
+        "blue": 183,
+        "red": 0
+      },
+      "candidates": [
+        {
+          "id": "reef-and-net",
+          "name": "Reef and Net",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Whole-match 1-robot routine testing ALGAE PROCESSOR priority loop and Coopertition bonus RP path.",
+      "roleId": "reef-and-net",
+      "contextId": "solo",
+      "studyId": "cp2-combinations",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 0,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3,
+        "red": 0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.5,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "cp2-combo-processor-hybrid",
+        "studyId": "cp2-combinations",
+        "contextId": "solo",
+        "candidateId": "reef-and-net",
+        "botId": "B1",
+        "expectedTotalPts": 155.7,
+        "expectedRangePts": [
+          109,
+          202.4
+        ],
+        "actualTotalPts": 183,
+        "deltaPts": 27.3,
+        "autoPts": 25,
+        "teleopPts": 158,
+        "climbPts": 12,
+        "humanPts": 0,
+        "captured": 28,
+        "shots": 28,
+        "placed": 28,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 0,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.971,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 183.0 pts vs expected 155.7 [109.0, 202.4] (direct)."
       }
     }
   ],

@@ -1,0 +1,101 @@
+{
+  "schema": "agent-frc/kickoff-motion-scope@1",
+  "status": "approved",
+  "recordedAt": "2026-12-29T12:27:23.904Z",
+  "actor": {
+    "kind": "students",
+    "who": "2025 Strategy Subteam"
+  },
+  "catalog": {
+    "file": "motions-catalog.json",
+    "sha256": "57c1941309ac058f4feaac9e46c66880ec1acb96d7f02ae63f140a94a4fa5bdb"
+  },
+  "rationale": "Scoped all 17 REEFSCAPE 2025 catalog motions: analyzing the 8 core scoring and endgame circuits (CORAL L1-L4 from CORAL STATION, ALGAE NET vs PROCESSOR from REEF, and DEEP vs SHALLOW CAGE climbs); deferring floor-pickup staging variants, opponent-fed ALGAE recycle loops, PARK fallback, and ramp traversal; excluding incidental AUTO LEAVE mobility.",
+  "decisions": [
+    {
+      "motionId": "score-coral-scored-on-l4-branch-coral-station",
+      "disposition": "analyze",
+      "reason": "Highest-value CORAL target (7 auto / 5 teleop) via the repeatable CORAL STATION loop; primary driver of elevator height and CORAL RP pace."
+    },
+    {
+      "motionId": "score-coral-scored-on-l3-branch-coral-station",
+      "disposition": "analyze",
+      "reason": "Strong mid-tier CORAL target (6 auto / 4 teleop) needed for CORAL RP branch coverage and a key L4 fallback."
+    },
+    {
+      "motionId": "score-coral-scored-on-l2-branch-coral-station",
+      "disposition": "analyze",
+      "reason": "Lower-reach CORAL branch (4 auto / 3 teleop) needed for CORAL RP coverage and simpler single-stage mechanism options."
+    },
+    {
+      "motionId": "score-coral-scored-in-trough-l1-coral-station",
+      "disposition": "analyze",
+      "reason": "Zero-elevator trough baseline (3 auto / 2 teleop) anchoring our low-complexity sprinter archetype."
+    },
+    {
+      "motionId": "score-scored-in-net-reef",
+      "disposition": "analyze",
+      "reason": "Direct 4-pt ALGAE scoring circuit from REEF to NET (9.3 m loop) that clears branches and avoids feeding the opponent human player."
+    },
+    {
+      "motionId": "score-scored-in-processor-reef",
+      "disposition": "analyze",
+      "reason": "6-pt ALGAE circuit to PROCESSOR (15.5 m loop) that unlocks the Coopertition bonus RP threshold but returns ALGAE to the opponent PROCESSOR AREA."
+    },
+    {
+      "motionId": "endgame-off-the-ground-via-deep-cage",
+      "disposition": "analyze",
+      "reason": "Highest endgame payoff (12 pts) and primary path to the 16-pt BARGE RP threshold."
+    },
+    {
+      "motionId": "endgame-off-the-ground-via-shallow-cage",
+      "disposition": "analyze",
+      "reason": "Lighter/faster 6-pt CAGE climb variant tested directly against DEEP CAGE for cycle-time vs endgame payoff."
+    },
+    {
+      "motionId": "score-coral-scored-on-l4-branch-alliance-area",
+      "disposition": "defer",
+      "reason": "Floor-pickup staging variant for auto/early cycles; teleop throughput is governed by the CORAL STATION loop."
+    },
+    {
+      "motionId": "score-coral-scored-on-l3-branch-alliance-area",
+      "disposition": "defer",
+      "reason": "Floor-pickup staging variant covered after CORAL STATION sensitivity sweeps."
+    },
+    {
+      "motionId": "score-coral-scored-on-l2-branch-alliance-area",
+      "disposition": "defer",
+      "reason": "Floor-pickup staging variant covered after CORAL STATION sensitivity sweeps."
+    },
+    {
+      "motionId": "score-coral-scored-in-trough-l1-alliance-area",
+      "disposition": "defer",
+      "reason": "Floor-pickup staging variant deferred to auto path tuning once mechanism roles are chosen."
+    },
+    {
+      "motionId": "score-scored-in-net-processor-area",
+      "disposition": "defer",
+      "reason": "Contingent on opposing alliance feeding ALGAE through PROCESSOR; cannot be guaranteed as a standalone primary loop."
+    },
+    {
+      "motionId": "score-scored-in-processor-processor-area",
+      "disposition": "defer",
+      "reason": "Recycle loop contingent on opposing alliance feeding ALGAE; deferred to alliance meta discovery."
+    },
+    {
+      "motionId": "endgame-park-in-the-barge-zone",
+      "disposition": "defer",
+      "reason": "2-pt fallback endgame used only when a climber is omitted or damaged; analyzed alongside climb failure modes."
+    },
+    {
+      "motionId": "traverse-processor-exit-ramp-end",
+      "disposition": "defer",
+      "reason": "Zero-point geometry traversal check already validated by the 2025 corridor graph envelope check."
+    },
+    {
+      "motionId": "endgame-leave",
+      "disposition": "exclude",
+      "reason": "3-pt auto mobility bonus earned incidentally by every mobile robot on its opening scoring cycle; does not differentiate robot archetypes."
+    }
+  ]
+}

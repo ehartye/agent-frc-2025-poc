@@ -1,0 +1,30 @@
+{
+  "schema": "agent-frc/role-selection@1",
+  "role": "reef-and-net-hybrid",
+  "title": "High-Reef Coral + Algae Net Hybrid with Deep Cage Endgame",
+  "status": "selected",
+  "recordedAt": "2026-12-29T12:43:29.220Z",
+  "recordedBy": "2025 Strategy Subteam",
+  "actor": {
+    "kind": "students",
+    "who": "2025 Strategy Subteam"
+  },
+  "upstreamArchetypeApproval": {
+    "file": "archetype-approval.json",
+    "sha256": "654b1806a63555f06875b832d2446cd06642486e4dbbbf04b6b469a676b14ac3"
+  },
+  "fallbackRole": "l4-coral-specialist",
+  "patternNarrative": "Across 28 kinematic meta matches on reefscape.json, independent CORAL scoring with corridor denial dominates uncalibrated ferrying; adding REEF ALGAE extraction gives an uncontested secondary scoring lane that resists choke and CORAL-supply pressure.",
+  "season": "2025",
+  "rationale": "Selected reef-and-net-hybrid to maximize alliance scoring resilience across both contested CORAL supply and corridor-pressure metas: CP3a meta-discover (4 alliances x 2 seeds) showed choke-control (6-0, +28.83, nashWeight 0.9997) and pin-pressure (4-2, +7.67) punish single-stream ferrying (feeder-synergy 0-6, -34.83) and pure baseline cyclers (-1.67), making dual-stream REEF ALGAE (NET/PROCESSOR) scoring plus DEEP CAGE essential. In the 3D comparative studies, reef-and-net leads ranking (+20.83, 4.00 RP, statistically separated from #2), partners (+33.38, 4.75 RP), and slow-CORAL supply sweeps (+4.50 at 9.0 s drops). Fallback is l4-coral-specialist (l4-express) if dual-mechanism packaging exceeds 52.16 kg or ALGAE intake slips past 1.2 s/piece.",
+  "evidence": [
+    {
+      "file": "meta-matrix.json",
+      "sha256": "e93829346f358c464c1dcad59479ee71637d4d6c8c2d33d09e596cd3c8f16462"
+    },
+    {
+      "file": "results/ranking.json",
+      "sha256": "33338268b4f0dbaad77f80c03f81c21ff0258afd48efc1c3b70c3070d185a0e0"
+    }
+  ]
+}
