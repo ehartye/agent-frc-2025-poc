@@ -1,0 +1,297 @@
+{
+  "schema": "frc-design-kernel/concept@1",
+  "id": "strong-cycler",
+  "name": "Strong Championship Cycler (Seeded Reference)",
+  "basis": "High-tempo swerve cycler seeded from native season limits for strong-partner versatility sweeps.",
+  "body": {
+    "frameLength": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded square swerve frame within 3.048 m perimeter limit"
+    },
+    "frameWidth": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded square swerve frame within 3.048 m perimeter limit"
+    },
+    "bumper": {
+      "value": 0.08,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded standard bumper depth"
+    },
+    "stowedHeight": {
+      "value": 0.62,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Within starting height limit (1.067 m)"
+    },
+    "maxHeight": {
+      "value": 1.867,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Assumed extended reach height (no in-play height limit; starting limit 1.067 m)"
+    },
+    "maxReach": {
+      "value": 0.25,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded intake/mechanism horizontal reach"
+    },
+    "groundClearance": {
+      "value": 0.05,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded standard carpet clearance"
+    }
+  },
+  "mass": {
+    "min": 44.8576,
+    "max": 50.0736,
+    "unit": "kg",
+    "label": "assumed",
+    "basis": "86-96% assumed budget of 52.16 kg robot mass limit (limit.r103)"
+  },
+  "drive": {
+    "type": "swerve",
+    "topSpeed": {
+      "value": 5.1,
+      "unit": "m/s",
+      "label": "assumed",
+      "basis": "Seeded swerve loaded cruise speed"
+    },
+    "accel": {
+      "value": 5.2,
+      "unit": "m/s2",
+      "label": "assumed",
+      "basis": "Seeded swerve acceleration"
+    },
+    "rotation": {
+      "value": 280.0,
+      "unit": "deg/s",
+      "label": "assumed",
+      "basis": "Seeded yaw rate"
+    }
+  },
+  "inputs": [
+    {
+      "id": "in",
+      "face": "front",
+      "pieces": [
+        "coral"
+      ],
+      "width": {
+        "value": 0.55,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded front intake aperture"
+      },
+      "extension": {
+        "value": 0.16,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded intake deployment reach"
+      },
+      "headingTolerance": {
+        "value": 40.0,
+        "unit": "deg",
+        "label": "assumed",
+        "basis": "Seeded acquisition heading tolerance"
+      },
+      "secondsPerPiece": {
+        "value": 0.3,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Seeded intake acquisition cadence"
+      },
+      "requiresStop": false,
+      "acquireHeight": {
+        "min": 0.0,
+        "max": 0.382,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Floor pickup height band"
+      }
+    },
+    {
+      "id": "in-secondary",
+      "face": "back",
+      "pieces": [
+        "algae"
+      ],
+      "width": {
+        "value": 0.45,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded secondary intake aperture"
+      },
+      "extension": {
+        "value": 0.14,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded secondary intake reach"
+      },
+      "headingTolerance": {
+        "value": 35.0,
+        "unit": "deg",
+        "label": "assumed",
+        "basis": "Seeded secondary acquisition tolerance"
+      },
+      "secondsPerPiece": {
+        "value": 0.45,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Seeded secondary acquisition cadence"
+      },
+      "requiresStop": false,
+      "acquireHeight": {
+        "min": 0.0,
+        "max": 1.45,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Floor and elevated secondary pickup band"
+      }
+    }
+  ],
+  "storage": {
+    "capacity": {
+      "coral": {
+        "value": 1.0,
+        "unit": "pieces",
+        "label": "assumed",
+        "basis": "Bounded by in-play per-robot possession limit (1) and clear hopper volume"
+      },
+      "algae": {
+        "value": 1.0,
+        "unit": "pieces",
+        "label": "assumed",
+        "basis": "Seeded secondary piece capacity"
+      }
+    },
+    "transferTime": {
+      "value": 0.15,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Seeded internal transfer latency"
+    }
+  },
+  "outputs": [
+    {
+      "id": "out",
+      "face": "front",
+      "kind": "place",
+      "pieces": [
+        "coral"
+      ],
+      "secondsPerPiece": {
+        "value": 0.35,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Seeded placement cadence"
+      },
+      "requiresStop": true,
+      "successFraction": {
+        "value": 0.96,
+        "unit": "1",
+        "label": "assumed",
+        "basis": "Seeded placement reliability"
+      },
+      "place": {
+        "standOff": {
+          "min": 0.05,
+          "max": 0.25,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Seeded placement standoff"
+        },
+        "headingTolerance": {
+          "value": 12.0,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Seeded placement heading tolerance"
+        },
+        "releaseHeight": {
+          "min": 0.25,
+          "max": 1.792,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Seeded placement height band up to extended reach"
+        },
+        "liftRate": {
+          "value": 1.4,
+          "unit": "m/s",
+          "label": "assumed",
+          "basis": "Seeded vertical lift speed"
+        }
+      }
+    },
+    {
+      "id": "out-secondary",
+      "face": "back",
+      "kind": "place",
+      "pieces": [
+        "algae"
+      ],
+      "secondsPerPiece": {
+        "value": 0.55,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Seeded secondary placement cadence"
+      },
+      "requiresStop": true,
+      "successFraction": {
+        "value": 0.94,
+        "unit": "1",
+        "label": "assumed",
+        "basis": "Seeded secondary accuracy"
+      },
+      "place": {
+        "standOff": {
+          "min": 0.05,
+          "max": 0.3,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Seeded secondary standoff"
+        },
+        "headingTolerance": {
+          "value": 18.0,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Seeded secondary heading tolerance"
+        },
+        "releaseHeight": {
+          "min": 0.2,
+          "max": 1.867,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Seeded secondary release band"
+        },
+        "liftRate": {
+          "value": 1.4,
+          "unit": "m/s",
+          "label": "assumed",
+          "basis": "Seeded secondary lift speed"
+        }
+      }
+    }
+  ],
+  "concurrency": {
+    "intakeWhileScoring": false
+  },
+  "endgame": {
+    "climbTime": {
+      "value": 2.5,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Seeded endgame climb/latch duration"
+    },
+    "reachHeight": {
+      "value": 0.75,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded endgame reach height"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "strong-red",
+  "name": "Strong RED opponents",
+  "basis": "RED is three repaired championship cyclers (L4 + NET) with elite drivers; BLUE partners unchanged.",
+  "slots": {
+    "R1": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../../behaviors/independent-cycler.json",
+      "driver": "elite"
+    },
+    "R2": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../../behaviors/independent-cycler.json",
+      "driver": "elite"
+    },
+    "R3": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../../behaviors/independent-cycler.json",
+      "driver": "elite"
+    }
+  }
+}

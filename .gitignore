@@ -1,4 +1,3 @@
-**/build/
-**/.gradle/
-**/__pycache__/
-*.pyc
+/artifacts/*
+!/artifacts/.gitkeep
+*.partial.jsonl

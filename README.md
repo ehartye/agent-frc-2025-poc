@@ -1,27 +1,28 @@
-# 2025 REEFSCAPE robot design
+# REEFSCAPE 2025 robot project
 
-<!-- cad-still -->
-[![Fixed pocket 1.0, preliminary design](docs/robot/fixed-pocket.png)](https://ehartye.github.io/frc-2025-poc/preliminary-design/)
+A design-first FRC project for the `2025` game **REEFSCAPE**, refreshed on kernel `a52d8fc8b7bbe454fcaf7cacadb247ecffe8efa3`.
 
-**Project CAD · Fixed pocket 1.0, preliminary design · in-progress.** Whole-robot blockout on four-module swerve: fixed pocket, held two-roller nip and deploy-once exit lip. Parked pose at the end of the withdraw-park case, lip deployed and pocket empty; field parts, the delivered pipe and the two service hand gauges are hidden. It is not detailed CAD. [Open the design review](https://ehartye.github.io/frc-2025-poc/preliminary-design/)
-<!-- /cad-still -->
+**Where it stands:** **conceptual design refreshed — `#1 reef-and-net` leads `ranking` (`+20.83` mean margin, `4.00` RP) and passes `solo-scoring` `12/12` in 3D MuJoCo (`soloExpectation.allPassed: true`).** Three primary candidates (`reef-and-net`, `l4-express`, `low-reef-sprinter`), the `reef-and-net-shallow` endgame variant, and `median-reference` pass `concept:check` (`5/5` `valid: true`) and are evaluated across `9` studies and `28` packed 3D MuJoCo replays in the showcase.
 
-The current design is the preliminary whole-robot layout shown above. No detailed design is current: the earlier rough-draft showcase model is withdrawn, and the [detailed design status page](https://ehartye.github.io/frc-2025-poc/detailed-design/) gives the reason. Its pages left the site; Git keeps them, with the README that described that draft, at commit [`33a2315`](https://github.com/ehartye/frc-2025-poc/tree/33a2315).
+- [Strategy brief (provisional role)](kickoff/strategy.md)
+- [Concept of operations](kickoff/conops.md)
+- [Conceptual design: candidate pool, 3D opportunity studies, ranking & sweeps](kickoff/conceptual-design.md)
+- [Solo 3D expected-vs-actual audit (`soloExpectation.allPassed: true`)](kickoff/solo-evaluation.md)
+- [Interactive conceptual showcase](docs/concept/index.html) ([published site](https://ehartye.github.io/agent-frc-2025-poc/))
+- [Workflow index](docs/workflow.md)
 
-**[Open the field lab](https://ehartye.github.io/frc-2025-poc/field-lab.html)** to move a robot on the 2025 field and try both alliances' match plans. From a local checkout, open [the offline lab](kickoff/field-lab.html).
+## How the evidence was produced
 
-[Compare the two station routes](https://ehartye.github.io/frc-2025-poc/role-lab.html#roleLab) with the other five robots held fixed. Red 1’s opposite-station route recorded 15 field-rehearsal deliveries under congestion. [Whole-robot trade](experiments/swerve-drive/whole-robot-trade/study.md)
+1. **Project scenarios ([`scripts/build_scenario.py`](scripts/build_scenario.py)):** builds the `7` scenarios in `kickoff/scenario/` from the native 2025 field geometry (`6` `CORAL` + `6` `ALGAE` field marks, `12` `REEF` `ALGAE`, `2` `CORAL STATION` chutes per alliance with aligned human racks, paying `REEF` `L1–L4` `maxPieces: 1`, `NET`, `PROCESSOR`, and `CAGE`s) and repairs `median-cycler` / `strong-cycler` reach in `kickoff/cast/`.
+2. **Corridor graph ([`scripts/build_graph.py`](scripts/build_graph.py)):** compiles `kickoff/scenario/corridor-graph.json` (`105` nodes, `955` edges) and validates clearance for both `0.62 m` stowed and `1.40 m` extended envelopes.
+3. **Concepts and behaviors ([`scripts/build_concepts.py`](scripts/build_concepts.py)):** writes candidate specs in `kickoff/concepts/` and policies in `kickoff/behaviors/`.
+4. **Study specs ([`scripts/build_studies.py`](scripts/build_studies.py)):** generates all `9` SHA-256-pinned study specs in `kickoff/studies/` (`solo-scoring`, `reef-levels-coral-rp`, `algae-net-vs-processor`, `barge-climb-levels`, `coral-station-routes`, `ranking`, `break-even`, `partners`, `supply`).
 
-Start with the [release-day field lab and match opportunities](kickoff/README.md). The [preliminary design review inputs](cad/preliminary-design/README.md) hold the layout, motion cases and budgets behind the picture above.
+## Regenerating project inputs and tables
 
-| To explore | Open |
-| --- | --- |
-| Season design workflow | [Follow the Agent FRC skills, project documents and simulation evidence](docs/workflow.md) |
-| Preliminary design review | [Spin the layout, play the mission cases and trace the budgets](https://ehartye.github.io/frc-2025-poc/preliminary-design/) |
-| Rules, field and scoring windows | [Kickoff model](kickoff/rules-v0.json) and [interactive field lab](kickoff/field-lab.html) |
-| Withdrawn rough-draft showcase | Published before the design-status process and withdrawn; the pages as last published are in [Git at `33a2315`](https://github.com/ehartye/frc-2025-poc/tree/33a2315/docs/detailed-design/archive/draft-001) |
-| Earlier CAD and student handoff | [Full-robot Fusion handoff of the withdrawn draft](cad/FUSION.md) and its [four-module swerve study](experiments/swerve-drive/README.md) |
-| Previous robot and replays | [Six-wheel campaign](experiments/six-wheel/README.md), including scoring studies, design iterations and checks |
-| Project conventions and commands | [Project structure](docs/project-layout.md) |
+Run with Python `>= 3.14` (and the `2025` game kernel installed in your Python environment):
 
-This is a prebuild simulation project. Evidence remains associated with the robot configuration and inputs that produced it.
+```sh
+bash scripts/build_showcase.sh
+python scripts/study_table.py kickoff/results/ranking.json kickoff/results/solo-scoring.json
+```

@@ -1,0 +1,72 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "id": "barge-climb-levels",
+  "basis": "3D MuJoCo study of BARGE endgame options (Deep 0.689 m vs Shallow 1.375 m vs skip-climb) and BARGE RP.",
+  "side": "blue",
+  "mode": "physics3d",
+  "seconds": 156,
+  "seeds": [
+    1,
+    2
+  ],
+  "kernelRevision": "9cf882b85a3567398cd1c0418b538ad2270ea6bf",
+  "roles": [
+    {
+      "id": "l4-express-deep",
+      "basis": "L4 Express executing DEEP CAGE climb (0.689 m, award.deep-cage, 12 pts).",
+      "concept": {
+        "file": "../concepts/l4-express.json",
+        "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
+      },
+      "behavior": {
+        "file": "../behaviors/independent-cycler.json",
+        "sha256": "6b7136fe87558631a9c65411412b3dc822d3baa734001217e5c8ff9d23a6dc02"
+      }
+    },
+    {
+      "id": "reef-and-net-shallow",
+      "basis": "Reef-and-Net reaching the 1.375 m SHALLOW CAGE slot (thing.cage blue 2) with 1.38 m reach.",
+      "concept": {
+        "file": "../concepts/reef-and-net-shallow.json",
+        "sha256": "a31f576010e865d0fdf61c522a4e9e4d4b1891697eaa68d6b4827922028c2945"
+      },
+      "behavior": {
+        "file": "../behaviors/shallow-climb-cycler.json",
+        "sha256": "838c304a354a84a6d4dddd27df677c2ac93e316dbf102204e454352d00316ee2"
+      }
+    },
+    {
+      "id": "l4-express-no-climb",
+      "basis": "L4 Express skipping endgame climb to keep cycling CORAL through match end.",
+      "concept": {
+        "file": "../concepts/l4-express.json",
+        "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
+      },
+      "behavior": {
+        "file": "../behaviors/no-climb-cycler.json",
+        "sha256": "812e630956a5c65c340434b8c13a226d90d2b7daf1b84005774c15b1771f6cd0"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "solo",
+      "scenario": "../scenario/scenario-barge-solo.json",
+      "slot": "B1",
+      "basis": "Solo B1 endgame comparison across Deep Cage (0.689 m), Shallow Cage (1.375 m), and pure cycling."
+    },
+    {
+      "id": "alliance-barge-rp",
+      "scenario": "../scenario/scenario-barge-alliance.json",
+      "slot": "B1",
+      "basis": "6-bot alliance match testing whether B1 + B2 climbs reach BARGE RP (>= 16 pts)."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {}
+  },
+  "referenceCandidate": "l4-express-no-climb",
+  "strictQc": true,
+  "packAllContexts": true
+}

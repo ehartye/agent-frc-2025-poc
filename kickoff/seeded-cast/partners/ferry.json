@@ -1,0 +1,18 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "ferry",
+  "name": "Ferry + Mid Partners",
+  "basis": "One ferry feeder paired with one median regional scorer (veteran).",
+  "slots": {
+    "B2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/ferry-feeder.json",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    }
+  }
+}

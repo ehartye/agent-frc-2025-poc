@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "label": "Pin and Release Defender",
+  "arbiter": {
+    "decision_interval_s": 0.25,
+    "commitment_s": 0.45,
+    "confirm_s": 1.2,
+    "recovery_s": 1.0,
+    "cooldown_s": 1.5
+  },
+  "behaviors": [
+    {
+      "module": "pin_and_release",
+      "priority": 4.0,
+      "when": {
+        "phases": [
+          "DRIVER_OPERATED"
+        ]
+      },
+      "params": {
+        "pin_margin_frac": 0.78,
+        "reset_s": 1.25
+      }
+    }
+  ]
+}

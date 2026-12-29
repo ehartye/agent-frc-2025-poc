@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "label": "Corridor Warden",
+  "arbiter": {
+    "decision_interval_s": 0.25,
+    "commitment_s": 0.45,
+    "confirm_s": 1.2,
+    "recovery_s": 1.0,
+    "cooldown_s": 1.5
+  },
+  "behaviors": [
+    {
+      "module": "corridor_warden",
+      "priority": 4.0,
+      "when": {
+        "phases": [
+          "DRIVER_OPERATED"
+        ]
+      },
+      "params": {
+        "standoff_m": 0.35,
+        "ally_yield_radius_m": 1.4
+      }
+    }
+  ]
+}

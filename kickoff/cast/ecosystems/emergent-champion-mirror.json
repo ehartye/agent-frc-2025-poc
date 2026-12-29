@@ -1,0 +1,33 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "emergent-champion-mirror",
+  "name": "Emergent Champion Mirror (baseline-cyclers)",
+  "basis": "Places B1 into the #1 emergent alliance (baseline-cyclers) against a full mirror of baseline-cyclers to prevent 1-vs-5 roster imbalance.",
+  "slots": {
+    "B2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    "R1": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    "R2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    "R3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "driver": "veteran"
+    }
+  }
+}

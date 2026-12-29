@@ -1,0 +1,29 @@
+{
+  "schema": "agent-frc/concept-alliance@1",
+  "id": "choke-control",
+  "name": "Scorer + Corridor Warden",
+  "authors": [
+    "Seeded Baseline"
+  ],
+  "basis": "Dedicates one slot to anchoring the primary narrow passage against opponent transit.",
+  "members": [
+    {
+      "slot": 1,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    },
+    {
+      "slot": 2,
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/corridor-warden.json",
+      "driver": "veteran"
+    },
+    {
+      "slot": 3,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "driver": "veteran"
+    }
+  ]
+}

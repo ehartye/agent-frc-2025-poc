@@ -1,8 +1,0 @@
-{
-  "schema": "agent-frc/detailed-design-index@1",
-  "preliminaryIndex": "../preliminary-design/releases.json",
-  "current": null,
-  "beside": null,
-  "designs": [],
-  "designStatus": {}
-}
