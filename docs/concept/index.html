@@ -372,6 +372,83 @@ a.cp-step:hover{border-color:var(--blue)}
 .cp-tradeoff b{display:block;font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
 .cp-tradeoff--bets b{color:var(--good)}
 .cp-tradeoff--gives b{color:#8a4018}
+
+.cp-wb-only[hidden]{display:none!important}
+.cp-wb-bar{margin:0 0 1rem;background:var(--navy);color:#ffffff;border:1px solid #0d2147;border-left:5px solid var(--orange);border-radius:4px;overflow:hidden;box-shadow:0 6px 18px rgba(20,47,99,.12)}
+.cp-wb-bar-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 14px}
+.cp-wb-bar-left{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.cp-wb-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:3px;background:rgba(255,178,130,.16);border:1px solid var(--orange);color:var(--orange);font:700 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cp-wb-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);display:inline-block}
+.cp-wb-actor{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.86rem}
+.cp-wb-actor label{display:inline-flex;align-items:center;gap:6px;color:#dbe7f4;font:600 .74rem var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.cp-wb-actor select,.cp-wb-actor input{padding:4px 8px;border-radius:3px;border:1px solid rgba(255,255,255,.32);background:#0f244c;color:#ffffff;font:500 .86rem var(--body);min-width:110px}
+.cp-wb-actor input{min-width:170px}
+.cp-wb-actor select:focus-visible,.cp-wb-actor input:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.cp-wb-toast{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:3px;font:600 .78rem var(--mono);background:rgba(255,255,255,.1);color:#e6eef7;border:1px solid rgba(255,255,255,.22);min-height:26px}
+.cp-wb-toast[data-tone="ok"]{background:#d4efe3;color:#0f5132;border-color:#7cc1a1}
+.cp-wb-toast[data-tone="error"]{background:#fbe1dc;color:#932917;border-color:#e08a7a}
+.cp-wb-toast[data-tone="busy"]{background:#fff0e0;color:#8a4018;border-color:#e8a870}
+.cp-wb-delta{border-top:1px solid rgba(255,255,255,.16);background:#fff5f4;color:var(--ink)}
+.cp-wb-delta summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;cursor:pointer;list-style:none;font:700 .84rem var(--body);color:#7a1f12;background:#fbe1dc}
+.cp-wb-delta summary::-webkit-details-marker{display:none}
+.cp-wb-delta-summary-left{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.cp-wb-delta-body{padding:11px 14px 13px;border-top:1px solid #e6b8b0;display:grid;gap:8px;font-size:.88rem}
+.cp-wb-delta-body p{margin:0;color:var(--ink)}
+.cp-wb-delta-list{margin:0;padding-left:1.2rem;display:grid;gap:4px;font:500 .8rem var(--mono);color:#5c2017}
+.cp-wb-delta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
+.cp-wb-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;border-radius:4px;font:700 .84rem var(--body);cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#ffffff;transition:background .12s ease,border-color .12s ease}
+.cp-wb-btn:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.cp-wb-btn:disabled{opacity:.55;cursor:not-allowed}
+.cp-wb-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cp-wb-btn--primary{background:var(--orange);color:var(--ink);border-color:var(--ink)}
+.cp-wb-btn--primary:hover:not(:disabled){background:#ffa166;color:var(--ink);border-color:var(--ink)}
+.cp-wb-btn--secondary{background:var(--card);color:var(--navy);border-color:var(--line)}
+.cp-wb-btn--secondary:hover:not(:disabled){background:#eef5fc;border-color:var(--blue);color:var(--blue)}
+.cp-wb-btn--small{padding:3px 8px;font-size:.76rem;font-family:var(--mono)}
+.cp-wb-panel{margin-top:12px;padding:12px 14px;background:#f3f7fa;border:1px solid #c6d7e0;border-left:4px solid var(--blue);border-radius:4px;display:grid;gap:9px}
+.cp-wb-panel-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.cp-wb-field{display:grid;gap:4px}
+.cp-wb-field label{font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cp-wb-input,.cp-wb-textarea,.cp-wb-select{width:100%;padding:6px 9px;border:1px solid var(--line);border-radius:3px;background:#ffffff;color:var(--ink);font:400 .88rem var(--body)}
+.cp-wb-textarea{min-height:54px;resize:vertical;line-height:1.4}
+.cp-wb-input--mono{font-family:var(--mono);font-size:.82rem}
+.cp-wb-input:focus-visible,.cp-wb-textarea:focus-visible,.cp-wb-select:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.cp-wb-seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#f0f5f8;width:100%}
+.cp-wb-seg button{flex:1 1 0;padding:5px 8px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.cp-wb-seg button:last-child{border-right:0}
+.cp-wb-seg button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;z-index:1}
+.cp-wb-seg button[data-disp="analyze"][aria-pressed="true"]{background:var(--good);color:#ffffff}
+.cp-wb-seg button[data-disp="defer"][aria-pressed="true"]{background:#c96d27;color:#ffffff}
+.cp-wb-seg button[data-disp="exclude"][aria-pressed="true"]{background:#4a5a6a;color:#ffffff}
+.cp-wb-inline-edit{margin-top:4px;padding-top:8px;border-top:1px dashed #cddbe3;display:grid;gap:7px}
+.cp-wb-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.cp-wb-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:3px;background:#eaf2fb;color:var(--blue);border:1px solid #9fc0e6;font:600 .72rem var(--mono)}
+.cp-wb-chip button{border:0;background:transparent;color:var(--navy);cursor:pointer;font-weight:700;padding:0 2px;line-height:1}
+.cp-wb-add-row{display:flex;gap:6px;align-items:center}
+.cp-wb-add-row input{flex:1 1 auto;min-width:0}
+.cp-wb-drawer{margin-top:4px;border:1px solid #c6d7e0;border-radius:4px;background:#f8fbfd}
+.cp-wb-drawer>summary{padding:6px 10px;cursor:pointer;font:700 .78rem var(--mono);color:var(--blue);letter-spacing:.03em;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cp-wb-drawer>summary::-webkit-details-marker{display:none}
+.cp-wb-drawer>summary::after{content:"▸";color:var(--muted);font-size:.78rem}
+.cp-wb-drawer[open]>summary::after{content:"▾"}
+.cp-wb-drawer[open]>summary{border-bottom:1px solid #d5e2e7;background:#eef5fc}
+.cp-wb-drawer-body{padding:10px;display:grid;gap:8px}
+.cp-wb-kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+.cp-wb-snap-btn{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:3px;background:#fff0e0;color:#8a4018;border:1px solid #e8a870;font:700 .7rem var(--mono);cursor:pointer}
+.cp-wb-snap-btn:hover{background:#ffe0c2}
+.cp-wb-snap-btn:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.cp-wb-scrubber{margin-top:6px;padding:8px 10px;border-top:1px solid #e0e9ee;background:#f4f8fb;border-radius:0 0 3px 3px;display:grid;gap:6px}
+.cp-wb-scrub-row{display:flex;align-items:center;gap:8px}
+.cp-wb-scrub-row input[type="range"]{flex:1 1 auto;accent-color:var(--blue);cursor:pointer;min-width:100px}
+.cp-wb-scrub-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font:600 .74rem var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.cp-wb-zone{display:inline-flex;align-items:center;padding:1px 6px;border-radius:3px;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.cp-wb-zone--below{background:#eaf2fb;color:var(--blue);border:1px solid #9fc0e6}
+.cp-wb-zone--knee{background:var(--good-bg);color:var(--good);border:1px solid #96ccb4}
+.cp-wb-zone--past{background:#fae3ce;color:#8a4018;border:1px solid #d79b68}
+.cp-wb-check{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;color:var(--navy);cursor:pointer}
+.cp-wb-check input{accent-color:var(--blue);width:15px;height:15px}
+.cp-wb-note{margin:0;font-size:.78rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.cp-wb-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -393,7 +470,1024 @@ a.cp-step:hover{border-color:var(--blue)}
           </div>
           <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-reef-and-net-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
         </section>
-    <nav class="cp-stepper" aria-label="Kickoff checkpoint progress" data-checkpoint-stepper="true">
+    <div id="cp-workbench-bar" class="cp-wb-only" data-wb-only="true" hidden></div>
+<script>(function kickoffWorkbenchClientMain() {
+  if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
+
+  var PLACEHOLDER_WHO = /^(agent|ai|bot|llm|assistant|auto|placeholder|tbd|n\/a|none|unknown|agent-exploratory)$/i;
+  var CONCEPT_FIELDS = [
+    ['topSpeedMps', 'Top speed (m/s)', '0.1'],
+    ['storageCapacity', 'Hopper cap (pcs)', '1'],
+    ['intakeSecondsPerPiece', 'Intake (s/pc)', '0.05'],
+    ['outputSecondsPerPiece', 'Output (s/pc)', '0.05'],
+    ['stowedHeightM', 'Stowed height (m)', '0.02'],
+    ['massMaxKg', 'Max mass (kg)', '0.5'],
+  ];
+  var DRIVER_TIERS = ['novice', 'standard', 'experienced', 'veteran'];
+  var live = null;
+  var actorDraft = {kind: 'students', who: ''};
+  var toastState = {msg: 'Ready — changes write directly to kickoff/*.json', tone: ''};
+  var mounted = false;
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v == null || v === false) return;
+        if (k === 'className') node.className = String(v);
+        else if (k === 'textContent') node.textContent = String(v);
+        else if (k === 'value') node.value = String(v);
+        else if (k === 'checked') node.checked = Boolean(v);
+        else if (k === 'disabled') node.disabled = Boolean(v);
+        else if (k === 'open') node.open = Boolean(v);
+        else if (k.slice(0, 2) === 'on' && typeof v === 'function') node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? '' : String(v));
+      });
+    }
+    if (Array.isArray(children)) {
+      children.forEach(function (c) {
+        if (c == null || c === false) return;
+        node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      });
+    }
+    return node;
+  }
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (attrs[k] != null) node.setAttribute(k, String(attrs[k]));
+      });
+    }
+    return node;
+  }
+
+  function fmt(n, d) {
+    var v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    return String(Number(v.toFixed(d == null ? 2 : d)));
+  }
+
+  function setToast(msg, tone) {
+    toastState = {msg: String(msg || ''), tone: tone || ''};
+    var node = document.getElementById('cp-wb-toast');
+    if (!node) return;
+    node.textContent = toastState.msg;
+    if (toastState.tone) node.setAttribute('data-tone', toastState.tone);
+    else node.removeAttribute('data-tone');
+  }
+
+  function getActor() {
+    var kindEl = document.getElementById('cp-wb-actor-kind');
+    var whoEl = document.getElementById('cp-wb-actor-who');
+    var kind = kindEl ? kindEl.value : actorDraft.kind;
+    var who = (whoEl ? whoEl.value : actorDraft.who).trim();
+    actorDraft = {kind: kind || 'students', who: who};
+    return actorDraft;
+  }
+
+  function requireValidActor() {
+    var actor = getActor();
+    if (!actor.who || PLACEHOLDER_WHO.test(actor.who)) {
+      setToast('Enter approving student or mentor name in "Approved by" first.', 'error');
+      var whoEl = document.getElementById('cp-wb-actor-who');
+      if (whoEl) whoEl.focus();
+      return null;
+    }
+    return actor;
+  }
+
+  function buildRerunPrompt(delta) {
+    var stale = Array.isArray(delta && delta.staleCheckpoints) ? delta.staleCheckpoints : [];
+    var actions = Array.isArray(delta && delta.deltaActions) ? delta.deltaActions : [];
+    var lines = [
+      'Kickoff checkpoint state has upstream changes needing surgical re-sync.',
+      stale.length ? ('Stale checkpoints: ' + stale.join(' -> ')) : '',
+      delta && delta.diffNarrative ? ('Summary: ' + delta.diffNarrative) : '',
+      actions.length ? 'Please run only these minimal delta steps:' : '',
+    ].filter(Boolean);
+    actions.forEach(function (a, i) { lines.push((i + 1) + '. ' + a); });
+    lines.push('Then rebuild docs/concept/index.html without re-running unaffected studies.');
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    return new Promise(function (resolve) {
+      var ta = el('textarea', {value: text});
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_e) { /* ignore */ }
+      ta.remove();
+      resolve();
+    });
+  }
+
+  function findCommentPair(startText, endText) {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT, null);
+    var startNode = null;
+    var endNode = null;
+    var cur;
+    while ((cur = walker.nextNode())) {
+      var val = (cur.nodeValue || '').trim();
+      if (!startNode && val === startText) startNode = cur;
+      else if (startNode && val === endText) { endNode = cur; break; }
+    }
+    return startNode && endNode ? {startNode: startNode, endNode: endNode} : null;
+  }
+
+  function replaceBetweenComments(startText, endText, html) {
+    var pair = findCommentPair(startText, endText);
+    if (!pair) return false;
+    var range = document.createRange();
+    range.setStartAfter(pair.startNode);
+    range.setEndBefore(pair.endNode);
+    range.deleteContents();
+    var frag = range.createContextualFragment(html || '');
+    pair.startNode.parentNode.insertBefore(frag, pair.endNode);
+    return true;
+  }
+
+  function postCheckpoint(endpoint, payload, btn) {
+    var savedY = window.scrollY;
+    if (btn) btn.disabled = true;
+    setToast('Saving ' + endpoint.replace('./__kickoff/', '').toUpperCase() + '…', 'busy');
+    return fetch(endpoint, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      cache: 'no-store',
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {ok: false, error: 'HTTP ' + res.status}; }).then(function (body) {
+          if (!res.ok || !body || body.ok === false) {
+            throw new Error((body && body.error) || ('Request failed (HTTP ' + res.status + ')'));
+          }
+          return body;
+        });
+      })
+      .then(function (body) {
+        live = body;
+        if (typeof body.stepperHtml === 'string') {
+          if (!replaceBetweenComments('agent-frc:cp-stepper', '/agent-frc:cp-stepper', body.stepperHtml)) {
+            var oldStepper = document.querySelector('[data-checkpoint-stepper="true"]');
+            if (oldStepper) {
+              var tmp = el('div');
+              tmp.innerHTML = body.stepperHtml;
+              if (tmp.firstElementChild) oldStepper.replaceWith(tmp.firstElementChild);
+            }
+          }
+        }
+        if (typeof body.sectionsHtml === 'string') {
+          replaceBetweenComments('agent-frc:cp-sections', '/agent-frc:cp-sections', body.sectionsHtml);
+        }
+        if (typeof window.__agentFrcBindModals === 'function') window.__agentFrcBindModals();
+        var savedLabel = body.saved ? ('Saved ' + body.saved) : 'Saved';
+        var staleCount = body.delta && Array.isArray(body.delta.staleCheckpoints) ? body.delta.staleCheckpoints.length : 0;
+        setToast(staleCount > 0 ? (savedLabel + ' · ' + staleCount + ' downstream stale') : savedLabel, 'ok');
+        mountAll();
+        window.scrollTo({top: savedY, behavior: 'instant'});
+      })
+      .catch(function (err) {
+        setToast(err && err.message ? err.message : 'Save failed', 'error');
+      })
+      .finally(function () {
+        if (btn && document.contains(btn)) btn.disabled = false;
+      });
+  }
+
+  function renderWorkbenchBar() {
+    var bar = document.getElementById('cp-workbench-bar');
+    if (!bar) return;
+    bar.removeAttribute('hidden');
+    bar.className = 'cp-wb-bar cp-wb-only';
+    bar.innerHTML = '';
+
+    var kindSelect = el('select', {
+      id: 'cp-wb-actor-kind',
+      'aria-label': 'Reviewer role',
+      onchange: function () { actorDraft.kind = kindSelect.value; },
+    }, [
+      el('option', {value: 'students', textContent: 'Students'}),
+      el('option', {value: 'mentor', textContent: 'Mentor'}),
+    ]);
+    kindSelect.value = actorDraft.kind === 'mentor' ? 'mentor' : 'students';
+
+    var whoInput = el('input', {
+      id: 'cp-wb-actor-who',
+      type: 'text',
+      placeholder: 'e.g. Strategy Subteam',
+      'aria-label': 'Approved by name',
+      value: actorDraft.who,
+      oninput: function () { actorDraft.who = whoInput.value; },
+    });
+
+    var toast = el('span', {
+      id: 'cp-wb-toast',
+      className: 'cp-wb-toast',
+      role: 'status',
+      'aria-live': 'polite',
+      textContent: toastState.msg,
+    });
+    if (toastState.tone) toast.setAttribute('data-tone', toastState.tone);
+
+    bar.appendChild(el('div', {className: 'cp-wb-bar-main'}, [
+      el('div', {className: 'cp-wb-bar-left'}, [
+        el('span', {className: 'cp-wb-badge', textContent: 'LIVE WORKBENCH'}),
+        el('div', {className: 'cp-wb-actor'}, [
+          el('label', {}, ['Role ', kindSelect]),
+          el('label', {}, ['Approved by ', whoInput]),
+        ]),
+      ]),
+      toast,
+    ]));
+
+    var delta = live && live.delta;
+    var stale = delta && Array.isArray(delta.staleCheckpoints) ? delta.staleCheckpoints : [];
+    if (stale.length > 0) {
+      var copyBtn = el('button', {
+        type: 'button',
+        className: 'cp-wb-btn cp-wb-btn--primary cp-wb-btn--small',
+        textContent: 'Copy Rerun Prompt for Agent',
+        onclick: function () {
+          var prompt = buildRerunPrompt(delta);
+          copyText(prompt).then(function () {
+            copyBtn.textContent = 'Copied Rerun Prompt';
+            setToast('Copied surgical rerun prompt to clipboard', 'ok');
+            setTimeout(function () {
+              if (document.contains(copyBtn)) copyBtn.textContent = 'Copy Rerun Prompt for Agent';
+            }, 2400);
+          });
+        },
+      });
+      var actions = Array.isArray(delta.deltaActions) ? delta.deltaActions : [];
+      var details = el('details', {className: 'cp-wb-delta', open: true}, [
+        el('summary', {}, [
+          el('span', {className: 'cp-wb-delta-summary-left'}, [
+            el('strong', {textContent: 'Surgical Delta Required:'}),
+            el('span', {style: 'display:inline-flex;flex-wrap:wrap;gap:5px'}, stale.map(function (id) {
+              return el('span', {className: 'cp-pill cp-pill--stale', textContent: id});
+            })),
+          ]),
+          el('span', {style: 'font:600 .72rem var(--mono)', textContent: 'Toggle details'}),
+        ]),
+        el('div', {className: 'cp-wb-delta-body'}, [
+          delta.diffNarrative ? el('p', {textContent: delta.diffNarrative}) : null,
+          actions.length ? el('ol', {className: 'cp-wb-delta-list'}, actions.map(function (a) {
+            return el('li', {textContent: a});
+          })) : null,
+          el('div', {className: 'cp-wb-delta-actions'}, [copyBtn]),
+        ]),
+      ]);
+      bar.appendChild(details);
+    }
+  }
+
+  function parseScalar(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    var n = Number(s);
+    return Number.isFinite(n) && s !== '' ? n : s;
+  }
+
+  function mountCp1() {
+    var section = document.getElementById('cp1-motions');
+    if (!section) return;
+    var scope = (live && live.state && live.state.motionScope) || {};
+    var existingById = {};
+    (scope.decisions || []).forEach(function (d) {
+      if (d && d.motionId) existingById[d.motionId] = d;
+    });
+
+    var cardState = {};
+    var cards = section.querySelectorAll('article.cp-motion-card[data-param]');
+    cards.forEach(function (card) {
+      var motionId = card.getAttribute('data-param');
+      if (!motionId) return;
+      var prev = existingById[motionId] || {};
+      var disp = prev.disposition || card.getAttribute('data-disposition') || '';
+      if (disp === 'unscoped') disp = '';
+      var tweaksObj = prev.tweaks && typeof prev.tweaks === 'object' ? Object.assign({}, prev.tweaks) : {};
+      cardState[motionId] = {disposition: disp, reason: prev.reason || '', tweaks: tweaksObj};
+
+      var segBtns = [];
+      function syncSeg() {
+        var cur = cardState[motionId].disposition;
+        if (cur) card.setAttribute('data-disposition', cur);
+        segBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-disp') === cur ? 'true' : 'false');
+        });
+      }
+      var seg = el('div', {className: 'cp-wb-seg', role: 'group', 'aria-label': 'Disposition for ' + motionId});
+      [['analyze', 'Analyze'], ['defer', 'Defer'], ['exclude', 'Exclude']].forEach(function (pair) {
+        var b = el('button', {
+          type: 'button',
+          'data-disp': pair[0],
+          'aria-pressed': cardState[motionId].disposition === pair[0] ? 'true' : 'false',
+          textContent: pair[1],
+          onclick: function () {
+            cardState[motionId].disposition = pair[0];
+            syncSeg();
+          },
+        });
+        segBtns.push(b);
+        seg.appendChild(b);
+      });
+
+      var reasonInput = el('input', {
+        type: 'text',
+        className: 'cp-wb-input',
+        placeholder: 'Why analyze, defer, or exclude?',
+        'aria-label': 'Reason for ' + motionId,
+        value: cardState[motionId].reason,
+        oninput: function () { cardState[motionId].reason = reasonInput.value; },
+      });
+
+      var chipsWrap = el('div', {className: 'cp-wb-chips'});
+      function renderChips() {
+        chipsWrap.innerHTML = '';
+        Object.keys(cardState[motionId].tweaks).forEach(function (k) {
+          var v = cardState[motionId].tweaks[k];
+          chipsWrap.appendChild(el('span', {className: 'cp-wb-chip'}, [
+            k + '=' + v,
+            el('button', {
+              type: 'button',
+              'aria-label': 'Remove tweak ' + k,
+              textContent: '×',
+              onclick: function () {
+                delete cardState[motionId].tweaks[k];
+                renderChips();
+              },
+            }),
+          ]));
+        });
+      }
+      renderChips();
+
+      var tweakInput = el('input', {
+        type: 'text',
+        className: 'cp-wb-input cp-wb-input--mono',
+        placeholder: 'param=val (e.g. maxRangeM=4.5)',
+        'aria-label': 'Add tweak for ' + motionId,
+      });
+      function addTweak() {
+        var raw = tweakInput.value.trim();
+        var eq = raw.indexOf('=');
+        if (eq <= 0 || eq === raw.length - 1) {
+          setToast('Use param=val format (for example: maxRangeM=4.5).', 'error');
+          return;
+        }
+        var k = raw.slice(0, eq).trim();
+        var v = parseScalar(raw.slice(eq + 1));
+        if (!k) return;
+        cardState[motionId].tweaks[k] = v;
+        tweakInput.value = '';
+        renderChips();
+      }
+      tweakInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); addTweak(); }
+      });
+
+      card.appendChild(el('div', {className: 'cp-wb-inline-edit', 'data-wb-only': 'true'}, [
+        seg,
+        el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Decision reason'}), reasonInput]),
+        el('div', {className: 'cp-wb-field'}, [
+          el('label', {textContent: 'Parameter tweaks'}),
+          chipsWrap,
+          el('div', {className: 'cp-wb-add-row'}, [
+            tweakInput,
+            el('button', {type: 'button', className: 'cp-wb-btn cp-wb-btn--secondary cp-wb-btn--small', textContent: '+ Add', onclick: addTweak}),
+          ]),
+        ]),
+      ]));
+      syncSeg();
+    });
+
+    if (!cards.length) return;
+    var rationaleEl = el('textarea', {
+      className: 'cp-wb-textarea',
+      placeholder: 'Summarize the team scope rationale for CP1...',
+      'aria-label': 'CP1 rationale',
+      value: scope.rationale || '',
+    });
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'cp-wb-btn cp-wb-btn--primary',
+      textContent: 'Save & Approve CP1',
+      onclick: function () {
+        var actor = requireValidActor();
+        if (!actor) return;
+        var rationale = rationaleEl.value.trim();
+        if (!rationale) {
+          setToast('Enter a CP1 rationale before saving.', 'error');
+          rationaleEl.focus();
+          return;
+        }
+        var decisions = [];
+        var ids = Object.keys(cardState);
+        for (var i = 0; i < ids.length; i++) {
+          var id = ids[i];
+          var st = cardState[id];
+          if (!st.disposition) {
+            setToast('Select Analyze, Defer, or Exclude for ' + id + '.', 'error');
+            return;
+          }
+          if (!st.reason.trim()) {
+            setToast('Enter a decision reason for ' + id + '.', 'error');
+            return;
+          }
+          var entry = {motionId: id, disposition: st.disposition, reason: st.reason.trim()};
+          if (Object.keys(st.tweaks).length > 0) entry.tweaks = st.tweaks;
+          decisions.push(entry);
+        }
+        postCheckpoint('./__kickoff/cp1', {
+          actorKind: actor.kind,
+          who: actor.who,
+          rationale: rationale,
+          decisions: decisions,
+        }, saveBtn);
+      },
+    });
+    section.appendChild(el('div', {className: 'cp-wb-panel', 'data-wb-only': 'true'}, [
+      el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'CP1 scope rationale'}), rationaleEl]),
+      el('div', {className: 'cp-wb-panel-row'}, [
+        el('span', {className: 'cp-wb-note', textContent: 'Writes kickoff/motion-scope.json and flags downstream checkpoints stale if changed.'}),
+        saveBtn,
+      ]),
+    ]));
+  }
+
+  function interpolateCurve(points, xVal) {
+    if (!points.length) return {value: xVal, meanPts: 0, sePts: 0};
+    if (xVal <= points[0].value) return points[0];
+    if (xVal >= points[points.length - 1].value) return points[points.length - 1];
+    for (var i = 0; i < points.length - 1; i++) {
+      var a = points[i];
+      var b = points[i + 1];
+      if (xVal >= a.value && xVal <= b.value) {
+        var span = b.value - a.value;
+        var t = span > 0 ? (xVal - a.value) / span : 0;
+        return {
+          value: xVal,
+          meanPts: a.meanPts + (b.meanPts - a.meanPts) * t,
+          sePts: a.sePts + (b.sePts - a.sePts) * t,
+        };
+      }
+    }
+    return points[points.length - 1];
+  }
+
+  function mountCurveScrubbers(section) {
+    var figs = section.querySelectorAll('figure.cp-curve-card[data-curve-points]');
+    figs.forEach(function (fig) {
+      var raw = fig.getAttribute('data-curve-points');
+      var svg = fig.querySelector('svg.cp-curve-svg');
+      if (!raw || !svg) return;
+      var data;
+      try { data = JSON.parse(raw); } catch (_e) { return; }
+      var pts = Array.isArray(data.points) ? data.points.slice().sort(function (a, b) { return a.value - b.value; }) : [];
+      if (pts.length < 2) return;
+
+      var plot = data.plot || {};
+      var W = plot.W || 440, H = plot.H || 205;
+      var padL = plot.padL || 48, padR = plot.padR || 20, padT = plot.padT || 30, padB = plot.padB || 34;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var xMin = pts[0].value, xMax = pts[pts.length - 1].value;
+      var xSpan = xMax > xMin ? xMax - xMin : 1;
+      var yMin = Number.isFinite(plot.yMin) ? plot.yMin : Math.min.apply(null, pts.map(function (p) { return p.meanPts - p.sePts; }));
+      var yMax = Number.isFinite(plot.yMax) ? plot.yMax : Math.max.apply(null, pts.map(function (p) { return p.meanPts + p.sePts; }));
+      var ySpan = yMax > yMin ? yMax - yMin : 1;
+      var sx = function (v) { return padL + ((v - xMin) / xSpan) * plotW; };
+      var sy = function (v) { return padT + plotH - ((v - yMin) / ySpan) * plotH; };
+      var kneeVal = Number.isFinite(Number(data.kneeValue)) ? Number(data.kneeValue) : null;
+      var kneeTol = Math.max(xSpan * 0.055, 1e-6);
+      var unitSuffix = data.unit ? (' ' + data.unit) : '';
+
+      var overlay = svgEl('g', {class: 'cp-scrub-overlay', 'pointer-events': 'none'});
+      var guideLine = svgEl('line', {y1: padT, y2: padT + plotH, stroke: '#194fb0', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', opacity: '0.85'});
+      var halo = svgEl('circle', {r: 9, fill: '#194fb0', 'fill-opacity': '0.18'});
+      var dot = svgEl('circle', {r: 5, fill: '#194fb0', stroke: '#ffffff', 'stroke-width': 2});
+      overlay.appendChild(guideLine);
+      overlay.appendChild(halo);
+      overlay.appendChild(dot);
+      svg.appendChild(overlay);
+
+      var step = xSpan / 100;
+      var startVal = kneeVal != null ? Math.max(xMin, Math.min(xMax, kneeVal)) : (xMin + xSpan / 2);
+      var range = el('input', {
+        type: 'range',
+        min: String(xMin),
+        max: String(xMax),
+        step: String(step),
+        value: String(startVal),
+        'aria-label': 'Scrub ' + (data.label || data.pointer || 'curve'),
+      });
+      var readout = el('span', {className: 'cp-wb-scrub-val'});
+      var zoneBadge = el('span', {className: 'cp-wb-zone'});
+
+      function update(rawV) {
+        var v = Math.max(xMin, Math.min(xMax, Number(rawV)));
+        var pt = interpolateCurve(pts, v);
+        var cx = sx(v);
+        var cy = sy(pt.meanPts);
+        guideLine.setAttribute('x1', cx.toFixed(1));
+        guideLine.setAttribute('x2', cx.toFixed(1));
+        halo.setAttribute('cx', cx.toFixed(1));
+        halo.setAttribute('cy', cy.toFixed(1));
+        dot.setAttribute('cx', cx.toFixed(1));
+        dot.setAttribute('cy', cy.toFixed(1));
+
+        var col = '#194fb0';
+        var zClass = 'cp-wb-zone cp-wb-zone--below';
+        var zText = 'Explore';
+        if (kneeVal != null) {
+          var diff = v - kneeVal;
+          if (Math.abs(diff) <= kneeTol) {
+            col = '#0f5132';
+            zClass = 'cp-wb-zone cp-wb-zone--knee';
+            zText = 'At knee sweet spot';
+          } else if (diff < 0) {
+            col = '#194fb0';
+            zClass = 'cp-wb-zone cp-wb-zone--below';
+            zText = 'Below knee';
+          } else {
+            col = '#c96d27';
+            zClass = 'cp-wb-zone cp-wb-zone--past';
+            zText = 'Past knee (diminishing returns)';
+          }
+        }
+        dot.setAttribute('fill', col);
+        halo.setAttribute('fill', col);
+        guideLine.setAttribute('stroke', col);
+        zoneBadge.className = zClass;
+        zoneBadge.textContent = zText;
+        readout.textContent = fmt(v, 2) + unitSuffix + ' → ' + fmt(pt.meanPts, 1) + ' pts' + (pt.sePts > 0 ? (' ± ' + fmt(pt.sePts, 1)) : '');
+      }
+
+      range.addEventListener('input', function () { update(range.value); });
+      var snapBtn = kneeVal != null
+        ? el('button', {
+            type: 'button',
+            className: 'cp-wb-snap-btn',
+            textContent: 'Knee',
+            onclick: function () { range.value = String(kneeVal); update(kneeVal); },
+          })
+        : null;
+
+      fig.appendChild(el('div', {className: 'cp-wb-scrubber', 'data-wb-only': 'true'}, [
+        el('div', {className: 'cp-wb-scrub-row'}, [range, snapBtn]),
+        el('div', {className: 'cp-wb-scrub-meta'}, [readout, zoneBadge]),
+      ]));
+      update(startVal);
+    });
+  }
+
+  function leafParamKey(pointer) {
+    var parts = String(pointer || '').split(/[./]/).filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : String(pointer || '');
+  }
+
+  function mountCp2() {
+    var section = document.getElementById('cp2-archetypes');
+    if (!section) return;
+    mountCurveScrubbers(section);
+
+    var approval = (live && live.state && live.state.archetypes) || {};
+    var baseList = Array.isArray(approval.archetypes) ? approval.archetypes : [];
+    if (!baseList.length) return;
+
+    var drafts = {};
+    baseList.forEach(function (a) {
+      drafts[a.id] = {
+        id: a.id,
+        name: a.name || a.id,
+        roleSummary: a.roleSummary || '',
+        driverTier: a.driverTier || 'standard',
+        headline: Object.assign({}, a.headline || {}),
+        origHeadline: Object.assign({}, a.headline || {}),
+        studentTweaks: Array.isArray(a.studentTweaks) ? a.studentTweaks.slice() : [],
+      };
+    });
+
+    section.querySelectorAll('article.cp-archetype-card[data-param]').forEach(function (card) {
+      var id = card.getAttribute('data-param');
+      var draft = drafts[id];
+      var base = baseList.find(function (a) { return a.id === id; });
+      if (!draft || !base) return;
+
+      var tierOptions = DRIVER_TIERS.slice();
+      if (draft.driverTier && tierOptions.indexOf(draft.driverTier) === -1) tierOptions.push(draft.driverTier);
+      var tierSel = el('select', {
+        className: 'cp-wb-select',
+        'aria-label': 'Driver tier for ' + id,
+        onchange: function () { draft.driverTier = tierSel.value; },
+      }, tierOptions.map(function (t) { return el('option', {value: t, textContent: t}); }));
+      tierSel.value = draft.driverTier;
+
+      var summaryTa = el('textarea', {
+        className: 'cp-wb-textarea',
+        'aria-label': 'Role summary for ' + id,
+        value: draft.roleSummary,
+        oninput: function () { draft.roleSummary = summaryTa.value; },
+      });
+
+      var headlineWrap = el('div', {className: 'cp-wb-kv-grid'});
+      function renderHeadlineInputs() {
+        headlineWrap.innerHTML = '';
+        Object.keys(draft.headline).forEach(function (k) {
+          var inp = el('input', {
+            type: 'text',
+            className: 'cp-wb-input cp-wb-input--mono',
+            'aria-label': id + ' ' + k,
+            value: String(draft.headline[k]),
+            oninput: function () { draft.headline[k] = parseScalar(inp.value); },
+          });
+          headlineWrap.appendChild(el('div', {className: 'cp-wb-field'}, [el('label', {textContent: k}), inp]));
+        });
+      }
+      renderHeadlineInputs();
+
+      var kneeCitations = Array.isArray(base.kneeCitations) ? base.kneeCitations : [];
+      var snapChips = kneeCitations.filter(function (kc) {
+        return kc && typeof kc === 'object' && Number.isFinite(Number(kc.value));
+      }).map(function (kc) {
+        var leaf = leafParamKey(kc.pointer || kc.curveId);
+        var matchKey = Object.keys(draft.headline).find(function (hk) {
+          return hk.toLowerCase() === leaf.toLowerCase() || (kc.pointer && kc.pointer.toLowerCase().indexOf(hk.toLowerCase()) >= 0);
+        }) || leaf;
+        return el('button', {
+          type: 'button',
+          className: 'cp-wb-snap-btn',
+          textContent: 'Snap to Knee: ' + matchKey + '=' + fmt(kc.value, 2),
+          onclick: function () {
+            draft.headline[matchKey] = Number(kc.value);
+            renderHeadlineInputs();
+            setToast('Snapped ' + id + '.' + matchKey + ' to ' + fmt(kc.value, 2) + ' (save CP2 to commit)', '');
+          },
+        });
+      });
+
+      var addKey = el('input', {type: 'text', className: 'cp-wb-input cp-wb-input--mono', placeholder: 'param key', 'aria-label': 'New headline key'});
+      var addVal = el('input', {type: 'text', className: 'cp-wb-input cp-wb-input--mono', placeholder: 'value', 'aria-label': 'New headline value'});
+      var addBtn = el('button', {
+        type: 'button',
+        className: 'cp-wb-btn cp-wb-btn--secondary cp-wb-btn--small',
+        textContent: '+ Add',
+        onclick: function () {
+          var k = addKey.value.trim();
+          var v = addVal.value.trim();
+          if (!k || !v) return;
+          draft.headline[k] = parseScalar(v);
+          addKey.value = '';
+          addVal.value = '';
+          renderHeadlineInputs();
+        },
+      });
+
+      var drawer = el('details', {className: 'cp-wb-drawer', 'data-wb-only': 'true'}, [
+        el('summary', {textContent: 'Tweak Parameters'}),
+        el('div', {className: 'cp-wb-drawer-body'}, [
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Driver tier'}), tierSel]),
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Role summary'}), summaryTa]),
+          snapChips.length ? el('div', {className: 'cp-wb-chips'}, snapChips) : null,
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Headline parameters'}), headlineWrap]),
+          el('div', {className: 'cp-wb-add-row'}, [addKey, addVal, addBtn]),
+        ]),
+      ]);
+      card.appendChild(drawer);
+    });
+
+    var rationaleEl = el('textarea', {
+      className: 'cp-wb-textarea',
+      placeholder: 'Summarize the approved archetype roster rationale...',
+      'aria-label': 'CP2 rationale',
+      value: approval.rationale || '',
+    });
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'cp-wb-btn cp-wb-btn--primary',
+      textContent: 'Save & Approve CP2',
+      onclick: function () {
+        var actor = requireValidActor();
+        if (!actor) return;
+        var rationale = rationaleEl.value.trim();
+        if (!rationale) {
+          setToast('Enter a CP2 rationale before saving.', 'error');
+          rationaleEl.focus();
+          return;
+        }
+        var payloadArchs = baseList.map(function (a) {
+          var d = drafts[a.id];
+          var tweaks = d.studentTweaks.slice();
+          Object.keys(d.headline).forEach(function (k) {
+            if (String(d.headline[k]) !== String(d.origHeadline[k])) {
+              var stamp = k + '=' + d.headline[k];
+              if (tweaks.indexOf(stamp) === -1) tweaks.push(stamp);
+            }
+          });
+          return {
+            id: d.id,
+            name: d.name,
+            roleSummary: d.roleSummary.trim(),
+            driverTier: d.driverTier,
+            headline: d.headline,
+            studentTweaks: tweaks,
+          };
+        });
+        postCheckpoint('./__kickoff/cp2', {
+          actorKind: actor.kind,
+          who: actor.who,
+          rationale: rationale,
+          archetypes: payloadArchs,
+        }, saveBtn);
+      },
+    });
+    section.appendChild(el('div', {className: 'cp-wb-panel', 'data-wb-only': 'true'}, [
+      el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'CP2 archetype rationale'}), rationaleEl]),
+      el('div', {className: 'cp-wb-panel-row'}, [
+        el('span', {className: 'cp-wb-note', textContent: 'Writes kickoff/archetype-approval.json with tweak provenance and checks downstream staleness.'}),
+        saveBtn,
+      ]),
+    ]));
+  }
+
+  function mountCp3a(section) {
+    var st = (live && live.state) || {};
+    var roleSel = st.roleSelection || {};
+    var meta = st.metaReport || {};
+    var archs = (st.archetypes && Array.isArray(st.archetypes.archetypes)) ? st.archetypes.archetypes : [];
+    var cp3aStale = Boolean(st.checkpoints && st.checkpoints.cp3a && st.checkpoints.cp3a.stale);
+
+    var suggestions = {};
+    function addSug(val) {
+      var s = String(val || '').trim();
+      if (s) suggestions[s] = true;
+    }
+    addSug(roleSel.role);
+    addSug(roleSel.fallbackRole);
+    (meta.pressures || []).forEach(function (pr) {
+      (pr.leaderboard || []).forEach(function (row) {
+        addSug(row.id);
+        addSug(row.roleClass);
+      });
+    });
+    archs.forEach(function (a) { addSug(a.id); });
+
+    var dlId = 'cp-wb-role-suggestions';
+    var datalist = el('datalist', {id: dlId}, Object.keys(suggestions).map(function (s) {
+      return el('option', {value: s});
+    }));
+
+    var roleInput = el('input', {type: 'text', className: 'cp-wb-input cp-wb-input--mono', list: dlId, value: roleSel.role || '', placeholder: 'e.g. primary-orb-cycler', 'aria-label': 'Match role ID'});
+    var titleInput = el('input', {type: 'text', className: 'cp-wb-input', value: roleSel.title || '', placeholder: 'e.g. Primary High-Goal Cycler', 'aria-label': 'Role title'});
+    var fallbackInput = el('input', {type: 'text', className: 'cp-wb-input cp-wb-input--mono', list: dlId, value: roleSel.fallbackRole || '', placeholder: 'e.g. under-arch-support', 'aria-label': 'Fallback role'});
+    var patternTa = el('textarea', {className: 'cp-wb-textarea', value: roleSel.patternNarrative || '', placeholder: 'What meta pattern held across pressures?', 'aria-label': 'Meta pattern narrative'});
+    var rationaleTa = el('textarea', {className: 'cp-wb-textarea', value: roleSel.rationale || '', placeholder: 'Why commit to this match role?', 'aria-label': 'CP3a rationale'});
+
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'cp-wb-btn cp-wb-btn--primary',
+      textContent: 'Save & Approve CP3a',
+      onclick: function () {
+        var actor = requireValidActor();
+        if (!actor) return;
+        if (!roleInput.value.trim()) {
+          setToast('Enter a role ID before saving CP3a.', 'error');
+          roleInput.focus();
+          return;
+        }
+        if (!rationaleTa.value.trim()) {
+          setToast('Enter a rationale before saving CP3a.', 'error');
+          rationaleTa.focus();
+          return;
+        }
+        postCheckpoint('./__kickoff/cp3a', {
+          actorKind: actor.kind,
+          who: actor.who,
+          role: roleInput.value.trim(),
+          title: titleInput.value.trim(),
+          fallbackRole: fallbackInput.value.trim(),
+          patternNarrative: patternTa.value.trim(),
+          rationale: rationaleTa.value.trim(),
+        }, saveBtn);
+      },
+    });
+
+    var drawer = el('details', {className: 'cp-wb-drawer', 'data-wb-only': 'true', open: cp3aStale || !st.roleSelection}, [
+      el('summary', {textContent: 'Edit / Re-Confirm Match Role'}),
+      el('div', {className: 'cp-wb-drawer-body'}, [
+        datalist,
+        el('div', {className: 'cp-wb-kv-grid'}, [
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Role ID'}), roleInput]),
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Display title'}), titleInput]),
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Fallback role'}), fallbackInput]),
+        ]),
+        el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Meta pattern narrative'}), patternTa]),
+        el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Role selection rationale'}), rationaleTa]),
+        el('div', {className: 'cp-wb-panel-row'}, [
+          el('span', {className: 'cp-wb-note', textContent: 'Writes kickoff/role-selection.json pinned to current CP2 approval.'}),
+          saveBtn,
+        ]),
+      ]),
+    ]);
+
+    var roleCard = section.querySelector('.cp-role-card');
+    var metaGrid = section.querySelector('.cp-meta-grid');
+    if (roleCard && roleCard.nextSibling) roleCard.parentNode.insertBefore(drawer, roleCard.nextSibling);
+    else if (roleCard) roleCard.parentNode.appendChild(drawer);
+    else if (metaGrid && metaGrid.nextSibling) metaGrid.parentNode.insertBefore(drawer, metaGrid.nextSibling);
+    else section.appendChild(drawer);
+  }
+
+  function mountCp3b(section) {
+    var poolWrap = section.querySelector('[data-checkpoint="cp3b"]');
+    var pool = (live && live.state && live.state.candidatePool) || null;
+    if (!poolWrap || !pool || !Array.isArray(pool.candidates) || !pool.candidates.length) return;
+    var concepts = (live && live.concepts) || {};
+    var drafts = {};
+
+    pool.candidates.forEach(function (cand) {
+      var cMeta = concepts[cand.id] || null;
+      var origParams = (cMeta && cMeta.params) || {};
+      drafts[cand.id] = {
+        id: cand.id,
+        name: cand.name || cand.id,
+        betsOn: cand.betsOn || '',
+        givesUp: cand.givesUp || '',
+        kneeCitations: Array.isArray(cand.kneeCitations) ? cand.kneeCitations.slice() : [],
+        origParams: Object.assign({}, origParams),
+        conceptParams: Object.assign({}, origParams),
+        editableConcept: Boolean(cMeta && cMeta.editable),
+      };
+    });
+
+    poolWrap.querySelectorAll('article.cp-pool-card[data-param]').forEach(function (card) {
+      var id = card.getAttribute('data-param');
+      var draft = drafts[id];
+      if (!draft) return;
+      var cMeta = concepts[id] || null;
+
+      var betsTa = el('textarea', {
+        className: 'cp-wb-textarea',
+        'aria-label': 'Bets on for ' + id,
+        value: draft.betsOn,
+        oninput: function () { draft.betsOn = betsTa.value; },
+      });
+      var givesTa = el('textarea', {
+        className: 'cp-wb-textarea',
+        'aria-label': 'Gives up for ' + id,
+        value: draft.givesUp,
+        oninput: function () { draft.givesUp = givesTa.value; },
+      });
+
+      var paramBlock = null;
+      if (draft.editableConcept) {
+        var grid = el('div', {className: 'cp-wb-kv-grid'});
+        CONCEPT_FIELDS.forEach(function (spec) {
+          var key = spec[0], label = spec[1], step = spec[2];
+          var curVal = draft.origParams[key];
+          var inp = el('input', {
+            type: 'number',
+            step: step,
+            className: 'cp-wb-input cp-wb-input--mono',
+            'aria-label': id + ' ' + key,
+            value: curVal != null && Number.isFinite(Number(curVal)) ? String(curVal) : '',
+            oninput: function () {
+              if (inp.value === '') delete draft.conceptParams[key];
+              else draft.conceptParams[key] = Number(inp.value);
+            },
+          });
+          grid.appendChild(el('div', {className: 'cp-wb-field'}, [el('label', {textContent: label}), inp]));
+        });
+        paramBlock = el('div', {className: 'cp-wb-field'}, [
+          el('label', {textContent: 'Concept parameters (' + (cMeta && cMeta.file ? cMeta.file : 'editable') + ')'}),
+          grid,
+        ]);
+      } else if (cMeta && cMeta.file) {
+        paramBlock = el('p', {className: 'cp-wb-note', textContent: 'Read-only concept file (' + cMeta.file + ') — edit tradeoffs only.'});
+      }
+
+      card.appendChild(el('details', {className: 'cp-wb-drawer', 'data-wb-only': 'true'}, [
+        el('summary', {textContent: 'Edit Allocation & Tradeoffs'}),
+        el('div', {className: 'cp-wb-drawer-body'}, [
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Bets on'}), betsTa]),
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Gives up'}), givesTa]),
+          paramBlock,
+        ]),
+      ]));
+    });
+
+    var rerunCheck = el('input', {type: 'checkbox', checked: false});
+    var rationaleEl = el('textarea', {
+      className: 'cp-wb-textarea',
+      placeholder: 'Summarize why these concepts belong in the candidate pool...',
+      'aria-label': 'CP3b rationale',
+      value: pool.rationale || '',
+    });
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'cp-wb-btn cp-wb-btn--primary',
+      textContent: 'Save & Approve CP3b',
+      onclick: function () {
+        var actor = requireValidActor();
+        if (!actor) return;
+        var rationale = rationaleEl.value.trim();
+        if (!rationale) {
+          setToast('Enter a CP3b rationale before saving.', 'error');
+          rationaleEl.focus();
+          return;
+        }
+        var candidates = pool.candidates.map(function (c) {
+          var d = drafts[c.id];
+          var item = {
+            id: d.id,
+            name: d.name,
+            betsOn: d.betsOn.trim(),
+            givesUp: d.givesUp.trim(),
+            kneeCitations: d.kneeCitations,
+          };
+          if (d.editableConcept) {
+            var changed = {};
+            CONCEPT_FIELDS.forEach(function (spec) {
+              var key = spec[0];
+              var nextVal = d.conceptParams[key];
+              var prevVal = d.origParams[key];
+              if (Number.isFinite(Number(nextVal)) && Number(nextVal) !== Number(prevVal)) {
+                changed[key] = Number(nextVal);
+              }
+            });
+            if (Object.keys(changed).length > 0) item.conceptParams = changed;
+          }
+          return item;
+        });
+        postCheckpoint('./__kickoff/cp3b', {
+          actorKind: actor.kind,
+          who: actor.who,
+          rationale: rationale,
+          runConceptCheck: rerunCheck.checked,
+          candidates: candidates,
+        }, saveBtn);
+      },
+    });
+    poolWrap.appendChild(el('div', {className: 'cp-wb-panel', 'data-wb-only': 'true'}, [
+      el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'CP3b candidate pool rationale'}), rationaleEl]),
+      el('div', {className: 'cp-wb-panel-row'}, [
+        el('label', {className: 'cp-wb-check'}, [rerunCheck, 'Re-run concept:check on save']),
+        saveBtn,
+      ]),
+    ]));
+  }
+
+  function mountAll() {
+    renderWorkbenchBar();
+    mountCp1();
+    mountCp2();
+    var cp3 = document.getElementById('cp3-role-candidates');
+    if (cp3) {
+      mountCp3a(cp3);
+      mountCp3b(cp3);
+    }
+    mounted = true;
+  }
+
+  function probe() {
+    if (mounted) return;
+    try {
+      fetch('./__kickoff/state', {cache: 'no-store'})
+        .then(function (res) {
+          if (!res || !res.ok) return null;
+          return res.json().catch(function () { return null; });
+        })
+        .then(function (data) {
+          if (!data || data.editable !== true) return;
+          live = data;
+          actorDraft = {
+            kind: (data.defaultActor && data.defaultActor.kind) === 'mentor' ? 'mentor' : 'students',
+            who: (data.defaultActor && data.defaultActor.who) || '',
+          };
+          mountAll();
+        })
+        .catch(function () { /* Static host or read-only server: remain silently inert. */ });
+    } catch (_e) { /* Ignore cleanly. */ }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', probe, {once: true});
+  } else {
+    probe();
+  }
+})();</script>
+    <!--agent-frc:cp-stepper--><nav class="cp-stepper" aria-label="Kickoff checkpoint progress" data-checkpoint-stepper="true">
     <a class="cp-step" href="#cp1-motions" data-checkpoint="cp1" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num">Checkpoint 1</span>
@@ -438,9 +1532,9 @@ a.cp-step:hover{border-color:var(--blue)}
       </div>
       
     </a>
-  </nav>
+  </nav><!--/agent-frc:cp-stepper-->
     <nav class="cta-row" aria-label="Page sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#cp1-motions">CP1 Motions</a><a class="cta secondary" href="#cp2-archetypes">CP2 Curves &amp; Archetypes</a><a class="cta secondary" href="#cp3-role-candidates">CP3 Meta &amp; Pool</a><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (4)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (4)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (4)</a><a class="cta secondary" href="#match-reel">Saved Matches (4)</a></nav>
-    <section class="cp-section" id="cp1-motions" data-checkpoint="cp1">
+    <!--agent-frc:cp-sections--><section class="cp-section" id="cp1-motions" data-checkpoint="cp1">
     <div class="cp-section-head">
       <div>
         <p class="eyebrow">Checkpoint 1 · Candidate Robot Motions &amp; Scope</p>
@@ -930,7 +2024,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-coral-scored-on-l4-branch-coral-station">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">On the CORAL STATION loop with L4 Express, raising elevator lift rate from 0.8 to 1.3 m/s cuts delivery time from 43.4 s to 33.8 s and adds +10.5 pts (130.5 -&gt; 141.0). Further increases to 2.6 m/s still gain +8.0 pts (149.0), shifting the primary time sink onto empty and loaded floor travel (~88 s combined).</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="l4-lift-rate" data-param="/outputs/0/place/liftRate/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="l4-lift-rate" data-param="/outputs/0/place/liftRate/value" data-curve-points="{&quot;id&quot;:&quot;l4-lift-rate&quot;,&quot;pointer&quot;:&quot;/outputs/0/place/liftRate/value&quot;,&quot;label&quot;:&quot;L4 Elevator Lift Rate&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:1.3,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.8,&quot;xMax&quot;:2.6,&quot;yMin&quot;:127.91,&quot;yMax&quot;:151.59},&quot;points&quot;:[{&quot;value&quot;:0.8,&quot;meanPts&quot;:130.5,&quot;sePts&quot;:0},{&quot;value&quot;:1.3,&quot;meanPts&quot;:141,&quot;sePts&quot;:0},{&quot;value&quot;:1.9,&quot;meanPts&quot;:144,&quot;sePts&quot;:0},{&quot;value&quot;:2.6,&quot;meanPts&quot;:149,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">L4 Elevator Lift Rate</strong>
       <code class="cp-hash">/outputs/0/place/liftRate/value</code>
@@ -974,7 +2068,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-coral-scored-on-l3-branch-coral-station">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">With a shorter L3 travel stroke, lift rate climbs from 120.0 pts (0.6 m/s) to 128.0 pts (1.6 m/s) and then completely plateaus at 128.0 pts through 2.2 m/s.</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="l3-lift-rate" data-param="/outputs/0/place/liftRate/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="l3-lift-rate" data-param="/outputs/0/place/liftRate/value" data-curve-points="{&quot;id&quot;:&quot;l3-lift-rate&quot;,&quot;pointer&quot;:&quot;/outputs/0/place/liftRate/value&quot;,&quot;label&quot;:&quot;L3 Single-Stage Lift Rate&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:1.6,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.6,&quot;xMax&quot;:2.2,&quot;yMin&quot;:118.88,&quot;yMax&quot;:129.12},&quot;points&quot;:[{&quot;value&quot;:0.6,&quot;meanPts&quot;:120,&quot;sePts&quot;:0},{&quot;value&quot;:1,&quot;meanPts&quot;:122,&quot;sePts&quot;:0},{&quot;value&quot;:1.6,&quot;meanPts&quot;:128,&quot;sePts&quot;:0},{&quot;value&quot;:2.2,&quot;meanPts&quot;:128,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">L3 Single-Stage Lift Rate</strong>
       <code class="cp-hash">/outputs/0/place/liftRate/value</code>
@@ -1018,7 +2112,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-coral-scored-on-l2-branch-coral-station">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">Increasing drive top speed from 2.8 to 3.6 m/s lifts solo score by +2.0 pts (129.0 -&gt; 131.0), reaches 132.0 pts at 4.4 m/s, and slightly drops to 130.0 pts at 5.2 m/s due to short-hop braking and alignment hesitations on the tight 5.4 m CORAL loop.</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="l2-top-speed" data-param="/drive/topSpeed/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="l2-top-speed" data-param="/drive/topSpeed/value" data-curve-points="{&quot;id&quot;:&quot;l2-top-speed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;Coral Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.6,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.8,&quot;xMax&quot;:5.2,&quot;yMin&quot;:128,&quot;yMax&quot;:133},&quot;points&quot;:[{&quot;value&quot;:2.8,&quot;meanPts&quot;:129,&quot;sePts&quot;:0},{&quot;value&quot;:3.6,&quot;meanPts&quot;:131,&quot;sePts&quot;:0},{&quot;value&quot;:4.4,&quot;meanPts&quot;:132,&quot;sePts&quot;:0},{&quot;value&quot;:5.2,&quot;meanPts&quot;:130,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">Coral Loop Top Speed</strong>
       <code class="cp-hash">/drive/topSpeed/value</code>
@@ -1062,7 +2156,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-coral-scored-in-trough-l1-coral-station">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">Cutting placement dwell time from 2.0 s/piece to 0.25 s/piece raises solo output by +30.5 pts (103.5 -&gt; 134.0) because total delivery time shrinks from 59.6 s down to 18.0 s.</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="l1-place-cadence" data-param="/outputs/0/secondsPerPiece/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="l1-place-cadence" data-param="/outputs/0/secondsPerPiece/value" data-curve-points="{&quot;id&quot;:&quot;l1-place-cadence&quot;,&quot;pointer&quot;:&quot;/outputs/0/secondsPerPiece/value&quot;,&quot;label&quot;:&quot;Trough Placement Cadence&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:0.25,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.25,&quot;xMax&quot;:2,&quot;yMin&quot;:99.23,&quot;yMax&quot;:138.27},&quot;points&quot;:[{&quot;value&quot;:0.25,&quot;meanPts&quot;:134,&quot;sePts&quot;:0},{&quot;value&quot;:0.6,&quot;meanPts&quot;:124,&quot;sePts&quot;:0},{&quot;value&quot;:1.2,&quot;meanPts&quot;:115,&quot;sePts&quot;:0},{&quot;value&quot;:2,&quot;meanPts&quot;:103.5,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">Trough Placement Cadence</strong>
       <code class="cp-hash">/outputs/0/secondsPerPiece/value</code>
@@ -1106,7 +2200,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-scored-in-net-reef">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">Slow ALGAE extraction collapses hybrid throughput (90.5 pts at 4.0 s/piece, 105.0 pts at 2.5 s/piece) and triggers repeated traffic escapes and confirm timeouts. Dropping below 1.2 s/piece jumps sharply to 138.0 pts (+47.5 pts), while pushing from 1.2 to 0.4 s adds only +3.0 pts (141.0).</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="net-algae-intake" data-param="/inputs/1/secondsPerPiece/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="net-algae-intake" data-param="/inputs/1/secondsPerPiece/value" data-curve-points="{&quot;id&quot;:&quot;net-algae-intake&quot;,&quot;pointer&quot;:&quot;/inputs/1/secondsPerPiece/value&quot;,&quot;label&quot;:&quot;REEF ALGAE Intake Cadence&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:1.2,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.4,&quot;xMax&quot;:4,&quot;yMin&quot;:83.43,&quot;yMax&quot;:148.07},&quot;points&quot;:[{&quot;value&quot;:0.4,&quot;meanPts&quot;:141,&quot;sePts&quot;:0},{&quot;value&quot;:1.2,&quot;meanPts&quot;:138,&quot;sePts&quot;:0},{&quot;value&quot;:2.5,&quot;meanPts&quot;:105,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:90.5,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">REEF ALGAE Intake Cadence</strong>
       <code class="cp-hash">/inputs/1/secondsPerPiece/value</code>
@@ -1150,7 +2244,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-scored-in-processor-reef">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">On the dedicated 6-pt PROCESSOR scenario, delivery cadence spans 66.0 pts across the sweep (114.0 pts at 4.0 s/piece up to 180.0 pts at 0.4 s/piece) because delivery dwell consumes 44.4% of match time at 4.0 s versus 9.9% at 0.4 s.</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="processor-algae-out" data-param="/outputs/1/secondsPerPiece/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="processor-algae-out" data-param="/outputs/1/secondsPerPiece/value" data-curve-points="{&quot;id&quot;:&quot;processor-algae-out&quot;,&quot;pointer&quot;:&quot;/outputs/1/secondsPerPiece/value&quot;,&quot;label&quot;:&quot;PROCESSOR Delivery Cadence&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:0.4,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.4,&quot;xMax&quot;:4,&quot;yMin&quot;:104.76,&quot;yMax&quot;:189.24},&quot;points&quot;:[{&quot;value&quot;:0.4,&quot;meanPts&quot;:180,&quot;sePts&quot;:0},{&quot;value&quot;:1.2,&quot;meanPts&quot;:162,&quot;sePts&quot;:0},{&quot;value&quot;:2.5,&quot;meanPts&quot;:135,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:114,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">PROCESSOR Delivery Cadence</strong>
       <code class="cp-hash">/outputs/1/secondsPerPiece/value</code>
@@ -1194,7 +2288,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-endgame-off-the-ground-via-deep-cage">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">Across 2.0 s to 10.0 s winch durations, solo score stays completely flat at 144.0 pts because the robot commits at 16.0 s remaining, leaving ample margin to latch and hoist before the buzzer.</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="deep-cage-climb-time" data-param="/endgame/climbTime/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="deep-cage-climb-time" data-param="/endgame/climbTime/value" data-curve-points="{&quot;id&quot;:&quot;deep-cage-climb-time&quot;,&quot;pointer&quot;:&quot;/endgame/climbTime/value&quot;,&quot;label&quot;:&quot;DEEP CAGE Climb Duration&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:10,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2,&quot;xMax&quot;:10,&quot;yMin&quot;:143,&quot;yMax&quot;:145},&quot;points&quot;:[{&quot;value&quot;:2,&quot;meanPts&quot;:144,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:144,&quot;sePts&quot;:0},{&quot;value&quot;:6.5,&quot;meanPts&quot;:144,&quot;sePts&quot;:0},{&quot;value&quot;:10,&quot;meanPts&quot;:144,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">DEEP CAGE Climb Duration</strong>
       <code class="cp-hash">/endgame/climbTime/value</code>
@@ -1238,7 +2332,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-endgame-off-the-ground-via-shallow-cage">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">Across 2.0 s to 10.0 s climb times under an 18.0 s endgame window, score stays completely flat at 144.0 pts; hook clearance under the 1.602 m NET skirt governs feasibility rather than raw hoist speed.</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="shallow-cage-climb-time" data-param="/endgame/climbTime/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="shallow-cage-climb-time" data-param="/endgame/climbTime/value" data-curve-points="{&quot;id&quot;:&quot;shallow-cage-climb-time&quot;,&quot;pointer&quot;:&quot;/endgame/climbTime/value&quot;,&quot;label&quot;:&quot;SHALLOW CAGE Climb Duration&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:10,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2,&quot;xMax&quot;:10,&quot;yMin&quot;:143,&quot;yMax&quot;:145},&quot;points&quot;:[{&quot;value&quot;:2,&quot;meanPts&quot;:144,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:144,&quot;sePts&quot;:0},{&quot;value&quot;:6.5,&quot;meanPts&quot;:144,&quot;sePts&quot;:0},{&quot;value&quot;:10,&quot;meanPts&quot;:144,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">SHALLOW CAGE Climb Duration</strong>
       <code class="cp-hash">/endgame/climbTime/value</code>
@@ -1572,21 +2666,26 @@ a.cp-step:hover{border-color:var(--blue)}
       </dialog>
       <script type="application/json" id="cp-sketch-data">{"fieldSketch":{"bounds":{"xMin":-8.77,"xMax":8.77,"yMin":-4.03,"yMax":4.03},"structures":[{"of":"alliance-wall","label":"ALLIANCE WALL","alliance":"blue","z0":0,"z1":1.98,"plan":[[8.78,-2.76],[8.78,-2.78],[8.79,-2.79],[8.79,-2.8],[8.8,-2.8],[9.26,-2.77],[9.35,-2.75],[9.36,-2.75],[9.36,-2.74],[9.36,2.74],[9.36,2.75],[9.35,2.75],[9.26,2.77],[8.8,2.8],[8.79,2.8],[8.79,2.79],[8.78,2.78],[8.78,2.76]]},{"of":"alliance-wall","label":"ALLIANCE WALL","alliance":"red","z0":0,"z1":1.98,"plan":[[-9.36,2.74],[-9.36,-2.74],[-9.36,-2.75],[-9.35,-2.75],[-9.26,-2.77],[-8.8,-2.8],[-8.79,-2.8],[-8.79,-2.79],[-8.78,-2.78],[-8.78,-2.76],[-8.78,2.76],[-8.78,2.78],[-8.79,2.79],[-8.79,2.8],[-8.8,2.8],[-9.26,2.77],[-9.35,2.75],[-9.36,2.75]]},{"of":"barge","label":"BARGE","alliance":"neutral","z0":1.88,"z1":2.26,"plan":[[-0.56,-3.82],[-0.56,-3.88],[0.56,-3.88],[0.56,-3.82],[0.18,-3.66],[-0.18,-3.66]]},{"of":"barge-truss","label":"BARGE TRUSS","alliance":"neutral","z0":1.57,"z1":1.88,"plan":[[-0.17,0.22],[-0.16,-4.43],[-0.15,-4.45],[0.15,-4.45],[0.16,-4.11],[0.16,4.43],[0.15,4.45],[-0.15,4.45],[-0.16,4.11]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[4.81,-0.19],[5.06,-0.19],[5.07,-0.18],[5.07,-0.18],[5.08,-0.17],[5.07,-0.16],[5.07,-0.15],[5.07,-0.15],[5.06,-0.14],[4.81,-0.14]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[4.81,0.14],[5.06,0.14],[5.07,0.15],[5.07,0.15],[5.08,0.16],[5.07,0.17],[5.07,0.18],[5.07,0.18],[5.06,0.19],[4.81,0.19]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[4.67,0.38],[4.71,0.36],[4.83,0.58],[4.84,0.59],[4.83,0.59],[4.83,0.6],[4.81,0.61],[4.81,0.61],[4.8,0.61],[4.8,0.6]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[4.39,0.55],[4.42,0.53],[4.55,0.75],[4.55,0.75],[4.55,0.76],[4.54,0.77],[4.53,0.77],[4.52,0.77],[4.52,0.77],[4.51,0.77]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[4.02,0.75],[4.02,0.74],[4.15,0.53],[4.18,0.55],[4.06,0.77],[4.05,0.77],[4.05,0.77],[4.04,0.77],[4.03,0.76],[4.02,0.76]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[3.73,0.59],[3.74,0.58],[3.86,0.36],[3.9,0.38],[3.77,0.6],[3.77,0.61],[3.76,0.61],[3.75,0.61],[3.74,0.6],[3.74,0.59]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[3.49,0.17],[3.5,0.16],[3.5,0.15],[3.5,0.15],[3.51,0.14],[3.76,0.14],[3.76,0.19],[3.51,0.19],[3.5,0.18],[3.5,0.18]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[3.49,-0.16],[3.49,-0.17],[3.5,-0.18],[3.5,-0.18],[3.51,-0.19],[3.76,-0.19],[3.76,-0.14],[3.51,-0.14],[3.5,-0.15],[3.5,-0.15]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[3.73,-0.59],[3.74,-0.59],[3.74,-0.6],[3.76,-0.61],[3.76,-0.61],[3.77,-0.61],[3.77,-0.6],[3.9,-0.38],[3.86,-0.36],[3.74,-0.58]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[4.02,-0.75],[4.02,-0.76],[4.03,-0.77],[4.04,-0.77],[4.05,-0.77],[4.05,-0.77],[4.06,-0.77],[4.18,-0.55],[4.15,-0.53],[4.02,-0.75]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[4.39,-0.55],[4.51,-0.77],[4.52,-0.77],[4.52,-0.77],[4.53,-0.77],[4.54,-0.76],[4.55,-0.76],[4.55,-0.75],[4.55,-0.74],[4.42,-0.53]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"blue","z0":0.61,"z1":0.81,"plan":[[4.67,-0.38],[4.8,-0.6],[4.8,-0.61],[4.81,-0.61],[4.82,-0.61],[4.83,-0.6],[4.83,-0.59],[4.84,-0.59],[4.83,-0.58],[4.71,-0.36]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-5.08,0.17],[-5.07,0.16],[-5.07,0.15],[-5.07,0.15],[-5.06,0.14],[-4.81,0.14],[-4.81,0.19],[-5.06,0.19],[-5.07,0.18],[-5.07,0.18]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-5.08,-0.16],[-5.07,-0.17],[-5.07,-0.18],[-5.07,-0.18],[-5.06,-0.19],[-4.81,-0.19],[-4.81,-0.14],[-5.06,-0.14],[-5.07,-0.15],[-5.07,-0.15]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-4.84,-0.59],[-4.83,-0.59],[-4.83,-0.6],[-4.81,-0.61],[-4.81,-0.61],[-4.8,-0.61],[-4.8,-0.6],[-4.67,-0.38],[-4.71,-0.36],[-4.83,-0.58]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-4.55,-0.75],[-4.55,-0.76],[-4.54,-0.77],[-4.53,-0.77],[-4.52,-0.77],[-4.52,-0.77],[-4.51,-0.77],[-4.39,-0.55],[-4.42,-0.53],[-4.55,-0.75]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-4.18,-0.55],[-4.06,-0.77],[-4.05,-0.77],[-4.05,-0.77],[-4.04,-0.77],[-4.03,-0.76],[-4.02,-0.76],[-4.02,-0.75],[-4.02,-0.74],[-4.15,-0.53]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-3.9,-0.38],[-3.77,-0.6],[-3.77,-0.61],[-3.76,-0.61],[-3.75,-0.61],[-3.74,-0.6],[-3.74,-0.59],[-3.73,-0.59],[-3.74,-0.58],[-3.86,-0.36]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-3.76,-0.14],[-3.76,-0.19],[-3.51,-0.19],[-3.5,-0.18],[-3.5,-0.18],[-3.49,-0.17],[-3.5,-0.16],[-3.5,-0.15],[-3.5,-0.15],[-3.51,-0.14]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-3.76,0.14],[-3.51,0.14],[-3.5,0.15],[-3.5,0.15],[-3.49,0.16],[-3.49,0.17],[-3.5,0.18],[-3.5,0.18],[-3.51,0.19],[-3.76,0.19]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-3.9,0.38],[-3.86,0.36],[-3.74,0.58],[-3.73,0.59],[-3.74,0.59],[-3.74,0.6],[-3.76,0.61],[-3.76,0.61],[-3.77,0.61],[-3.77,0.6]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-4.18,0.55],[-4.15,0.53],[-4.02,0.75],[-4.02,0.75],[-4.02,0.76],[-4.03,0.77],[-4.04,0.77],[-4.05,0.77],[-4.05,0.77],[-4.06,0.77]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-4.55,0.75],[-4.55,0.74],[-4.42,0.53],[-4.39,0.55],[-4.51,0.77],[-4.52,0.77],[-4.52,0.77],[-4.53,0.77],[-4.54,0.76],[-4.55,0.76]]},{"of":"branch-l2","label":"BRANCH L2","alliance":"red","z0":0.61,"z1":0.81,"plan":[[-4.84,0.59],[-4.83,0.58],[-4.71,0.36],[-4.67,0.38],[-4.8,0.6],[-4.8,0.61],[-4.81,0.61],[-4.82,0.61],[-4.83,0.6],[-4.83,0.59]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[4.81,-0.19],[5.06,-0.19],[5.07,-0.18],[5.07,-0.18],[5.08,-0.17],[5.07,-0.16],[5.07,-0.15],[5.07,-0.15],[5.06,-0.14],[4.81,-0.14]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[4.81,0.19],[4.81,0.14],[5.06,0.14],[5.07,0.15],[5.07,0.15],[5.08,0.16],[5.07,0.17],[5.07,0.18],[5.07,0.18],[5.06,0.19]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[4.67,0.38],[4.71,0.36],[4.83,0.58],[4.84,0.59],[4.83,0.59],[4.83,0.6],[4.81,0.61],[4.81,0.61],[4.8,0.61],[4.8,0.6]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[4.39,0.55],[4.42,0.53],[4.55,0.75],[4.55,0.75],[4.55,0.76],[4.54,0.77],[4.53,0.77],[4.52,0.77],[4.52,0.77],[4.51,0.77]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[4.02,0.75],[4.02,0.74],[4.15,0.53],[4.18,0.55],[4.06,0.77],[4.05,0.77],[4.05,0.77],[4.04,0.77],[4.03,0.76],[4.02,0.76]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[3.73,0.59],[3.74,0.58],[3.86,0.36],[3.9,0.38],[3.77,0.6],[3.77,0.61],[3.76,0.61],[3.75,0.61],[3.74,0.6],[3.74,0.59]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[3.49,0.17],[3.5,0.16],[3.5,0.15],[3.5,0.15],[3.51,0.14],[3.76,0.14],[3.76,0.19],[3.51,0.19],[3.5,0.18],[3.5,0.18]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[3.49,-0.16],[3.49,-0.17],[3.5,-0.18],[3.5,-0.18],[3.51,-0.19],[3.76,-0.19],[3.76,-0.14],[3.51,-0.14],[3.5,-0.15],[3.5,-0.15]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[3.73,-0.59],[3.74,-0.59],[3.74,-0.6],[3.76,-0.61],[3.76,-0.61],[3.77,-0.61],[3.77,-0.6],[3.9,-0.38],[3.86,-0.36],[3.74,-0.58]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[4.02,-0.75],[4.02,-0.76],[4.03,-0.77],[4.04,-0.77],[4.05,-0.77],[4.05,-0.77],[4.06,-0.77],[4.18,-0.55],[4.15,-0.53],[4.02,-0.75]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[4.39,-0.55],[4.51,-0.77],[4.52,-0.77],[4.52,-0.77],[4.53,-0.77],[4.54,-0.76],[4.55,-0.76],[4.55,-0.75],[4.55,-0.74],[4.42,-0.53]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"blue","z0":1.01,"z1":1.21,"plan":[[4.67,-0.38],[4.8,-0.6],[4.8,-0.61],[4.81,-0.61],[4.82,-0.61],[4.83,-0.6],[4.83,-0.59],[4.84,-0.59],[4.83,-0.58],[4.71,-0.36]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-5.08,0.17],[-5.07,0.16],[-5.07,0.15],[-5.07,0.15],[-5.06,0.14],[-4.81,0.14],[-4.81,0.19],[-5.06,0.19],[-5.07,0.18],[-5.07,0.18]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-5.08,-0.16],[-5.07,-0.17],[-5.07,-0.18],[-5.07,-0.18],[-5.06,-0.19],[-4.81,-0.19],[-4.81,-0.14],[-5.06,-0.14],[-5.07,-0.15],[-5.07,-0.15]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-4.84,-0.59],[-4.83,-0.59],[-4.83,-0.6],[-4.81,-0.61],[-4.81,-0.61],[-4.8,-0.61],[-4.8,-0.6],[-4.67,-0.38],[-4.71,-0.36],[-4.83,-0.58]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-4.55,-0.75],[-4.55,-0.76],[-4.54,-0.77],[-4.53,-0.77],[-4.52,-0.77],[-4.52,-0.77],[-4.51,-0.77],[-4.39,-0.55],[-4.42,-0.53],[-4.55,-0.75]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-4.18,-0.55],[-4.06,-0.77],[-4.05,-0.77],[-4.05,-0.77],[-4.04,-0.77],[-4.03,-0.76],[-4.02,-0.76],[-4.02,-0.75],[-4.02,-0.74],[-4.15,-0.53]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-3.9,-0.38],[-3.77,-0.6],[-3.77,-0.61],[-3.76,-0.61],[-3.75,-0.61],[-3.74,-0.6],[-3.74,-0.59],[-3.73,-0.59],[-3.74,-0.58],[-3.86,-0.36]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-3.76,-0.14],[-3.76,-0.19],[-3.51,-0.19],[-3.5,-0.18],[-3.5,-0.18],[-3.49,-0.17],[-3.5,-0.16],[-3.5,-0.15],[-3.5,-0.15],[-3.51,-0.14]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-3.76,0.14],[-3.51,0.14],[-3.5,0.15],[-3.5,0.15],[-3.49,0.16],[-3.49,0.17],[-3.5,0.18],[-3.5,0.18],[-3.51,0.19],[-3.76,0.19]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-3.9,0.38],[-3.86,0.36],[-3.74,0.58],[-3.73,0.59],[-3.74,0.59],[-3.74,0.6],[-3.76,0.61],[-3.76,0.61],[-3.77,0.61],[-3.77,0.6]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-4.18,0.55],[-4.15,0.53],[-4.02,0.75],[-4.02,0.75],[-4.02,0.76],[-4.03,0.77],[-4.04,0.77],[-4.05,0.77],[-4.05,0.77],[-4.06,0.77]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-4.55,0.75],[-4.55,0.74],[-4.42,0.53],[-4.39,0.55],[-4.51,0.77],[-4.52,0.77],[-4.52,0.77],[-4.53,0.77],[-4.54,0.76],[-4.55,0.76]]},{"of":"branch-l3","label":"BRANCH L3","alliance":"red","z0":1.01,"z1":1.21,"plan":[[-4.84,0.59],[-4.83,0.58],[-4.71,0.36],[-4.67,0.38],[-4.8,0.6],[-4.8,0.61],[-4.81,0.61],[-4.82,0.61],[-4.83,0.6],[-4.83,0.59]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[5.04,-0.16],[5.04,-0.17],[5.05,-0.18],[5.05,-0.18],[5.06,-0.19],[5.07,-0.18],[5.08,-0.18],[5.08,-0.17],[5.09,-0.16],[5.08,-0.15],[5.08,-0.15],[5.07,-0.14],[5.06,-0.14],[5.05,-0.15],[5.05,-0.15]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[5.04,0.17],[5.04,0.16],[5.05,0.15],[5.06,0.15],[5.06,0.14],[5.07,0.14],[5.08,0.15],[5.08,0.15],[5.09,0.16],[5.08,0.17],[5.08,0.18],[5.07,0.19],[5.06,0.19],[5.05,0.18],[5.05,0.18]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[4.8,0.59],[4.8,0.58],[4.8,0.58],[4.81,0.57],[4.82,0.57],[4.83,0.57],[4.83,0.58],[4.84,0.59],[4.84,0.6],[4.83,0.6],[4.83,0.61],[4.82,0.61],[4.81,0.61],[4.8,0.61],[4.8,0.6]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[4.51,0.76],[4.51,0.75],[4.52,0.74],[4.53,0.74],[4.54,0.74],[4.54,0.74],[4.55,0.75],[4.55,0.75],[4.55,0.76],[4.55,0.77],[4.54,0.78],[4.53,0.78],[4.53,0.78],[4.52,0.77],[4.51,0.77]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[4.02,0.76],[4.02,0.75],[4.02,0.74],[4.03,0.74],[4.04,0.74],[4.05,0.74],[4.05,0.74],[4.06,0.75],[4.06,0.76],[4.06,0.77],[4.05,0.77],[4.04,0.78],[4.04,0.78],[4.03,0.78],[4.02,0.77]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[3.73,0.6],[3.73,0.59],[3.74,0.58],[3.74,0.58],[3.75,0.57],[3.76,0.57],[3.77,0.58],[3.77,0.59],[3.77,0.59],[3.77,0.6],[3.77,0.61],[3.76,0.61],[3.75,0.62],[3.74,0.61],[3.73,0.61]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[3.48,0.16],[3.49,0.15],[3.49,0.15],[3.5,0.14],[3.51,0.14],[3.52,0.15],[3.52,0.15],[3.53,0.16],[3.53,0.17],[3.52,0.18],[3.52,0.18],[3.51,0.19],[3.5,0.18],[3.49,0.18],[3.49,0.17]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[3.48,-0.16],[3.49,-0.17],[3.49,-0.18],[3.5,-0.19],[3.51,-0.19],[3.51,-0.18],[3.52,-0.18],[3.53,-0.17],[3.52,-0.16],[3.52,-0.15],[3.51,-0.15],[3.51,-0.14],[3.5,-0.14],[3.49,-0.15],[3.48,-0.15]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[3.73,-0.59],[3.73,-0.6],[3.73,-0.6],[3.74,-0.61],[3.75,-0.61],[3.76,-0.61],[3.77,-0.61],[3.77,-0.6],[3.77,-0.59],[3.77,-0.58],[3.77,-0.58],[3.76,-0.57],[3.75,-0.57],[3.74,-0.57],[3.73,-0.58]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[4.02,-0.75],[4.02,-0.76],[4.02,-0.77],[4.03,-0.78],[4.04,-0.78],[4.04,-0.78],[4.05,-0.77],[4.06,-0.77],[4.06,-0.76],[4.06,-0.75],[4.05,-0.74],[4.04,-0.74],[4.03,-0.74],[4.03,-0.74],[4.02,-0.75]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[4.51,-0.76],[4.51,-0.77],[4.52,-0.77],[4.53,-0.78],[4.53,-0.78],[4.54,-0.78],[4.55,-0.77],[4.55,-0.76],[4.55,-0.75],[4.55,-0.74],[4.54,-0.74],[4.53,-0.74],[4.52,-0.74],[4.52,-0.74],[4.51,-0.75]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"blue","z0":1.65,"z1":1.83,"plan":[[4.8,-0.59],[4.8,-0.6],[4.8,-0.61],[4.81,-0.61],[4.82,-0.62],[4.83,-0.61],[4.84,-0.61],[4.84,-0.6],[4.84,-0.59],[4.83,-0.58],[4.83,-0.58],[4.82,-0.57],[4.81,-0.57],[4.8,-0.58],[4.8,-0.59]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"red","z0":1.65,"z1":1.83,"plan":[[-5.09,0.16],[-5.08,0.15],[-5.08,0.15],[-5.07,0.14],[-5.06,0.14],[-5.05,0.15],[-5.05,0.15],[-5.04,0.16],[-5.04,0.17],[-5.05,0.18],[-5.05,0.18],[-5.06,0.19],[-5.07,0.18],[-5.08,0.18],[-5.08,0.17]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"red","z0":1.65,"z1":1.83,"plan":[[-5.09,-0.16],[-5.08,-0.17],[-5.08,-0.18],[-5.07,-0.19],[-5.06,-0.19],[-5.05,-0.18],[-5.05,-0.18],[-5.04,-0.17],[-5.04,-0.16],[-5.05,-0.15],[-5.06,-0.15],[-5.06,-0.14],[-5.07,-0.14],[-5.08,-0.15],[-5.08,-0.15]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"red","z0":1.65,"z1":1.83,"plan":[[-4.84,-0.59],[-4.84,-0.6],[-4.83,-0.6],[-4.83,-0.61],[-4.82,-0.61],[-4.81,-0.61],[-4.8,-0.61],[-4.8,-0.6],[-4.8,-0.59],[-4.8,-0.58],[-4.8,-0.58],[-4.81,-0.57],[-4.82,-0.57],[-4.83,-0.57],[-4.83,-0.58]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"red","z0":1.65,"z1":1.83,"plan":[[-4.55,-0.75],[-4.55,-0.76],[-4.55,-0.77],[-4.54,-0.78],[-4.53,-0.78],[-4.53,-0.78],[-4.52,-0.77],[-4.51,-0.77],[-4.51,-0.76],[-4.51,-0.75],[-4.52,-0.74],[-4.53,-0.74],[-4.54,-0.74],[-4.54,-0.74],[-4.55,-0.75]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"red","z0":1.65,"z1":1.83,"plan":[[-4.06,-0.76],[-4.06,-0.77],[-4.05,-0.77],[-4.04,-0.78],[-4.04,-0.78],[-4.03,-0.78],[-4.02,-0.77],[-4.02,-0.76],[-4.02,-0.75],[-4.02,-0.74],[-4.03,-0.74],[-4.04,-0.74],[-4.05,-0.74],[-4.05,-0.74],[-4.06,-0.75]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"red","z0":1.65,"z1":1.83,"plan":[[-3.77,-0.59],[-3.77,-0.6],[-3.77,-0.61],[-3.76,-0.61],[-3.75,-0.62],[-3.74,-0.61],[-3.73,-0.61],[-3.73,-0.6],[-3.73,-0.59],[-3.74,-0.58],[-3.74,-0.58],[-3.75,-0.57],[-3.76,-0.57],[-3.77,-0.58],[-3.77,-0.59]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"red","z0":1.65,"z1":1.83,"plan":[[-3.53,-0.16],[-3.53,-0.17],[-3.52,-0.18],[-3.52,-0.18],[-3.51,-0.19],[-3.5,-0.18],[-3.49,-0.18],[-3.49,-0.17],[-3.48,-0.16],[-3.49,-0.15],[-3.49,-0.15],[-3.5,-0.14],[-3.51,-0.14],[-3.52,-0.15],[-3.52,-0.15]]},{"of":"branch-l4","label":"BRANCH L4","alliance":"red","z0":1.65,"z1":1.83,"plan":[[-3.53,0.17],[-3.52,0.16],[-3.52,0.15],[-3.51,0.15],[-3.51,0.14],[-3.5,0.14],[-3.49,0.15],[-3.48,0.15],[-3.48,0.16],[-3.49,0.17],[-3.49,0.18],[-3.5,0.19],[-3.51,0.19],[-3.51,0.18],[-3.52,0.18]]}]},"motions":{"score-scored-in-processor-reef":{"id":"score-scored-in-processor-reef","title":"scored in PROCESSOR (REEF \u003c-> PROCESSOR)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"ALGAE","shape":"BALL","radiusM":0.16},"pickup":{"label":"REEF","xyz":[-4.7,0.72,0.31]},"path":[[-4.53,1.35,0],[-4.321,1.405,0],[-4.112,1.46,0],[-3.903,1.515,0],[-3.693,1.571,0],[-3.484,1.626,0],[-3.275,1.681,0],[-3.066,1.736,0],[-2.857,1.791,0],[-2.648,1.846,0],[-2.439,1.901,0],[-2.229,1.957,0],[-2.02,2.012,0],[-1.811,2.067,0],[-1.602,2.122,0],[-1.393,2.177,0],[-1.184,2.232,0],[-0.975,2.287,0],[-0.765,2.343,0],[-0.556,2.398,0],[-0.347,2.453,0],[-0.138,2.508,0],[0.071,2.563,0],[0.28,2.618,0],[0.489,2.673,0],[0.699,2.729,0],[0.908,2.784,0],[1.117,2.839,0],[1.326,2.894,0],[1.535,2.949,0],[1.744,3.004,0],[1.953,3.059,0],[2.163,3.115,0],[2.372,3.17,0],[2.581,3.225,0],[2.79,3.28,0]],"returnPath":[[2.79,3.28,0],[2.584,3.219,0],[2.377,3.159,0],[2.171,3.098,0],[1.964,3.038,0],[1.758,2.977,0],[1.552,2.916,0],[1.345,2.856,0],[1.139,2.795,0],[0.932,2.735,0],[0.726,2.674,0],[0.526,2.674,0],[0.326,2.674,0],[0.126,2.674,0],[-0.074,2.674,0],[-0.274,2.674,0],[-0.474,2.674,0],[-0.674,2.674,0],[-0.874,2.674,0],[-1.074,2.674,0],[-1.274,2.674,0],[-1.474,2.674,0],[-1.674,2.674,0],[-1.874,2.674,0],[-2.074,2.674,0],[-2.274,2.674,0],[-2.474,2.674,0],[-2.674,2.674,0],[-2.874,2.674,0],[-3.074,2.674,0],[-3.274,2.674,0],[-3.414,2.527,0],[-3.553,2.38,0],[-3.693,2.233,0],[-3.832,2.086,0],[-3.972,1.938,0],[-4.111,1.791,0],[-4.251,1.644,0],[-4.39,1.497,0],[-4.53,1.35,0]],"goal":{"label":"PROCESSOR","xyz":[2.79,4.03,0.43],"arcZ":1.1},"steps":["1. Acquire ALGAE at REEF","2. Drive to PROCESSOR","3. Deliver into PROCESSOR","4. Return to REEF (closed loop)"]}},"score-scored-in-processor-processor-area":{"id":"score-scored-in-processor-processor-area","title":"scored in PROCESSOR (PROCESSOR AREA \u003c-> PROCESSOR)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"ALGAE","shape":"BALL","radiusM":0.16},"pickup":{"label":"PROCESSOR AREA","xyz":[-2.04,-4.64,0.16]},"path":[[-1.73,-3.49,0],[-1.594,-3.325,0],[-1.459,-3.16,0],[-1.323,-2.994,0],[-1.187,-2.829,0],[-1.052,-2.664,0],[-0.916,-2.499,0],[-0.78,-2.334,0],[-0.645,-2.169,0],[-0.509,-2.003,0],[-0.373,-1.838,0],[-0.238,-1.673,0],[-0.102,-1.508,0],[0.034,-1.343,0],[0.169,-1.178,0],[0.305,-1.012,0],[0.441,-0.847,0],[0.576,-0.682,0],[0.712,-0.517,0],[0.848,-0.352,0],[0.983,-0.187,0],[1.119,-0.021,0],[1.255,0.144,0],[1.39,0.309,0],[1.526,0.474,0],[1.616,0.674,0],[1.707,0.875,0],[1.797,1.075,0],[1.887,1.276,0],[1.977,1.476,0],[2.068,1.677,0],[2.158,1.877,0],[2.248,2.077,0],[2.339,2.278,0],[2.429,2.478,0],[2.519,2.679,0],[2.609,2.879,0],[2.7,3.08,0],[2.79,3.28,0]],"returnPath":[[2.79,3.28,0],[2.764,3.079,0],[2.737,2.879,0],[2.711,2.678,0],[2.684,2.478,0],[2.658,2.277,0],[2.632,2.076,0],[2.605,1.876,0],[2.579,1.675,0],[2.552,1.475,0],[2.526,1.274,0],[2.388,1.12,0],[2.249,0.966,0],[2.111,0.812,0],[1.972,0.659,0],[1.834,0.505,0],[1.695,0.351,0],[1.557,0.197,0],[1.418,0.043,0],[1.28,-0.111,0],[1.141,-0.264,0],[1.003,-0.418,0],[0.864,-0.572,0],[0.726,-0.726,0],[0.572,-0.88,0],[0.418,-1.034,0],[0.264,-1.188,0],[0.111,-1.341,0],[-0.043,-1.495,0],[-0.197,-1.649,0],[-0.351,-1.803,0],[-0.505,-1.957,0],[-0.659,-2.111,0],[-0.812,-2.264,0],[-0.966,-2.418,0],[-1.12,-2.572,0],[-1.274,-2.726,0],[-1.365,-2.879,0],[-1.456,-3.032,0],[-1.548,-3.184,0],[-1.639,-3.337,0],[-1.73,-3.49,0]],"goal":{"label":"PROCESSOR","xyz":[2.79,4.03,0.43],"arcZ":1.1},"steps":["1. Acquire ALGAE at PROCESSOR AREA","2. Drive to PROCESSOR","3. Deliver into PROCESSOR","4. Return to PROCESSOR AREA (closed loop)"]}},"score-coral-scored-in-trough-l1-coral-station":{"id":"score-coral-scored-in-trough-l1-coral-station","title":"CORAL scored in trough (L1) (CORAL STATION \u003c-> L1)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"CORAL","shape":"CYLINDER","radiusM":0.06},"pickup":{"label":"CORAL STATION","xyz":[8,3.47,0.06]},"path":[[7.54,3.01,0],[7.404,2.852,0],[7.268,2.693,0],[7.132,2.535,0],[6.995,2.376,0],[6.859,2.218,0],[6.723,2.059,0],[6.587,1.901,0],[6.451,1.742,0],[6.315,1.584,0],[6.178,1.425,0],[6.042,1.267,0],[5.906,1.108,0],[5.77,0.95,0]],"returnPath":[[5.77,0.95,0],[5.9,1.11,0],[6.029,1.271,0],[6.159,1.431,0],[6.289,1.591,0],[6.418,1.752,0],[6.548,1.912,0],[6.678,2.072,0],[6.807,2.233,0],[6.937,2.393,0],[7.067,2.553,0],[7.196,2.714,0],[7.326,2.874,0],[7.433,2.942,0],[7.54,3.01,0]],"goal":{"label":"L1","xyz":[4.82,0,1.35],"arcZ":1.83},"steps":["1. Acquire CORAL at CORAL STATION","2. Drive to L1","3. Deliver into L1","4. Return to CORAL STATION (closed loop)"]}},"score-coral-scored-in-trough-l1-alliance-area":{"id":"score-coral-scored-in-trough-l1-alliance-area","title":"CORAL scored in trough (L1) (ALLIANCE AREA \u003c-> L1)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"CORAL","shape":"CYLINDER","radiusM":0.06},"pickup":{"label":"ALLIANCE AREA","xyz":[9.37,-0.01,0.06]},"path":[[8.22,0.3,0],[8.016,0.354,0],[7.812,0.408,0],[7.607,0.462,0],[7.403,0.517,0],[7.199,0.571,0],[6.995,0.625,0],[6.791,0.679,0],[6.587,0.733,0],[6.383,0.787,0],[6.178,0.842,0],[5.974,0.896,0],[5.77,0.95,0]],"returnPath":[[5.77,0.95,0],[5.987,0.919,0],[6.205,0.889,0],[6.422,0.858,0],[6.639,0.827,0],[6.857,0.797,0],[7.074,0.766,0],[7.291,0.735,0],[7.509,0.705,0],[7.726,0.674,0],[7.891,0.549,0],[8.055,0.425,0],[8.22,0.3,0]],"goal":{"label":"L1","xyz":[4.82,0,1.35],"arcZ":1.83},"steps":["1. Acquire CORAL at ALLIANCE AREA","2. Drive to L1","3. Deliver into L1","4. Return to ALLIANCE AREA (closed loop)"]}},"score-coral-scored-on-l2-branch-coral-station":{"id":"score-coral-scored-on-l2-branch-coral-station","title":"CORAL scored on L2 BRANCH (CORAL STATION \u003c-> L2)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"CORAL","shape":"CYLINDER","radiusM":0.06},"pickup":{"label":"CORAL STATION","xyz":[8,3.47,0.06]},"path":[[7.67,2.91,0],[7.539,2.747,0],[7.408,2.584,0],[7.278,2.421,0],[7.147,2.258,0],[7.016,2.095,0],[6.885,1.932,0],[6.755,1.768,0],[6.624,1.605,0],[6.493,1.442,0],[6.362,1.279,0],[6.232,1.116,0],[6.101,0.953,0],[5.97,0.79,0]],"returnPath":[[5.97,0.79,0],[6.101,0.953,0],[6.232,1.116,0],[6.362,1.279,0],[6.493,1.442,0],[6.624,1.605,0],[6.755,1.768,0],[6.885,1.932,0],[7.016,2.095,0],[7.147,2.258,0],[7.278,2.421,0],[7.408,2.584,0],[7.539,2.747,0],[7.67,2.91,0]],"goal":{"label":"L2","xyz":[5.02,-0.16,0.71],"arcZ":1.26},"steps":["1. Acquire CORAL at CORAL STATION","2. Drive to L2","3. Deliver into L2","4. Return to CORAL STATION (closed loop)"]}},"score-coral-scored-on-l2-branch-alliance-area":{"id":"score-coral-scored-on-l2-branch-alliance-area","title":"CORAL scored on L2 BRANCH (ALLIANCE AREA \u003c-> L2)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"CORAL","shape":"CYLINDER","radiusM":0.06},"pickup":{"label":"ALLIANCE AREA","xyz":[9.37,-0.01,0.06]},"path":[[8.22,0.3,0],[8.015,0.345,0],[7.811,0.389,0],[7.606,0.434,0],[7.402,0.478,0],[7.197,0.523,0],[6.993,0.567,0],[6.788,0.612,0],[6.584,0.656,0],[6.379,0.701,0],[6.175,0.745,0],[5.97,0.79,0]],"returnPath":[[5.97,0.79,0],[6.166,0.758,0],[6.361,0.727,0],[6.557,0.695,0],[6.752,0.664,0],[6.948,0.632,0],[7.144,0.6,0],[7.339,0.569,0],[7.535,0.537,0],[7.73,0.506,0],[7.926,0.474,0],[8.073,0.387,0],[8.22,0.3,0]],"goal":{"label":"L2","xyz":[5.02,-0.16,0.71],"arcZ":1.26},"steps":["1. Acquire CORAL at ALLIANCE AREA","2. Drive to L2","3. Deliver into L2","4. Return to ALLIANCE AREA (closed loop)"]}},"score-coral-scored-on-l3-branch-coral-station":{"id":"score-coral-scored-on-l3-branch-coral-station","title":"CORAL scored on L3 BRANCH (CORAL STATION \u003c-> L3)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"CORAL","shape":"CYLINDER","radiusM":0.06},"pickup":{"label":"CORAL STATION","xyz":[8,3.47,0.06]},"path":[[7.67,2.91,0],[7.539,2.747,0],[7.408,2.584,0],[7.278,2.421,0],[7.147,2.258,0],[7.016,2.095,0],[6.885,1.932,0],[6.755,1.768,0],[6.624,1.605,0],[6.493,1.442,0],[6.362,1.279,0],[6.232,1.116,0],[6.101,0.953,0],[5.97,0.79,0]],"returnPath":[[5.97,0.79,0],[6.101,0.953,0],[6.232,1.116,0],[6.362,1.279,0],[6.493,1.442,0],[6.624,1.605,0],[6.755,1.768,0],[6.885,1.932,0],[7.016,2.095,0],[7.147,2.258,0],[7.278,2.421,0],[7.408,2.584,0],[7.539,2.747,0],[7.67,2.91,0]],"goal":{"label":"L3","xyz":[5.02,-0.16,1.11],"arcZ":1.59},"steps":["1. Acquire CORAL at CORAL STATION","2. Drive to L3","3. Deliver into L3","4. Return to CORAL STATION (closed loop)"]}},"score-coral-scored-on-l3-branch-alliance-area":{"id":"score-coral-scored-on-l3-branch-alliance-area","title":"CORAL scored on L3 BRANCH (ALLIANCE AREA \u003c-> L3)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"CORAL","shape":"CYLINDER","radiusM":0.06},"pickup":{"label":"ALLIANCE AREA","xyz":[9.37,-0.01,0.06]},"path":[[8.22,0.3,0],[8.015,0.345,0],[7.811,0.389,0],[7.606,0.434,0],[7.402,0.478,0],[7.197,0.523,0],[6.993,0.567,0],[6.788,0.612,0],[6.584,0.656,0],[6.379,0.701,0],[6.175,0.745,0],[5.97,0.79,0]],"returnPath":[[5.97,0.79,0],[6.166,0.758,0],[6.361,0.727,0],[6.557,0.695,0],[6.752,0.664,0],[6.948,0.632,0],[7.144,0.6,0],[7.339,0.569,0],[7.535,0.537,0],[7.73,0.506,0],[7.926,0.474,0],[8.073,0.387,0],[8.22,0.3,0]],"goal":{"label":"L3","xyz":[5.02,-0.16,1.11],"arcZ":1.59},"steps":["1. Acquire CORAL at ALLIANCE AREA","2. Drive to L3","3. Deliver into L3","4. Return to ALLIANCE AREA (closed loop)"]}},"score-coral-scored-on-l4-branch-coral-station":{"id":"score-coral-scored-on-l4-branch-coral-station","title":"CORAL scored on L4 BRANCH (CORAL STATION \u003c-> L4)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"CORAL","shape":"CYLINDER","radiusM":0.06},"pickup":{"label":"CORAL STATION","xyz":[8,3.47,0.06]},"path":[[7.67,2.91,0],[7.542,2.747,0],[7.415,2.584,0],[7.287,2.421,0],[7.159,2.258,0],[7.032,2.095,0],[6.904,1.932,0],[6.776,1.768,0],[6.648,1.605,0],[6.521,1.442,0],[6.393,1.279,0],[6.265,1.116,0],[6.138,0.953,0],[6.01,0.79,0]],"returnPath":[[6.01,0.79,0],[6.138,0.953,0],[6.265,1.116,0],[6.393,1.279,0],[6.521,1.442,0],[6.648,1.605,0],[6.776,1.768,0],[6.904,1.932,0],[7.032,2.095,0],[7.159,2.258,0],[7.287,2.421,0],[7.415,2.584,0],[7.542,2.747,0],[7.67,2.91,0]],"goal":{"label":"L4","xyz":[5.06,-0.16,1.74],"arcZ":2.22},"steps":["1. Acquire CORAL at CORAL STATION","2. Drive to L4","3. Deliver into L4","4. Return to CORAL STATION (closed loop)"]}},"score-coral-scored-on-l4-branch-alliance-area":{"id":"score-coral-scored-on-l4-branch-alliance-area","title":"CORAL scored on L4 BRANCH (ALLIANCE AREA \u003c-> L4)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"CORAL","shape":"CYLINDER","radiusM":0.06},"pickup":{"label":"ALLIANCE AREA","xyz":[9.37,-0.01,0.06]},"path":[[8.22,0.3,0],[8.019,0.345,0],[7.818,0.389,0],[7.617,0.434,0],[7.416,0.478,0],[7.215,0.523,0],[7.015,0.567,0],[6.814,0.612,0],[6.613,0.656,0],[6.412,0.701,0],[6.211,0.745,0],[6.01,0.79,0]],"returnPath":[[6.01,0.79,0],[6.223,0.755,0],[6.436,0.72,0],[6.649,0.685,0],[6.862,0.65,0],[7.074,0.614,0],[7.287,0.579,0],[7.5,0.544,0],[7.713,0.509,0],[7.926,0.474,0],[8.073,0.387,0],[8.22,0.3,0]],"goal":{"label":"L4","xyz":[5.06,-0.16,1.74],"arcZ":2.22},"steps":["1. Acquire CORAL at ALLIANCE AREA","2. Drive to L4","3. Deliver into L4","4. Return to ALLIANCE AREA (closed loop)"]}},"score-scored-in-net-reef":{"id":"score-scored-in-net-reef","title":"scored in NET (REEF \u003c-> NET)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"ALGAE","shape":"BALL","radiusM":0.16},"pickup":{"label":"REEF","xyz":[-4.7,0.72,0.31]},"path":[[-4.53,1.35,0],[-4.366,1.381,0],[-4.202,1.412,0],[-4.038,1.443,0],[-3.874,1.474,0],[-3.718,1.33,0],[-3.563,1.185,0],[-3.407,1.041,0],[-3.252,0.896,0],[-3.096,0.752,0],[-2.941,0.607,0],[-2.785,0.463,0],[-2.63,0.318,0],[-2.474,0.174,0],[-2.318,0.03,0],[-2.163,-0.115,0],[-2.007,-0.259,0],[-1.852,-0.404,0],[-1.696,-0.548,0],[-1.541,-0.693,0],[-1.385,-0.837,0],[-1.23,-0.982,0],[-1.074,-1.126,0],[-1.122,-1.253,0],[-1.17,-1.38,0]],"returnPath":[[-1.17,-1.38,0],[-1.301,-1.222,0],[-1.432,-1.064,0],[-1.563,-0.906,0],[-1.694,-0.748,0],[-1.825,-0.59,0],[-1.956,-0.432,0],[-2.088,-0.274,0],[-2.219,-0.116,0],[-2.35,0.042,0],[-2.481,0.2,0],[-2.612,0.358,0],[-2.743,0.516,0],[-2.874,0.674,0],[-3.049,0.774,0],[-3.224,0.874,0],[-3.399,0.974,0],[-3.574,1.074,0],[-3.749,1.174,0],[-3.924,1.274,0],[-4.099,1.374,0],[-4.274,1.474,0],[-4.402,1.412,0],[-4.53,1.35,0]],"goal":{"label":"NET","xyz":[0,-2.06,1.93],"arcZ":2.41},"steps":["1. Acquire ALGAE at REEF","2. Drive to NET","3. Deliver into NET","4. Return to REEF (closed loop)"]}},"score-scored-in-net-processor-area":{"id":"score-scored-in-net-processor-area","title":"scored in NET (PROCESSOR AREA \u003c-> NET)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"ALGAE","shape":"BALL","radiusM":0.16},"pickup":{"label":"PROCESSOR AREA","xyz":[-2.04,-4.64,0.16]},"path":[[-1.73,-3.49,0],[-1.674,-3.279,0],[-1.618,-3.068,0],[-1.562,-2.857,0],[-1.506,-2.646,0],[-1.45,-2.435,0],[-1.394,-2.224,0],[-1.338,-2.013,0],[-1.282,-1.802,0],[-1.226,-1.591,0],[-1.17,-1.38,0]],"returnPath":[[-1.17,-1.38,0],[-1.204,-1.596,0],[-1.238,-1.812,0],[-1.271,-2.029,0],[-1.305,-2.245,0],[-1.339,-2.461,0],[-1.373,-2.677,0],[-1.406,-2.894,0],[-1.44,-3.11,0],[-1.474,-3.326,0],[-1.602,-3.408,0],[-1.73,-3.49,0]],"goal":{"label":"NET","xyz":[0,-2.06,1.93],"arcZ":2.41},"steps":["1. Acquire ALGAE at PROCESSOR AREA","2. Drive to NET","3. Deliver into NET","4. Return to PROCESSOR AREA (closed loop)"]}},"endgame-leave":{"id":"endgame-leave","title":"LEAVE","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[-0.81,0,0]},"dock":{"label":"ROBOT STARTING LINE (LEAVE)","xyz":[0.75,0.12,0]},"path":[[-0.81,0,0],[-0.783,0.175,0],[-0.756,0.35,0],[-0.728,0.524,0],[-0.701,0.699,0],[-0.674,0.874,0],[-0.474,0.874,0],[-0.274,0.874,0],[-0.074,0.874,0],[0.126,0.874,0],[0.326,0.874,0],[0.526,0.874,0],[0.626,0.724,0],[0.726,0.574,0],[0.826,0.424,0],[0.926,0.274,0],[0.838,0.197,0],[0.75,0.12,0]],"climbZ":0,"steps":["1. Rough robot leaves field play","2. Aligns at ROBOT STARTING LINE (LEAVE)","3. Completes LEAVE"]}},"endgame-park-in-the-barge-zone":{"id":"endgame-park-in-the-barge-zone","title":"PARK in the BARGE ZONE","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[2,-2.17,0]},"dock":{"label":"BARGE ZONE (PARK in the BARGE ZONE)","xyz":[0.46,-2.17,0]},"path":[[2,-2.17,0],[1.78,-2.17,0],[1.56,-2.17,0],[1.34,-2.17,0],[1.12,-2.17,0],[0.9,-2.17,0],[0.68,-2.17,0],[0.46,-2.17,0]],"climbZ":0,"steps":["1. Rough robot leaves field play","2. Aligns at BARGE ZONE (PARK in the BARGE ZONE)","3. Completes PARK in the BARGE ZONE"]}},"endgame-off-the-ground-via-deep-cage":{"id":"endgame-off-the-ground-via-deep-cage","title":"off-the-ground via deep CAGE","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[5.71,0.3,0]},"dock":{"label":"CAGE (off-the-ground via deep CAGE)","xyz":[6.38,0.3,0]},"path":[[5.71,0.3,0],[5.877,0.3,0],[6.045,0.3,0],[6.213,0.3,0],[6.38,0.3,0]],"climbZ":0.9,"steps":["1. Rough robot leaves field play","2. Aligns at CAGE (off-the-ground via deep CAGE)","3. Lifts to 0.90 m (off-the-ground via deep CAGE)"]}},"endgame-off-the-ground-via-shallow-cage":{"id":"endgame-off-the-ground-via-shallow-cage","title":"off-the-ground via shallow CAGE","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[5.71,0.3,0]},"dock":{"label":"CAGE (off-the-ground via shallow CAGE)","xyz":[6.38,0.3,0]},"path":[[5.71,0.3,0],[5.877,0.3,0],[6.045,0.3,0],[6.213,0.3,0],[6.38,0.3,0]],"climbZ":0.9,"steps":["1. Rough robot leaves field play","2. Aligns at CAGE (off-the-ground via shallow CAGE)","3. Lifts to 0.90 m (off-the-ground via shallow CAGE)"]}},"traverse-processor-exit-ramp-end":{"id":"traverse-processor-exit-ramp-end","title":"Route regime: Drive over end of the PROCESSOR exit ramp","roughCut":{"mode":"traversal","botBoxM":[0.74,0.74,0.72],"start":{"label":"Alliance side","xyz":[3.93,3.55,0]},"crossing":{"label":"Over end of the PROCESSOR exit ramp ramp","xyz":[2.37,4.3,1.44],"ceilingZ":null},"end":{"label":"Midfield side","xyz":[0.8,3.55,0]},"steps":["1. Approach route from Alliance side","2. Drive over barrier (0.72 m full-height box)","3. Reach midfield pickup area"]}}}}</script>
       <script>(function(){
-        var dataEl=document.getElementById('cp-sketch-data');
-        var dlg=document.getElementById('cp-sketch-modal');
-        var canvas=document.getElementById('cp-sketch-canvas');
-        if(!dataEl||!dlg||!canvas)return;
-        var DATA=JSON.parse(dataEl.textContent||'{}');
-        var ctx=canvas.getContext('2d');
-        var titleEl=document.getElementById('cp-sketch-title');
-        var stepsEl=document.getElementById('cp-sketch-steps');
-        var rangeEl=document.getElementById('cp-sketch-range');
-        var viewBtn=document.getElementById('cp-sketch-view');
-        var playBtn=document.getElementById('cp-sketch-play');
-        var closeBtn=document.getElementById('cp-sketch-close');
+        var dataEl,dlg,canvas,DATA,ctx,titleEl,stepsEl,rangeEl,viewBtn,playBtn,closeBtn;
         var active=null,playing=true,topDown=false,u=0,lastTs=0,raf=0;
         var cam={yaw:-0.55,pitch:0.62,zoom:1.0};
         var drag=null;
+        function syncRefs(){
+          dataEl=document.getElementById('cp-sketch-data');
+          dlg=document.getElementById('cp-sketch-modal');
+          canvas=document.getElementById('cp-sketch-canvas');
+          if(!dataEl||!dlg||!canvas)return false;
+          try{DATA=JSON.parse(dataEl.textContent||'{}');}catch(_e){DATA={};}
+          ctx=canvas.getContext('2d');
+          titleEl=document.getElementById('cp-sketch-title');
+          stepsEl=document.getElementById('cp-sketch-steps');
+          rangeEl=document.getElementById('cp-sketch-range');
+          viewBtn=document.getElementById('cp-sketch-view');
+          playBtn=document.getElementById('cp-sketch-play');
+          closeBtn=document.getElementById('cp-sketch-close');
+          return true;
+        }
+        if(!syncRefs())return;
         function lerp(a,b,t){return a+(b-a)*t;}
         function lerpAngle(a0,a1,t){var d=((a1-a0+Math.PI)%(2*Math.PI));if(d<0)d+=2*Math.PI;return a0+(d-Math.PI)*t;}
         function clamp01(t){return t<0?0:(t>1?1:t);}
@@ -1833,6 +2932,7 @@ a.cp-step:hover{border-color:var(--blue)}
           raf=requestAnimationFrame(tick);
         }
         function openSketch(motionId){
+          if(!syncRefs())return;
           active=DATA.motions&&DATA.motions[motionId];
           if(!active)return;
           titleEl.textContent=active.title;
@@ -1841,18 +2941,33 @@ a.cp-step:hover{border-color:var(--blue)}
           dlg.showModal();resize();renderFrame();
           if(!raf)raf=requestAnimationFrame(tick);
         }
-        dlg.addEventListener('close',function(){if(raf){cancelAnimationFrame(raf);raf=0;}active=null;});
-        dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
-        closeBtn.addEventListener('click',function(){dlg.close();});
-        playBtn.addEventListener('click',function(){playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';});
-        viewBtn.addEventListener('click',function(){topDown=!topDown;viewBtn.textContent=topDown?'3D Iso View':'Top-Down 2D';renderFrame();});
-        rangeEl.addEventListener('input',function(){playing=false;playBtn.textContent='▶ Play';u=Number(rangeEl.value)/1000;renderFrame();});
-        canvas.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch};canvas.setPointerCapture(e.pointerId);});
-        canvas.addEventListener('pointermove',function(e){if(!drag||topDown)return;cam.yaw=drag.yaw-(e.clientX-drag.x)*0.008;cam.pitch=Math.max(0.18,Math.min(1.35,drag.pitch+(e.clientY-drag.y)*0.007));renderFrame();});
-        canvas.addEventListener('pointerup',function(){drag=null;});
-        canvas.addEventListener('wheel',function(e){e.preventDefault();cam.zoom=Math.max(0.55,Math.min(2.2,cam.zoom*(e.deltaY>0?0.92:1.08)));renderFrame();},{passive:false});
-        window.addEventListener('resize',function(){if(dlg.open){resize();renderFrame();}});
-        document.querySelectorAll('button.cp-sketch-btn').forEach(function(btn){btn.addEventListener('click',function(){openSketch(btn.dataset.sketchMotion);});});
+        function bindSketchControls(){
+          if(!syncRefs()||dlg.dataset.bound==='1')return;
+          dlg.dataset.bound='1';
+          dlg.addEventListener('close',function(){if(raf){cancelAnimationFrame(raf);raf=0;}active=null;});
+          dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+          closeBtn.addEventListener('click',function(){dlg.close();});
+          playBtn.addEventListener('click',function(){playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';});
+          viewBtn.addEventListener('click',function(){topDown=!topDown;viewBtn.textContent=topDown?'3D Iso View':'Top-Down 2D';renderFrame();});
+          rangeEl.addEventListener('input',function(){playing=false;playBtn.textContent='▶ Play';u=Number(rangeEl.value)/1000;renderFrame();});
+          canvas.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch};canvas.setPointerCapture(e.pointerId);});
+          canvas.addEventListener('pointermove',function(e){if(!drag||topDown)return;cam.yaw=drag.yaw-(e.clientX-drag.x)*0.008;cam.pitch=Math.max(0.18,Math.min(1.35,drag.pitch+(e.clientY-drag.y)*0.007));renderFrame();});
+          canvas.addEventListener('pointerup',function(){drag=null;});
+          canvas.addEventListener('wheel',function(e){e.preventDefault();cam.zoom=Math.max(0.55,Math.min(2.2,cam.zoom*(e.deltaY>0?0.92:1.08)));renderFrame();},{passive:false});
+        }
+        bindSketchControls();
+        if(!window.__agentFrcSketchDelegated){
+          window.__agentFrcSketchDelegated=true;
+          document.addEventListener('click',function(e){
+            var btn=e.target&&e.target.closest?e.target.closest('button.cp-sketch-btn'):null;
+            if(!btn)return;
+            bindSketchControls();
+            openSketch(btn.dataset.sketchMotion);
+          });
+          window.addEventListener('resize',function(){if(dlg&&dlg.open){resize();renderFrame();}});
+        }
+        window.__agentFrcBindSketchModal=bindSketchControls;
+        window.__agentFrcBindModals=function(){bindSketchControls();if(typeof window.__agentFrcBindReplayModal==='function')window.__agentFrcBindReplayModal();};
       })();</script>
 <dialog class="cp-replay-modal" id="cp-replay-modal" aria-label="3D motion preview">
         <div class="cp-replay-modal-shell">
@@ -1866,7 +2981,7 @@ a.cp-step:hover{border-color:var(--blue)}
           <div class="cp-replay-modal-stage" id="cp-replay-modal-stage"></div>
         </div>
       </dialog>
-      <script>(function(){var dlg=document.getElementById('cp-replay-modal');if(!dlg)return;var titleEl=document.getElementById('cp-replay-modal-title');var openEl=document.getElementById('cp-replay-modal-open');var closeBtn=document.getElementById('cp-replay-modal-close');var stage=document.getElementById('cp-replay-modal-stage');function clearStage(){if(stage)stage.innerHTML='';}dlg.addEventListener('close',clearStage);dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});if(closeBtn)closeBtn.addEventListener('click',function(){dlg.close();});document.querySelectorAll('a.cp-watch-btn').forEach(function(link){link.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||typeof dlg.showModal!=='function')return;e.preventDefault();var url=link.getAttribute('href')||'';if(titleEl)titleEl.textContent=link.dataset.motionTitle||'3D Motion Preview';if(openEl)openEl.setAttribute('href',url);if(stage){var f=document.createElement('iframe');f.className='cp-replay-modal-iframe';f.src=url;f.title=link.dataset.motionTitle||'3D motion preview';stage.innerHTML='';stage.appendChild(f);}dlg.showModal();});});})();</script>
+      <script>(function(){function bindReplayModal(){var dlg=document.getElementById('cp-replay-modal');if(!dlg||dlg.dataset.bound==='1')return;dlg.dataset.bound='1';var closeBtn=document.getElementById('cp-replay-modal-close');function clearStage(){var st=document.getElementById('cp-replay-modal-stage');if(st)st.innerHTML='';}dlg.addEventListener('close',clearStage);dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});if(closeBtn)closeBtn.addEventListener('click',function(){dlg.close();});}bindReplayModal();if(!window.__agentFrcReplayDelegated){window.__agentFrcReplayDelegated=true;document.addEventListener('click',function(e){var link=e.target&&e.target.closest?e.target.closest('a.cp-watch-btn'):null;if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;var dlg=document.getElementById('cp-replay-modal');if(!dlg||typeof dlg.showModal!=='function')return;bindReplayModal();e.preventDefault();var url=link.getAttribute('href')||'';var titleEl=document.getElementById('cp-replay-modal-title');var openEl=document.getElementById('cp-replay-modal-open');var stage=document.getElementById('cp-replay-modal-stage');if(titleEl)titleEl.textContent=link.dataset.motionTitle||'3D Motion Preview';if(openEl)openEl.setAttribute('href',url);if(stage){var f=document.createElement('iframe');f.className='cp-replay-modal-iframe';f.src=url;f.title=link.dataset.motionTitle||'3D motion preview';stage.innerHTML='';stage.appendChild(f);}dlg.showModal();});}window.__agentFrcBindReplayModal=bindReplayModal;window.__agentFrcBindModals=function(){if(typeof window.__agentFrcBindSketchModal==='function')window.__agentFrcBindSketchModal();bindReplayModal();};})();</script><!--/agent-frc:cp-sections-->
     <section id="solo-scoring-study">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px">
           <h2>Solo Bot Scoring Study</h2>
