@@ -1,0 +1,29 @@
+{
+  "id": "ranking.reef-and-net.massKg",
+  "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents.",
+  "scenarioId": "ranking",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "mass",
+  "basis": "Mass range 47–51.5 kg (47–51.5 kg), labelled assumed, from the concept document: Two mechanisms, climber and swerve: 90-99% of the 52.16 kg limit. The drive and rate assumptions of reef-and-net were made for a robot at most 51.5 kg.",
+  "unit": "kg",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      51.5
+    ]
+  },
+  "observes": "mass.rangeKg",
+  "betterDirection": "lower",
+  "base": 51.5,
+  "authored": {
+    "min": 47,
+    "max": 51.5,
+    "unit": "kg"
+  }
+}

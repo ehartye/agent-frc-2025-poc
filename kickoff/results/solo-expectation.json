@@ -5,7 +5,7 @@
   "allPassed": true,
   "runs": [
     {
-      "runId": "solo-l4-express-s3",
+      "runId": "solo-l4-express-solo-s3",
       "studyId": "solo-scoring",
       "contextId": "solo",
       "candidateId": "l4-express",
@@ -15,19 +15,19 @@
         83.4,
         154.8
       ],
-      "actualTotalPts": 125,
-      "deltaPts": 5.9,
-      "autoPts": 35,
-      "teleopPts": 90,
+      "actualTotalPts": 127,
+      "deltaPts": 7.9,
+      "autoPts": 28,
+      "teleopPts": 99,
       "climbPts": 12,
       "humanPts": 0,
-      "captured": 21,
-      "shots": 22,
-      "placed": 22,
+      "captured": 22,
+      "shots": 23,
+      "placed": 23,
       "banked": 0,
       "primaryLane": "direct",
       "laneSummary": "direct",
-      "sharpReversals": 5,
+      "sharpReversals": 1,
       "uncommandedReversals": 0,
       "minInwardFacingDot": 0.964,
       "mannequinAlliances": [
@@ -42,10 +42,10 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 125.0 pts vs expected 119.1 [83.4, 154.8] (direct)."
+      "explanation": "PASS: actual 127.0 pts vs expected 119.1 [83.4, 154.8] (direct)."
     },
     {
-      "runId": "solo-reef-and-net-s2",
+      "runId": "solo-reef-and-net-solo-s3",
       "studyId": "solo-scoring",
       "contextId": "solo",
       "candidateId": "reef-and-net",
@@ -55,10 +55,10 @@
         93.2,
         173.2
       ],
-      "actualTotalPts": 158,
-      "deltaPts": 24.8,
-      "autoPts": 19,
-      "teleopPts": 139,
+      "actualTotalPts": 157,
+      "deltaPts": 23.8,
+      "autoPts": 23,
+      "teleopPts": 134,
       "climbPts": 12,
       "humanPts": 0,
       "captured": 32,
@@ -67,8 +67,8 @@
       "banked": 0,
       "primaryLane": "direct",
       "laneSummary": "direct",
-      "sharpReversals": 5,
-      "uncommandedReversals": 0,
+      "sharpReversals": 10,
+      "uncommandedReversals": 1,
       "minInwardFacingDot": 0.964,
       "mannequinAlliances": [
         "BLUE"
@@ -82,10 +82,10 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 158.0 pts vs expected 133.2 [93.2, 173.2] (direct)."
+      "explanation": "PASS: actual 157.0 pts vs expected 133.2 [93.2, 173.2] (direct)."
     },
     {
-      "runId": "solo-low-reef-sprinter-s3",
+      "runId": "solo-low-reef-sprinter-solo-s3",
       "studyId": "solo-scoring",
       "contextId": "solo",
       "candidateId": "low-reef-sprinter",
@@ -107,7 +107,7 @@
       "banked": 0,
       "primaryLane": "direct",
       "laneSummary": "direct",
-      "sharpReversals": 0,
+      "sharpReversals": 2,
       "uncommandedReversals": 0,
       "minInwardFacingDot": 0.964,
       "mannequinAlliances": [
@@ -125,7 +125,7 @@
       "explanation": "PASS: actual 107.0 pts vs expected 102.5 [71.7, 133.3] (direct)."
     },
     {
-      "runId": "solo-median-reference-s1",
+      "runId": "solo-median-reference-solo-s3",
       "studyId": "solo-scoring",
       "contextId": "solo",
       "candidateId": "median-reference",
@@ -135,19 +135,19 @@
         80.4,
         149.2
       ],
-      "actualTotalPts": 134,
-      "deltaPts": 19.2,
+      "actualTotalPts": 131,
+      "deltaPts": 16.2,
       "autoPts": 28,
-      "teleopPts": 106,
+      "teleopPts": 103,
       "climbPts": 12,
       "humanPts": 0,
       "captured": 24,
-      "shots": 25,
-      "placed": 25,
+      "shots": 24,
+      "placed": 24,
       "banked": 0,
       "primaryLane": "direct",
       "laneSummary": "direct",
-      "sharpReversals": 1,
+      "sharpReversals": 5,
       "uncommandedReversals": 0,
       "minInwardFacingDot": 0.964,
       "mannequinAlliances": [
@@ -162,7 +162,7 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 134.0 pts vs expected 114.8 [80.4, 149.2] (direct)."
+      "explanation": "PASS: actual 131.0 pts vs expected 114.8 [80.4, 149.2] (direct)."
     }
   ]
 }

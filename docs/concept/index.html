@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#142f63">
   <link rel="icon" href="data:,">
-  <title>2025 REEFSCAPE Kickoff &amp; Concept Workbench · Agent FRC</title>
+  <title>Conceptual Design Showcase · Agent FRC</title>
   <style>/* Theme fonts embedded from Agent FRC. Latin subsets as distributed by Fontsource 5.2.5.
 
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
@@ -455,21 +455,21 @@ a.cp-step:hover{border-color:var(--blue)}
   <header class="site-header">
     <div class="site-bar">
       <span class="site-brand"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent FRC</span>
-      <span class="site-context">Kickoff &amp; conceptual design · In progress</span>
+      <span class="site-context">Conceptual design · Selected concept showcase</span>
     </div>
   </header>
   <main>
     <p class="eyebrow">reef-levels-coral-rp</p>
-    <h1>2025 REEFSCAPE Kickoff &amp; Concept Workbench</h1>
-    <p class="lead">Candidate pool under evaluation, linked directly to the consequential 3D matches and capability studies.</p>
-    <section class="status-banner" id="selection-status">
-          <div>
-            <span class="status-pill">CANDIDATE POOL · AWAITING TEAM SELECTION</span>
-            <p style="margin:.4rem 0 0">Observe each candidate in the local 3D match simulator below, then record the team's selection with <code>npm run concept:select</code>.</p>
-            
-          </div>
-          <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-reef-and-net-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
-        </section>
+    <h1>Conceptual Design Showcase</h1>
+    <p class="lead">Selected conceptual design and candidate pool linked directly to the consequential 3D matches that decided the study.</p>
+    <section class="status-banner selected" id="selection-status">
+        <div>
+          <span class="status-pill">SELECTED FOR PRELIMINARY DESIGN</span>
+          <p style="margin:.4rem 0 0"><strong>Selected:</strong> reef-and-net</p>
+          
+        </div>
+        <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-reef-and-net-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
+      </section>
     <div id="cp-workbench-bar" class="cp-wb-only" data-wb-only="true" hidden></div>
 <script>(function kickoffWorkbenchClientMain() {
   if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
@@ -1513,7 +1513,7 @@ a.cp-step:hover{border-color:var(--blue)}
 <a class="cp-step" href="#cp3-role-candidates" data-checkpoint="cp3" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num">Checkpoint 3</span>
-        <span class="cp-hash">3a:92f821a4</span><span class="cp-hash">3b:513fe44a</span>
+        <span class="cp-hash">3a:92f821a4</span><span class="cp-hash">3b:94bf1d7b</span>
       </div>
       <div class="cp-step-title">3. Meta, Role &amp; Candidate Pool</div>
       <div class="cp-step-meta">
@@ -1521,14 +1521,14 @@ a.cp-step:hover{border-color:var(--blue)}
       </div>
       
     </a>
-<a class="cp-step" href="#candidates" data-checkpoint="cp4" data-status="next-up">
+<a class="cp-step" href="#candidates" data-checkpoint="cp4" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num">Checkpoint 4</span>
-        
+        <span class="cp-hash">ad4b62d5</span>
       </div>
       <div class="cp-step-title">4. Tournament &amp; Selection</div>
       <div class="cp-step-meta">
-        <span class="cp-pill cp-pill--next">NEXT UP</span>
+        <span class="cp-pill cp-pill--approved">APPROVED · 2025 Strategy Subteam</span>
       </div>
       
     </a>
@@ -2562,11 +2562,11 @@ a.cp-step:hover{border-color:var(--blue)}
           </div>
           <div class="cp-tags" style="align-items:center">
             <span class="cp-pill cp-pill--approved">APPROVED · 2025 Strategy Subteam</span>
-            <span class="cp-hash">sha256:513fe44a</span>
+            <span class="cp-hash">sha256:94bf1d7b</span>
           </div>
         </div>
         
-        <div class="cp-rationale"><strong>Candidate pool rationale:</strong> Locked 5 concept-checked (5/5 valid &amp; feasible on kernel 18d1e92a9a3e8de2bd193a49623382cdd374efeb) candidates covering the primary dual-stream hybrid (reef-and-net), its SHALLOW CAGE reach variant (reef-and-net-shallow), the lighter L4-only fallback (l4-express), the low-CG L1-L3 sprinter (low-reef-sprinter), and the repaired regional benchmark (median-reference / median-cycler) matching all concepts in kickoff/results/ranking.json.</div>
+        <div class="cp-rationale"><strong>Candidate pool rationale:</strong> Locked 5 concept-checked (5/5 valid &amp; feasible on kernel 972af0a4a0eeb21f1cde0302032cf483f664017f) candidates covering the primary dual-stream hybrid (reef-and-net), its SHALLOW CAGE reach variant (reef-and-net-shallow), the lighter L4-only fallback (l4-express), the low-CG L1-L3 sprinter (low-reef-sprinter), and the repaired regional benchmark (median-reference / median-cycler) matching all concepts in kickoff/results/ranking.json.</div>
         <div class="cp-pool-grid"><article class="cp-pool-card" data-checkpoint="cp3b" data-param="reef-and-net">
       <div class="cp-card-top">
         <div>
@@ -2997,8 +2997,8 @@ a.cp-step:hover{border-color:var(--blue)}
         <span class="rank-badge">SOLO #1</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>161.7</dd></div>
-        <div><dt>Worst seed</dt><dd>161.7</dd></div>
+        <div><dt>Mean solo pts</dt><dd>158</dd></div>
+        <div><dt>Worst seed</dt><dd>158</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
       </dl>
@@ -3024,8 +3024,8 @@ a.cp-step:hover{border-color:var(--blue)}
         <span class="rank-badge">SOLO #2</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>133</dd></div>
-        <div><dt>Worst seed</dt><dd>133</dd></div>
+        <div><dt>Mean solo pts</dt><dd>130.7</dd></div>
+        <div><dt>Worst seed</dt><dd>130.7</dd></div>
         <div><dt>Hopper</dt><dd>—</dd></div>
         <div><dt>Peak pitch</dt><dd>3.5°</dd></div>
       </dl>
@@ -3048,8 +3048,8 @@ a.cp-step:hover{border-color:var(--blue)}
         <span class="rank-badge">SOLO #3</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>126.3</dd></div>
-        <div><dt>Worst seed</dt><dd>126.3</dd></div>
+        <div><dt>Mean solo pts</dt><dd>129</dd></div>
+        <div><dt>Worst seed</dt><dd>129</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
       </dl>
@@ -3073,8 +3073,8 @@ a.cp-step:hover{border-color:var(--blue)}
         <span class="rank-badge">SOLO #4</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>108.3</dd></div>
-        <div><dt>Worst seed</dt><dd>108.3</dd></div>
+        <div><dt>Mean solo pts</dt><dd>108</dd></div>
+        <div><dt>Worst seed</dt><dd>108</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Peak pitch</dt><dd>3.2°</dd></div>
       </dl>
@@ -3092,24 +3092,15 @@ a.cp-step:hover{border-color:var(--blue)}
         <div class="opp-card" id="solo-expectation-audit" style="margin-top:16px">
           <div class="cand-head">
             <div>
-              <h3>Expected vs. Actual Solo Study Audit (4/4 PASS)</h3>
+              <h3>Expected vs. Actual Solo Study Audit (29/29 PASS)</h3>
               <p class="muted" style="margin:2px 0 0">First-principles cycle expectation compared against 3D physics across all solo runs (serial intake, path smoothness, lane fidelity, climb docking, and route exercise).</p>
             </div>
-            <span class="opp-pill">4/4 ALL CHECKS</span>
+            <span class="opp-pill">29/29 ALL CHECKS</span>
           </div>
           <div style="overflow-x:auto">
             <table class="opp-table">
               <thead><tr><th>Candidate / Study</th><th>Expected (Range)</th><th>Actual 3D (Δ)</th><th>Breakdown</th><th>Lane &amp; Path QC</th><th>Verdict &amp; Explanation</th><th>Replay</th></tr></thead>
               <tbody><tr>
-            <td><strong>l4-express</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
-            <td class="n">119.1 (83.4–154.8)</td>
-            <td class="n"><strong>125</strong> <small class="muted">(+5.9)</small></td>
-            <td>A:35 / T:90 / C:12</td>
-            <td>direct · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 125.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
-            <td><a href="replays/index.html?run=solo-l4-express-s3&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
             <td><strong>reef-and-net</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
             <td class="n">133.2 (93.2–173.2)</td>
             <td class="n"><strong>158</strong> <small class="muted">(+24.8)</small></td>
@@ -3117,6 +3108,24 @@ a.cp-step:hover{border-color:var(--blue)}
             <td>direct · Path PASS (0 rev)</td>
             <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 158.0 pts vs expected 133.2 [93.2, 173.2] (direct).</small></td>
             <td><a href="replays/index.html?run=solo-reef-and-net-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>median-reference</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
+            <td class="n">114.8 (80.4–149.2)</td>
+            <td class="n"><strong>134</strong> <small class="muted">(+19.2)</small></td>
+            <td>A:28 / T:106 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 134.0 pts vs expected 114.8 [80.4, 149.2] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-median-reference-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>125</strong> <small class="muted">(+5.9)</small></td>
+            <td>A:35 / T:90 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 125.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-l4-express-s3&amp;bot=B1">Watch 3D</a></td>
           </tr>
 <tr>
             <td><strong>low-reef-sprinter</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
@@ -3128,31 +3137,247 @@ a.cp-step:hover{border-color:var(--blue)}
             <td><a href="replays/index.html?run=solo-low-reef-sprinter-s3&amp;bot=B1">Watch 3D</a></td>
           </tr>
 <tr>
-            <td><strong>median-reference</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
+            <td><strong>reef-and-net</strong><br><small class="muted"><code>algae-net-vs-processor/net-priority</code></small></td>
+            <td class="n">133.2 (93.2–173.2)</td>
+            <td class="n"><strong>161</strong> <small class="muted">(+27.8)</small></td>
+            <td>A:23 / T:138 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 161.0 pts vs expected 133.2 [93.2, 173.2] (direct).</small></td>
+            <td><a href="replays/index.html?run=reef-and-net-net-priority-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reef-and-net</strong><br><small class="muted"><code>algae-net-vs-processor/processor-priority</code></small></td>
+            <td class="n">155.7 (109–202.4)</td>
+            <td class="n"><strong>182</strong> <small class="muted">(+26.3)</small></td>
+            <td>A:31 / T:151 / C:12</td>
+            <td>direct · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 182.0 pts vs expected 155.7 [109.0, 202.4] (direct).</small></td>
+            <td><a href="replays/index.html?run=reef-and-net-processor-priority-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express</strong><br><small class="muted"><code>algae-net-vs-processor/net-priority</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>129</strong> <small class="muted">(+9.9)</small></td>
+            <td>A:35 / T:94 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 129.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=l4-express-net-priority-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express</strong><br><small class="muted"><code>algae-net-vs-processor/processor-priority</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>129</strong> <small class="muted">(+9.9)</small></td>
+            <td>A:35 / T:94 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 129.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=l4-express-processor-priority-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>median-reference</strong><br><small class="muted"><code>coral-station-routes/chute-feed</code></small></td>
+            <td class="n">114.8 (80.4–149.2)</td>
+            <td class="n"><strong>119</strong> <small class="muted">(+4.2)</small></td>
+            <td>A:14 / T:105 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 119.0 pts vs expected 114.8 [80.4, 149.2] (direct).</small></td>
+            <td><a href="replays/index.html?run=median-reference-chute-feed-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>median-reference</strong><br><small class="muted"><code>coral-station-routes/solo</code></small></td>
             <td class="n">114.8 (80.4–149.2)</td>
             <td class="n"><strong>134</strong> <small class="muted">(+19.2)</small></td>
             <td>A:28 / T:106 / C:12</td>
-            <td>direct · Path PASS (0 rev)</td>
+            <td>direct · Path PASS (1 rev)</td>
             <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 134.0 pts vs expected 114.8 [80.4, 149.2] (direct).</small></td>
-            <td><a href="replays/index.html?run=solo-median-reference-s1&amp;bot=B1">Watch 3D</a></td>
+            <td><a href="replays/index.html?run=median-reference-solo-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express</strong><br><small class="muted"><code>coral-station-routes/chute-feed</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>119</strong> <small class="muted">(-0.1)</small></td>
+            <td>A:14 / T:105 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 119.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=l4-express-chute-feed-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express</strong><br><small class="muted"><code>coral-station-routes/solo</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>129</strong> <small class="muted">(+9.9)</small></td>
+            <td>A:35 / T:94 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 129.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=l4-express-solo-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-reef-sprinter</strong><br><small class="muted"><code>coral-station-routes/chute-feed</code></small></td>
+            <td class="n">98.8 (69.2–128.4)</td>
+            <td class="n"><strong>97</strong> <small class="muted">(-1.8)</small></td>
+            <td>A:12 / T:85 / C:12</td>
+            <td>direct · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 97.0 pts vs expected 98.8 [69.2, 128.4] (direct).</small></td>
+            <td><a href="replays/index.html?run=low-reef-sprinter-chute-feed-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-reef-sprinter</strong><br><small class="muted"><code>coral-station-routes/solo</code></small></td>
+            <td class="n">102.5 (71.7–133.3)</td>
+            <td class="n"><strong>111</strong> <small class="muted">(+8.5)</small></td>
+            <td>A:24 / T:87 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 111.0 pts vs expected 102.5 [71.7, 133.3] (direct).</small></td>
+            <td><a href="replays/index.html?run=low-reef-sprinter-solo-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reef-and-net</strong><br><small class="muted"><code>cp2-combinations/solo</code></small></td>
+            <td class="n">133.2 (93.2–173.2)</td>
+            <td class="n"><strong>146</strong> <small class="muted">(+12.8)</small></td>
+            <td>A:19 / T:127 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 146.0 pts vs expected 133.2 [93.2, 173.2] (direct).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-reef-and-net-deep&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reef-and-net-shallow</strong><br><small class="muted"><code>cp2-combinations/solo</code></small></td>
+            <td class="n">132.2 (92.5–171.9)</td>
+            <td class="n"><strong>146</strong> <small class="muted">(+13.8)</small></td>
+            <td>A:19 / T:127 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 146.0 pts vs expected 132.2 [92.5, 171.9] (direct).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-reef-and-net-shallow&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express</strong><br><small class="muted"><code>cp2-combinations/solo</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>147</strong> <small class="muted">(+27.9)</small></td>
+            <td>A:21 / T:126 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 147.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-l4-express-coral&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-reef-sprinter</strong><br><small class="muted"><code>cp2-combinations/solo</code></small></td>
+            <td class="n">102.5 (71.7–133.3)</td>
+            <td class="n"><strong>133</strong> <small class="muted">(+30.5)</small></td>
+            <td>A:30 / T:103 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 133.0 pts vs expected 102.5 [71.7, 133.3] (direct).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-low-reef-sprinter&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reef-and-net</strong><br><small class="muted"><code>cp2-combinations/solo</code></small></td>
+            <td class="n">155.7 (109–202.4)</td>
+            <td class="n"><strong>183</strong> <small class="muted">(+27.3)</small></td>
+            <td>A:25 / T:158 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 183.0 pts vs expected 155.7 [109.0, 202.4] (direct).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-processor-hybrid&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>127</strong> <small class="muted">(+7.9)</small></td>
+            <td>A:28 / T:99 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 127.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-l4-express-solo-s3&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reef-and-net</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
+            <td class="n">133.2 (93.2–173.2)</td>
+            <td class="n"><strong>157</strong> <small class="muted">(+23.8)</small></td>
+            <td>A:23 / T:134 / C:12</td>
+            <td>direct · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 157.0 pts vs expected 133.2 [93.2, 173.2] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-reef-and-net-solo-s3&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-reef-sprinter</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
+            <td class="n">102.5 (71.7–133.3)</td>
+            <td class="n"><strong>107</strong> <small class="muted">(+4.5)</small></td>
+            <td>A:24 / T:83 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 107.0 pts vs expected 102.5 [71.7, 133.3] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-low-reef-sprinter-solo-s3&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>median-reference</strong><br><small class="muted"><code>solo-scoring/solo</code></small></td>
+            <td class="n">114.8 (80.4–149.2)</td>
+            <td class="n"><strong>131</strong> <small class="muted">(+16.2)</small></td>
+            <td>A:28 / T:103 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 131.0 pts vs expected 114.8 [80.4, 149.2] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-median-reference-solo-s3&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express</strong><br><small class="muted"><code>reef-levels-coral-rp/solo</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>129</strong> <small class="muted">(+9.9)</small></td>
+            <td>A:35 / T:94 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 129.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-l4-express-solo-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reef-and-net</strong><br><small class="muted"><code>reef-levels-coral-rp/solo</code></small></td>
+            <td class="n">133.2 (93.2–173.2)</td>
+            <td class="n"><strong>170</strong> <small class="muted">(+36.8)</small></td>
+            <td>A:23 / T:147 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 170.0 pts vs expected 133.2 [93.2, 173.2] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-reef-and-net-solo-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-reef-sprinter</strong><br><small class="muted"><code>reef-levels-coral-rp/solo</code></small></td>
+            <td class="n">102.5 (71.7–133.3)</td>
+            <td class="n"><strong>111</strong> <small class="muted">(+8.5)</small></td>
+            <td>A:24 / T:87 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 111.0 pts vs expected 102.5 [71.7, 133.3] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-low-reef-sprinter-solo-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express-deep</strong><br><small class="muted"><code>barge-climb-levels/solo</code></small></td>
+            <td class="n">119.1 (83.4–154.8)</td>
+            <td class="n"><strong>129</strong> <small class="muted">(+9.9)</small></td>
+            <td>A:35 / T:94 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 129.0 pts vs expected 119.1 [83.4, 154.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-l4-express-deep-solo-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reef-and-net-shallow</strong><br><small class="muted"><code>barge-climb-levels/solo</code></small></td>
+            <td class="n">132.2 (92.5–171.9)</td>
+            <td class="n"><strong>170</strong> <small class="muted">(+37.8)</small></td>
+            <td>A:23 / T:147 / C:12</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 170.0 pts vs expected 132.2 [92.5, 171.9] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-reef-and-net-shallow-solo-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>l4-express-no-climb</strong><br><small class="muted"><code>barge-climb-levels/solo</code></small></td>
+            <td class="n">113.7 (79.6–147.8)</td>
+            <td class="n"><strong>124</strong> <small class="muted">(+10.3)</small></td>
+            <td>A:35 / T:89</td>
+            <td>direct · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 124.0 pts vs expected 113.7 [79.6, 147.8] (direct).</small></td>
+            <td><a href="replays/index.html?run=solo-l4-express-no-climb-solo-s2&amp;bot=B1">Watch 3D</a></td>
           </tr></tbody>
             </table>
           </div>
         </div>
       </section>
     <h2>Candidate pool</h2>
-    <section class="candidate-grid" id="candidates" data-checkpoint="cp4"><article class="cand-card" data-candidate="reef-and-net">
+    <section class="candidate-grid" id="candidates" data-checkpoint="cp4"><article class="cand-card is-selected" data-candidate="reef-and-net" data-selected="true">
       <div class="cand-head">
         <div>
           <h3>Reef and Net</h3>
           <p class="muted" style="margin:2px 0 0"><code>reef-and-net</code></p>
         </div>
-        <span class="rank-badge">RANK #1</span>
+        <span class="selected-badge">SELECTED</span>
       </div>
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>26.6</dd></div>
-        <div><dt>Worst margin</dt><dd>-1.8</dd></div>
+        <div><dt>Mean margin</dt><dd>25.8</dd></div>
+        <div><dt>Worst margin</dt><dd>-5.7</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>113.5 lb</dd></div>
       </dl>
@@ -3172,7 +3397,7 @@ a.cp-step:hover{border-color:var(--blue)}
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
         <div><dt>Mean margin</dt><dd>9.1</dd></div>
-        <div><dt>Worst margin</dt><dd>-37.7</dd></div>
+        <div><dt>Worst margin</dt><dd>-33.3</dd></div>
         <div><dt>Hopper</dt><dd>—</dd></div>
         <div><dt>Mass max</dt><dd>105.8 lb</dd></div>
       </dl>
@@ -3191,8 +3416,8 @@ a.cp-step:hover{border-color:var(--blue)}
       </div>
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>5.1</dd></div>
-        <div><dt>Worst margin</dt><dd>-33.7</dd></div>
+        <div><dt>Mean margin</dt><dd>5.6</dd></div>
+        <div><dt>Worst margin</dt><dd>-35.3</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>112.4 lb</dd></div>
       </dl>
@@ -3212,7 +3437,7 @@ a.cp-step:hover{border-color:var(--blue)}
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
         <div><dt>Mean margin</dt><dd>-16.2</dd></div>
-        <div><dt>Worst margin</dt><dd>-39.8</dd></div>
+        <div><dt>Worst margin</dt><dd>-45.2</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>101.4 lb</dd></div>
       </dl>
@@ -3501,7 +3726,7 @@ a.cp-step:hover{border-color:var(--blue)}
       </div>
     </article></div>
       </section>
-    <section><h2>Concept study reports</h2><div class="cta-row"><a class="cta secondary" href="studies/ranking.html">ranking</a><a class="cta secondary" href="studies/break-even.html">break-even</a><a class="cta secondary" href="studies/partners.html">partners</a><a class="cta secondary" href="studies/supply.html">supply</a><a class="cta secondary" href="studies/solo-scoring.html">solo-scoring</a><a class="cta secondary" href="studies/reef-levels-coral-rp.html">reef-levels-coral-rp</a><a class="cta secondary" href="studies/algae-net-vs-processor.html">algae-net-vs-processor</a><a class="cta secondary" href="studies/barge-climb-levels.html">barge-climb-levels</a><a class="cta secondary" href="studies/coral-station-routes.html">coral-station-routes</a></div></section>
+    <section><h2>Concept study reports</h2><div class="cta-row"><a class="cta secondary" href="studies/solo-scoring.html">solo-scoring</a><a class="cta secondary" href="studies/reef-levels-coral-rp.html">reef-levels-coral-rp</a><a class="cta secondary" href="studies/algae-net-vs-processor.html">algae-net-vs-processor</a><a class="cta secondary" href="studies/barge-climb-levels.html">barge-climb-levels</a><a class="cta secondary" href="studies/coral-station-routes.html">coral-station-routes</a><a class="cta secondary" href="studies/ranking.html">ranking</a><a class="cta secondary" href="studies/break-even.html">break-even</a><a class="cta secondary" href="studies/partners.html">partners</a><a class="cta secondary" href="studies/supply.html">supply</a></div></section>
     <h2>Saved consequential matches (4)</h2>
     <section class="reel" id="match-reel"><article class="reel-card">
       <a href="replays/index.html?run=reef-and-net-s4">#1 reef-and-net (seed 4, 247-225)</a>

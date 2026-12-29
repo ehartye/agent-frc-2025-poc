@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/kickoff-candidate-pool@1",
   "status": "approved",
-  "recordedAt": "2026-12-29T12:43:29.297Z",
+  "recordedAt": "2026-12-29T17:02:07.152Z",
   "actor": {
     "kind": "students",
     "who": "2025 Strategy Subteam"
@@ -10,7 +10,7 @@
     "file": "role-selection.json",
     "sha256": "92f821a487625b2ca730ae5b5a90a2916bd248fd961f33e0ee45fd9d54e967ab"
   },
-  "rationale": "Locked 5 concept-checked (5/5 valid & feasible on kernel 18d1e92a9a3e8de2bd193a49623382cdd374efeb) candidates covering the primary dual-stream hybrid (reef-and-net), its SHALLOW CAGE reach variant (reef-and-net-shallow), the lighter L4-only fallback (l4-express), the low-CG L1-L3 sprinter (low-reef-sprinter), and the repaired regional benchmark (median-reference / median-cycler) matching all concepts in kickoff/results/ranking.json.",
+  "rationale": "Locked 5 concept-checked (5/5 valid & feasible on kernel 972af0a4a0eeb21f1cde0302032cf483f664017f) candidates covering the primary dual-stream hybrid (reef-and-net), its SHALLOW CAGE reach variant (reef-and-net-shallow), the lighter L4-only fallback (l4-express), the low-CG L1-L3 sprinter (low-reef-sprinter), and the repaired regional benchmark (median-reference / median-cycler) matching all concepts in kickoff/results/ranking.json.",
   "candidates": [
     {
       "id": "reef-and-net",
@@ -21,7 +21,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/reef-and-net.json",
-        "sha256": "88ad1459dd29f5e91ec34afc9c3bb9ceaaacaa42e6cb9053991d190e62b807ca",
+        "sha256": "fcfca6faa48bf25ded8a7234a72542f03997714bcc051bdbaa48ac58ede56525",
         "feasible": true
       },
       "betsOn": "Dual-stream CORAL (L1-L4) + REEF ALGAE (NET/PROCESSOR) scoring with DEEP CAGE climb; stays productive when CORAL supply slows or partners saturate branches.",
@@ -41,7 +41,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/l4-express.json",
-        "sha256": "43a28b810e9c761f9c75ada051b8e118f62f57a0fcbcf8c094bd28f376c770b7",
+        "sha256": "be26fd2a45059ce446df265d9e67bddc770b0a1f8d4e709f2ea3c9c9d108ae07",
         "feasible": true
       },
       "betsOn": "Fast dedicated two-stage L4 CORAL elevator (2.2 m/s), 0.15 s transfer, lighter mass (46.0-51.0 kg), and lower build complexity as the primary fallback role.",
@@ -61,7 +61,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/low-reef-sprinter.json",
-        "sha256": "cd0fa4e591553e909e2cc0b9838c2dfef4d4d2f25f84d2d6c356719a63cf6b18",
+        "sha256": "f37a811b088cb031dae50c31de96f205e1b9a163c52a569c54e9070a6b2a4daa",
         "feasible": true
       },
       "betsOn": "Lowest mass (40.0-46.0 kg), single-stage L1-L3 lift, fastest 5.0 m/s drive, and highest mechanical simplicity for short-hop CORAL RP support.",
@@ -81,7 +81,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/reef-and-net-shallow.json",
-        "sha256": "a7b115af18797a683e4446a91dc4f1185fe193b36451a928169c67376ed491a6",
+        "sha256": "85ac94535fc93da9ed222a3862bd4f528e476db71c1343537e1f1308393649fa",
         "feasible": true
       },
       "betsOn": "Same dual-stream CORAL + ALGAE architecture with extended 1.38 m hook reach targeting the 1.375 m SHALLOW CAGE under the 1.602 m NET skirt.",
@@ -100,7 +100,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/median-cycler.json",
-        "sha256": "9e5d1b1466c8083f184071f84159d5467270883df4e54676d1b896ea9a005bb5",
+        "sha256": "9e0d874c3e64eac89ad874abbdb205ffb7464294739f9cd5d2eb0bf1bd5a895b",
         "feasible": true
       },
       "betsOn": "Repaired regional CORAL-only benchmark (4.4 m/s, 1.4 m/s lift, 1.90 m release) calibrating all comparative studies and ranking baselines.",
