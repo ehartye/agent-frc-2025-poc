@@ -8,7 +8,7 @@
   },
   "upstreamRoleSelection": {
     "file": "role-selection.json",
-    "sha256": "7e4e7f11b20c34c2b6948136f0dc2d8cb7a2894386e51eff92e221988937d4a9"
+    "sha256": "40bf1d2a1a351e753846a22a819de3489de34989065419be7d4f96ddba99029f"
   },
   "rationale": "Locked 5 concept-checked (5/5 valid & feasible) candidates with CP2-approved specialized behavior pins matching kickoff/studies/ranking.json and solo-scoring.json on kernel bbce5459102dc6cf79b5e49f4d473e533c2f412c: primary dual-stream hybrid (reef-and-net + algae-cycler), SHALLOW CAGE reach variant (reef-and-net-shallow + shallow-climb-cycler), lighter L4-only fallback (l4-express + coral-station-cycler), low-CG L1-L3 sprinter (low-reef-sprinter + reef-l1-sprinter), and seeded regional benchmark control (median-reference + independent-cycler, baselineControl=true).",
   "candidates": [
