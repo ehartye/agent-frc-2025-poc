@@ -6,7 +6,7 @@
       "id": "solo-reef-and-net-s2",
       "title": "#1 reef-and-net [solo] (seed 2, 158-0)",
       "mode": "physics3d",
-      "trace": "solo-reef-and-net-s2.trace.json",
+      "trace": "solo-reef-and-net-s2.trace.json.gz",
       "native": "solo-reef-and-net-s2.native.json",
       "score": {
         "blue": 158,
@@ -109,7 +109,7 @@
       "id": "solo-median-reference-s1",
       "title": "#2 median-reference [solo] (seed 1, 134-0)",
       "mode": "physics3d",
-      "trace": "solo-median-reference-s1.trace.json",
+      "trace": "solo-median-reference-s1.trace.json.gz",
       "native": "solo-median-reference-s1.native.json",
       "score": {
         "blue": 134,
@@ -212,7 +212,7 @@
       "id": "solo-l4-express-s3",
       "title": "#3 l4-express [solo] (seed 3, 125-0)",
       "mode": "physics3d",
-      "trace": "solo-l4-express-s3.trace.json",
+      "trace": "solo-l4-express-s3.trace.json.gz",
       "native": "solo-l4-express-s3.native.json",
       "score": {
         "blue": 125,
@@ -315,7 +315,7 @@
       "id": "solo-low-reef-sprinter-s3",
       "title": "#4 low-reef-sprinter [solo] (seed 3, 107-0)",
       "mode": "physics3d",
-      "trace": "solo-low-reef-sprinter-s3.trace.json",
+      "trace": "solo-low-reef-sprinter-s3.trace.json.gz",
       "native": "solo-low-reef-sprinter-s3.native.json",
       "score": {
         "blue": 107,
@@ -418,7 +418,7 @@
       "id": "reef-and-net-net-priority-s1",
       "title": "#1 reef-and-net [net-priority] (seed 1, 161-0)",
       "mode": "physics3d",
-      "trace": "reef-and-net-net-priority-s1.trace.json",
+      "trace": "reef-and-net-net-priority-s1.trace.json.gz",
       "native": "reef-and-net-net-priority-s1.native.json",
       "score": {
         "blue": 161,
@@ -521,7 +521,7 @@
       "id": "reef-and-net-processor-priority-s2",
       "title": "#1 reef-and-net [processor-priority] (seed 2, 182-0)",
       "mode": "physics3d",
-      "trace": "reef-and-net-processor-priority-s2.trace.json",
+      "trace": "reef-and-net-processor-priority-s2.trace.json.gz",
       "native": "reef-and-net-processor-priority-s2.native.json",
       "score": {
         "blue": 182,
@@ -624,7 +624,7 @@
       "id": "l4-express-net-priority-s2",
       "title": "#2 l4-express [net-priority] (seed 2, 129-0)",
       "mode": "physics3d",
-      "trace": "l4-express-net-priority-s2.trace.json",
+      "trace": "l4-express-net-priority-s2.trace.json.gz",
       "native": "l4-express-net-priority-s2.native.json",
       "score": {
         "blue": 129,
@@ -727,7 +727,7 @@
       "id": "l4-express-processor-priority-s1",
       "title": "#2 l4-express [processor-priority] (seed 1, 129-0)",
       "mode": "physics3d",
-      "trace": "l4-express-processor-priority-s1.trace.json",
+      "trace": "l4-express-processor-priority-s1.trace.json.gz",
       "native": "l4-express-processor-priority-s1.native.json",
       "score": {
         "blue": 129,
@@ -830,7 +830,7 @@
       "id": "median-reference-chute-feed-s2",
       "title": "#1 median-reference [chute-feed] (seed 2, 119-0)",
       "mode": "physics3d",
-      "trace": "median-reference-chute-feed-s2.trace.json",
+      "trace": "median-reference-chute-feed-s2.trace.json.gz",
       "native": "median-reference-chute-feed-s2.native.json",
       "score": {
         "blue": 119,
@@ -933,7 +933,7 @@
       "id": "median-reference-solo-s2",
       "title": "#1 median-reference [solo] (seed 2, 134-0)",
       "mode": "physics3d",
-      "trace": "median-reference-solo-s2.trace.json",
+      "trace": "median-reference-solo-s2.trace.json.gz",
       "native": "median-reference-solo-s2.native.json",
       "score": {
         "blue": 134,
@@ -1036,7 +1036,7 @@
       "id": "l4-express-chute-feed-s1",
       "title": "#2 l4-express [chute-feed] (seed 1, 119-0)",
       "mode": "physics3d",
-      "trace": "l4-express-chute-feed-s1.trace.json",
+      "trace": "l4-express-chute-feed-s1.trace.json.gz",
       "native": "l4-express-chute-feed-s1.native.json",
       "score": {
         "blue": 119,
@@ -1139,7 +1139,7 @@
       "id": "l4-express-solo-s2",
       "title": "#2 l4-express [solo] (seed 2, 129-0)",
       "mode": "physics3d",
-      "trace": "l4-express-solo-s2.trace.json",
+      "trace": "l4-express-solo-s2.trace.json.gz",
       "native": "l4-express-solo-s2.native.json",
       "score": {
         "blue": 129,
@@ -1242,7 +1242,7 @@
       "id": "low-reef-sprinter-chute-feed-s2",
       "title": "#3 low-reef-sprinter [chute-feed] (seed 2, 97-0)",
       "mode": "physics3d",
-      "trace": "low-reef-sprinter-chute-feed-s2.trace.json",
+      "trace": "low-reef-sprinter-chute-feed-s2.trace.json.gz",
       "native": "low-reef-sprinter-chute-feed-s2.native.json",
       "score": {
         "blue": 97,
@@ -1345,7 +1345,7 @@
       "id": "low-reef-sprinter-solo-s2",
       "title": "#3 low-reef-sprinter [solo] (seed 2, 111-0)",
       "mode": "physics3d",
-      "trace": "low-reef-sprinter-solo-s2.trace.json",
+      "trace": "low-reef-sprinter-solo-s2.trace.json.gz",
       "native": "low-reef-sprinter-solo-s2.native.json",
       "score": {
         "blue": 111,
@@ -1448,7 +1448,7 @@
       "id": "reef-and-net-s4",
       "title": "#1 reef-and-net (seed 4, 247-225)",
       "mode": "physics3d",
-      "trace": "reef-and-net-s4.trace.json",
+      "trace": "reef-and-net-s4.trace.json.gz",
       "native": "reef-and-net-s4.native.json",
       "score": {
         "blue": 229,
@@ -1584,7 +1584,7 @@
       "id": "median-reference-s2",
       "title": "#2 median-reference (seed 2, 233-227)",
       "mode": "physics3d",
-      "trace": "median-reference-s2.trace.json",
+      "trace": "median-reference-s2.trace.json.gz",
       "native": "median-reference-s2.native.json",
       "score": {
         "blue": 195,
@@ -1712,7 +1712,7 @@
       "id": "l4-express-s3",
       "title": "#3 l4-express (seed 3, 237-221)",
       "mode": "physics3d",
-      "trace": "l4-express-s3.trace.json",
+      "trace": "l4-express-s3.trace.json.gz",
       "native": "l4-express-s3.native.json",
       "score": {
         "blue": 203,
@@ -1848,7 +1848,7 @@
       "id": "low-reef-sprinter-s3",
       "title": "#4 low-reef-sprinter (seed 3, 195-225)",
       "mode": "physics3d",
-      "trace": "low-reef-sprinter-s3.trace.json",
+      "trace": "low-reef-sprinter-s3.trace.json.gz",
       "native": "low-reef-sprinter-s3.native.json",
       "score": {
         "blue": 167,
@@ -1982,7 +1982,7 @@
       "id": "cp1-score-scored-in-processor-reef",
       "title": "scored in PROCESSOR (REEF <-> PROCESSOR)",
       "mode": "sketch",
-      "trace": "cp1-score-scored-in-processor-reef.trace.json",
+      "trace": "cp1-score-scored-in-processor-reef.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1993,7 +1993,7 @@
       "id": "cp1-score-scored-in-processor-processor-area",
       "title": "scored in PROCESSOR (PROCESSOR AREA <-> PROCESSOR)",
       "mode": "sketch",
-      "trace": "cp1-score-scored-in-processor-processor-area.trace.json",
+      "trace": "cp1-score-scored-in-processor-processor-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2004,7 +2004,7 @@
       "id": "cp1-score-coral-scored-in-trough-l1-coral-station",
       "title": "CORAL scored in trough (L1) (CORAL STATION <-> L1)",
       "mode": "sketch",
-      "trace": "cp1-score-coral-scored-in-trough-l1-coral-station.trace.json",
+      "trace": "cp1-score-coral-scored-in-trough-l1-coral-station.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2015,7 +2015,7 @@
       "id": "cp1-score-coral-scored-in-trough-l1-alliance-area",
       "title": "CORAL scored in trough (L1) (ALLIANCE AREA <-> L1)",
       "mode": "sketch",
-      "trace": "cp1-score-coral-scored-in-trough-l1-alliance-area.trace.json",
+      "trace": "cp1-score-coral-scored-in-trough-l1-alliance-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2026,7 +2026,7 @@
       "id": "cp1-score-coral-scored-on-l2-branch-coral-station",
       "title": "CORAL scored on L2 BRANCH (CORAL STATION <-> L2)",
       "mode": "sketch",
-      "trace": "cp1-score-coral-scored-on-l2-branch-coral-station.trace.json",
+      "trace": "cp1-score-coral-scored-on-l2-branch-coral-station.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2037,7 +2037,7 @@
       "id": "cp1-score-coral-scored-on-l2-branch-alliance-area",
       "title": "CORAL scored on L2 BRANCH (ALLIANCE AREA <-> L2)",
       "mode": "sketch",
-      "trace": "cp1-score-coral-scored-on-l2-branch-alliance-area.trace.json",
+      "trace": "cp1-score-coral-scored-on-l2-branch-alliance-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2048,7 +2048,7 @@
       "id": "cp1-score-coral-scored-on-l3-branch-coral-station",
       "title": "CORAL scored on L3 BRANCH (CORAL STATION <-> L3)",
       "mode": "sketch",
-      "trace": "cp1-score-coral-scored-on-l3-branch-coral-station.trace.json",
+      "trace": "cp1-score-coral-scored-on-l3-branch-coral-station.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2059,7 +2059,7 @@
       "id": "cp1-score-coral-scored-on-l3-branch-alliance-area",
       "title": "CORAL scored on L3 BRANCH (ALLIANCE AREA <-> L3)",
       "mode": "sketch",
-      "trace": "cp1-score-coral-scored-on-l3-branch-alliance-area.trace.json",
+      "trace": "cp1-score-coral-scored-on-l3-branch-alliance-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2070,7 +2070,7 @@
       "id": "cp1-score-coral-scored-on-l4-branch-coral-station",
       "title": "CORAL scored on L4 BRANCH (CORAL STATION <-> L4)",
       "mode": "sketch",
-      "trace": "cp1-score-coral-scored-on-l4-branch-coral-station.trace.json",
+      "trace": "cp1-score-coral-scored-on-l4-branch-coral-station.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2081,7 +2081,7 @@
       "id": "cp1-score-coral-scored-on-l4-branch-alliance-area",
       "title": "CORAL scored on L4 BRANCH (ALLIANCE AREA <-> L4)",
       "mode": "sketch",
-      "trace": "cp1-score-coral-scored-on-l4-branch-alliance-area.trace.json",
+      "trace": "cp1-score-coral-scored-on-l4-branch-alliance-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2092,7 +2092,7 @@
       "id": "cp1-score-scored-in-net-reef",
       "title": "scored in NET (REEF <-> NET)",
       "mode": "sketch",
-      "trace": "cp1-score-scored-in-net-reef.trace.json",
+      "trace": "cp1-score-scored-in-net-reef.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2103,7 +2103,7 @@
       "id": "cp1-score-scored-in-net-processor-area",
       "title": "scored in NET (PROCESSOR AREA <-> NET)",
       "mode": "sketch",
-      "trace": "cp1-score-scored-in-net-processor-area.trace.json",
+      "trace": "cp1-score-scored-in-net-processor-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2114,7 +2114,7 @@
       "id": "cp1-endgame-leave",
       "title": "LEAVE",
       "mode": "sketch",
-      "trace": "cp1-endgame-leave.trace.json",
+      "trace": "cp1-endgame-leave.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2125,7 +2125,7 @@
       "id": "cp1-endgame-park-in-the-barge-zone",
       "title": "PARK in the BARGE ZONE",
       "mode": "sketch",
-      "trace": "cp1-endgame-park-in-the-barge-zone.trace.json",
+      "trace": "cp1-endgame-park-in-the-barge-zone.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2136,7 +2136,7 @@
       "id": "cp1-endgame-off-the-ground-via-deep-cage",
       "title": "off-the-ground via deep CAGE",
       "mode": "sketch",
-      "trace": "cp1-endgame-off-the-ground-via-deep-cage.trace.json",
+      "trace": "cp1-endgame-off-the-ground-via-deep-cage.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2147,7 +2147,7 @@
       "id": "cp1-endgame-off-the-ground-via-shallow-cage",
       "title": "off-the-ground via shallow CAGE",
       "mode": "sketch",
-      "trace": "cp1-endgame-off-the-ground-via-shallow-cage.trace.json",
+      "trace": "cp1-endgame-off-the-ground-via-shallow-cage.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2158,7 +2158,7 @@
       "id": "cp1-traverse-processor-exit-ramp-end",
       "title": "Route regime: Drive over end of the PROCESSOR exit ramp",
       "mode": "sketch",
-      "trace": "cp1-traverse-processor-exit-ramp-end.trace.json",
+      "trace": "cp1-traverse-processor-exit-ramp-end.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -2169,7 +2169,7 @@
       "id": "cp2-combo-reef-and-net-deep",
       "title": "CP2 Combo: Reef & Net (L4/L3 + NET ALGAE + Deep Cage)",
       "mode": "kinematic",
-      "trace": "cp2-combo-reef-and-net-deep.trace.json",
+      "trace": "cp2-combo-reef-and-net-deep.trace.json.gz",
       "native": "cp2-combo-reef-and-net-deep.native.json",
       "score": {
         "blue": 146,
@@ -2272,7 +2272,7 @@
       "id": "cp2-combo-reef-and-net-shallow",
       "title": "CP2 Combo: Reef & Net Shallow (L4/L3 + NET + Shallow Cage)",
       "mode": "kinematic",
-      "trace": "cp2-combo-reef-and-net-shallow.trace.json",
+      "trace": "cp2-combo-reef-and-net-shallow.trace.json.gz",
       "native": "cp2-combo-reef-and-net-shallow.native.json",
       "score": {
         "blue": 146,
@@ -2375,7 +2375,7 @@
       "id": "cp2-combo-l4-express-coral",
       "title": "CP2 Combo: L4 Express (Coral Station L4 Loop + Deep Cage)",
       "mode": "kinematic",
-      "trace": "cp2-combo-l4-express-coral.trace.json",
+      "trace": "cp2-combo-l4-express-coral.trace.json.gz",
       "native": "cp2-combo-l4-express-coral.native.json",
       "score": {
         "blue": 147,
@@ -2478,7 +2478,7 @@
       "id": "cp2-combo-low-reef-sprinter",
       "title": "CP2 Combo: Low Reef Sprinter (Fast L1-L3 + Deep Cage)",
       "mode": "kinematic",
-      "trace": "cp2-combo-low-reef-sprinter.trace.json",
+      "trace": "cp2-combo-low-reef-sprinter.trace.json.gz",
       "native": "cp2-combo-low-reef-sprinter.native.json",
       "score": {
         "blue": 133,
@@ -2581,7 +2581,7 @@
       "id": "cp2-combo-processor-hybrid",
       "title": "CP2 Combo: Processor Hybrid (Reef ALGAE -> PROCESSOR + Deep Cage)",
       "mode": "kinematic",
-      "trace": "cp2-combo-processor-hybrid.trace.json",
+      "trace": "cp2-combo-processor-hybrid.trace.json.gz",
       "native": "cp2-combo-processor-hybrid.native.json",
       "score": {
         "blue": 183,

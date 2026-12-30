@@ -231,7 +231,20 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 .range{fill:var(--band)}.even{stroke:var(--bad);stroke-width:1.5;stroke-dasharray:2 2}.base{stroke:var(--ink);stroke-width:1}
 .dot-in{fill:var(--good)}.dot-out{fill:var(--bad)}code{font:500 .88em var(--mono)}
 .badge{display:inline-block;border-radius:4px;padding:0 6px;font-size:.85rem;white-space:nowrap}.badge.warn{background:var(--warn-bg);border:1px solid var(--warn-edge)}
+.cp-engine-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:3px;font:700 .72rem var(--mono);letter-spacing:.03em;white-space:nowrap;border:1px solid transparent;cursor:help;vertical-align:middle}
+.cp-engine-pill--kinematic{background:#eaf2fb;color:#14407a;border-color:#9fc0e6}
+.cp-engine-pill--physics3d{background:#e7f6ee;color:#0f5132;border-color:#8bc7a8}
+.drive-label{color:var(--muted);font:500 .86rem var(--mono);white-space:nowrap}
+.drive-pill{display:inline-block;padding:1px 6px;border-radius:3px;font:700 .74rem var(--mono);letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
+.drive-pill--differential,.drive-pill--tank{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-edge)}
+.drive-pill--mecanum{background:var(--blue-bg);color:var(--blue);border-color:#9fc0e6}
+.drive-pill--other{background:#f1eef7;color:#4f357a;border-color:#c6b6df}
 .rp-pills{display:flex;flex-wrap:wrap;gap:4px}.rp-pill{display:inline-block;padding:1px 6px;border-radius:3px;font:600 .78rem var(--mono);background:var(--good-bg);color:var(--good);border:1px solid #96ccb4}
+.foul-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.foul-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:3px;font:700 .74rem var(--mono);white-space:nowrap;border:1px solid var(--warn-edge);background:var(--warn-bg);color:var(--warn)}
+.foul-badge--focal{border-color:var(--bad-edge);background:var(--bad-bg);color:var(--bad)}
+.foul-badge--off-focal{border-color:var(--warn-edge);background:var(--warn-bg);color:var(--warn)}
+#ecosystem-qc-warnings{background:var(--warn-bg);border-left:5px solid var(--warn-edge);padding:10px 14px;margin:1rem 0}#ecosystem-qc-warnings ul{margin:.3rem 0 0;padding-left:1.2rem}
 .verdict-allowed{color:var(--good);font-weight:600}.verdict-unresolved{color:var(--warn);font-weight:600}.verdict-violation{color:var(--bad);font-weight:600}
 .limits-link{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:4px;font:700 .76rem var(--mono);text-decoration:none;white-space:nowrap;border:1px solid var(--line)}
 .limits-link.is-fail{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-edge)}
@@ -254,42 +267,43 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <p class="eyebrow">CONCEPTUAL DESIGN · STUDY REPORT</p>
 <h1>Barge Climb Levels</h1>
 
-<p>Study <code>../studies/barge-climb-levels.json</code> · 12 matches · focal side blue</p>
+<p>Study <code>../studies/barge-climb-levels.json</code> · 12 matches · focal side blue · <span class="cp-engine-pill cp-engine-pill--physics3d" data-engine="physics3d" title="250 Hz 3D rigid-body &amp; contact dynamics; omits battery sag, thermal derating, and worn-carpet calibration unless coupled">3D Physics · MuJoCo</span></p>
 
 <p>First by the ranking: <strong>reef-and-net-shallow</strong> — decided by mean margin. The ranking is a recommendation; the student selects the concept and records why.</p>
 
+
 <h2>Ranking</h2>
-<div class="scroll"><table id="ranking"><thead><tr><th>Rank</th><th>Candidate</th><th>Concept</th><th>Mean margin</th><th>Worst margin</th><th>Max regret</th><th>Mean RP</th>
+<div class="scroll"><table id="ranking"><thead><tr><th>Rank</th><th>Candidate</th><th>Concept</th><th>Drive</th><th>Mean margin</th><th>Worst margin</th><th>Max regret</th><th>Mean RP</th>
 <th>Mass max (lb)</th><th>Input ports</th><th>Output ports</th><th>Ranged</th><th>Turret</th><th>Adjustable elevation</th><th>Fires moving</th><th>Assumed</th><th>Features</th><th>Pareto</th><th>Limits</th></tr></thead>
-<tbody><tr><td class="n">1</td><th scope="row">reef-and-net-shallow</th><td>reef-and-net-shallow</td>
-<td class="n">96.5</td><td class="n">33.5</td><td class="n">0</td><td class="n">3.5</td>
+<tbody><tr><td class="n">1</td><th scope="row">reef-and-net-shallow</th><td>reef-and-net-shallow</td><td><span class="drive-label">swerve</span></td>
+<td class="n">88.25</td><td class="n">15</td><td class="n">0</td><td class="n">4</td>
 <td class="n">113.538</td><td class="n">2</td><td class="n">2</td>
 <td>no</td><td>no</td><td>no</td><td>no</td>
 <td class="n">100%</td><td class="n">4</td><td>yes</td><td><a class="limits-link is-open" href="#robot-limits-reef-and-net-shallow">319 open<span aria-hidden="true">↓</span></a></td></tr>
-<tr><td class="n">2</td><th scope="row">l4-express-deep</th><td>l4-express</td>
-<td class="n">69.75</td><td class="n">12.5</td><td class="n">32.5</td><td class="n">3.75</td>
+<tr><td class="n">2</td><th scope="row">l4-express-deep</th><td>l4-express</td><td><span class="drive-label">swerve</span></td>
+<td class="n">68.5</td><td class="n">-5</td><td class="n">20</td><td class="n">3.25</td>
 <td class="n">112.436</td><td class="n">1</td><td class="n">1</td>
 <td>no</td><td>no</td><td>no</td><td>no</td>
 <td class="n">100%</td><td class="n">2</td><td>yes</td><td><a class="limits-link is-open" href="#robot-limits-l4-express-deep">319 open<span aria-hidden="true">↓</span></a></td></tr>
-<tr><td class="n">3</td><th scope="row">l4-express-no-climb</th><td>l4-express</td>
-<td class="n">62.5</td><td class="n">2.5</td><td class="n">37</td><td class="n">2.5</td>
+<tr><td class="n">3</td><th scope="row">l4-express-no-climb</th><td>l4-express</td><td><span class="drive-label">swerve</span></td>
+<td class="n">62.25</td><td class="n">-13</td><td class="n">28</td><td class="n">2</td>
 <td class="n">112.436</td><td class="n">1</td><td class="n">1</td>
 <td>no</td><td>no</td><td>no</td><td>no</td>
 <td class="n">100%</td><td class="n">2</td><td>no</td><td><a class="limits-link is-open" href="#robot-limits-l4-express-no-climb">319 open<span aria-hidden="true">↓</span></a></td></tr></tbody></table></div>
 <p class="muted">Margins are alliance points minus opponent points in paid match points, averaged over the contexts. Regret is against the best base candidate in each context. Pareto: no other candidate has an equal or higher mean margin with an equal or lower maximum mass and feature count and is better in one of them.</p>
 <section id="scoring-opportunities"><h2>Scoring opportunities, Ranking Points &amp; routes</h2>
 <div class="scroll"><table class="opp-table"><thead><tr><th>Candidate</th><th>Mean RP</th><th>Bonus RP attainment</th><th>Awards (mean)</th><th>Delivery routes &amp; banking</th><th>Climbs (period:level)</th></tr></thead>
-<tbody><tr><th scope="row">reef-and-net-shallow</th><td class="n">3.5</td><td><div class="rp-pills"><span class="rp-pill">barge-rp 50%</span></div></td><td><code>barge-rp</code>: 0.5<br><code>coral-l1-teleop</code>: 3<br><code>coral-l2-teleop</code>: 17.25<br><code>coral-l3-teleop</code>: 45<br><code>coral-l4-auto</code>: 21<br><code>coral-l4-teleop</code>: 45<br><code>deep-cage</code>: 18<br><code>leave</code>: 4.5<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 22<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">l4-express-deep</th><td class="n">3.75</td><td><div class="rp-pills"><span class="rp-pill">barge-rp 50%</span><span class="rp-pill">coral-rp 25%</span></div></td><td><code>barge-rp</code>: 0.5<br><code>coral-l1-teleop</code>: 5.5<br><code>coral-l2-teleop</code>: 18<br><code>coral-l3-teleop</code>: 45<br><code>coral-l4-auto</code>: 45.5<br><code>coral-l4-teleop</code>: 27.5<br><code>coral-rp</code>: 0.25<br><code>deep-cage</code>: 18<br><code>leave</code>: 4.5<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">l4-express-no-climb</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">coral-rp 25%</span></div></td><td><code>coral-l1-teleop</code>: 6.5<br><code>coral-l2-teleop</code>: 18.75<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 45.5<br><code>coral-l4-teleop</code>: 27.5<br><code>coral-rp</code>: 0.25<br><code>deep-cage</code>: 6<br><code>leave</code>: 4.5<br><code>win</code>: 2.25</td><td>—</td><td>—</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">reef-and-net-shallow</th><td class="n">4</td><td><div class="rp-pills"><span class="rp-pill">barge-rp 50%</span><span class="rp-pill">coral-rp 50%</span></div></td><td><code>barge-rp</code>: 0.5<br><code>coral-l1-teleop</code>: 9<br><code>coral-l2-teleop</code>: 20.25<br><code>coral-l3-teleop</code>: 47<br><code>coral-l4-auto</code>: 24.5<br><code>coral-l4-teleop</code>: 42.5<br><code>coral-rp</code>: 0.5<br><code>deep-cage</code>: 18<br><code>leave</code>: 3<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 18<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">l4-express-deep</th><td class="n">3.25</td><td><div class="rp-pills"><span class="rp-pill">barge-rp 50%</span><span class="rp-pill">coral-rp 50%</span></div></td><td><code>barge-rp</code>: 0.5<br><code>coral-l1-teleop</code>: 10.5<br><code>coral-l2-teleop</code>: 22.5<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 49<br><code>coral-l4-teleop</code>: 25<br><code>coral-rp</code>: 0.5<br><code>deep-cage</code>: 18<br><code>leave</code>: 4.5<br><code>win</code>: 2.25</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">l4-express-no-climb</th><td class="n">2</td><td><div class="rp-pills"><span class="rp-pill">coral-rp 50%</span></div></td><td><code>coral-l1-teleop</code>: 12.5<br><code>coral-l2-teleop</code>: 26.25<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 49<br><code>coral-l4-teleop</code>: 25<br><code>coral-rp</code>: 0.5<br><code>deep-cage</code>: 6<br><code>leave</code>: 4.5<br><code>win</code>: 1.5</td><td>—</td><td>—</td></tr></tbody></table></div>
 <details style="margin-top:.75rem"><summary>Per-context opportunity breakdown (6 cells)</summary>
 <div class="scroll"><table class="opp-table"><thead><tr><th>Context</th><th>Candidate</th><th>Mean RP</th><th>Bonus RP attainment</th><th>Awards (mean)</th><th>Delivery routes &amp; banking</th><th>Climbs</th></tr></thead>
-<tbody><tr><td>solo</td><th scope="row">l4-express-deep</th><td class="n">3</td><td>—</td><td><code>coral-l3-teleop</code>: 42<br><code>coral-l4-auto</code>: 35<br><code>coral-l4-teleop</code>: 35<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>solo</td><th scope="row">reef-and-net-shallow</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 4.5<br><code>coral-l3-teleop</code>: 42<br><code>coral-l4-auto</code>: 7<br><code>coral-l4-teleop</code>: 55<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 20<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>solo</td><th scope="row">l4-express-no-climb</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 1.5<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 35<br><code>coral-l4-teleop</code>: 35<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td>—</td></tr>
-<tr><td>alliance-barge-rp</td><th scope="row">l4-express-deep</th><td class="n">4.5</td><td><div class="rp-pills"><span class="rp-pill">barge-rp 100%</span><span class="rp-pill">coral-rp 50%</span></div></td><td><code>barge-rp</code>: 1<br><code>coral-l1-teleop</code>: 11<br><code>coral-l2-teleop</code>: 36<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 56<br><code>coral-l4-teleop</code>: 20<br><code>coral-rp</code>: 0.5<br><code>deep-cage</code>: 24<br><code>leave</code>: 6<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>alliance-barge-rp</td><th scope="row">reef-and-net-shallow</th><td class="n">4</td><td><div class="rp-pills"><span class="rp-pill">barge-rp 100%</span></div></td><td><code>barge-rp</code>: 1<br><code>coral-l1-teleop</code>: 6<br><code>coral-l2-teleop</code>: 30<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 35<br><code>coral-l4-teleop</code>: 35<br><code>deep-cage</code>: 24<br><code>leave</code>: 6<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 24<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>alliance-barge-rp</td><th scope="row">l4-express-no-climb</th><td class="n">2</td><td><div class="rp-pills"><span class="rp-pill">coral-rp 50%</span></div></td><td><code>coral-l1-teleop</code>: 13<br><code>coral-l2-teleop</code>: 36<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 56<br><code>coral-l4-teleop</code>: 20<br><code>coral-rp</code>: 0.5<br><code>deep-cage</code>: 12<br><code>leave</code>: 6<br><code>win</code>: 1.5</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<tbody><tr><td>solo</td><th scope="row">l4-express-deep</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 9<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 35<br><code>coral-l4-teleop</code>: 35<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>solo</td><th scope="row">reef-and-net-shallow</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 4.5<br><code>coral-l3-teleop</code>: 46<br><code>coral-l4-auto</code>: 7<br><code>coral-l4-teleop</code>: 55<br><code>deep-cage</code>: 12<br><code>leave</code>: 3<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 18<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>solo</td><th scope="row">l4-express-no-climb</th><td class="n">3</td><td>—</td><td><code>coral-l2-teleop</code>: 16.5<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 35<br><code>coral-l4-teleop</code>: 35<br><code>leave</code>: 3<br><code>win</code>: 3</td><td>—</td><td>—</td></tr>
+<tr><td>alliance-barge-rp</td><th scope="row">l4-express-deep</th><td class="n">3.5</td><td><div class="rp-pills"><span class="rp-pill">barge-rp 100%</span><span class="rp-pill">coral-rp 100%</span></div></td><td><code>barge-rp</code>: 1<br><code>coral-l1-teleop</code>: 21<br><code>coral-l2-teleop</code>: 36<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 63<br><code>coral-l4-teleop</code>: 15<br><code>coral-rp</code>: 1<br><code>deep-cage</code>: 24<br><code>leave</code>: 6<br><code>win</code>: 1.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>alliance-barge-rp</td><th scope="row">reef-and-net-shallow</th><td class="n">5</td><td><div class="rp-pills"><span class="rp-pill">barge-rp 100%</span><span class="rp-pill">coral-rp 100%</span></div></td><td><code>barge-rp</code>: 1<br><code>coral-l1-teleop</code>: 18<br><code>coral-l2-teleop</code>: 36<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 42<br><code>coral-l4-teleop</code>: 30<br><code>coral-rp</code>: 1<br><code>deep-cage</code>: 24<br><code>leave</code>: 3<br><code>net-auto</code>: 16<br><code>net-teleop</code>: 18<br><code>win</code>: 3</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>alliance-barge-rp</td><th scope="row">l4-express-no-climb</th><td class="n">1</td><td><div class="rp-pills"><span class="rp-pill">coral-rp 100%</span></div></td><td><code>coral-l1-teleop</code>: 25<br><code>coral-l2-teleop</code>: 36<br><code>coral-l3-teleop</code>: 48<br><code>coral-l4-auto</code>: 63<br><code>coral-l4-teleop</code>: 15<br><code>coral-rp</code>: 1<br><code>deep-cage</code>: 12<br><code>leave</code>: 6</td><td>—</td><td>—</td></tr></tbody></table></div></details>
 </section>
 <section id="official-limits"><h2>Official robot-limit screening</h2>
 <p>Each candidate carries native findings and evidence coverage. The team reviews both when it records a choice.</p><details id="robot-limits-l4-express-deep"><summary><span><strong>l4-express-deep</strong> · 319 open</span></summary>
@@ -4231,43 +4245,43 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <section id="open-referee-tests"><h2>Open referee &amp; non-match-point observations</h2>
 <p class="muted">Paid match points are complete and decide the ranking above. The observations below were left undecided by the simulation or touch only non-match-point totals (such as ranking points).</p>
 
-<details><summary>343 grouped undecided referee tests</summary>
+<details><summary>329 grouped undecided referee tests</summary>
 <div class="scroll"><table><thead><tr><th>Rule / test</th><th>Fact</th><th>Missing observation</th><th>Trials</th><th>Ticks</th></tr></thead>
 <tbody><tr><td><code>ach.alliance-algae-net</code></td><td>definition</td><td>ach.alliance-algae-net: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">8</td><td class="n">16</td></tr>
-<tr><td><code>ach.alliance-coral-l1</code></td><td>definition</td><td>ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">7</td><td class="n">14</td></tr>
-<tr><td><code>ach.alliance-coral-l2</code></td><td>conditions.1</td><td>ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">946</td></tr>
+<tr><td><code>ach.alliance-coral-l1</code></td><td>definition</td><td>ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">6</td><td class="n">12</td></tr>
+<tr><td><code>ach.alliance-coral-l2</code></td><td>conditions.1</td><td>ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">930</td></tr>
 <tr><td><code>ach.alliance-coral-l3</code></td><td>conditions.1</td><td>ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">516</td></tr>
 <tr><td><code>ach.alliance-coral-l4</code></td><td>conditions.1</td><td>ach.branch-l4-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">24</td></tr>
-<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">6</td><td class="n">154</td></tr>
-<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">6</td><td class="n">154</td></tr>
-<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">6</td><td class="n">154</td></tr>
-<tr><td><code>ach.leave-not-bypassed</code></td><td>conditions.2</td><td>ach.bypassed: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">3076</td></tr>
+<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">6</td><td class="n">174</td></tr>
+<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">6</td><td class="n">174</td></tr>
+<tr><td><code>ach.coral-scored-in-auto</code></td><td>conditions</td><td>ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">6</td><td class="n">174</td></tr>
+<tr><td><code>ach.leave-not-bypassed</code></td><td>conditions.2</td><td>ach.bypassed: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">3816</td></tr>
 <tr><td><code>limit.6.2-drive-team</code></td><td>measure</td><td>the COUNT of thing.drive-team as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">42</td></tr>
-<tr><td><code>limit.g302-i</code></td><td>measure</td><td>the COUNT of ach.equipment-connected leaving out thing.arena-equipment-ppe</td><td class="n">12</td><td class="n">2992</td></tr>
-<tr><td><code>limit.g302-ii</code></td><td>measure</td><td>the COUNT of ach.equipment-on-other-member leaving out thing.arena-equipment-ppe</td><td class="n">12</td><td class="n">2992</td></tr>
-<tr><td><code>limit.g302-iii</code></td><td>measure</td><td>the COUNT of ach.equipment-communicates-outside as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">2992</td></tr>
-<tr><td><code>limit.g302-iv</code></td><td>measure</td><td>the COUNT of ach.equipment-communicates-technician as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">2992</td></tr>
-<tr><td><code>limit.g302-v</code></td><td>measure</td><td>the COUNT of ach.equipment-wireless leaving out thing.arena-equipment-disability</td><td class="n">12</td><td class="n">2992</td></tr>
-<tr><td><code>limit.g302-vi</code></td><td>measure</td><td>the COUNT of ach.equipment-affects-outcome as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">2992</td></tr>
+<tr><td><code>limit.g302-i</code></td><td>measure</td><td>the COUNT of ach.equipment-connected leaving out thing.arena-equipment-ppe</td><td class="n">12</td><td class="n">3732</td></tr>
+<tr><td><code>limit.g302-ii</code></td><td>measure</td><td>the COUNT of ach.equipment-on-other-member leaving out thing.arena-equipment-ppe</td><td class="n">12</td><td class="n">3732</td></tr>
+<tr><td><code>limit.g302-iii</code></td><td>measure</td><td>the COUNT of ach.equipment-communicates-outside as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">3732</td></tr>
+<tr><td><code>limit.g302-iv</code></td><td>measure</td><td>the COUNT of ach.equipment-communicates-technician as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">3732</td></tr>
+<tr><td><code>limit.g302-v</code></td><td>measure</td><td>the COUNT of ach.equipment-wireless leaving out thing.arena-equipment-disability</td><td class="n">12</td><td class="n">3732</td></tr>
+<tr><td><code>limit.g302-vi</code></td><td>measure</td><td>the COUNT of ach.equipment-affects-outcome as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">3732</td></tr>
 <tr><td><code>limit.g303-e</code></td><td>measure</td><td>the COUNT of ach.team-item-on-field as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">42</td></tr>
-<tr><td><code>limit.g409-coral</code></td><td>measure</td><td>the COUNT of ach.coral-controlled leaving out ach.scored-l1-coral-pushed</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g409-excessive-3</code></td><td>measure</td><td>the COUNT of ach.coral-controlled leaving out ach.scored-l1-coral-pushed</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g413-b</code></td><td>measure</td><td>a count of ach.bumper-segment-detached</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g413-c</code></td><td>measure</td><td>a count of ach.perimeter-corner-exposed</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g413-e-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g413-e-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g414-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g414-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g415</code></td><td>measure</td><td>the EXTENSION of thing.robot</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g421</code></td><td>measure</td><td>the COUNT of ach.on-opponent-side as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g435</code></td><td>measure</td><td>the COUNT of ach.algae-stored-in-processor-area as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g435-holders</code></td><td>measure</td><td>the COUNT of ach.algae-in-processor-holder as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g435-locations</code></td><td>measure</td><td>the COUNT of ach.algae-stored-elsewhere as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>limit.g435-ramp</code></td><td>measure</td><td>the COUNT of ach.algae-at-exit-ramp-end as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">2950</td></tr>
+<tr><td><code>limit.g409-coral</code></td><td>measure</td><td>the COUNT of ach.coral-controlled leaving out ach.scored-l1-coral-pushed</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g409-excessive-3</code></td><td>measure</td><td>the COUNT of ach.coral-controlled leaving out ach.scored-l1-coral-pushed</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g413-b</code></td><td>measure</td><td>a count of ach.bumper-segment-detached</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g413-c</code></td><td>measure</td><td>a count of ach.perimeter-corner-exposed</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g413-e-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g413-e-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g414-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g414-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g415</code></td><td>measure</td><td>the EXTENSION of thing.robot</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g421</code></td><td>measure</td><td>the COUNT of ach.on-opponent-side as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g435</code></td><td>measure</td><td>the COUNT of ach.algae-stored-in-processor-area as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g435-holders</code></td><td>measure</td><td>the COUNT of ach.algae-in-processor-holder as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g435-locations</code></td><td>measure</td><td>the COUNT of ach.algae-stored-elsewhere as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>limit.g435-ramp</code></td><td>measure</td><td>the COUNT of ach.algae-at-exit-ramp-end as measured, per EACH_ALLIANCE</td><td class="n">12</td><td class="n">3690</td></tr>
 <tr><td><code>limit.table-6-1-coach</code></td><td>measure</td><td>the COUNT of thing.coach as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">42</td></tr>
 <tr><td><code>limit.table-6-1-drivers-hps</code></td><td>measure</td><td>the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">42</td></tr>
 <tr><td><code>limit.table-6-1-technician</code></td><td>measure</td><td>the COUNT of thing.technician as measured, per EACH_TEAM</td><td class="n">12</td><td class="n">42</td></tr>
-<tr><td><code>req.g103-b</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">676</td></tr>
+<tr><td><code>req.g103-b</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">816</td></tr>
 <tr><td><code>req.g303-a</code></td><td>demands.1</td><td>ach.robot-hazard: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">42</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">12</td><td class="n">12</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether B2 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">6</td></tr>
@@ -4275,311 +4289,297 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether R1 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">6</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether R2 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">6</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether R3 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">6</td></tr>
-<tr><td><code>req.g401-contact</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">128</td></tr>
-<tr><td><code>req.g401-stay-behind-hsl</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">128</td></tr>
-<tr><td><code>req.g401-stay-coral-station-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">128</td></tr>
-<tr><td><code>req.g401-stay-processor-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">128</td></tr>
-<tr><td><code>req.g401-stay-technician-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">128</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-12 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-13 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-17 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-19 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-23 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-24 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-25 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-26 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-27 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-10 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-11 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-12 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-13 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-14 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-15 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-16 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-17 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-19 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-20 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-21 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-22 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-24 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-26 is made</td><td class="n">3</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-27 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g401-contact</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">139</td></tr>
+<tr><td><code>req.g401-stay-behind-hsl</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">139</td></tr>
+<tr><td><code>req.g401-stay-coral-station-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">139</td></tr>
+<tr><td><code>req.g401-stay-processor-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">139</td></tr>
+<tr><td><code>req.g401-stay-technician-area</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">139</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-16 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">2</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-23 is made</td><td class="n">2</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-24 is made</td><td class="n">2</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-10 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-11 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-12 is made</td><td class="n">6</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-13 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-14 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-15 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-16 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-17 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-18 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-19 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-20 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-21 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-22 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-23 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-24 is made</td><td class="n">1</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-25 is made</td><td class="n">4</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-26 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-27 is made</td><td class="n">6</td><td class="n">8</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-28 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-3 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-4 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-6 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-7 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-8 is made</td><td class="n">6</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-9 is made</td><td class="n">5</td><td class="n">7</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">12</td><td class="n">18</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-1 is made</td><td class="n">2</td><td class="n">7</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-2 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-3 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-6 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-3 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-4 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-2 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-2 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-3 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-4 is made</td><td class="n">2</td><td class="n">4</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-5 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-red-5 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-coral-on-marks-3 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">12</td><td class="n">640</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-11 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-13 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-14 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-15 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-16 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-17 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-18 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-19 is made</td><td class="n">4</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-22 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-26 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-27 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-28 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-29 is made</td><td class="n">6</td><td class="n">12</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-9 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-12 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-15 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-16 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-18 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-6 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and st-coral-on-marks-3 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">12</td><td class="n">780</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-13 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-14 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-15 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-16 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-17 is made</td><td class="n">6</td><td class="n">13</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-18 is made</td><td class="n">6</td><td class="n">10</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-19 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">4</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-22 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-24 is made</td><td class="n">4</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-25 is made</td><td class="n">6</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-26 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-27 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-28 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-29 is made</td><td class="n">4</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-8 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-9 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-17 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-18 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-19 is made</td><td class="n">2</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-20 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-21 is made</td><td class="n">2</td><td class="n">4</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-22 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-24 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-25 is made</td><td class="n">3</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-26 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-27 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-28 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and preload-b2-1 is made</td><td class="n">6</td><td class="n">6</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and st-coral-on-marks-1 is made</td><td class="n">2</td><td class="n">2</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and st-coral-on-marks-2 is made</td><td class="n">2</td><td class="n">2</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and st-coral-on-marks-3 is made</td><td class="n">2</td><td class="n">2</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.cage blue 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">460</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-12 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-13 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-15 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-16 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-17 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-18 is made</td><td class="n">4</td><td class="n">12</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-19 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-20 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-21 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-22 is made</td><td class="n">4</td><td class="n">10</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-23 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-24 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-25 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-26 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-27 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-28 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-13 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-14 is made</td><td class="n">2</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-17 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-18 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-19 is made</td><td class="n">5</td><td class="n">5</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-20 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-21 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-25 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-26 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-27 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-29 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">580</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-10 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-11 is made</td><td class="n">6</td><td class="n">11</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-12 is made</td><td class="n">4</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-13 is made</td><td class="n">3</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-14 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-15 is made</td><td class="n">5</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-16 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-17 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-18 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-19 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-20 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-21 is made</td><td class="n">5</td><td class="n">12</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-22 is made</td><td class="n">6</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-23 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-24 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-25 is made</td><td class="n">6</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-26 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-27 is made</td><td class="n">6</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-28 is made</td><td class="n">6</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-29 is made</td><td class="n">6</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-7 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-8 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-9 is made</td><td class="n">5</td><td class="n">5</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and preload-r1-1 is made</td><td class="n">6</td><td class="n">18</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and st-coral-on-marks-5 is made</td><td class="n">6</td><td class="n">8</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and st-coral-on-marks-6 is made</td><td class="n">6</td><td class="n">10</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.cage red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">460</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-14 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-15 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-17 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-18 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-19 is made</td><td class="n">4</td><td class="n">8</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-20 is made</td><td class="n">4</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-21 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and st-coral-on-marks-6 is made</td><td class="n">6</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.cage red 1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">579</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-10 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-11 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-12 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-13 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-14 is made</td><td class="n">6</td><td class="n">13</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-15 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-16 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-17 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-18 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-19 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-20 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-21 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-22 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-24 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-23 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-24 is made</td><td class="n">5</td><td class="n">5</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-25 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-27 is made</td><td class="n">2</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-29 is made</td><td class="n">6</td><td class="n">16</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-12 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-13 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-14 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-15 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-16 is made</td><td class="n">3</td><td class="n">8</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-17 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-18 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-19 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-20 is made</td><td class="n">2</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-21 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-22 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-23 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-24 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-25 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-27 is made</td><td class="n">4</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-28 is made</td><td class="n">4</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-26 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-27 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-28 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-29 is made</td><td class="n">6</td><td class="n">14</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-6 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-7 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-8 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-9 is made</td><td class="n">3</td><td class="n">5</td></tr>
 <tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and preload-r2-1 is made</td><td class="n">6</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and st-coral-on-marks-4 is made</td><td class="n">6</td><td class="n">10</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.cage red 3 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">460</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-12 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-13 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-17 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-19 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-23 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-24 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-25 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-26 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-27 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-10 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-11 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-12 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-13 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-14 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-15 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-16 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-17 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-19 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-20 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-21 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-22 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-24 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-26 is made</td><td class="n">3</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-27 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and st-coral-on-marks-4 is made</td><td class="n">6</td><td class="n">12</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.cage red 3 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">579</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g413-a</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-16 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">2</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-23 is made</td><td class="n">2</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-1-24 is made</td><td class="n">2</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-10 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-11 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-12 is made</td><td class="n">6</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-13 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-14 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-15 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-16 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-17 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-18 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-19 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-20 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-21 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-22 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-23 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-24 is made</td><td class="n">1</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-25 is made</td><td class="n">4</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-26 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-27 is made</td><td class="n">6</td><td class="n">8</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-28 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-3 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-4 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-6 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-7 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-8 is made</td><td class="n">6</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and coral-behind-coral-stations-blue-2-9 is made</td><td class="n">5</td><td class="n">7</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">12</td><td class="n">18</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-1 is made</td><td class="n">2</td><td class="n">7</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-2 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-3 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-6 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-3 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-4 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-mark-coral-2 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-2 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-3 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-4 is made</td><td class="n">2</td><td class="n">4</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-5 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-red-5 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-coral-on-marks-3 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">12</td><td class="n">640</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-11 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-13 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-14 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-15 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-16 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-17 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-18 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-19 is made</td><td class="n">4</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-22 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-26 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-27 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-28 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-29 is made</td><td class="n">6</td><td class="n">12</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-9 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-12 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-15 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-16 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-18 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-algae-on-reef-blue-6 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-coral-on-marks-3 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">12</td><td class="n">780</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-13 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-14 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-15 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-16 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-17 is made</td><td class="n">6</td><td class="n">13</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-18 is made</td><td class="n">6</td><td class="n">10</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-19 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-20 is made</td><td class="n">4</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-21 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-22 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-24 is made</td><td class="n">4</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-25 is made</td><td class="n">6</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-26 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-27 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-28 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-29 is made</td><td class="n">4</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-8 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-1-9 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-17 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-18 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-19 is made</td><td class="n">2</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-20 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-21 is made</td><td class="n">2</td><td class="n">4</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-22 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-24 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-25 is made</td><td class="n">3</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-26 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-27 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-28 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and coral-behind-coral-stations-blue-2-29 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and preload-b2-1 is made</td><td class="n">6</td><td class="n">6</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-coral-on-marks-1 is made</td><td class="n">2</td><td class="n">2</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-coral-on-marks-2 is made</td><td class="n">2</td><td class="n">2</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-coral-on-marks-3 is made</td><td class="n">2</td><td class="n">2</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.cage blue 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">460</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-12 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-13 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-15 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-16 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-17 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-18 is made</td><td class="n">4</td><td class="n">12</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-19 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-20 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-21 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-22 is made</td><td class="n">4</td><td class="n">10</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-23 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-24 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-25 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-26 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-27 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-1-28 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-13 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-14 is made</td><td class="n">2</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-17 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-18 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-19 is made</td><td class="n">5</td><td class="n">5</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-20 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-21 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-25 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-26 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-27 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-29 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">580</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-10 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-11 is made</td><td class="n">6</td><td class="n">11</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-12 is made</td><td class="n">4</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-13 is made</td><td class="n">3</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-14 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-15 is made</td><td class="n">5</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-16 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-17 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-18 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-19 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-20 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-21 is made</td><td class="n">5</td><td class="n">12</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-22 is made</td><td class="n">6</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-23 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-24 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-25 is made</td><td class="n">6</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-26 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-27 is made</td><td class="n">6</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-28 is made</td><td class="n">6</td><td class="n">7</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-29 is made</td><td class="n">6</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-7 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-8 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and coral-behind-coral-stations-red-2-9 is made</td><td class="n">5</td><td class="n">5</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and preload-r1-1 is made</td><td class="n">6</td><td class="n">18</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-coral-on-marks-5 is made</td><td class="n">6</td><td class="n">8</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-coral-on-marks-6 is made</td><td class="n">6</td><td class="n">10</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.cage red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">460</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-14 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-15 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-17 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-18 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-19 is made</td><td class="n">4</td><td class="n">8</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-20 is made</td><td class="n">4</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-21 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-coral-on-marks-6 is made</td><td class="n">6</td><td class="n">6</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.cage red 1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">579</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-10 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-11 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-12 is made</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-13 is made</td><td class="n">6</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-14 is made</td><td class="n">6</td><td class="n">13</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-15 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-16 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-17 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-18 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-19 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-20 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-21 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-22 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-24 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-23 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-24 is made</td><td class="n">5</td><td class="n">5</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-25 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-27 is made</td><td class="n">2</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-29 is made</td><td class="n">6</td><td class="n">16</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-12 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-13 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-14 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-15 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-16 is made</td><td class="n">3</td><td class="n">8</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-17 is made</td><td class="n">1</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-18 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-19 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-20 is made</td><td class="n">2</td><td class="n">3</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-21 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-22 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-23 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-24 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-25 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-27 is made</td><td class="n">4</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-2-28 is made</td><td class="n">4</td><td class="n">9</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-26 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-27 is made</td><td class="n">5</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-28 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-29 is made</td><td class="n">6</td><td class="n">14</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-6 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-7 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-8 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and coral-behind-coral-stations-red-1-9 is made</td><td class="n">3</td><td class="n">5</td></tr>
 <tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and preload-r2-1 is made</td><td class="n">6</td><td class="n">6</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-coral-on-marks-4 is made</td><td class="n">6</td><td class="n">10</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.cage red 3 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">460</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g413-d-color</code></td><td>demands.1</td><td>ach.alliance-color-indeterminate: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>req.g413-d-number</code></td><td>demands.1</td><td>ach.team-number-indeterminate: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>req.g413-f</code></td><td>demands.1</td><td>ach.robot-dangerous: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">12</td><td class="n">640</td></tr>
-<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether B2 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether B3 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether R1 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether R2 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether R3 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">462</td></tr>
-<tr><td><code>req.g426</code></td><td>conditions.1</td><td>ach.closing-off-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">2950</td></tr>
-<tr><td><code>req.g429-a</code></td><td>actor</td><td>facts about thing.drivers-and-coaches (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">640</td></tr>
-<tr><td><code>req.g429-b</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">640</td></tr>
-<tr><td><code>req.g429-c</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">640</td></tr>
-<tr><td><code>req.g429-d</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">640</td></tr>
-<tr><td><code>req.g431</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">640</td></tr>
-<tr><td><code>req.g434</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">640</td></tr></tbody></table></div></details></section>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-coral-on-marks-4 is made</td><td class="n">6</td><td class="n">12</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.cage red 3 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">579</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g413-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g413-d-color</code></td><td>demands.1</td><td>ach.alliance-color-indeterminate: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>req.g413-d-number</code></td><td>demands.1</td><td>ach.team-number-indeterminate: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>req.g413-f</code></td><td>demands.1</td><td>ach.robot-dangerous: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">12</td><td class="n">780</td></tr>
+<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether B2 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether B3 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether R1 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether R2 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g417-e</code></td><td>demands.1</td><td>whether R3 hangs from what it touches (a support from above)</td><td class="n">6</td><td class="n">582</td></tr>
+<tr><td><code>req.g426</code></td><td>conditions.1</td><td>ach.closing-off-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">12</td><td class="n">3690</td></tr>
+<tr><td><code>req.g429-a</code></td><td>actor</td><td>facts about thing.drivers-and-coaches (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">780</td></tr>
+<tr><td><code>req.g429-b</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">780</td></tr>
+<tr><td><code>req.g429-c</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">780</td></tr>
+<tr><td><code>req.g429-d</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">780</td></tr>
+<tr><td><code>req.g431</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">780</td></tr>
+<tr><td><code>req.g434</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">12</td><td class="n">780</td></tr></tbody></table></div></details></section>
 <h2>Margin by context</h2>
 <div class="scroll"><table id="contexts"><thead><tr><th>Context</th><th>reef-and-net-shallow</th><th>l4-express-deep</th><th>l4-express-no-climb</th><th>Basis</th></tr></thead>
-<tbody><tr><th scope="row">solo</th><td class="n">159.5</td><td class="n">127</td><td class="n">122.5</td><td>Solo B1 endgame comparison across Deep Cage (0.689 m), Shallow Cage (1.375 m), and pure cycling.</td></tr>
-<tr><th scope="row">alliance-barge-rp</th><td class="n">33.5</td><td class="n">12.5</td><td class="n">2.5</td><td>6-bot alliance match testing whether B1 + B2 climbs reach BARGE RP (&gt;= 16 pts).</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">solo</th><td class="n">161.5</td><td class="n">142</td><td class="n">137.5</td><td>Solo B1 endgame comparison across Deep Cage (0.689 m), Shallow Cage (1.375 m), and pure cycling.</td></tr>
+<tr><th scope="row">alliance-barge-rp</th><td class="n">15</td><td class="n">-5</td><td class="n">-13</td><td>6-bot alliance match testing whether B1 + B2 climbs reach BARGE RP (&gt;= 16 pts).</td></tr></tbody></table></div>
 <h2>Swept assumptions</h2>
 <p class="muted">Each curve changes one quantity of one candidate; every other quantity is held at base. The shaded band is the competitive range around the base value (vertical line), the dashed line the runner-up's mean margin and red dashed lines the break-even values.</p>
 <div class="sweeps" id="sweeps"></div>

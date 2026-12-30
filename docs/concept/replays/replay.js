@@ -1,10 +1,12 @@
 // Season-neutral WebGL2 3D match, AI & native referee replay player for Agent FRC.
-// Uses hardware DEPTH_TEST, constant-scale orthographic-tilt projection (elevation >= 0.22 rad
-// above the arena floor), articulated 3D concept bots, typed 3D game pieces, and native field meshes.
+// Uses hardware DEPTH_TEST, 38-deg perspective in 3D orbit and constant-scale orthographic in Overhead
+// (elevation >= 0.22 rad above the arena floor), articulated 3D concept bots, typed 3D game pieces, and native field meshes.
 (() => {
   'use strict';
 
   const HAS_DOM = typeof document !== 'undefined' && typeof window !== 'undefined';
+  const IS_SKETCH_MODE = HAS_DOM && new URLSearchParams(window.location.search).get('sketch') === '1';
+  if (IS_SKETCH_MODE) document.documentElement.classList.add('sketch-mode');
   const scriptSrc = HAS_DOM ? document.currentScript?.src : undefined;
   const BASE_URL = new URL('.', scriptSrc || (HAS_DOM ? window.location.href : 'http://localhost/'));
   const assetUrl = rel => new URL(rel, BASE_URL).toString();
@@ -206,6 +208,28 @@
     return { ok: true, status: resp.status, bytes: out };
   }
 
+  async function decodeTraceBytes(bytes) {
+    let raw = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    if (raw.byteLength >= 2 && raw[0] === 0x1f && raw[1] === 0x8b) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw Error('This browser cannot decompress gzipped replay traces');
+      }
+      const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+      raw = new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    return JSON.parse(new TextDecoder().decode(raw));
+  }
+
+  async function fetchTraceWithFallback(tracePath, { signal, onProgress } = {}) {
+    const primary = await fetchBytesWithProgress(assetUrl(tracePath), { signal, onProgress });
+    if (primary.ok || !String(tracePath || '').endsWith('.trace.json.gz')) {
+      return { ...primary, path: tracePath };
+    }
+    const fallbackPath = String(tracePath).slice(0, -3);
+    const fallback = await fetchBytesWithProgress(assetUrl(fallbackPath), { signal, onProgress });
+    return fallback.ok ? { ...fallback, path: fallbackPath } : { ...primary, path: tracePath };
+  }
+
   // ---- Pure geometry, interpolation & timeline helpers (also exported for Node tests) ----
 
   function pushTri(out, a, b, c) {
@@ -215,6 +239,106 @@
     const len = Math.hypot(nx, ny, nz) || 1;
     nx /= len; ny /= len; nz /= len;
     out.push(a[0], a[1], a[2], nx, ny, nz, b[0], b[1], b[2], nx, ny, nz, c[0], c[1], c[2], nx, ny, nz);
+  }
+
+  function buildHopperPanelGeometry(spec = {}, hx = 0.34, hy = 0.34, stowedH = 0.50) {
+    const hopperV = [];
+    const hb = spec.hopperBoundsM && Array.isArray(spec.hopperBoundsM.fromM) && Array.isArray(spec.hopperBoundsM.toM)
+      ? spec.hopperBoundsM : null;
+    const rawPanels = Array.isArray(spec.hopperPanelsM) && spec.hopperPanelsM.length
+      ? spec.hopperPanelsM
+      : (Array.isArray(hb?.hopperPanelsM) && hb.hopperPanelsM.length ? hb.hopperPanelsM : null);
+    const hz1 = hb ? Number(hb.toM[2]) : Math.max(0.24, stowedH - 0.012);
+    if (rawPanels) {
+      let panelCount = 0;
+      for (const p of rawPanels) {
+        if (!p || !Array.isArray(p.centerM) || p.centerM.length < 3 || !Array.isArray(p.halfSizeM) || p.halfSizeM.length < 3) continue;
+        const cx = Number(p.centerM[0]), cy = Number(p.centerM[1]), cz = Number(p.centerM[2]);
+        const px = Number(p.halfSizeM[0]), py = Number(p.halfSizeM[1]), pz = Number(p.halfSizeM[2]);
+        if (![cx, cy, cz, px, py, pz].every(Number.isFinite) || px <= 0 || py <= 0 || pz <= 0) continue;
+        pushExtrudedBox(hopperV, cx, cy, cz, px, py, pz);
+        panelCount++;
+      }
+      if (panelCount > 0) return { verts: hopperV, panelCount, mode: 'panels', hz1 };
+    }
+    const hx0 = hb ? Number(hb.fromM[0]) : -hx * 0.84;
+    const hy0 = hb ? Number(hb.fromM[1]) : -hy * 0.82;
+    const hz0 = hb ? Number(hb.fromM[2]) : 0.14;
+    const hx1 = hb ? Number(hb.toM[0]) : hx * 0.84;
+    const hy1 = hb ? Number(hb.toM[1]) : hy * 0.82;
+    const wt = Math.max(0.008, Math.min(0.03, Number(hb?.wallThicknessM) || 0.014));
+    const wtH = wt * 0.5;
+    const hCx = (hx0 + hx1) * 0.5, hCy = (hy0 + hy1) * 0.5;
+    const hHalfX = Math.max(0.06, (hx1 - hx0) * 0.5);
+    const hHalfY = Math.max(0.06, (hy1 - hy0) * 0.5);
+    const floorHz = Math.max(0.006, wtH);
+    const wallZ0 = hz0 + floorHz * 2;
+    const wallH = Math.max(0.04, hz1 - wallZ0);
+    const wallCz = wallZ0 + wallH * 0.5;
+    const wallHz = wallH * 0.5;
+    // Floor plate
+    pushExtrudedBox(hopperV, hCx, hCy, hz0 + floorHz, hHalfX, hHalfY, floorHz);
+    // +X front wall and -X rear wall
+    pushExtrudedBox(hopperV, hx1 - wtH, hCy, wallCz, wtH, hHalfY, wallHz);
+    pushExtrudedBox(hopperV, hx0 + wtH, hCy, wallCz, wtH, hHalfY, wallHz);
+    // +Y left wall and -Y right wall
+    const innerHalfX = Math.max(0.01, hHalfX - wt);
+    pushExtrudedBox(hopperV, hCx, hy1 - wtH, wallCz, innerHalfX, wtH, wallHz);
+    pushExtrudedBox(hopperV, hCx, hy0 + wtH, wallCz, innerHalfX, wtH, wallHz);
+    return { verts: hopperV, panelCount: 5, mode: 'legacy', hz1 };
+  }
+
+  function buildTurretMountGeometry(spec = {}, hx = 0.34, hy = 0.34, stowedH = 0.50, localTopCap = 0.445, hz1 = 0.488) {
+    const turretV = [];
+    const hb = spec.hopperBoundsM && Array.isArray(spec.hopperBoundsM.fromM) && Array.isArray(spec.hopperBoundsM.toM)
+      ? spec.hopperBoundsM : null;
+    const tm = (spec.turretMountM && Array.isArray(spec.turretMountM.pivotM) && spec.turretMountM.pivotM.length >= 3)
+      ? spec.turretMountM
+      : ((hb?.turretMountM && Array.isArray(hb.turretMountM.pivotM) && hb.turretMountM.pivotM.length >= 3) ? hb.turretMountM : null);
+    const hasPivot = Array.isArray(spec.turretPivotM) && spec.turretPivotM.length >= 3;
+    const pkt = hb?.launcherPocketM && Array.isArray(hb.launcherPocketM.fromM) && Array.isArray(hb.launcherPocketM.toM)
+      ? hb.launcherPocketM : null;
+    const rangedOut = Array.isArray(spec.outputs)
+      ? (spec.outputs.find(o => o && (o.hasTurret || o.kind === 'ranged')) || spec.outputs[0] || null)
+      : null;
+    const releaseH = Number(tm?.releaseHeightM ?? rangedOut?.releaseHeightM);
+    let pivot = null;
+    if (tm) {
+      const px = Number(tm.pivotM[0]) || 0;
+      const py = Number(tm.pivotM[1]) || 0;
+      const pz = Number(tm.pivotM[2]) || (Number.isFinite(releaseH) ? releaseH - 0.05 : localTopCap - 0.048);
+      const ox = Array.isArray(tm.bodyOffsetM) ? (Number(tm.bodyOffsetM[0]) || 0) : 0.03;
+      const oy = Array.isArray(tm.bodyOffsetM) ? (Number(tm.bodyOffsetM[1]) || 0) : 0;
+      const oz = Array.isArray(tm.bodyOffsetM) ? (Number(tm.bodyOffsetM[2]) || 0) : 0;
+      const tHx = Array.isArray(tm.bodyHalfSizeM) ? Math.max(0.02, Number(tm.bodyHalfSizeM[0]) || 0.11) : Math.min(0.11, hx * 0.28);
+      const tHy = Array.isArray(tm.bodyHalfSizeM) ? Math.max(0.02, Number(tm.bodyHalfSizeM[1]) || 0.10) : Math.min(0.10, hy * 0.26);
+      const tHz = Array.isArray(tm.bodyHalfSizeM) ? Math.max(0.02, Number(tm.bodyHalfSizeM[2]) || 0.048) : 0.048;
+      if (tm.kind === 'turret' || hasPivot) {
+        pushExtrudedBox(turretV, ox, oy, oz, tHx, tHy, tHz);
+        pivot = [px, py, pz];
+      } else {
+        pushExtrudedBox(turretV, px + ox, py + oy, pz + oz, tHx, tHy, tHz);
+      }
+      return { verts: turretV, pivot, mode: 'turretMount' };
+    }
+    const turretHz = 0.048;
+    const tHx = Math.min(0.11, hx * 0.28);
+    const tHy = Math.min(0.10, hy * 0.26);
+    if (hasPivot) {
+      pushExtrudedBox(turretV, 0.03, 0, 0, tHx, tHy, turretHz);
+      const px = pkt ? (Number(pkt.fromM[0]) + Number(pkt.toM[0])) * 0.5 : Number(spec.turretPivotM[0]) || -hx * 0.45;
+      const py = pkt ? (Number(pkt.fromM[1]) + Number(pkt.toM[1])) * 0.5 : Number(spec.turretPivotM[1]) || 0;
+      const rawPz = Number(spec.turretPivotM[2]) || (Number.isFinite(releaseH) ? releaseH - turretHz : (hz1 - turretHz));
+      const pz = Math.max(0.20, Math.min(rawPz, Math.max(localTopCap, Number.isFinite(releaseH) ? releaseH : localTopCap) - turretHz));
+      pivot = [px, py, pz];
+    } else {
+      const px = pkt ? (Number(pkt.fromM[0]) + Number(pkt.toM[0])) * 0.5 : -hx * 0.48;
+      const py = pkt ? (Number(pkt.fromM[1]) + Number(pkt.toM[1])) * 0.5 : 0;
+      const fallbackZ = Number.isFinite(releaseH) ? releaseH - turretHz : stowedH * 0.78;
+      const tz = Math.max(0.22, Math.min(Math.max(localTopCap, Number.isFinite(releaseH) ? releaseH : localTopCap) - turretHz, fallbackZ));
+      pushExtrudedBox(turretV, px, py, tz, tHx, tHy, turretHz);
+    }
+    return { verts: turretV, pivot, mode: 'legacy' };
   }
 
   function pushExtrudedBox(out, cx, cy, cz, hx, hy, hz) {
@@ -494,8 +618,11 @@
 
     const primJobs = [];
     const groupTotals = new Map();
+    const materials = Array.isArray(gltf.materials) ? gltf.materials : [];
+    let hasCarpet = false;
+    let hasFlatMarkings = false;
 
-    // Pass 1: classify nodes, record coveredKeys, skip carpet/flat markings, sum vertex & index counts
+    // Pass 1: classify nodes, record coveredKeys, resolve glTF material colors, sum vertex & index counts
     for (const node of nodes) {
       if (node?.mesh == null) continue;
       const mesh = meshes[node.mesh];
@@ -514,10 +641,18 @@
         coveredThingSides.add(`${ofName.toLowerCase()} ${al}`);
       }
       const ofLower = ofName.toLowerCase();
-      if (ofLower.includes('carpet') || ofLower.endsWith('.floor') || FLAT_NAME_RE.test(ofName)) continue;
+      const isCarpet = ofLower.includes('carpet') || ofLower.endsWith('.floor');
+      const isFlatMarking = !isCarpet && FLAT_NAME_RE.test(ofName);
 
       const meta = itemKey ? metaByKey.get(itemKey) : null;
-      const groupKey = classifyWorldGroup(meta || { thing: ofName, alliance: al.toUpperCase() });
+      const roleKey = isCarpet
+        ? 'carpet'
+        : isFlatMarking
+          ? (al === 'blue' ? 'blueTape' : al === 'red' ? 'redTape' : 'marking')
+          : classifyWorldGroup(meta || { thing: ofName, alliance: al.toUpperCase() });
+      const fallbackTint = isCarpet
+        ? [0.502, 0.502, 0.502]
+        : (COLOR[roleKey] || COLOR.steel);
 
       for (const prim of mesh.primitives) {
         if (prim?.mode != null && prim.mode !== 4) continue;
@@ -530,7 +665,7 @@
         if (posAcc.componentType !== 5126 || posAcc.type !== 'VEC3') continue;
         if ((idxAcc.componentType !== 5125 && idxAcc.componentType !== 5123) || idxAcc.type !== 'SCALAR') continue;
 
-        if (Array.isArray(posAcc.min) && posAcc.min.length >= 3 && Array.isArray(posAcc.max) && posAcc.max.length >= 3) {
+        if (!isCarpet && !isFlatMarking && Array.isArray(posAcc.min) && posAcc.min.length >= 3 && Array.isArray(posAcc.max) && posAcc.max.length >= 3) {
           const minZ = Number(posAcc.min[2]);
           const maxZ = Number(posAcc.max[2]);
           if (Number.isFinite(minZ) && Number.isFinite(maxZ) && maxZ <= 0.025 && (maxZ - minZ) <= 0.02) {
@@ -553,8 +688,24 @@
         if (posOff + (vertCount - 1) * posStride + 12 > binByteOffset + binByteLength) continue;
         if (idxOff + idxCount * idxElemBytes > binByteOffset + binByteLength) continue;
 
+        const matObj = Number.isInteger(prim.material) ? materials[prim.material] : null;
+        const bcf = matObj?.pbrMetallicRoughness?.baseColorFactor;
+        const hasMaterialColor = Array.isArray(bcf) && bcf.length >= 3 && bcf.slice(0, 3).every(Number.isFinite);
+        const tint = hasMaterialColor ? [Number(bcf[0]), Number(bcf[1]), Number(bcf[2])] : fallbackTint;
+        const colorSig = hasMaterialColor
+          ? `${Math.round(tint[0] * 1000)}_${Math.round(tint[1] * 1000)}_${Math.round(tint[2] * 1000)}`
+          : 'fallback';
+        const groupKey = hasMaterialColor ? `${roleKey}@${colorSig}` : roleKey;
+        if (isCarpet) hasCarpet = true;
+        if (isFlatMarking) hasFlatMarkings = true;
+
         primJobs.push({
           groupKey,
+          roleKey,
+          tint,
+          hasMaterialColor,
+          isCarpet,
+          isFlatMarking,
           partKey: itemKey || rawName || 'field_part',
           itemKey,
           rawName,
@@ -571,7 +722,15 @@
           idxType: idxAcc.componentType,
         });
 
-        const tot = groupTotals.get(groupKey) || { vertCount: 0, idxCount: 0 };
+        const tot = groupTotals.get(groupKey) || {
+          vertCount: 0,
+          idxCount: 0,
+          roleKey,
+          tint,
+          hasMaterialColor,
+          isCarpet,
+          isFlatMarking,
+        };
         tot.vertCount += vertCount;
         tot.idxCount += idxCount;
         groupTotals.set(groupKey, tot);
@@ -586,6 +745,11 @@
         positions: new Float32Array(tot.vertCount * 3),
         indices: new Uint32Array(tot.idxCount),
         count: tot.idxCount,
+        roleKey: tot.roleKey,
+        tint: tot.tint,
+        hasMaterialColor: tot.hasMaterialColor,
+        isCarpet: tot.isCarpet,
+        isFlatMarking: tot.isFlatMarking,
       };
       cursors.set(groupKey, { baseVertex: 0, idxCursor: 0 });
     }
@@ -654,7 +818,8 @@
           name: job.meta?.name || job.itemKey || job.rawName || job.ofName,
           thing: job.meta?.thing || job.ofName || null,
           glbNodes: job.rawName ? [job.rawName] : [],
-          kind: job.meta?.traversable ? 'ramp' : 'fixture',
+          kind: job.isCarpet ? 'carpet' : (job.meta?.traversable ? 'ramp' : 'fixture'),
+          isCarpet: Boolean(job.isCarpet),
           alliance: job.meta?.alliance || (job.al && job.al !== 'none' ? job.al.toUpperCase() : null),
           targetAlliance: job.meta?.targetAlliance || null,
           band: Array.isArray(job.meta?.band) ? job.meta.band : null,
@@ -687,7 +852,7 @@
       ],
     }));
 
-    return { groups, coveredKeys, coveredThingSides, parts };
+    return { groups, coveredKeys, coveredThingSides, parts, hasCarpet, hasFlatMarkings };
   }
 
   function lookupScoreTimeline(scoreTimeline, t, fallbackSummary) {
@@ -789,6 +954,66 @@
     return inside;
   }
 
+  const PERSPECTIVE_FOV_RAD = 38 * Math.PI / 180;
+  const PERSPECTIVE_FOCAL = 1 / Math.tan(PERSPECTIVE_FOV_RAD * 0.5);
+
+  function isOrthoCamera(cam = camera) {
+    return Boolean(cam?.overhead) || Math.abs((Number(cam?.elevation) || 0) - Math.PI / 2) < 1e-4;
+  }
+
+  function buildViewMatrix(w, h, cam = camera, bounds = arenaBounds) {
+    const s = Math.sin(cam.azimuth), c = Math.cos(cam.azimuth);
+    const l = Math.sin(cam.elevation), a = Math.cos(cam.elevation);
+    const u = [-s, c, 0], v = [-l * c, -l * s, a], d = [-a * c, -a * s, -l];
+    const aspect = Math.max(1, Number(w) || 1) / Math.max(1, Number(h) || 1);
+    const baseScale = 0.92 * (Number(cam.zoom) || 1) / Math.max(bounds.hx, bounds.hy * aspect);
+    const sx = baseScale, sy = baseScale * aspect;
+    const px = (Number(cam.panX) || 0) + (Number(bounds.cx) || 0);
+    const py = (Number(cam.panY) || 0) + (Number(bounds.cy) || 0);
+    if (isOrthoCamera(cam)) {
+      const depth = 0.032;
+      const tx = -sx * (u[0] * px + u[1] * py);
+      const ty = -sy * (v[0] * px + v[1] * py) - 0.04;
+      const tz = -depth * (d[0] * px + d[1] * py);
+      return new Float32Array([
+        sx * u[0], sy * v[0], depth * d[0], 0,
+        sx * u[1], sy * v[1], depth * d[1], 0,
+        sx * u[2], sy * v[2], depth * d[2], 0,
+        tx, ty, tz, 1,
+      ]);
+    }
+    const dist = PERSPECTIVE_FOCAL / Math.max(1e-6, sy);
+    const ex = px - dist * d[0], ey = py - dist * d[1], ez = -dist * d[2];
+    const sceneRadius = Math.hypot(bounds.hx, bounds.hy, 3.0) + 6.0;
+    const near = Math.max(0.35, dist - sceneRadius);
+    const far = Math.max(near + 5.0, dist + sceneRadius + 10.0);
+    const fx = sx * dist, fy = sy * dist;
+    const A = (far + near) / (far - near);
+    const B = (-2 * far * near) / (far - near);
+    const uE = u[0] * ex + u[1] * ey + u[2] * ez;
+    const vE = v[0] * ex + v[1] * ey + v[2] * ez;
+    const dE = d[0] * ex + d[1] * ey + d[2] * ez;
+    const y0 = fy * v[0] - 0.04 * d[0];
+    const y1 = fy * v[1] - 0.04 * d[1];
+    const y2 = fy * v[2] - 0.04 * d[2];
+    return new Float32Array([
+      fx * u[0], y0, A * d[0], d[0],
+      fx * u[1], y1, A * d[1], d[1],
+      fx * u[2], y2, A * d[2], d[2],
+      -fx * uE, -(fy * vE - 0.04 * dE), B - A * dE, -dE,
+    ]);
+  }
+
+  function projectWorldToScreenPct(view, pt) {
+    if (!view || !Array.isArray(pt) || pt.length < 3) return null;
+    const x = Number(pt[0]) || 0, y = Number(pt[1]) || 0, z = Number(pt[2]) || 0;
+    const cw = view[3] * x + view[7] * y + view[11] * z + view[15];
+    if (!Number.isFinite(cw) || cw <= 1e-5) return null;
+    const cx = (view[0] * x + view[4] * y + view[8] * z + view[12]) / cw;
+    const cy = (view[1] * x + view[5] * y + view[9] * z + view[13]) / cw;
+    return [50 + 50 * cx, 50 - 50 * cy];
+  }
+
   function screenPointToWorldRay(ndcX, ndcY, cam = camera, bounds = arenaBounds, w = 1, h = 1) {
     const s = Math.sin(cam.azimuth), c = Math.cos(cam.azimuth);
     const l = Math.sin(cam.elevation), a = Math.cos(cam.elevation);
@@ -800,14 +1025,29 @@
     const sx = baseScale, sy = baseScale * aspect;
     const px = (Number(cam.panX) || 0) + (Number(bounds.cx) || 0);
     const py = (Number(cam.panY) || 0) + (Number(bounds.cy) || 0);
-    const uCoord = (Number(ndcX) || 0) / sx + (u[0] * px + u[1] * py);
-    const vCoord = ((Number(ndcY) || 0) + 0.04) / sy + (v[0] * px + v[1] * py);
-    const bx = uCoord * u[0] + vCoord * v[0];
-    const by = uCoord * u[1] + vCoord * v[1];
-    const bz = uCoord * u[2] + vCoord * v[2];
+    if (isOrthoCamera(cam)) {
+      const uCoord = (Number(ndcX) || 0) / sx + (u[0] * px + u[1] * py);
+      const vCoord = ((Number(ndcY) || 0) + 0.04) / sy + (v[0] * px + v[1] * py);
+      const bx = uCoord * u[0] + vCoord * v[0];
+      const by = uCoord * u[1] + vCoord * v[1];
+      const bz = uCoord * u[2] + vCoord * v[2];
+      return {
+        origin: [bx - 50 * d[0], by - 50 * d[1], bz - 50 * d[2]],
+        dir: [d[0], d[1], d[2]],
+      };
+    }
+    const dist = PERSPECTIVE_FOCAL / Math.max(1e-6, sy);
+    const origin = [px - dist * d[0], py - dist * d[1], -dist * d[2]];
+    const fx = sx * dist, fy = sy * dist;
+    const ku = (Number(ndcX) || 0) / fx;
+    const kv = ((Number(ndcY) || 0) + 0.04) / fy;
+    const rx = d[0] + ku * u[0] + kv * v[0];
+    const ry = d[1] + ku * u[1] + kv * v[1];
+    const rz = d[2] + ku * u[2] + kv * v[2];
+    const len = Math.hypot(rx, ry, rz) || 1;
     return {
-      origin: [bx - 50 * d[0], by - 50 * d[1], bz - 50 * d[2]],
-      dir: [d[0], d[1], d[2]],
+      origin,
+      dir: [rx / len, ry / len, rz / len],
     };
   }
 
@@ -1123,7 +1363,11 @@
         gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.indices, gl.STATIC_DRAW);
         const entry = {
           key,
-          tint: COLOR[key] || COLOR.steel,
+          roleKey: g.roleKey || key,
+          tint: g.tint || COLOR[g.roleKey || key] || COLOR.steel,
+          hasMaterialColor: Boolean(g.hasMaterialColor),
+          isCarpet: Boolean(g.isCarpet),
+          isFlatMarking: Boolean(g.isFlatMarking),
           vbo,
           ibo,
           count: g.count,
@@ -1139,6 +1383,8 @@
       coveredKeys: parsed.coveredKeys,
       coveredThingSides: parsed.coveredThingSides,
       parts: parsed.parts || [],
+      hasCarpet: Boolean(parsed.hasCarpet),
+      hasFlatMarkings: Boolean(parsed.hasFlatMarkings),
     };
   }
 
@@ -1220,24 +1466,7 @@
   }
 
   function viewMatrix(w, h) {
-    const s = Math.sin(camera.azimuth), c = Math.cos(camera.azimuth);
-    const l = Math.sin(camera.elevation), a = Math.cos(camera.elevation);
-    const u = [-s, c, 0], v = [-l * c, -l * s, a], d = [-a * c, -a * s, -l];
-    const aspect = w / Math.max(1, h);
-    const baseScale = 0.92 * camera.zoom / Math.max(arenaBounds.hx, arenaBounds.hy * aspect);
-    const x = baseScale, y = baseScale * aspect;
-    const depth = 0.032;
-    const px = camera.panX + arenaBounds.cx;
-    const py = camera.panY + arenaBounds.cy;
-    const tx = -x * (u[0] * px + u[1] * py);
-    const ty = -y * (v[0] * px + v[1] * py) - 0.04;
-    const tz = -depth * (d[0] * px + d[1] * py);
-    return new Float32Array([
-      x * u[0], y * v[0], depth * d[0], 0,
-      x * u[1], y * v[1], depth * d[1], 0,
-      x * u[2], y * v[2], depth * d[2], 0,
-      tx, ty, tz, 1,
-    ]);
+    return buildViewMatrix(w, h, camera, arenaBounds);
   }
 
   function quatToMat(x, y, z, qw, qx, qy, qz) {
@@ -1514,12 +1743,14 @@
       const alliance = String(spec.alliance || (rid.startsWith('R') ? 'RED' : 'BLUE')).toUpperCase();
 
       const localTopCap = Math.max(0.23, stowedH - 0.055);
-      const bumperV = [], chassisV = [], hopperV = [];
+      const bumperV = [], chassisV = [];
       pushExtrudedBox(bumperV, 0, 0, 0.095, hx + bmp, hy + bmp, 0.065);
       pushExtrudedBox(chassisV, 0, 0, 0.12, hx, hy, 0.09);
-      const hopTop = Math.max(0.23, Math.min(localTopCap - 0.015, stowedH - 0.065));
-      const hopH = Math.max(0.04, (hopTop - 0.19) * 0.5);
-      pushExtrudedBox(hopperV, -0.02, 0, 0.19 + hopH, hx * 0.82, hy * 0.80, hopH);
+
+      // Partitioned/stepped open-top walled hopper panels (hopperPanelsM) with 5-panel hopperBoundsM fallback.
+      const hopperGeom = buildHopperPanelGeometry(spec, hx, hy, stowedH);
+      const hopperV = hopperGeom.verts;
+      const hz1 = hopperGeom.hz1;
 
       const parts = [
         { role: 'bumper', tint: alliance === 'RED' ? COLOR.red : COLOR.blue, buf: track(makeBuf(bumperV)), count: bumperV.length / 6 },
@@ -1527,49 +1758,43 @@
         { role: 'hopper', tint: COLOR.hopper, buf: track(makeBuf(hopperV)), count: hopperV.length / 6 },
       ];
 
-      // Multi-face intake ports
-      const inputs = Array.isArray(spec.inputs) && spec.inputs.length ? spec.inputs : [{ axis: [1, 0, 0], widthM: hy * 1.5 }];
-      inputs.forEach((inp, idx) => {
-        const rawAx = Array.isArray(inp.axis) ? inp.axis : [1, 0, 0];
-        const mag = Math.hypot(rawAx[0] || 0, rawAx[1] || 0) || 1;
-        const nx = (rawAx[0] || 0) / mag, ny = (rawAx[1] || 0) / mag;
-        const intakeV = [];
-        if (Math.abs(nx) >= Math.abs(ny)) {
-          const sign = nx < 0 ? -1 : 1;
-          const halfW = Math.min(hy * 0.88, Math.max(0.14, (Number(inp.widthM) || hy * 1.5) * 0.5));
-          pushExtrudedBox(intakeV, sign * (hx + bmp + 0.05), 0, 0.14, 0.05, halfW, 0.05);
-        } else {
-          const sign = ny < 0 ? -1 : 1;
-          const halfW = Math.min(hx * 0.88, Math.max(0.14, (Number(inp.widthM) || hx * 1.5) * 0.5));
-          pushExtrudedBox(intakeV, 0, sign * (hy + bmp + 0.05), 0.14, halfW, 0.05, 0.05);
-        }
-        parts.push({
-          role: 'intake',
-          index: idx,
-          axis: [nx, ny, 0],
-          tint: COLOR.intake,
-          buf: track(makeBuf(intakeV)),
-          count: intakeV.length / 6,
+      // Multi-face intake ports (omitted for Day-1 rough-cut placeholder boxes)
+      if (!spec.roughBoxOnly) {
+        const inputs = Array.isArray(spec.inputs) && spec.inputs.length ? spec.inputs : [{ axis: [1, 0, 0], widthM: hy * 1.5 }];
+        inputs.forEach((inp, idx) => {
+          const rawAx = Array.isArray(inp.axis) ? inp.axis : [1, 0, 0];
+          const mag = Math.hypot(rawAx[0] || 0, rawAx[1] || 0) || 1;
+          const nx = (rawAx[0] || 0) / mag, ny = (rawAx[1] || 0) / mag;
+          const intakeV = [];
+          if (Math.abs(nx) >= Math.abs(ny)) {
+            const sign = nx < 0 ? -1 : 1;
+            const halfW = Math.min(hy * 0.88, Math.max(0.14, (Number(inp.widthM) || hy * 1.5) * 0.5));
+            pushExtrudedBox(intakeV, sign * (hx + bmp + 0.05), 0, 0.14, 0.05, halfW, 0.05);
+          } else {
+            const sign = ny < 0 ? -1 : 1;
+            const halfW = Math.min(hx * 0.88, Math.max(0.14, (Number(inp.widthM) || hx * 1.5) * 0.5));
+            pushExtrudedBox(intakeV, 0, sign * (hy + bmp + 0.05), 0.14, halfW, 0.05, 0.05);
+          }
+          parts.push({
+            role: 'intake',
+            index: idx,
+            axis: [nx, ny, 0],
+            tint: COLOR.intake,
+            buf: track(makeBuf(intakeV)),
+            count: intakeV.length / 6,
+          });
         });
-      });
+      }
 
-      // Turret or fixed ranged launcher (stowed strictly within localTopCap)
+      // Compact turret or fixed ranged launcher using exact turretMountM / releaseHeightM
       if (spec.hasRanged !== false) {
-        const turretV = [];
-        const hasPivot = Array.isArray(spec.turretPivotM) && spec.turretPivotM.length >= 3;
-        const turretHz = 0.065;
-        if (hasPivot) {
-          pushExtrudedBox(turretV, 0.04, 0, 0, hx * 0.42, hy * 0.34, turretHz);
-        } else {
-          const tz = Math.max(0.22, Math.min(localTopCap - turretHz, stowedH * 0.78));
-          pushExtrudedBox(turretV, 0.02, 0, tz, hx * 0.42, hy * 0.36, turretHz);
-        }
+        const turretGeom = buildTurretMountGeometry(spec, hx, hy, stowedH, localTopCap, hz1);
         parts.push({
           role: 'turret',
-          pivot: hasPivot ? [spec.turretPivotM[0], spec.turretPivotM[1], Math.max(0.20, Math.min(Number(spec.turretPivotM[2]) || 0.35, localTopCap - turretHz))] : null,
+          pivot: turretGeom.pivot,
           tint: COLOR.shooter,
-          buf: track(makeBuf(turretV)),
-          count: turretV.length / 6,
+          buf: track(makeBuf(turretGeom.verts)),
+          count: turretGeom.verts.length / 6,
         });
       }
 
@@ -1946,10 +2171,12 @@
     const blueOpen = sideOpen('BLUE', aiFrame, t);
     const redOpen = sideOpen('RED', aiFrame, t);
 
-    // Floor & tape lines
-    bindSurface(sceneGL.floor.buf);
-    setMat(IDENTITY, COLOR.floor);
-    gl.drawArrays(gl.TRIANGLES, 0, sceneGL.floor.count);
+    // Floor & tape lines (use official GLB carpet when present; keep synthetic floor as fallback)
+    if (!activeFieldGlb?.hasCarpet) {
+      bindSurface(sceneGL.floor.buf);
+      setMat(IDENTITY, COLOR.floor);
+      gl.drawArrays(gl.TRIANGLES, 0, sceneGL.floor.count);
+    }
     for (const [layer, tint] of [
       [sceneGL.white, COLOR.marking],
       [sceneGL.blue, COLOR.blueTape],
@@ -1968,17 +2195,27 @@
       gl.disableVertexAttribArray(1);
       gl.disableVertexAttribArray(2);
       gl.enableVertexAttribArray(0);
-      for (const grp of activeFieldGlb.gpuGroups) {
-        if (!grp.count) continue;
+      const drawFieldGroup = grp => {
+        if (!grp.count) return;
         let tint = grp.tint;
-        if (grp.key === 'targetBlue' && !blueOpen) tint = COLOR.targetBlueDim;
-        if (grp.key === 'targetRed' && !redOpen) tint = COLOR.targetRedDim;
+        const rk = grp.roleKey || grp.key;
+        if (rk === 'targetBlue' && !blueOpen) {
+          tint = grp.hasMaterialColor ? [tint[0] * 0.55, tint[1] * 0.55, tint[2] * 0.55] : COLOR.targetBlueDim;
+        }
+        if (rk === 'targetRed' && !redOpen) {
+          tint = grp.hasMaterialColor ? [tint[0] * 0.55, tint[1] * 0.55, tint[2] * 0.55] : COLOR.targetRedDim;
+        }
         gl.uniform3fv(glState.fieldColor, tint);
         gl.bindBuffer(gl.ARRAY_BUFFER, grp.vbo);
         gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grp.ibo);
         gl.drawElements(gl.TRIANGLES, grp.count, gl.UNSIGNED_INT, 0);
-      }
+      };
+      gl.enable(gl.POLYGON_OFFSET_FILL);
+      gl.polygonOffset(1.5, 1.5);
+      for (const grp of activeFieldGlb.gpuGroups) if (grp.isCarpet) drawFieldGroup(grp);
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+      for (const grp of activeFieldGlb.gpuGroups) if (!grp.isCarpet) drawFieldGroup(grp);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null);
       gl.useProgram(glState.prog);
       gl.uniformMatrix4fv(glState.view, false, view);
@@ -2157,12 +2394,15 @@
         ], IDENTITY, COLOR.selected, gl.LINES);
       }
       if (pinEl && Array.isArray(pinPos) && pinPos.length >= 3) {
-        const sx = 50 + 50 * (view[0] * pinPos[0] + view[4] * pinPos[1] + view[8] * pinPos[2] + view[12]);
-        const sy = 50 - 50 * (view[1] * pinPos[0] + view[5] * pinPos[1] + view[9] * pinPos[2] + view[13]);
-        pinEl.hidden = false;
-        pinEl.style.left = `${Math.max(6, Math.min(94, sx))}%`;
-        pinEl.style.top = `${Math.max(8, Math.min(92, sy))}%`;
-        pinEl.textContent = selectedComponent.name;
+        const proj = projectWorldToScreenPct(view, pinPos);
+        if (proj) {
+          pinEl.hidden = false;
+          pinEl.style.left = `${Math.max(6, Math.min(94, proj[0]))}%`;
+          pinEl.style.top = `${Math.max(8, Math.min(92, proj[1]))}%`;
+          pinEl.textContent = selectedComponent.name;
+        } else {
+          pinEl.hidden = true;
+        }
       } else if (pinEl) {
         pinEl.hidden = true;
       }
@@ -2277,10 +2517,12 @@
       const lbl = robotLabels[rid];
       if (lbl) {
         const lz = pz + rm.stowedH + 0.22;
-        const sx = 50 + 50 * (view[0] * px + view[4] * py + view[8] * lz + view[12]);
-        const sy = 50 - 50 * (view[1] * px + view[5] * py + view[9] * lz + view[13]);
-        lbl.style.left = `${sx}%`;
-        lbl.style.top = `${sy}%`;
+        const proj = projectWorldToScreenPct(view, [px, py, lz]);
+        lbl.hidden = !proj;
+        if (proj) {
+          lbl.style.left = `${proj[0]}%`;
+          lbl.style.top = `${proj[1]}%`;
+        }
         const heldTxt = st.heldCount !== undefined ? ` (${st.heldCount})` : '';
         lbl.textContent = `${rid}${st.action ? ' · ' + st.action : ''}${heldTxt}`;
         lbl.classList.toggle('selected', rid === selectedBot);
@@ -2553,14 +2795,17 @@
     const allViols = [...(trace?.liveViolations || []), ...(rd.violations || [])];
     const seenV = new Set();
     const violItems = [];
+    const activeRid = $('inspect-bot')?.value || manifest?.runs?.[currentRunIdx]?.focalSlot || '';
     for (const v of allViols) {
-      const key = `${v.rule || v.limit || v.id || ''}|${v.robot || v.actor || v.alliance || ''}`;
+      const who = v.robot || v.person || v.actor || v.alliance || 'robot';
+      const lbl = v.limit || v.rule || v.reason || v.kind || 'limit exceeded';
+      const key = `${lbl}|${who}`;
       if (seenV.has(key)) continue;
       seenV.add(key);
-      const tStr = v.t != null ? `t=${Number(v.t).toFixed(1)}s ` : '';
-      const who = v.robot || v.actor || v.alliance || 'robot';
-      const lbl = v.limit || v.rule || v.reason || v.kind || 'limit exceeded';
-      violItems.push(`<li class="viol">${tStr}<strong>${who}</strong> · <code>${lbl}</code></li>`);
+      const tRaw = v.begin != null ? v.begin : v.t;
+      const tStr = tRaw != null ? `t=${Number(tRaw).toFixed(1)}s ` : '';
+      const scope = activeRid && v.robot ? (v.robot === activeRid ? 'focal' : 'off-focal') : 'off-focal';
+      violItems.push(`<li class="viol">${tStr}<strong>${who}</strong> <span class="chip ${scope === 'focal' ? 'fail' : 'warn'}">${scope}</span> · <code>${lbl}</code></li>`);
     }
     violEl.innerHTML = violItems.length ? violItems.join('') : '<li class="empty">No rule violations cited.</li>';
 
@@ -2690,7 +2935,7 @@
         const mm = sceneGL.mannequinMeshes;
         for (let id = 1; id < sceneGL.pickTable.length; id++) {
           const item = sceneGL.pickTable[id];
-          if (!item) continue;
+          if (!item || item.isCarpet) continue;
           gl.uniform4fv(glState.pickColor, encodePickId(id));
           if (item.source === 'glb' && activeFieldGlb?.groupByKey) {
             for (const d of item.draws || []) {
@@ -3163,6 +3408,23 @@
         qcBadge.className = `chip ${diag.qcPassed ? 'pass' : 'fail'}`;
       }
     }
+    const foulBadge = $('foul-badge');
+    if (foulBadge) {
+      const runMeta = manifest?.runs?.[currentRunIdx];
+      const rawMarkers = Array.isArray(runMeta?.foulMarkers) ? runMeta.foulMarkers : [];
+      if (rawMarkers.length) {
+        const hasFocal = rawMarkers.some(m => m && m.isFocal);
+        const first = rawMarkers.find(m => m && m.isFocal) || rawMarkers[0];
+        const scope = first.isFocal ? 'focal' : 'off-focal';
+        const extra = rawMarkers.length > 1 ? ` +${rawMarkers.length - 1}` : '';
+        foulBadge.hidden = false;
+        foulBadge.textContent = `Foul · ${first.robotId || first.side || 'bot'} (${scope})${extra}`;
+        foulBadge.className = `chip ${hasFocal ? 'fail' : 'warn'}`;
+        foulBadge.title = rawMarkers.map(m => `${m.robotId || m.side} (${m.isFocal ? 'focal' : 'off-focal'}): ${m.rule} ×${m.count || 1}`).join('\n');
+      } else {
+        foulBadge.hidden = true;
+      }
+    }
     const soloBox = $('solo-cycle-box');
     const soloList = $('solo-cycle-stages');
     if (soloBox && soloList) {
@@ -3196,6 +3458,7 @@
       const url = new URL(window.location.href);
       if (runId) url.searchParams.set('run', runId);
       if (botId) url.searchParams.set('bot', botId);
+      if (IS_SKETCH_MODE) url.searchParams.set('sketch', '1');
       window.history.replaceState(null, '', url.toString());
     } catch {
       // Ignore in sandboxed/file origins.
@@ -3220,6 +3483,14 @@
     const speed = Number($('speed')?.value || 1);
     const nextS = playStartS + ((now - playOriginMs) / 1000) * speed;
     if (nextS >= durationS) {
+      if (IS_SKETCH_MODE && durationS > 0) {
+        clockS = 0;
+        playStartS = 0;
+        playOriginMs = now;
+        draw();
+        rafId = requestAnimationFrame(animate);
+        return;
+      }
       clockS = durationS;
       draw();
       pause();
@@ -3288,7 +3559,7 @@
       };
 
       const [traceRes, nativeRes, glbRes] = await Promise.all([
-        fetchBytesWithProgress(assetUrl(run.trace), { signal, onProgress: reportStream(0) }),
+        fetchTraceWithFallback(run.trace, { signal, onProgress: reportStream(0) }),
         run.native ? fetchBytesWithProgress(assetUrl(run.native), { signal, onProgress: reportStream(1) }).catch(err => {
           if (err?.name === 'AbortError') throw err;
           return null;
@@ -3312,7 +3583,7 @@
       if (seq !== activeLoadSeq || signal?.aborted) return;
 
       const decoder = new TextDecoder();
-      trace = JSON.parse(decoder.decode(traceRes.bytes));
+      trace = await decodeTraceBytes(traceRes.bytes);
       nativeData = nativeRes && nativeRes.ok && nativeRes.bytes ? JSON.parse(decoder.decode(nativeRes.bytes)) : null;
 
       updateLoadOverlay({
@@ -3362,7 +3633,7 @@
         $('timeline').max = String(Math.max(1, Math.round(durationS * 1000)));
         $('timeline').value = '0';
       }
-      if ($('raw')) $('raw').href = assetUrl(run.trace);
+      if ($('raw')) $('raw').href = assetUrl(traceRes.path || run.trace);
       if (run.native && $('native')) $('native').href = assetUrl(run.native);
 
       const whyEl = $('run-why');
@@ -3453,6 +3724,7 @@
       if (seq === activeLoadSeq) {
         hideLoadOverlay();
         if (HAS_DOM) window.__replayReady = true;
+        if (IS_SKETCH_MODE && !playing && durationS > 0) togglePlay();
       }
     } catch (err) {
       if (err?.name === 'AbortError' || seq !== activeLoadSeq) return;
@@ -3708,6 +3980,11 @@
       window.addEventListener('resize', draw);
 
       // Honor ?run=<id|idx>&bot=<slot> deep-links
+      if (IS_SKETCH_MODE) {
+        if ($('toggle-ai')) $('toggle-ai').checked = true;
+        if ($('toggle-zone')) $('toggle-zone').checked = false;
+        if ($('toggle-rules')) $('toggle-rules').checked = false;
+      }
       const params = new URLSearchParams(window.location.search);
       const reqRun = params.get('run');
       const reqBot = params.get('bot');
@@ -3730,6 +4007,8 @@
   }
 
   globalThis.__conceptReplayHelpers = {
+    buildHopperPanelGeometry,
+    buildTurretMountGeometry,
     buildRampPrismMesh,
     classifyWorldGroup,
     parseFieldGlb,
@@ -3746,10 +4025,14 @@
     resolvePhaseLimit,
     polyLines,
     polygonArea2D,
+    buildViewMatrix,
+    projectWorldToScreenPct,
     screenPointToWorldRay,
     pickFloorZoneAtXY,
     rayHitsAabb,
     expectedDecodedBytes,
+    decodeTraceBytes,
+    fetchTraceWithFallback,
     formatTransferProgress,
     humanizeStudyId,
     classifyReplayGroup,
