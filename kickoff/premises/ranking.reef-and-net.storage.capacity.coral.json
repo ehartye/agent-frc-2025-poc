@@ -1,6 +1,6 @@
 {
   "id": "ranking.reef-and-net.storage.capacity.coral",
-  "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents.",
+  "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
   "scenarioId": "ranking",
   "phase": "conceptual-design",
   "source": {

@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/concept-study@2",
   "id": "ranking",
-  "basis": "Comparative ranking of the three 2025 candidates against the repaired median reference across weak-partners, mid-partners, and strong-opponents over six seeds, gated by solo-scoring foundation.",
+  "basis": "Comparative ranking of the three 2025 candidates against the repaired median reference across weak-partners, mid-partners, strong-opponents, emergent-champion-mirror, and emergent-best-counter over six seeds, gated by solo-scoring foundation.",
   "side": "blue",
   "mode": "kinematic",
   "seconds": 156,
@@ -13,42 +13,42 @@
     5,
     6
   ],
-  "kernelRevision": "972af0a4a0eeb21f1cde0302032cf483f664017f",
+  "kernelRevision": "bbce5459102dc6cf79b5e49f4d473e533c2f412c",
   "roles": [
     {
       "id": "l4-express",
-      "basis": "CORAL-only cycler with a fast two-stage elevator to L4 (1.83 m) and a DEEP CAGE climb.",
+      "basis": "CORAL-only cycler with a fast two-stage elevator to L4 (1.83 m) and a DEEP CAGE climb (CP2 l4-coral-specialist behavior).",
       "concept": {
         "file": "../concepts/l4-express.json",
         "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
       },
       "behavior": {
-        "file": "../behaviors/independent-cycler.json",
-        "sha256": "6b7136fe87558631a9c65411412b3dc822d3baa734001217e5c8ff9d23a6dc02"
+        "file": "../behaviors/coral-station-cycler.json",
+        "sha256": "c98be58e15bd0e991c05a8971ee94b25010894756c67adb9630c078c7d441152"
       }
     },
     {
       "id": "reef-and-net",
-      "basis": "CORAL on every level plus REEF ALGAE placed in the NET/PROCESSOR, and a DEEP CAGE climb.",
+      "basis": "CORAL on every level plus REEF ALGAE placed in the NET/PROCESSOR, and a DEEP CAGE climb (CP2 reef-and-net-hybrid behavior).",
       "concept": {
         "file": "../concepts/reef-and-net.json",
         "sha256": "e1cb0951f698008c6a27076b5d015b754c365254d7d2f26b6d140d44aa7ae23c"
       },
       "behavior": {
-        "file": "../behaviors/independent-cycler.json",
-        "sha256": "6b7136fe87558631a9c65411412b3dc822d3baa734001217e5c8ff9d23a6dc02"
+        "file": "../behaviors/algae-cycler.json",
+        "sha256": "707d2f94c43a0c0c9e9e10d1a8c8e82d823cc21910536300ed72c99034086d23"
       }
     },
     {
       "id": "low-reef-sprinter",
-      "basis": "Short, light, fast L1-L3 CORAL cycler with a DEEP CAGE climb.",
+      "basis": "Short, light, fast L1-L3 CORAL cycler with a DEEP CAGE climb (CP2 low-reef-sprinter behavior).",
       "concept": {
         "file": "../concepts/low-reef-sprinter.json",
         "sha256": "93d2de3a1319b78e8de2597c464db847bc95168023b60c4aeae3562653b847d1"
       },
       "behavior": {
-        "file": "../behaviors/independent-cycler.json",
-        "sha256": "6b7136fe87558631a9c65411412b3dc822d3baa734001217e5c8ff9d23a6dc02"
+        "file": "../behaviors/reef-l1-sprinter.json",
+        "sha256": "7b8fa7a370463914195f1bbd025d8038db8abd6bad51d72aa4b80ef299480b07"
       }
     },
     {
@@ -90,6 +90,26 @@
         "sha256": "b79e909448af2ca84cbb19f24558656d63f0fa9058b7ac8b35e64a80e6107bd4"
       },
       "basis": "Same median BLUE partners; RED is three championship cyclers (L4 + NET) with elite drivers."
+    },
+    {
+      "id": "emergent-champion-mirror",
+      "scenario": "../scenario/reefscape.json",
+      "slot": "B1",
+      "ecosystem": {
+        "file": "../cast/ecosystems/emergent-champion-mirror.json",
+        "sha256": "a914359522e8b49028f91b96b8330b5f12a9fdaa1f95b1f04f7f2af3e974c1a9"
+      },
+      "basis": "CP3a emergent champion mirror (split-lane-offense): B1 paired with reef-and-net-hybrid and low-reef-sprinter vs full split-lane-offense mirror."
+    },
+    {
+      "id": "emergent-best-counter",
+      "scenario": "../scenario/reefscape.json",
+      "slot": "B1",
+      "ecosystem": {
+        "file": "../cast/ecosystems/emergent-best-counter.json",
+        "sha256": "9980b3fe51b6ac5a0f94583088557ce425e7dcc3295680db5fda589945bbe944"
+      },
+      "basis": "CP3a emergent best counter (split-lane-offense vs pin-pressure): B1 inside split-lane-offense against reef-and-net-shallow, pin-defender control, and l4-coral-specialist."
     }
   ],
   "conceptSweeps": {

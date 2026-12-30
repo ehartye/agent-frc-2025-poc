@@ -3,7 +3,7 @@
   "role": "reef-and-net-hybrid",
   "title": "High-Reef Coral + Algae Net Hybrid with Deep Cage Endgame",
   "status": "selected",
-  "recordedAt": "2026-12-29T12:43:29.220Z",
+  "recordedAt": "2026-12-30T05:31:27.911Z",
   "recordedBy": "2025 Strategy Subteam",
   "actor": {
     "kind": "students",
@@ -14,17 +14,13 @@
     "sha256": "654b1806a63555f06875b832d2446cd06642486e4dbbbf04b6b469a676b14ac3"
   },
   "fallbackRole": "l4-coral-specialist",
-  "patternNarrative": "Across 28 kinematic meta matches on reefscape.json, independent CORAL scoring with corridor denial dominates uncalibrated ferrying; adding REEF ALGAE extraction gives an uncontested secondary scoring lane that resists choke and CORAL-supply pressure.",
+  "patternNarrative": "Across 45 kinematic meta matches on reefscape.json (5 alliances including CP2-approved specialists, 2 seeds), lane-separated CP2 specialist offense (split-lane-offense: l4-coral-specialist + reef-and-net-hybrid + low-reef-sprinter) swept 8-0 (+33.50 mean margin, nashWeight 0.9994), defeating corridor-denial (choke-control 6-2, +16.31) and pin-pressure (4-4, +9.12); dual-stream REEF ALGAE extraction gives an uncontested secondary scoring lane that resists choke and CORAL-supply pressure.",
   "season": "2025",
-  "rationale": "Selected reef-and-net-hybrid to maximize alliance scoring resilience across both contested CORAL supply and corridor-pressure metas: CP3a meta-discover (4 alliances x 2 seeds) showed choke-control (6-0, +28.83, nashWeight 0.9997) and pin-pressure (4-2, +7.67) punish single-stream ferrying (feeder-synergy 0-6, -34.83) and pure baseline cyclers (-1.67), making dual-stream REEF ALGAE (NET/PROCESSOR) scoring plus DEEP CAGE essential. In the 3D comparative studies, reef-and-net leads ranking (+20.83, 4.00 RP, statistically separated from #2), partners (+33.38, 4.75 RP), and slow-CORAL supply sweeps (+4.50 at 9.0 s drops). Fallback is l4-coral-specialist (l4-express) if dual-mechanism packaging exceeds 52.16 kg or ALGAE intake slips past 1.2 s/piece.",
+  "rationale": "Selected reef-and-net-hybrid to maximize alliance scoring resilience across both contested CORAL supply and corridor-pressure metas: refreshed CP3a meta-discover (5 alliances x 2 seeds, 9 approved archetype slots, 6 baseline control slots, 0 unmatched) showed split-lane-offense (8-0, +33.50, nashWeight 0.9994, worst margin +16.25) beats choke-control (6-2, +16.31, -23.50 vs split-lane-offense), pin-pressure (4-4, +9.12), symmetric baseline-cyclers (2-6, -12.94), and feeder-synergy (0-8, -46.00). Dual-stream REEF ALGAE (NET/PROCESSOR) scoring plus DEEP CAGE anchors the uncontested secondary lane. Fallback is l4-coral-specialist (l4-express) if dual-mechanism packaging exceeds 52.16 kg or ALGAE intake slips past 1.2 s/piece.",
   "evidence": [
     {
       "file": "meta-matrix.json",
-      "sha256": "e93829346f358c464c1dcad59479ee71637d4d6c8c2d33d09e596cd3c8f16462"
-    },
-    {
-      "file": "results/ranking.json",
-      "sha256": "33338268b4f0dbaad77f80c03f81c21ff0258afd48efc1c3b70c3070d185a0e0"
+      "sha256": "5bcc42720c67eb2339d4be2e3987178ed0ccac2421e8502849fd6955d375317b"
     }
   ]
 }

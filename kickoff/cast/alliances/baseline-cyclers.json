@@ -2,6 +2,7 @@
   "schema": "agent-frc/concept-alliance@1",
   "id": "baseline-cyclers",
   "name": "Baseline Independent Cyclers",
+  "baselineControl": true,
   "authors": [
     "Seeded Baseline"
   ],

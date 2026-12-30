@@ -1,32 +1,37 @@
 {
   "schema": "agent-frc/concept-ecosystem@1",
   "id": "emergent-best-counter",
-  "name": "Emergent Best Counter (baseline-cyclers vs split-lane-offense)",
-  "basis": "Tests B1 inside baseline-cyclers's partner structure against its strongest empirical counter (split-lane-offense).",
+  "name": "Emergent Best Counter (split-lane-offense vs pin-pressure)",
+  "basis": "Tests B1 inside split-lane-offense's partner structure against its strongest empirical counter (pin-pressure).",
   "slots": {
     "B2": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
+      "archetypeId": "reef-and-net-hybrid",
       "driver": "veteran"
     },
     "B3": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "bot": "../../concepts/low-reef-sprinter.json",
+      "behavior": "../../behaviors/reef-l1-sprinter.json",
+      "archetypeId": "low-reef-sprinter",
       "driver": "veteran"
     },
     "R1": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/primary-lane-cycler.json",
+      "bot": "../../concepts/reef-and-net-shallow.json",
+      "behavior": "../../behaviors/shallow-climb-cycler.json",
+      "archetypeId": "reef-and-net-shallow",
       "driver": "veteran"
     },
     "R2": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/secondary-lane-cycler.json",
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../../behaviors/pin-defender.json",
+      "baselineControl": true,
       "driver": "veteran"
     },
     "R3": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "bot": "../../concepts/l4-express.json",
+      "behavior": "../../behaviors/coral-station-cycler.json",
+      "archetypeId": "l4-coral-specialist",
       "driver": "veteran"
     }
   }

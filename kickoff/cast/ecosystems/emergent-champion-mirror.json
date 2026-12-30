@@ -1,32 +1,37 @@
 {
   "schema": "agent-frc/concept-ecosystem@1",
   "id": "emergent-champion-mirror",
-  "name": "Emergent Champion Mirror (baseline-cyclers)",
-  "basis": "Places B1 into the #1 emergent alliance (baseline-cyclers) against a full mirror of baseline-cyclers to prevent 1-vs-5 roster imbalance.",
+  "name": "Emergent Champion Mirror (split-lane-offense)",
+  "basis": "Places B1 into the #1 emergent alliance (split-lane-offense) against a full mirror of split-lane-offense to prevent 1-vs-5 roster imbalance.",
   "slots": {
     "B2": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
+      "archetypeId": "reef-and-net-hybrid",
       "driver": "veteran"
     },
     "B3": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "bot": "../../concepts/low-reef-sprinter.json",
+      "behavior": "../../behaviors/reef-l1-sprinter.json",
+      "archetypeId": "low-reef-sprinter",
       "driver": "veteran"
     },
     "R1": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "bot": "../../concepts/l4-express.json",
+      "behavior": "../../behaviors/coral-station-cycler.json",
+      "archetypeId": "l4-coral-specialist",
       "driver": "veteran"
     },
     "R2": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
+      "archetypeId": "reef-and-net-hybrid",
       "driver": "veteran"
     },
     "R3": {
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../seeded-cast/behaviors/independent-cycler.json",
+      "bot": "../../concepts/low-reef-sprinter.json",
+      "behavior": "../../behaviors/reef-l1-sprinter.json",
+      "archetypeId": "low-reef-sprinter",
       "driver": "veteran"
     }
   }

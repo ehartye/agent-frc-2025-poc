@@ -3,26 +3,29 @@
   "id": "feeder-synergy",
   "name": "Scorer + Ferry Feeder",
   "authors": [
-    "Seeded Baseline"
+    "2025 Strategy Subteam"
   ],
-  "basis": "Assigns one partner to ferry stock toward the scoring side while the remaining slot(s) cycle rapidly.",
+  "basis": "Pairs CP2-approved processor-hybrid and low-reef-sprinter scorers with a seeded ferry-feeder control slot staging stock toward the scoring side.",
   "members": [
     {
       "slot": 1,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/independent-cycler.json",
+      "archetype": "processor-hybrid",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
       "driver": "veteran"
     },
     {
       "slot": 2,
+      "baselineControl": true,
       "bot": "../bots/median-cycler.json",
       "behavior": "../../behaviors/ferry-feeder.json",
       "driver": "veteran"
     },
     {
       "slot": 3,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/independent-cycler.json",
+      "archetype": "low-reef-sprinter",
+      "bot": "../../concepts/low-reef-sprinter.json",
+      "behavior": "../../behaviors/reef-l1-sprinter.json",
       "driver": "veteran"
     }
   ]
