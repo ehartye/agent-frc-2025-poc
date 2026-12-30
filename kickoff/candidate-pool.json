@@ -1,16 +1,16 @@
 {
   "schema": "agent-frc/kickoff-candidate-pool@1",
   "status": "approved",
-  "recordedAt": "2026-12-29T17:02:07.152Z",
+  "recordedAt": "2026-12-30T05:31:36.032Z",
   "actor": {
     "kind": "students",
     "who": "2025 Strategy Subteam"
   },
   "upstreamRoleSelection": {
     "file": "role-selection.json",
-    "sha256": "92f821a487625b2ca730ae5b5a90a2916bd248fd961f33e0ee45fd9d54e967ab"
+    "sha256": "7e4e7f11b20c34c2b6948136f0dc2d8cb7a2894386e51eff92e221988937d4a9"
   },
-  "rationale": "Locked 5 concept-checked (5/5 valid & feasible on kernel 972af0a4a0eeb21f1cde0302032cf483f664017f) candidates covering the primary dual-stream hybrid (reef-and-net), its SHALLOW CAGE reach variant (reef-and-net-shallow), the lighter L4-only fallback (l4-express), the low-CG L1-L3 sprinter (low-reef-sprinter), and the repaired regional benchmark (median-reference / median-cycler) matching all concepts in kickoff/results/ranking.json.",
+  "rationale": "Locked 5 concept-checked (5/5 valid & feasible) candidates with CP2-approved specialized behavior pins matching kickoff/studies/ranking.json and solo-scoring.json on kernel bbce5459102dc6cf79b5e49f4d473e533c2f412c: primary dual-stream hybrid (reef-and-net + algae-cycler), SHALLOW CAGE reach variant (reef-and-net-shallow + shallow-climb-cycler), lighter L4-only fallback (l4-express + coral-station-cycler), low-CG L1-L3 sprinter (low-reef-sprinter + reef-l1-sprinter), and seeded regional benchmark control (median-reference + independent-cycler, baselineControl=true).",
   "candidates": [
     {
       "id": "reef-and-net",
@@ -18,6 +18,10 @@
       "concept": {
         "file": "concepts/reef-and-net.json",
         "sha256": "e1cb0951f698008c6a27076b5d015b754c365254d7d2f26b6d140d44aa7ae23c"
+      },
+      "behavior": {
+        "file": "behaviors/algae-cycler.json",
+        "sha256": "707d2f94c43a0c0c9e9e10d1a8c8e82d823cc21910536300ed72c99034086d23"
       },
       "checkReceipt": {
         "file": "concepts/checks/reef-and-net.json",
@@ -39,6 +43,10 @@
         "file": "concepts/l4-express.json",
         "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
       },
+      "behavior": {
+        "file": "behaviors/coral-station-cycler.json",
+        "sha256": "c98be58e15bd0e991c05a8971ee94b25010894756c67adb9630c078c7d441152"
+      },
       "checkReceipt": {
         "file": "concepts/checks/l4-express.json",
         "sha256": "be26fd2a45059ce446df265d9e67bddc770b0a1f8d4e709f2ea3c9c9d108ae07",
@@ -58,6 +66,10 @@
       "concept": {
         "file": "concepts/low-reef-sprinter.json",
         "sha256": "93d2de3a1319b78e8de2597c464db847bc95168023b60c4aeae3562653b847d1"
+      },
+      "behavior": {
+        "file": "behaviors/reef-l1-sprinter.json",
+        "sha256": "7b8fa7a370463914195f1bbd025d8038db8abd6bad51d72aa4b80ef299480b07"
       },
       "checkReceipt": {
         "file": "concepts/checks/low-reef-sprinter.json",
@@ -79,6 +91,10 @@
         "file": "concepts/reef-and-net-shallow.json",
         "sha256": "a31f576010e865d0fdf61c522a4e9e4d4b1891697eaa68d6b4827922028c2945"
       },
+      "behavior": {
+        "file": "behaviors/shallow-climb-cycler.json",
+        "sha256": "838c304a354a84a6d4dddd27df677c2ac93e316dbf102204e454352d00316ee2"
+      },
       "checkReceipt": {
         "file": "concepts/checks/reef-and-net-shallow.json",
         "sha256": "85ac94535fc93da9ed222a3862bd4f528e476db71c1343537e1f1308393649fa",
@@ -98,6 +114,11 @@
         "file": "cast/bots/median-cycler.json",
         "sha256": "39ee8b7fe5d7ef792218f4b20b9d7c05892770eddeacc186c518d06486f649e1"
       },
+      "behavior": {
+        "file": "behaviors/independent-cycler.json",
+        "sha256": "6b7136fe87558631a9c65411412b3dc822d3baa734001217e5c8ff9d23a6dc02"
+      },
+      "baselineControl": true,
       "checkReceipt": {
         "file": "concepts/checks/median-cycler.json",
         "sha256": "9e0d874c3e64eac89ad874abbdb205ffb7464294739f9cd5d2eb0bf1bd5a895b",

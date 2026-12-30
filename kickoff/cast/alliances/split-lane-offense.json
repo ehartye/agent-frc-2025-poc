@@ -3,26 +3,29 @@
   "id": "split-lane-offense",
   "name": "Split-Lane Offense",
   "authors": [
-    "Seeded Baseline"
+    "2025 Strategy Subteam"
   ],
-  "basis": "Divides collection areas between partners to test whether lane separation reduces double-commits and waits.",
+  "basis": "Divides scoring lanes across three CP2-approved archetypes (l4-coral-specialist on CORAL STATION chutes, reef-and-net-hybrid on REEF ALGAE + NET, low-reef-sprinter on L1-L3 short hops) to reduce double-commits and waits.",
   "members": [
     {
       "slot": 1,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/primary-lane-cycler.json",
+      "archetype": "l4-coral-specialist",
+      "bot": "../../concepts/l4-express.json",
+      "behavior": "../../behaviors/coral-station-cycler.json",
       "driver": "veteran"
     },
     {
       "slot": 2,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/secondary-lane-cycler.json",
+      "archetype": "reef-and-net-hybrid",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
       "driver": "veteran"
     },
     {
       "slot": 3,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/independent-cycler.json",
+      "archetype": "low-reef-sprinter",
+      "bot": "../../concepts/low-reef-sprinter.json",
+      "behavior": "../../behaviors/reef-l1-sprinter.json",
       "driver": "veteran"
     }
   ]

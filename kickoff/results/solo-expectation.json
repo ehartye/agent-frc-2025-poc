@@ -5,7 +5,7 @@
   "allPassed": true,
   "runs": [
     {
-      "runId": "solo-l4-express-solo-s3",
+      "runId": "solo-l4-express-solo-s1",
       "studyId": "solo-scoring",
       "contextId": "solo",
       "candidateId": "l4-express",
@@ -15,19 +15,19 @@
         83.4,
         154.8
       ],
-      "actualTotalPts": 127,
-      "deltaPts": 7.9,
-      "autoPts": 28,
-      "teleopPts": 99,
+      "actualTotalPts": 133,
+      "deltaPts": 13.9,
+      "autoPts": 35,
+      "teleopPts": 98,
       "climbPts": 12,
       "humanPts": 0,
-      "captured": 22,
-      "shots": 23,
-      "placed": 23,
+      "captured": 24,
+      "shots": 24,
+      "placed": 24,
       "banked": 0,
       "primaryLane": "direct",
       "laneSummary": "direct",
-      "sharpReversals": 1,
+      "sharpReversals": 3,
       "uncommandedReversals": 0,
       "minInwardFacingDot": 0.964,
       "mannequinAlliances": [
@@ -42,7 +42,7 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 127.0 pts vs expected 119.1 [83.4, 154.8] (direct)."
+      "explanation": "PASS: actual 133.0 pts vs expected 119.1 [83.4, 154.8] (direct)."
     },
     {
       "runId": "solo-reef-and-net-solo-s3",
@@ -55,19 +55,19 @@
         93.2,
         173.2
       ],
-      "actualTotalPts": 157,
-      "deltaPts": 23.8,
+      "actualTotalPts": 164,
+      "deltaPts": 30.8,
       "autoPts": 23,
-      "teleopPts": 134,
+      "teleopPts": 141,
       "climbPts": 12,
       "humanPts": 0,
-      "captured": 32,
-      "shots": 33,
-      "placed": 33,
+      "captured": 33,
+      "shots": 34,
+      "placed": 34,
       "banked": 0,
       "primaryLane": "direct",
       "laneSummary": "direct",
-      "sharpReversals": 10,
+      "sharpReversals": 8,
       "uncommandedReversals": 1,
       "minInwardFacingDot": 0.964,
       "mannequinAlliances": [
@@ -82,10 +82,10 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 157.0 pts vs expected 133.2 [93.2, 173.2] (direct)."
+      "explanation": "PASS: actual 164.0 pts vs expected 133.2 [93.2, 173.2] (direct)."
     },
     {
-      "runId": "solo-low-reef-sprinter-solo-s3",
+      "runId": "solo-low-reef-sprinter-solo-s1",
       "studyId": "solo-scoring",
       "contextId": "solo",
       "candidateId": "low-reef-sprinter",
@@ -95,15 +95,15 @@
         71.7,
         133.3
       ],
-      "actualTotalPts": 107,
-      "deltaPts": 4.5,
+      "actualTotalPts": 109,
+      "deltaPts": 6.5,
       "autoPts": 24,
-      "teleopPts": 83,
+      "teleopPts": 85,
       "climbPts": 12,
       "humanPts": 0,
-      "captured": 23,
-      "shots": 24,
-      "placed": 24,
+      "captured": 25,
+      "shots": 25,
+      "placed": 25,
       "banked": 0,
       "primaryLane": "direct",
       "laneSummary": "direct",
@@ -122,7 +122,7 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 107.0 pts vs expected 102.5 [71.7, 133.3] (direct)."
+      "explanation": "PASS: actual 109.0 pts vs expected 102.5 [71.7, 133.3] (direct)."
     },
     {
       "runId": "solo-median-reference-solo-s3",
@@ -135,19 +135,19 @@
         80.4,
         149.2
       ],
-      "actualTotalPts": 131,
-      "deltaPts": 16.2,
+      "actualTotalPts": 127,
+      "deltaPts": 12.2,
       "autoPts": 28,
-      "teleopPts": 103,
+      "teleopPts": 99,
       "climbPts": 12,
       "humanPts": 0,
-      "captured": 24,
-      "shots": 24,
-      "placed": 24,
+      "captured": 22,
+      "shots": 23,
+      "placed": 23,
       "banked": 0,
       "primaryLane": "direct",
       "laneSummary": "direct",
-      "sharpReversals": 5,
+      "sharpReversals": 3,
       "uncommandedReversals": 0,
       "minInwardFacingDot": 0.964,
       "mannequinAlliances": [
@@ -162,7 +162,7 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 131.0 pts vs expected 114.8 [80.4, 149.2] (direct)."
+      "explanation": "PASS: actual 127.0 pts vs expected 114.8 [80.4, 149.2] (direct)."
     }
   ]
 }

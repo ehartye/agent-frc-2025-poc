@@ -3,26 +3,29 @@
   "id": "choke-control",
   "name": "Scorer + Corridor Warden",
   "authors": [
-    "Seeded Baseline"
+    "2025 Strategy Subteam"
   ],
-  "basis": "Dedicates one slot to anchoring the primary narrow passage against opponent transit.",
+  "basis": "Pairs CP2-approved reef-and-net-hybrid and l4-coral-specialist scorers with a seeded corridor-warden control slot anchoring the narrow passage against opponent transit.",
   "members": [
     {
       "slot": 1,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/independent-cycler.json",
+      "archetype": "reef-and-net-hybrid",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
       "driver": "veteran"
     },
     {
       "slot": 2,
+      "baselineControl": true,
       "bot": "../bots/kit-workhorse.json",
       "behavior": "../../behaviors/corridor-warden.json",
       "driver": "veteran"
     },
     {
       "slot": 3,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/independent-cycler.json",
+      "archetype": "l4-coral-specialist",
+      "bot": "../../concepts/l4-express.json",
+      "behavior": "../../behaviors/coral-station-cycler.json",
       "driver": "veteran"
     }
   ]

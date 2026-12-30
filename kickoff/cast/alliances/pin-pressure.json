@@ -3,26 +3,29 @@
   "id": "pin-pressure",
   "name": "Scorer + Pin-and-Release Defender",
   "authors": [
-    "Seeded Baseline"
+    "2025 Strategy Subteam"
   ],
-  "basis": "Dedicates one slot to legal pin-clock pressure cycling against opposing scorers.",
+  "basis": "Pairs CP2-approved reef-and-net-shallow and l4-coral-specialist scorers with a seeded pin-and-release defender control slot applying legal pin-clock pressure.",
   "members": [
     {
       "slot": 1,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/independent-cycler.json",
+      "archetype": "reef-and-net-shallow",
+      "bot": "../../concepts/reef-and-net-shallow.json",
+      "behavior": "../../behaviors/shallow-climb-cycler.json",
       "driver": "veteran"
     },
     {
       "slot": 2,
+      "baselineControl": true,
       "bot": "../bots/kit-workhorse.json",
       "behavior": "../../behaviors/pin-defender.json",
       "driver": "veteran"
     },
     {
       "slot": 3,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../../behaviors/independent-cycler.json",
+      "archetype": "l4-coral-specialist",
+      "bot": "../../concepts/l4-express.json",
+      "behavior": "../../behaviors/coral-station-cycler.json",
       "driver": "veteran"
     }
   ]
