@@ -208,6 +208,28 @@
     return { ok: true, status: resp.status, bytes: out };
   }
 
+  async function decodeTraceBytes(bytes) {
+    let raw = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    if (raw.byteLength >= 2 && raw[0] === 0x1f && raw[1] === 0x8b) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw Error('This browser cannot decompress gzipped replay traces');
+      }
+      const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+      raw = new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    return JSON.parse(new TextDecoder().decode(raw));
+  }
+
+  async function fetchTraceWithFallback(tracePath, { signal, onProgress } = {}) {
+    const primary = await fetchBytesWithProgress(assetUrl(tracePath), { signal, onProgress });
+    if (primary.ok || !String(tracePath || '').endsWith('.trace.json.gz')) {
+      return { ...primary, path: tracePath };
+    }
+    const fallbackPath = String(tracePath).slice(0, -3);
+    const fallback = await fetchBytesWithProgress(assetUrl(fallbackPath), { signal, onProgress });
+    return fallback.ok ? { ...fallback, path: fallbackPath } : { ...primary, path: tracePath };
+  }
+
   // ---- Pure geometry, interpolation & timeline helpers (also exported for Node tests) ----
 
   function pushTri(out, a, b, c) {
@@ -2773,14 +2795,17 @@
     const allViols = [...(trace?.liveViolations || []), ...(rd.violations || [])];
     const seenV = new Set();
     const violItems = [];
+    const activeRid = $('inspect-bot')?.value || manifest?.runs?.[currentRunIdx]?.focalSlot || '';
     for (const v of allViols) {
-      const key = `${v.rule || v.limit || v.id || ''}|${v.robot || v.actor || v.alliance || ''}`;
+      const who = v.robot || v.person || v.actor || v.alliance || 'robot';
+      const lbl = v.limit || v.rule || v.reason || v.kind || 'limit exceeded';
+      const key = `${lbl}|${who}`;
       if (seenV.has(key)) continue;
       seenV.add(key);
-      const tStr = v.t != null ? `t=${Number(v.t).toFixed(1)}s ` : '';
-      const who = v.robot || v.actor || v.alliance || 'robot';
-      const lbl = v.limit || v.rule || v.reason || v.kind || 'limit exceeded';
-      violItems.push(`<li class="viol">${tStr}<strong>${who}</strong> · <code>${lbl}</code></li>`);
+      const tRaw = v.begin != null ? v.begin : v.t;
+      const tStr = tRaw != null ? `t=${Number(tRaw).toFixed(1)}s ` : '';
+      const scope = activeRid && v.robot ? (v.robot === activeRid ? 'focal' : 'off-focal') : 'off-focal';
+      violItems.push(`<li class="viol">${tStr}<strong>${who}</strong> <span class="chip ${scope === 'focal' ? 'fail' : 'warn'}">${scope}</span> · <code>${lbl}</code></li>`);
     }
     violEl.innerHTML = violItems.length ? violItems.join('') : '<li class="empty">No rule violations cited.</li>';
 
@@ -3383,6 +3408,23 @@
         qcBadge.className = `chip ${diag.qcPassed ? 'pass' : 'fail'}`;
       }
     }
+    const foulBadge = $('foul-badge');
+    if (foulBadge) {
+      const runMeta = manifest?.runs?.[currentRunIdx];
+      const rawMarkers = Array.isArray(runMeta?.foulMarkers) ? runMeta.foulMarkers : [];
+      if (rawMarkers.length) {
+        const hasFocal = rawMarkers.some(m => m && m.isFocal);
+        const first = rawMarkers.find(m => m && m.isFocal) || rawMarkers[0];
+        const scope = first.isFocal ? 'focal' : 'off-focal';
+        const extra = rawMarkers.length > 1 ? ` +${rawMarkers.length - 1}` : '';
+        foulBadge.hidden = false;
+        foulBadge.textContent = `Foul · ${first.robotId || first.side || 'bot'} (${scope})${extra}`;
+        foulBadge.className = `chip ${hasFocal ? 'fail' : 'warn'}`;
+        foulBadge.title = rawMarkers.map(m => `${m.robotId || m.side} (${m.isFocal ? 'focal' : 'off-focal'}): ${m.rule} ×${m.count || 1}`).join('\n');
+      } else {
+        foulBadge.hidden = true;
+      }
+    }
     const soloBox = $('solo-cycle-box');
     const soloList = $('solo-cycle-stages');
     if (soloBox && soloList) {
@@ -3517,7 +3559,7 @@
       };
 
       const [traceRes, nativeRes, glbRes] = await Promise.all([
-        fetchBytesWithProgress(assetUrl(run.trace), { signal, onProgress: reportStream(0) }),
+        fetchTraceWithFallback(run.trace, { signal, onProgress: reportStream(0) }),
         run.native ? fetchBytesWithProgress(assetUrl(run.native), { signal, onProgress: reportStream(1) }).catch(err => {
           if (err?.name === 'AbortError') throw err;
           return null;
@@ -3541,7 +3583,7 @@
       if (seq !== activeLoadSeq || signal?.aborted) return;
 
       const decoder = new TextDecoder();
-      trace = JSON.parse(decoder.decode(traceRes.bytes));
+      trace = await decodeTraceBytes(traceRes.bytes);
       nativeData = nativeRes && nativeRes.ok && nativeRes.bytes ? JSON.parse(decoder.decode(nativeRes.bytes)) : null;
 
       updateLoadOverlay({
@@ -3591,7 +3633,7 @@
         $('timeline').max = String(Math.max(1, Math.round(durationS * 1000)));
         $('timeline').value = '0';
       }
-      if ($('raw')) $('raw').href = assetUrl(run.trace);
+      if ($('raw')) $('raw').href = assetUrl(traceRes.path || run.trace);
       if (run.native && $('native')) $('native').href = assetUrl(run.native);
 
       const whyEl = $('run-why');
@@ -3989,6 +4031,8 @@
     pickFloorZoneAtXY,
     rayHitsAabb,
     expectedDecodedBytes,
+    decodeTraceBytes,
+    fetchTraceWithFallback,
     formatTransferProgress,
     humanizeStudyId,
     classifyReplayGroup,

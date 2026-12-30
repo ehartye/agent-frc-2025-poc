@@ -6,7 +6,7 @@
       "id": "choke-control-vs-baseline-cyclers",
       "title": "Featured Match: choke-control (BLUE) vs baseline-cyclers (RED)",
       "mode": "kinematic",
-      "trace": "choke-control-vs-baseline-cyclers.trace.json",
+      "trace": "choke-control-vs-baseline-cyclers.trace.json.gz",
       "native": "choke-control-vs-baseline-cyclers.native.json",
       "score": {
         "blue": 238.0,
@@ -142,7 +142,7 @@
       "id": "split-lane-offense-vs-pin-pressure",
       "title": "Featured Match: split-lane-offense (BLUE) vs pin-pressure (RED)",
       "mode": "kinematic",
-      "trace": "split-lane-offense-vs-pin-pressure.trace.json",
+      "trace": "split-lane-offense-vs-pin-pressure.trace.json.gz",
       "native": "split-lane-offense-vs-pin-pressure.native.json",
       "score": {
         "blue": 262.0,
