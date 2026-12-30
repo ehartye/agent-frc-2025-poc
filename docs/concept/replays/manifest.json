@@ -2679,6 +2679,166 @@
         "failureCodes": [],
         "explanation": "PASS: actual 183.0 pts vs expected 155.7 [109.0, 202.4] (direct)."
       }
+    },
+    {
+      "id": "cp3a-split-lane-offense-vs-pin-pressure",
+      "title": "CP3a Meta: split-lane-offense (BLUE) vs pin-pressure (RED)",
+      "mode": "physics3d",
+      "trace": "cp3a-split-lane-offense-vs-pin-pressure.trace.json.gz",
+      "native": "cp3a-split-lane-offense-vs-pin-pressure.native.json",
+      "score": {
+        "blue": 251.0,
+        "red": 248.0
+      },
+      "candidates": [
+        {
+          "id": "l4-express",
+          "name": "L4 Express",
+          "slots": [
+            "B1",
+            "R3"
+          ]
+        },
+        {
+          "id": "reef-and-net",
+          "name": "Reef and Net",
+          "slots": [
+            "B2"
+          ]
+        },
+        {
+          "id": "low-reef-sprinter",
+          "name": "Low Reef Sprinter",
+          "slots": [
+            "B3"
+          ]
+        },
+        {
+          "id": "reef-and-net-shallow",
+          "name": "Reef and Net (Shallow Cage Reach)",
+          "slots": [
+            "R1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "R2"
+          ]
+        }
+      ],
+      "phase": "cp3a",
+      "qcPassed": false,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": false,
+      "peakPitchDeg": 3.3,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 5.0,
+        "red": 2.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ],
+        "RED": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.6,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 3",
+            "levelRank": 1,
+            "latchedAtS": 143.2,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.1,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R2": [],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 3",
+            "levelRank": 1,
+            "latchedAtS": 147.1,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
     }
   ],
   "fieldCadSha256": "19374bc5a48fda1b3ce0505ef604a47d227c904d1784b6514a2c7d654bf3d918"
