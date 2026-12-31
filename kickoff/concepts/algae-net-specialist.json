@@ -1,0 +1,299 @@
+{
+  "schema": "frc-design-kernel/concept@1",
+  "id": "algae-net-specialist",
+  "name": "Algae Net Specialist",
+  "basis": "ALGAE-first NET/PROCESSOR specialist (over-bumper ALGAE arm, 0.40 s intake, 0.35 s flick, 3.0 m/s lift, 4.7 m/s swerve) with a lightweight, slower secondary CORAL placer (under-bumper zero-extension intake, 0.60 s place, 1.6 m/s lift, 0.90 reliability) once finite ALGAE stock depletes, plus fast 2.0 s winch DEEP CAGE.",
+  "body": {
+    "frameLength": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded square swerve frame within 3.048 m perimeter limit"
+    },
+    "frameWidth": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded square swerve frame within 3.048 m perimeter limit"
+    },
+    "bumper": {
+      "value": 0.08,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded standard bumper depth"
+    },
+    "stowedHeight": {
+      "value": 0.62,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Within starting height limit (1.067 m)"
+    },
+    "maxHeight": {
+      "value": 2.35,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Dedicated algae elevator carriage reaches over the NET (2.20 m)"
+    },
+    "maxReach": {
+      "value": 0.25,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded intake/mechanism horizontal reach"
+    },
+    "groundClearance": {
+      "value": 0.05,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Seeded standard carpet clearance"
+    }
+  },
+  "mass": {
+    "min": 45.5,
+    "max": 50.0,
+    "unit": "kg",
+    "label": "assumed",
+    "basis": "Dedicated ALGAE elevator, light secondary CORAL scorer, fast winch climber and swerve: 87-96% of 52.16 kg limit"
+  },
+  "drive": {
+    "type": "swerve",
+    "topSpeed": {
+      "value": 4.7,
+      "unit": "m/s",
+      "label": "assumed",
+      "basis": "ALGAE-first mass budget supports fast midfield transit (between pre-2025 p25 4.47 and median 4.88 m/s)"
+    },
+    "accel": {
+      "value": 5.2,
+      "unit": "m/s2",
+      "label": "assumed",
+      "basis": "Crisp acceleration across midfield between REEF and BARGE"
+    },
+    "rotation": {
+      "value": 300.0,
+      "unit": "deg/s",
+      "label": "assumed",
+      "basis": "Fast yaw turn-around from REEF extraction to NET/PROCESSOR"
+    }
+  },
+  "inputs": [
+    {
+      "id": "coral-l1-in",
+      "face": "front",
+      "mount": "under-bumper",
+      "pieces": [
+        "coral"
+      ],
+      "width": {
+        "value": 0.52,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Compact zero-extension under-bumper pass-through roller for L1 trough fallback once ALGAE depletes"
+      },
+      "extension": {
+        "value": 0.0,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Flush inside bumper perimeter; avoids dual-arm front conflict"
+      },
+      "headingTolerance": {
+        "value": 40.0,
+        "unit": "deg",
+        "label": "assumed",
+        "basis": "Simple trough-feeder pickup tolerance"
+      },
+      "secondsPerPiece": {
+        "value": 0.45,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Secondary CORAL intake cadence (slower than dedicated CORAL cyclers)"
+      },
+      "requiresStop": false,
+      "acquireHeight": {
+        "min": 0.0,
+        "max": 0.382,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Floor pickup height band"
+      }
+    },
+    {
+      "id": "algae-in",
+      "face": "front",
+      "mount": "over-bumper",
+      "pieces": [
+        "algae"
+      ],
+      "width": {
+        "value": 0.5,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Dedicated wide ALGAE roller arm spanning both REEF heights and floor pickup"
+      },
+      "extension": {
+        "value": 0.2,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Over-bumper algae arm deploys past the bumper to strip ALGAE cleanly from the REEF"
+      },
+      "headingTolerance": {
+        "value": 35.0,
+        "unit": "deg",
+        "label": "assumed",
+        "basis": "Generous spherical ALGAE alignment tolerance"
+      },
+      "secondsPerPiece": {
+        "value": 0.4,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Ultra-fast dedicated ALGAE pull off REEF or floor"
+      },
+      "requiresStop": true,
+      "acquireHeight": {
+        "min": 0.0,
+        "max": 1.45,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Floor ALGAE and both REEF ALGAE heights (1.05 m and 1.35 m)"
+      }
+    }
+  ],
+  "storage": {
+    "capacity": {
+      "coral": {
+        "value": 1.0,
+        "unit": "pieces",
+        "label": "assumed",
+        "basis": "Single CORAL in rear pass-through slot for L1 trough fallback"
+      },
+      "algae": {
+        "value": 1.0,
+        "unit": "pieces",
+        "label": "assumed",
+        "basis": "Bounded by in-play per-robot possession limit (1) for ALGAE"
+      }
+    },
+    "transferTime": {
+      "value": 0.2,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Direct single-mechanism ALGAE path; rear L1 CORAL stays at floor/trough height"
+    }
+  },
+  "outputs": [
+    {
+      "id": "coral-out",
+      "face": "front",
+      "kind": "place",
+      "pieces": [
+        "coral"
+      ],
+      "secondsPerPiece": {
+        "value": 0.6,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Slower secondary CORAL placement cadence (trades CORAL speed for ALGAE speed)"
+      },
+      "requiresStop": true,
+      "successFraction": {
+        "value": 0.9,
+        "unit": "1",
+        "label": "assumed",
+        "basis": "Secondary CORAL reliability when ALGAE stock depletes"
+      },
+      "place": {
+        "standOff": {
+          "min": 0.05,
+          "max": 0.25,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Robot against REEF base"
+        },
+        "headingTolerance": {
+          "value": 18.0,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Generous L1 trough dump angle"
+        },
+        "releaseHeight": {
+          "min": 0.4,
+          "max": 1.9,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Secondary CORAL release reaches L1-L4 (1.83 m) when finite ALGAE stock is cleared"
+        },
+        "liftRate": {
+          "value": 1.6,
+          "unit": "m/s",
+          "label": "assumed",
+          "basis": "Conservative secondary CORAL lift speed"
+        }
+      }
+    },
+    {
+      "id": "net-out",
+      "face": "front",
+      "kind": "place",
+      "pieces": [
+        "algae"
+      ],
+      "secondsPerPiece": {
+        "value": 0.35,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Ultra-fast dedicated ALGAE flick into NET or PROCESSOR"
+      },
+      "requiresStop": true,
+      "successFraction": {
+        "value": 0.96,
+        "unit": "1",
+        "label": "assumed",
+        "basis": "High-reliability dedicated NET/PROCESSOR launcher"
+      },
+      "place": {
+        "standOff": {
+          "min": 0.05,
+          "max": 0.35,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Robot against the BARGE or PROCESSOR"
+        },
+        "headingTolerance": {
+          "value": 18.0,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Dedicated BARGE/PROCESSOR alignment tolerance"
+        },
+        "releaseHeight": {
+          "min": 0.3,
+          "max": 2.3,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Arm spans PROCESSOR (0.43 m) through NET (2.20 m)"
+        },
+        "liftRate": {
+          "value": 3.0,
+          "unit": "m/s",
+          "label": "assumed",
+          "basis": "Fast dedicated two-stage elevator for high NET cycles"
+        }
+      }
+    }
+  ],
+  "concurrency": {
+    "intakeWhileScoring": false
+  },
+  "endgame": {
+    "climbTime": {
+      "value": 2.0,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Fast DEEP CAGE winch/hook climb calibrated to pre-2025 fast climb band (1.8-2.5 s)"
+    },
+    "reachHeight": {
+      "value": 0.75,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Reaches 0.689 m DEEP CAGE with margin"
+    }
+  }
+}

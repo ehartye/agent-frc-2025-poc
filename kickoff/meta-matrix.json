@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/meta-discovery-report@1",
   "scenario": "kickoff\\scenario\\reefscape.json",
-  "seeds": 2,
+  "seeds": 6,
   "pressures": [
     {
       "pressure": "default",
@@ -10,79 +10,106 @@
         "choke-control",
         "feeder-synergy",
         "pin-pressure",
-        "split-lane-offense"
+        "split-lane-offense",
+        "station-denial"
       ],
       "payoffMatrix": [
         [
           0.0,
-          -25.25,
-          17.5,
-          -16.0,
-          -31.5
+          -35.67,
+          25.83,
+          -26.0,
+          -40.33,
+          38.67
         ],
         [
-          25.25,
+          35.67,
           0.0,
-          28.75,
-          23.75,
-          -18.5
+          37.42,
+          30.75,
+          -11.08,
+          53.0
         ],
         [
-          -17.5,
-          -28.75,
+          -25.83,
+          -37.42,
           0.0,
-          -53.5,
-          -48.5
+          -49.83,
+          -67.83,
+          12.83
         ],
         [
-          16.0,
-          -23.75,
-          53.5,
+          26.0,
+          -30.75,
+          49.83,
           0.0,
-          -15.0
+          -17.17,
+          31.17
         ],
         [
-          31.5,
-          18.5,
-          48.5,
-          15.0,
+          40.33,
+          11.08,
+          67.83,
+          17.17,
+          0.0,
+          79.08
+        ],
+        [
+          -38.67,
+          -53.0,
+          -12.83,
+          -31.17,
+          -79.08,
           0.0
         ]
       ],
       "cellSeMatrix": [
         [
           0.0,
-          2.75,
-          2.5,
-          3.0,
-          0.5
+          2.35,
+          6.43,
+          2.41,
+          3.21,
+          3.05
         ],
         [
-          2.75,
+          2.35,
           0.0,
-          5.25,
-          2.25,
-          0.0
+          2.73,
+          1.46,
+          2.62,
+          2.42
         ],
         [
-          2.5,
-          5.25,
+          6.43,
+          2.73,
           0.0,
-          3.0,
-          3.0
+          4.62,
+          7.58,
+          7.17
         ],
         [
-          3.0,
-          2.25,
-          3.0,
+          2.41,
+          1.46,
+          4.62,
           0.0,
-          3.0
+          3.64,
+          1.67
         ],
         [
-          0.5,
+          3.21,
+          2.62,
+          7.58,
+          3.64,
           0.0,
-          3.0,
-          3.0,
+          3.21
+        ],
+        [
+          3.05,
+          2.42,
+          7.17,
+          1.67,
+          3.21,
           0.0
         ]
       ],
@@ -94,29 +121,29 @@
             "2025 Strategy Subteam"
           ],
           "basis": "Divides scoring lanes across three CP2-approved archetypes (l4-coral-specialist on CORAL STATION chutes, reef-and-net-hybrid on REEF ALGAE + NET, low-reef-sprinter on L1-L3 short hops) to reduce double-commits and waits.",
-          "nashWeight": 0.9993,
-          "meanMargin": 28.38,
-          "meanSe": 1.07,
-          "headToHeadSe": 0.0,
+          "nashWeight": 0.9985,
+          "meanMargin": 43.1,
+          "meanSe": 1.98,
+          "headToHeadSe": 2.62,
           "settled": true,
-          "worstMargin": 15.0,
-          "maxRegret": 8.75,
-          "wins": 8,
+          "worstMargin": 11.08,
+          "maxRegret": 13.58,
+          "wins": 30,
           "losses": 0,
           "ties": 0,
           "roleClass": "meta-staple",
           "bestCounter": {
-            "id": "pin-pressure",
-            "margin": 15.0
+            "id": "choke-control",
+            "margin": 11.08
           },
           "bestPrey": {
-            "id": "feeder-synergy",
-            "margin": 48.5
+            "id": "station-denial",
+            "margin": 79.08
           },
           "diagnostics": {
             "meanWindowWaitS": 0.0,
-            "meanDefendS": 7.1,
-            "meanDoubleCommits": 2.45,
+            "meanDefendS": 7.7,
+            "meanDoubleCommits": 3.13,
             "meanCorridorBlocks": 0.0
           },
           "rank": 1,
@@ -129,30 +156,30 @@
             "2025 Strategy Subteam"
           ],
           "basis": "Pairs CP2-approved reef-and-net-hybrid and l4-coral-specialist scorers with a seeded corridor-warden control slot anchoring the narrow passage against opponent transit.",
-          "nashWeight": 0.0005,
-          "meanMargin": 14.81,
-          "meanSe": 1.58,
-          "headToHeadSe": 0.0,
+          "nashWeight": 0.0014,
+          "meanMargin": 29.15,
+          "meanSe": 1.05,
+          "headToHeadSe": 2.62,
           "settled": true,
-          "worstMargin": -18.5,
-          "maxRegret": 24.75,
-          "wins": 6,
-          "losses": 2,
+          "worstMargin": -11.08,
+          "maxRegret": 30.42,
+          "wins": 24,
+          "losses": 6,
           "ties": 0,
           "roleClass": "dominated",
           "bestCounter": {
             "id": "split-lane-offense",
-            "margin": -18.5
+            "margin": -11.08
           },
           "bestPrey": {
-            "id": "feeder-synergy",
-            "margin": 28.75
+            "id": "station-denial",
+            "margin": 53.0
           },
           "diagnostics": {
             "meanWindowWaitS": 0.0,
-            "meanDefendS": 44.9,
-            "meanDoubleCommits": 0.06,
-            "meanCorridorBlocks": 449.33
+            "meanDefendS": 45.0,
+            "meanDoubleCommits": 0.03,
+            "meanCorridorBlocks": 449.32
           },
           "rank": 2,
           "recordRank": 2
@@ -165,28 +192,28 @@
           ],
           "basis": "Pairs CP2-approved reef-and-net-shallow and l4-coral-specialist scorers with a seeded pin-and-release defender control slot applying legal pin-clock pressure.",
           "nashWeight": 0.0002,
-          "meanMargin": 7.69,
-          "meanSe": 1.42,
-          "headToHeadSe": 2.25,
+          "meanMargin": 11.82,
+          "meanSe": 1.35,
+          "headToHeadSe": 1.46,
           "settled": true,
-          "worstMargin": -23.75,
-          "maxRegret": 42.25,
-          "wins": 4,
-          "losses": 4,
+          "worstMargin": -30.75,
+          "maxRegret": 47.92,
+          "wins": 18,
+          "losses": 12,
           "ties": 0,
           "roleClass": "dominated",
           "bestCounter": {
             "id": "choke-control",
-            "margin": -23.75
+            "margin": -30.75
           },
           "bestPrey": {
             "id": "feeder-synergy",
-            "margin": 53.5
+            "margin": 49.83
           },
           "diagnostics": {
             "meanWindowWaitS": 0.0,
-            "meanDefendS": 45.0,
-            "meanDoubleCommits": 0.04,
+            "meanDefendS": 45.1,
+            "meanDoubleCommits": 0.06,
             "meanCorridorBlocks": 0.0
           },
           "rank": 3,
@@ -200,28 +227,28 @@
           ],
           "basis": "Symmetric control alliance where every robot runs the same independent scoring cycle.",
           "nashWeight": 0.0,
-          "meanMargin": -13.81,
-          "meanSe": 1.2,
-          "headToHeadSe": 3.0,
+          "meanMargin": -7.5,
+          "meanSe": 1.7,
+          "headToHeadSe": 2.41,
           "settled": true,
-          "worstMargin": -31.5,
-          "maxRegret": 43.75,
-          "wins": 2,
-          "losses": 6,
+          "worstMargin": -40.33,
+          "maxRegret": 56.75,
+          "wins": 12,
+          "losses": 18,
           "ties": 0,
           "roleClass": "dominated",
           "bestCounter": {
             "id": "split-lane-offense",
-            "margin": -31.5
+            "margin": -40.33
           },
           "bestPrey": {
-            "id": "feeder-synergy",
-            "margin": 17.5
+            "id": "station-denial",
+            "margin": 38.67
           },
           "diagnostics": {
             "meanWindowWaitS": 0.0,
-            "meanDefendS": 5.9,
-            "meanDoubleCommits": 4.65,
+            "meanDefendS": 6.0,
+            "meanDoubleCommits": 4.54,
             "meanCorridorBlocks": 0.0
           },
           "rank": 4,
@@ -235,50 +262,85 @@
           ],
           "basis": "Pairs CP2-approved processor-hybrid and low-reef-sprinter scorers with a seeded ferry-feeder control slot staging stock toward the scoring side.",
           "nashWeight": 0.0,
-          "meanMargin": -37.06,
-          "meanSe": 1.8,
-          "headToHeadSe": 2.5,
+          "meanMargin": -33.62,
+          "meanSe": 2.68,
+          "headToHeadSe": 6.43,
           "settled": true,
-          "worstMargin": -53.5,
-          "maxRegret": 77.25,
-          "wins": 0,
-          "losses": 8,
+          "worstMargin": -67.83,
+          "maxRegret": 80.58,
+          "wins": 5,
+          "losses": 25,
           "ties": 0,
           "roleClass": "dominated",
           "bestCounter": {
-            "id": "pin-pressure",
-            "margin": -53.5
+            "id": "split-lane-offense",
+            "margin": -67.83
           },
           "bestPrey": {
-            "id": "baseline-cyclers",
-            "margin": -17.5
+            "id": "station-denial",
+            "margin": 12.83
           },
           "diagnostics": {
             "meanWindowWaitS": 0.0,
             "meanDefendS": 0.3,
-            "meanDoubleCommits": 0.61,
+            "meanDoubleCommits": 0.38,
             "meanCorridorBlocks": 0.0
           },
           "rank": 5,
           "recordRank": 5
+        },
+        {
+          "id": "station-denial",
+          "name": "Dual-Stream + Source Denier",
+          "authors": [
+            "2025 Strategy Subteam"
+          ],
+          "basis": "Pairs reef-and-net-hybrid and algae-net-specialist with a seeded source-denier control slot denying opponent CORAL STATION replenishment lanes.",
+          "nashWeight": 0.0,
+          "meanMargin": -42.95,
+          "meanSe": 1.79,
+          "headToHeadSe": 7.17,
+          "settled": false,
+          "worstMargin": -79.08,
+          "maxRegret": 80.67,
+          "wins": 1,
+          "losses": 29,
+          "ties": 0,
+          "roleClass": "unsettled",
+          "bestCounter": {
+            "id": "split-lane-offense",
+            "margin": -79.08
+          },
+          "bestPrey": {
+            "id": "feeder-synergy",
+            "margin": -12.83
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0.0,
+            "meanDefendS": 54.9,
+            "meanDoubleCommits": 0.02,
+            "meanCorridorBlocks": 0.0
+          },
+          "rank": 6,
+          "recordRank": 6
         }
       ],
       "activeMetaCycle": false,
       "championId": "split-lane-offense",
-      "topCounterId": "pin-pressure",
+      "topCounterId": "choke-control",
       "featuredReplays": [
         {
-          "runId": "cp3a-split-lane-offense-vs-pin-pressure",
+          "runId": "cp3a-split-lane-offense-vs-choke-control",
           "kind": "champion-vs-counter",
           "pressure": "default",
           "mode": "physics3d",
           "seed": 1,
           "blueAllianceId": "split-lane-offense",
-          "redAllianceId": "pin-pressure",
-          "title": "CP3a Meta: split-lane-offense (BLUE) vs pin-pressure (RED)",
+          "redAllianceId": "choke-control",
+          "title": "CP3a Meta: split-lane-offense (BLUE) vs choke-control (RED)",
           "score": {
-            "blue": 251.0,
-            "red": 248.0
+            "blue": 253.0,
+            "red": 238.0
           }
         }
       ]
@@ -291,8 +353,8 @@
   ],
   "packedReplayDir": "docs/concept/replays",
   "archetypeCoverage": {
-    "approvedArchetypeSlots": 9,
-    "baselineControlSlots": 6,
+    "approvedArchetypeSlots": 11,
+    "baselineControlSlots": 7,
     "unmatchedSlots": [],
     "appliedOverrides": []
   },

@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/concept-study@2",
   "id": "ranking",
-  "basis": "Comparative ranking of the three 2025 candidates against the repaired median reference across weak-partners, mid-partners, strong-opponents, emergent-champion-mirror, and emergent-best-counter over six seeds, gated by solo-scoring foundation.",
+  "basis": "5-context, 6-seed comparative ranking on kernel 41c9d3dc covering regional, strong-opponents, emergent-champion-mirror, best-counter (choke-control), and playoff-defense-pressure (corridor_warden + pin_and_release + source_denier), gated by 3D solo-scoring foundation.",
   "side": "blue",
   "mode": "kinematic",
   "seconds": 156,
@@ -13,26 +13,14 @@
     5,
     6
   ],
-  "kernelRevision": "5988904c8f0471b20f40c36d0fcaa92b227654cb",
+  "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
   "roles": [
     {
-      "id": "l4-express",
-      "basis": "CORAL-only cycler with a fast two-stage elevator to L4 (1.83 m) and a DEEP CAGE climb (CP2 l4-coral-specialist behavior).",
-      "concept": {
-        "file": "../concepts/l4-express.json",
-        "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
-      },
-      "behavior": {
-        "file": "../behaviors/coral-station-cycler.json",
-        "sha256": "c98be58e15bd0e991c05a8971ee94b25010894756c67adb9630c078c7d441152"
-      }
-    },
-    {
       "id": "reef-and-net",
-      "basis": "CORAL on every level plus REEF ALGAE placed in the NET/PROCESSOR, and a DEEP CAGE climb (CP2 reef-and-net-hybrid behavior).",
+      "basis": "Dual-stream CORAL + ALGAE hybrid (under-bumper CORAL, over-bumper ALGAE, 2.2 s DEEP CAGE).",
       "concept": {
         "file": "../concepts/reef-and-net.json",
-        "sha256": "e1cb0951f698008c6a27076b5d015b754c365254d7d2f26b6d140d44aa7ae23c"
+        "sha256": "5cd381759d99d71d5276f874a79533bda216d5a8a472b709932ba3309982dc96"
       },
       "behavior": {
         "file": "../behaviors/algae-cycler.json",
@@ -40,11 +28,23 @@
       }
     },
     {
+      "id": "l4-express",
+      "basis": "Pure CORAL L4 specialist (under-bumper intake, 4.8 m/s swerve, 2.0 s DEEP CAGE).",
+      "concept": {
+        "file": "../concepts/l4-express.json",
+        "sha256": "b589830c3f614f9029000f553cb1cbd37d3c61fa9bf4c4fc24c199b0cb0a7c7d"
+      },
+      "behavior": {
+        "file": "../behaviors/coral-station-cycler.json",
+        "sha256": "c98be58e15bd0e991c05a8971ee94b25010894756c67adb9630c078c7d441152"
+      }
+    },
+    {
       "id": "low-reef-sprinter",
-      "basis": "Short, light, fast L1-L3 CORAL cycler with a DEEP CAGE climb (CP2 low-reef-sprinter behavior).",
+      "basis": "Fast L1-L3 CORAL sprayer (under-bumper pass-through, 5.2 m/s, 1.8 s DEEP CAGE).",
       "concept": {
         "file": "../concepts/low-reef-sprinter.json",
-        "sha256": "93d2de3a1319b78e8de2597c464db847bc95168023b60c4aeae3562653b847d1"
+        "sha256": "0dee7e54764c6690580229ceb01e23859e52fff1fc2c12db646309a528b19494"
       },
       "behavior": {
         "file": "../behaviors/reef-l1-sprinter.json",
@@ -52,8 +52,32 @@
       }
     },
     {
+      "id": "reef-and-net-shallow",
+      "basis": "Over-bumper intake + slower 4.5 s telescoping SHALLOW CAGE variant (1.38 m reach).",
+      "concept": {
+        "file": "../concepts/reef-and-net-shallow.json",
+        "sha256": "4a3ce9082906d92a392849fc88e7cf84ae183cdf9ae8691faa3d5aa2fadf434b"
+      },
+      "behavior": {
+        "file": "../behaviors/shallow-climb-cycler.json",
+        "sha256": "838c304a354a84a6d4dddd27df677c2ac93e316dbf102204e454352d00316ee2"
+      }
+    },
+    {
+      "id": "algae-net-specialist",
+      "basis": "ALGAE-first NET/PROCESSOR specialist (0.40 s intake, 0.35 s flick, 4.7 m/s) with slower secondary CORAL placer (under-bumper, 0.60 s, 1.6 m/s lift) and 2.0 s DEEP CAGE winch.",
+      "concept": {
+        "file": "../concepts/algae-net-specialist.json",
+        "sha256": "0e02c0176700688f9a9254d484877f9b39bd402e364f1f67050bbd2b63fcf869"
+      },
+      "behavior": {
+        "file": "../behaviors/algae-net-specialist.json",
+        "sha256": "26c4edb72400d0ea2d5bcf02fc0cc9f40da3a3ec5e6be457451d506a0341ee51"
+      }
+    },
+    {
       "id": "median-reference",
-      "basis": "The project cast's repaired median cycler (L4 reach, 1 CORAL, DEEP CAGE), as a yardstick.",
+      "basis": "Repaired median regional cycler benchmark control.",
       "concept": {
         "file": "../cast/bots/median-cycler.json",
         "sha256": "39ee8b7fe5d7ef792218f4b20b9d7c05892770eddeacc186c518d06486f649e1"
@@ -66,17 +90,7 @@
   ],
   "contexts": [
     {
-      "id": "regional-weak-partners",
-      "scenario": "../scenario/reefscape.json",
-      "slot": "B1",
-      "ecosystem": {
-        "file": "../cast/partners/weak.json",
-        "sha256": "efaad477dc8b3860873e0ac4bf4194bb2e2c9c14e4c9dc83eadbf23823671bef"
-      },
-      "basis": "Regional qualification with two rookie kit workhorse partners (B2-B3); RED is three median cyclers."
-    },
-    {
-      "id": "regional-mid",
+      "id": "regional",
       "scenario": "../scenario/reefscape.json",
       "slot": "B1",
       "basis": "Regional qualification on the native 2025 field; B2-B3 and R1-R3 are repaired median cyclers."
@@ -89,7 +103,7 @@
         "file": "../cast/ecosystems/strong-red.json",
         "sha256": "b79e909448af2ca84cbb19f24558656d63f0fa9058b7ac8b35e64a80e6107bd4"
       },
-      "basis": "Same median BLUE partners; RED is three championship cyclers (L4 + NET) with elite drivers."
+      "basis": "Median BLUE partners; RED is three championship cyclers with elite drivers."
     },
     {
       "id": "emergent-champion-mirror",
@@ -99,17 +113,27 @@
         "file": "../cast/ecosystems/emergent-champion-mirror.json",
         "sha256": "a914359522e8b49028f91b96b8330b5f12a9fdaa1f95b1f04f7f2af3e974c1a9"
       },
-      "basis": "CP3a emergent champion mirror (split-lane-offense): B1 paired with reef-and-net-hybrid and low-reef-sprinter vs full split-lane-offense mirror."
+      "basis": "CP3a emergent champion mirror (split-lane-offense vs split-lane-offense)."
     },
     {
-      "id": "emergent-best-counter",
+      "id": "best-counter",
       "scenario": "../scenario/reefscape.json",
       "slot": "B1",
       "ecosystem": {
         "file": "../cast/ecosystems/emergent-best-counter.json",
-        "sha256": "9980b3fe51b6ac5a0f94583088557ce425e7dcc3295680db5fda589945bbe944"
+        "sha256": "3622f220958b8106673fe811ddf31cc3a725fd642a1cf7f4fb58b9409c32d715"
       },
-      "basis": "CP3a emergent best counter (split-lane-offense vs pin-pressure): B1 inside split-lane-offense against reef-and-net-shallow, pin-defender control, and l4-coral-specialist."
+      "basis": "CP3a emergent best counter (split-lane-offense vs choke-control with corridor_warden)."
+    },
+    {
+      "id": "playoff-defense-pressure",
+      "scenario": "../scenario/reefscape.json",
+      "slot": "B1",
+      "ecosystem": {
+        "file": "../cast/ecosystems/playoff-defense-pressure.json",
+        "sha256": "863ac01af22d8c6c51d804276525f4e9f8029e7a4d5d18de2787e811c381ad69"
+      },
+      "basis": "Playoff triple defense pressure: RED fields corridor_warden, pin_and_release, and source_denier simultaneously against B1 paired with reef-and-net and l4-express."
     }
   ],
   "conceptSweeps": {

@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/concept-study@2",
   "id": "solo-scoring",
-  "basis": "3D MuJoCo solo-robot scoring capability study (B1 only, full native 2025 field, seeds 1-3). Verifies L1-L4 (maxPieces=1), NET, PROCESSOR, DEEP CAGE, human-player QC, and expected-vs-actual parity.",
+  "basis": "3D MuJoCo solo-robot scoring capability study (B1 only, full native 2025 field, seeds 1-3) on kernel 41c9d3dc. Verifies all 5 Championship-rerun candidates plus median-reference control across L1-L4 (maxPieces=1), NET, PROCESSOR, DEEP/SHALLOW CAGE, human-player QC, and expected-vs-actual parity.",
   "side": "blue",
   "mode": "physics3d",
   "seconds": 156,
@@ -10,26 +10,14 @@
     2,
     3
   ],
-  "kernelRevision": "bbce5459102dc6cf79b5e49f4d473e533c2f412c",
+  "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
   "roles": [
     {
-      "id": "l4-express",
-      "basis": "CORAL-only cycler with a fast two-stage elevator to L4 (1.83 m) and a DEEP CAGE climb (CP2 l4-coral-specialist behavior).",
-      "concept": {
-        "file": "../concepts/l4-express.json",
-        "sha256": "bfb453302184124e195a12d60566f12ad3a1b5dc5e63d339e0ff6aa4cebdf75b"
-      },
-      "behavior": {
-        "file": "../behaviors/coral-station-cycler.json",
-        "sha256": "c98be58e15bd0e991c05a8971ee94b25010894756c67adb9630c078c7d441152"
-      }
-    },
-    {
       "id": "reef-and-net",
-      "basis": "CORAL on every level plus REEF ALGAE placed in the NET/PROCESSOR, and a DEEP CAGE climb (CP2 reef-and-net-hybrid behavior).",
+      "basis": "Dual-stream CORAL (L1-L4) + REEF ALGAE (NET/PROCESSOR) hybrid with under-bumper CORAL intake, over-bumper ALGAE arm, and 2.2 s DEEP CAGE winch.",
       "concept": {
         "file": "../concepts/reef-and-net.json",
-        "sha256": "e1cb0951f698008c6a27076b5d015b754c365254d7d2f26b6d140d44aa7ae23c"
+        "sha256": "5cd381759d99d71d5276f874a79533bda216d5a8a472b709932ba3309982dc96"
       },
       "behavior": {
         "file": "../behaviors/algae-cycler.json",
@@ -37,11 +25,23 @@
       }
     },
     {
+      "id": "l4-express",
+      "basis": "CORAL-only L4 specialist with flush under-bumper intake, 2.8 m/s two-stage elevator, 4.8 m/s swerve, and 2.0 s DEEP CAGE winch.",
+      "concept": {
+        "file": "../concepts/l4-express.json",
+        "sha256": "b589830c3f614f9029000f553cb1cbd37d3c61fa9bf4c4fc24c199b0cb0a7c7d"
+      },
+      "behavior": {
+        "file": "../behaviors/coral-station-cycler.json",
+        "sha256": "c98be58e15bd0e991c05a8971ee94b25010894756c67adb9630c078c7d441152"
+      }
+    },
+    {
       "id": "low-reef-sprinter",
-      "basis": "Short, light, fast L1-L3 CORAL cycler with a DEEP CAGE climb (CP2 low-reef-sprinter behavior).",
+      "basis": "Lightweight zero-extension under-bumper L1-L3 CORAL sprayer (5.2 m/s) with 1.8 s DEEP CAGE winch.",
       "concept": {
         "file": "../concepts/low-reef-sprinter.json",
-        "sha256": "93d2de3a1319b78e8de2597c464db847bc95168023b60c4aeae3562653b847d1"
+        "sha256": "0dee7e54764c6690580229ceb01e23859e52fff1fc2c12db646309a528b19494"
       },
       "behavior": {
         "file": "../behaviors/reef-l1-sprinter.json",
@@ -49,8 +49,32 @@
       }
     },
     {
+      "id": "reef-and-net-shallow",
+      "basis": "Over-bumper intake + slower 4.5 s telescoping SHALLOW CAGE variant (1.38 m reach) for direct mount and climb-time trade-off comparison.",
+      "concept": {
+        "file": "../concepts/reef-and-net-shallow.json",
+        "sha256": "4a3ce9082906d92a392849fc88e7cf84ae183cdf9ae8691faa3d5aa2fadf434b"
+      },
+      "behavior": {
+        "file": "../behaviors/shallow-climb-cycler.json",
+        "sha256": "838c304a354a84a6d4dddd27df677c2ac93e316dbf102204e454352d00316ee2"
+      }
+    },
+    {
+      "id": "algae-net-specialist",
+      "basis": "ALGAE-first NET/PROCESSOR specialist (0.40 s intake, 0.35 s flick, 4.7 m/s) with slower secondary CORAL placer (under-bumper, 0.60 s, 1.6 m/s lift) and 2.0 s DEEP CAGE winch.",
+      "concept": {
+        "file": "../concepts/algae-net-specialist.json",
+        "sha256": "0e02c0176700688f9a9254d484877f9b39bd402e364f1f67050bbd2b63fcf869"
+      },
+      "behavior": {
+        "file": "../behaviors/algae-net-specialist.json",
+        "sha256": "26c4edb72400d0ea2d5bcf02fc0cc9f40da3a3ec5e6be457451d506a0341ee51"
+      }
+    },
+    {
       "id": "median-reference",
-      "basis": "The project cast's repaired median cycler (L4 reach, 1 CORAL, DEEP CAGE), as a yardstick.",
+      "basis": "Repaired median regional cycler benchmark control (L4 reach, 1 CORAL, over-bumper intake, 2.5 s DEEP CAGE).",
       "concept": {
         "file": "../cast/bots/median-cycler.json",
         "sha256": "39ee8b7fe5d7ef792218f4b20b9d7c05892770eddeacc186c518d06486f649e1"

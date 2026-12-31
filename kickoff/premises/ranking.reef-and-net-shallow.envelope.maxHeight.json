@@ -1,0 +1,28 @@
+{
+  "id": "ranking.reef-and-net-shallow.envelope.maxHeight",
+  "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+  "scenarioId": "ranking",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope max height 2.35 m (2350 mm), labelled assumed: Elevator carriage reaches over the NET (2.20 m).",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      2350
+    ]
+  },
+  "observes": "envelope.maxHeightMm",
+  "betterDirection": "lower",
+  "base": 2350,
+  "authored": {
+    "value": 2.35,
+    "unit": "m"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ranking.reef-and-net-shallow.envelope.frameWidth",
+  "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+  "scenarioId": "ranking",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope frame width 0.7 m (700 mm), labelled assumed: Seeded square swerve frame within 3.048 m perimeter limit.",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      700
+    ]
+  },
+  "observes": "envelope.frameWidthMm",
+  "betterDirection": "lower",
+  "base": 700,
+  "authored": {
+    "value": 0.7,
+    "unit": "m"
+  }
+}

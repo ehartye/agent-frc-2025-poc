@@ -1,8 +1,8 @@
 {
   "schema": "agent-frc/concept-ecosystem@1",
   "id": "emergent-best-counter",
-  "name": "Emergent Best Counter (split-lane-offense vs pin-pressure)",
-  "basis": "Tests B1 inside split-lane-offense's partner structure against its strongest empirical counter (pin-pressure).",
+  "name": "Emergent Best Counter (split-lane-offense vs choke-control)",
+  "basis": "Tests B1 inside split-lane-offense's partner structure against its strongest empirical counter (choke-control).",
   "slots": {
     "B2": {
       "bot": "../../concepts/reef-and-net.json",
@@ -17,14 +17,14 @@
       "driver": "veteran"
     },
     "R1": {
-      "bot": "../../concepts/reef-and-net-shallow.json",
-      "behavior": "../../behaviors/shallow-climb-cycler.json",
-      "archetypeId": "reef-and-net-shallow",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
+      "archetypeId": "reef-and-net-hybrid",
       "driver": "veteran"
     },
     "R2": {
       "bot": "../bots/kit-workhorse.json",
-      "behavior": "../../behaviors/pin-defender.json",
+      "behavior": "../../behaviors/corridor-warden.json",
       "baselineControl": true,
       "driver": "veteran"
     },
