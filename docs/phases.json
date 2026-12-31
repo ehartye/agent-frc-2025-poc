@@ -1,0 +1,25 @@
+{
+  "schema": "agent-frc/project-phases@1",
+  "title": "Robot Engineering Hub",
+  "subtitle": "Unified Pit Control Deck linking published Conceptual, Preliminary, and Detailed design phases.",
+  "standalone": true,
+  "contracts": {
+    "conceptHandoff": false,
+    "preliminaryHandoff": false,
+    "openReturns": 0
+  },
+  "phases": [
+    {
+      "id": "concept",
+      "label": "Concept",
+      "title": "Conceptual Design",
+      "href": "concept/index.html",
+      "present": true,
+      "version": "CP4",
+      "status": "approved",
+      "statusLabel": "SELECTED",
+      "syncState": "Standalone",
+      "summary": "Selected concept: reef-and-net."
+    }
+  ]
+}
