@@ -15,7 +15,10 @@
     }
   },
   "designStatus": {
-    "1.0": "in-progress"
+    "1.0": "effective"
   },
-  "current": "1.0"
+  "current": "1.0",
+  "accepted": {
+    "1.0": "2026-12-31"
+  }
 }

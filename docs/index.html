@@ -289,9 +289,20 @@ h3{font-size:1.28rem}
         <span class="site-context">Pit Control Deck · Project Hub</span>
       </div>
     </div>
-    <nav class="pit-phase-switcher" id="pit-phase-switcher" aria-label="Project phases" data-active-phase="hub" data-base-path="./" hidden>
+    <nav class="pit-phase-switcher" id="pit-phase-switcher" aria-label="Project phases" data-active-phase="hub" data-base-path="./">
     <div class="pit-phase-bar">
-      <div class="pit-phase-list" id="pit-phase-list"></div>
+      <a class="pit-phase-hub" href="./index.html" aria-current="page">Project Hub</a>
+      <div class="pit-phase-list" id="pit-phase-list"><a class="pit-phase-item" href="./concept/index.html" data-phase-id="concept">
+      <span class="pit-phase-name">Concept</span>
+      <span class="pit-phase-ver">CP4</span>
+      <span class="cp-pill cp-pill--approved">SELECTED</span>
+      <span class="cp-pill cp-pill--standalone" data-sync-badge="true">Standalone</span>
+    </a><a class="pit-phase-item" href="./preliminary-design/index.html" data-phase-id="preliminary">
+      <span class="pit-phase-name">Preliminary</span>
+      <span class="pit-phase-ver">1.0</span>
+      <span class="cp-pill cp-pill--effective">EFFECTIVE</span>
+      <span class="cp-pill cp-pill--standalone" data-sync-badge="true">Standalone</span>
+    </a></div>
     </div>
   </nav>
   </header>
@@ -301,8 +312,8 @@ h3{font-size:1.28rem}
     <p class="lead">Unified Pit Control Deck linking published Conceptual, Preliminary, and Detailed design phases.</p>
     <section class="status-banner" id="hub-status">
       <div>
-        <span class="status-pill">1 PHASE PUBLISHED</span>
-        <p style="margin:.4rem 0 0">Standalone Conceptual Design publication active.</p>
+        <span class="status-pill">2 PHASES PUBLISHED</span>
+        <p style="margin:.4rem 0 0">2 engineering phases published with non-blocking contract sync visibility.</p>
       </div>
     </section>
     <section class="hub-grid" id="hub-phases" aria-label="Published engineering phases">
@@ -324,6 +335,26 @@ h3{font-size:1.28rem}
         </dl>
         <div class="cta-row" style="margin-top:auto">
           <a class="cta" href="./concept/index.html">Open Conceptual Design</a>
+        </div>
+      </article>
+<article class="hub-card" data-phase="preliminary">
+        <div class="hub-card-head">
+          <div>
+            <p class="eyebrow">Preliminary Phase</p>
+            <h3>Preliminary Design</h3>
+          </div>
+          <div class="hub-card-pills">
+            <span class="cp-pill cp-pill--effective">EFFECTIVE</span>
+            <span class="cp-pill cp-pill--standalone" data-sync-badge="true">Standalone</span>
+          </div>
+        </div>
+        <p class="muted" style="margin:0">1 published preliminary release (active: 1.0).</p>
+        <dl class="hub-meta">
+          <div><dt>Active</dt><dd>1.0</dd></div>
+          <div><dt>Contract Sync</dt><dd>Standalone</dd></div>
+        </dl>
+        <div class="cta-row" style="margin-top:auto">
+          <a class="cta" href="./preliminary-design/index.html">Open Preliminary Design</a>
         </div>
       </article>
     </section>
