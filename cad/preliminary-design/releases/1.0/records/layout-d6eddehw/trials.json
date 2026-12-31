@@ -1,0 +1,4608 @@
+{
+ "schema": "frc-design-kernel/trial-campaign@3",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "design": {
+  "name": "Reef and Net 1.0",
+  "source": "design.json"
+ },
+ "cost": {
+  "runsAtMost": 456,
+  "stepsAtMost": 846400,
+  "runs": 66,
+  "stepsRun": 31974
+ },
+ "custom": [],
+ "trials": {
+  "coral_floor_acquire": {
+   "engine": {
+    "name": "planar",
+    "version": "0.1.0",
+    "commit": null
+   },
+   "definition": {
+    "engine": "planar",
+    "assumes": [
+     {
+      "id": "square-coral-approach",
+      "text": "Robot drives forward at 1.2 m/s square to a stationary 114.3 mm OD CORAL lying across the intake path on carpet."
+     }
+    ],
+    "plane": {
+     "normal": "y",
+     "atMm": 0.0
+    },
+    "pose": "intake_deployed",
+    "stepS": 0.0005,
+    "durationS": 1.1,
+    "traceS": 0.01,
+    "fitToleranceMm": 4.0,
+    "piece": {
+     "use": "coral",
+     "start": {
+      "atMm": [
+       660.0,
+       57.15
+      ],
+      "velocityMps": [
+       -1.2,
+       0.0
+      ]
+     }
+    },
+    "surfaces": [
+     {
+      "name": "carpet_floor",
+      "material": "carpet_floor",
+      "segmentsMm": [
+       [
+        150.0,
+        0.0
+       ],
+       [
+        740.0,
+        0.0
+       ]
+      ]
+     },
+     {
+      "solid": "intake_roller",
+      "material": "urethane_roller"
+     },
+     {
+      "solid": "intake_upper_roller",
+      "material": "urethane_roller"
+     },
+     {
+      "solid": "intake_scoop",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "bumper_front",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "intake_ramp",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "funnel_wall_front",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "funnel_floor",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "funnel_wall_rear",
+      "material": "polycarb_ramp"
+     }
+    ],
+    "commands": {
+     "intake_roller_drive": {
+      "mode": "speed",
+      "setpointMps": 6.0,
+      "busV": 12.0
+     }
+    },
+    "events": [
+     {
+      "name": "acquired",
+      "when": {
+       "all": [
+        {
+         "signal": "xMm",
+         "below": 335.0
+        },
+        {
+         "signal": "zMm",
+         "below": 290.0
+        }
+       ]
+      },
+      "outcome": "acquired"
+     }
+    ],
+    "pass": {
+     "outcomes": [
+      "acquired"
+     ]
+    },
+    "adjustments": [
+     "intake_roller_slot"
+    ],
+    "control": {
+     "change": {
+      "commands.intake_roller_drive.busV": null
+     },
+     "note": "Unpowering the intake roller leaves floor CORAL outside the bumper instead of pulling it into the funnel bay."
+    },
+    "pieces": {
+     "coral": {
+      "shape": {
+       "kind": "cylinder",
+       "fromMm": [
+        0.0,
+        -150.81,
+        0.0
+       ],
+       "toMm": [
+        0.0,
+        150.81,
+        0.0
+       ],
+       "radiusMm": 57.15
+      },
+      "massKg": {
+       "value": 0.6577,
+       "assumed": [
+        0.499,
+        0.8165
+       ]
+      }
+     }
+    },
+    "materials": {
+     "carpet_floor": {
+      "stiffnessNPerM": {
+       "value": 80000.0,
+       "assumed": [
+        55000.0,
+        110000.0
+       ]
+      },
+      "restitution": {
+       "value": 0.3,
+       "assumed": [
+        0.22,
+        0.38
+       ]
+      },
+      "friction": {
+       "value": 0.65,
+       "assumed": [
+        0.5,
+        0.8
+       ]
+      }
+     },
+     "polycarb_ramp": {
+      "stiffnessNPerM": {
+       "value": 65000.0,
+       "assumed": [
+        45000.0,
+        90000.0
+       ]
+      },
+      "restitution": {
+       "value": 0.22,
+       "assumed": [
+        0.15,
+        0.3
+       ]
+      },
+      "friction": {
+       "value": 0.28,
+       "assumed": [
+        0.22,
+        0.35
+       ]
+      }
+     },
+     "urethane_roller": {
+      "stiffnessNPerM": {
+       "value": 24000.0,
+       "assumed": [
+        18000.0,
+        30000.0
+       ]
+      },
+      "restitution": {
+       "value": 0.25,
+       "assumed": [
+        0.18,
+        0.32
+       ]
+      },
+      "friction": {
+       "value": 1.0,
+       "assumed": [
+        0.8,
+        1.2
+       ]
+      }
+     }
+    },
+    "drives": {
+     "intake_roller_drive": {
+      "motor": "kraken_x60",
+      "motorSolid": "intake_roller_motor",
+      "gear": 4.0,
+      "efficiency": {
+       "value": 0.88,
+       "assumed": [
+        0.82,
+        0.93
+       ]
+      },
+      "supplyLimitA": 35,
+      "statorLimitA": 55,
+      "radiusMm": 24.0,
+      "inertiaKgM2": {
+       "value": 0.0005,
+       "assumed": [
+        0.0003,
+        0.0008
+       ]
+      },
+      "turns": [
+       {
+        "solid": "intake_roller",
+        "axis": [
+         0,
+         1,
+         0
+        ]
+       },
+       {
+        "solid": "intake_upper_roller",
+        "axis": [
+         0,
+         1,
+         0
+        ]
+       }
+      ],
+      "note": "Over-bumper CORAL acquisition rollers (+speed pulls floor CORAL up scoop over bumper)."
+     }
+    },
+    "motors": {
+     "kraken_x60": {
+      "note": "FOC brushless traction/elevator motor class (12 V nominal).",
+      "ktNmPerA": {
+       "value": 0.0194,
+       "assumed": [
+        0.018,
+        0.0208
+       ]
+      },
+      "ohm": {
+       "value": 0.0249,
+       "assumed": [
+        0.022,
+        0.03
+       ]
+      },
+      "keVsPerRad": {
+       "value": 0.0191,
+       "assumed": [
+        0.018,
+        0.0205
+       ]
+      }
+     }
+    }
+   },
+   "assumptions": {
+    "stated": [
+     {
+      "id": "square-coral-approach",
+      "text": "Robot drives forward at 1.2 m/s square to a stationary 114.3 mm OD CORAL lying across the intake path on carpet."
+     }
+    ],
+    "engine": [
+     {
+      "id": "in-plane",
+      "text": "The piece stays in the section plane: no sideways drift, yaw or tilt, and nothing touches it off the plane."
+     },
+     {
+      "id": "single-piece",
+      "text": "One free piece. No other piece is present or touches it."
+     },
+     {
+      "id": "round-piece",
+      "text": "The piece is round in the section and stays round; it is squashed only through the contact spring."
+     },
+     {
+      "id": "rigid-surfaces",
+      "text": "Surfaces do not bend or shift. All give is in the contact spring of each material."
+     },
+     {
+      "id": "spring-contact",
+      "text": "Contact is a spring and damper with friction, not a measured force curve."
+     },
+     {
+      "id": "section-outline",
+      "text": "Each solid acts through its outline in the section plane, the same along the whole width of the piece."
+     },
+     {
+      "id": "no-air",
+      "text": "No air drag or lift, unless a custom force law adds one."
+     },
+     {
+      "id": "fixed-step",
+      "text": "Time moves in fixed steps; the half-step repeat is the check on the step."
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "path": "pieces.coral.massKg",
+     "value": 0.6577,
+     "source": "assumed",
+     "range": [
+      0.499,
+      0.8165
+     ]
+    },
+    {
+     "path": "materials.carpet_floor.stiffnessNPerM",
+     "value": 80000.0,
+     "source": "assumed",
+     "range": [
+      55000.0,
+      110000.0
+     ]
+    },
+    {
+     "path": "materials.carpet_floor.restitution",
+     "value": 0.3,
+     "source": "assumed",
+     "range": [
+      0.22,
+      0.38
+     ]
+    },
+    {
+     "path": "materials.carpet_floor.friction",
+     "value": 0.65,
+     "source": "assumed",
+     "range": [
+      0.5,
+      0.8
+     ]
+    },
+    {
+     "path": "materials.polycarb_ramp.stiffnessNPerM",
+     "value": 65000.0,
+     "source": "assumed",
+     "range": [
+      45000.0,
+      90000.0
+     ]
+    },
+    {
+     "path": "materials.polycarb_ramp.restitution",
+     "value": 0.22,
+     "source": "assumed",
+     "range": [
+      0.15,
+      0.3
+     ]
+    },
+    {
+     "path": "materials.polycarb_ramp.friction",
+     "value": 0.28,
+     "source": "assumed",
+     "range": [
+      0.22,
+      0.35
+     ]
+    },
+    {
+     "path": "materials.urethane_roller.stiffnessNPerM",
+     "value": 24000.0,
+     "source": "assumed",
+     "range": [
+      18000.0,
+      30000.0
+     ]
+    },
+    {
+     "path": "materials.urethane_roller.restitution",
+     "value": 0.25,
+     "source": "assumed",
+     "range": [
+      0.18,
+      0.32
+     ]
+    },
+    {
+     "path": "materials.urethane_roller.friction",
+     "value": 1.0,
+     "source": "assumed",
+     "range": [
+      0.8,
+      1.2
+     ]
+    },
+    {
+     "path": "motors.kraken_x60.ktNmPerA",
+     "value": 0.0194,
+     "source": "assumed",
+     "range": [
+      0.018,
+      0.0208
+     ]
+    },
+    {
+     "path": "motors.kraken_x60.ohm",
+     "value": 0.0249,
+     "source": "assumed",
+     "range": [
+      0.022,
+      0.03
+     ]
+    },
+    {
+     "path": "motors.kraken_x60.keVsPerRad",
+     "value": 0.0191,
+     "source": "assumed",
+     "range": [
+      0.018,
+      0.0205
+     ]
+    },
+    {
+     "path": "drives.intake_roller_drive.efficiency",
+     "value": 0.88,
+     "source": "assumed",
+     "range": [
+      0.82,
+      0.93
+     ]
+    },
+    {
+     "path": "drives.intake_roller_drive.inertiaKgM2",
+     "value": 0.0005,
+     "source": "assumed",
+     "range": [
+      0.0003,
+      0.0008
+     ]
+    }
+   ],
+   "saw": {
+    "plane": {
+     "normal": "y",
+     "atMm": 0.0
+    },
+    "pose": "intake_deployed",
+    "sections": [
+     {
+      "solid": "intake_roller",
+      "segments": 0,
+      "arcs": 1,
+      "drive": "intake_roller_drive"
+     },
+     {
+      "solid": "intake_upper_roller",
+      "segments": 0,
+      "arcs": 1,
+      "drive": "intake_roller_drive"
+     },
+     {
+      "solid": "intake_scoop",
+      "segments": 6,
+      "arcs": 0,
+      "drive": null
+     },
+     {
+      "solid": "bumper_front",
+      "segments": 4,
+      "arcs": 0,
+      "drive": null
+     },
+     {
+      "solid": "intake_ramp",
+      "segments": 4,
+      "arcs": 0,
+      "drive": null
+     },
+     {
+      "solid": "funnel_wall_front",
+      "segments": 4,
+      "arcs": 0,
+      "drive": null
+     },
+     {
+      "solid": "funnel_floor",
+      "segments": 4,
+      "arcs": 0,
+      "drive": null
+     },
+     {
+      "solid": "funnel_wall_rear",
+      "segments": 4,
+      "arcs": 0,
+      "drive": null
+     }
+    ],
+    "typedSurfaces": [
+     "carpet_floor"
+    ],
+    "piece": {
+     "piece": "coral",
+     "shape": "cylinder",
+     "sectionRadiusMm": 57.15,
+     "inertiaFactor": 0.5
+    }
+   },
+   "result": "passed",
+   "findings": [],
+   "touchedHulled": [],
+   "firstUnmet": null,
+   "nominal": {
+    "id": "nominal",
+    "changes": {},
+    "stepS": 0.0005,
+    "outcome": "acquired",
+    "met": true,
+    "firstUnmet": null,
+    "endS": 0.33000000000000024,
+    "steps": 660,
+    "measures": {},
+    "events": [
+     {
+      "t": 0.33,
+      "event": "acquired"
+     }
+    ],
+    "end": {
+     "piece": [
+      0.3349788263966919,
+      0.25200832810411955,
+      -1.3887971366742484,
+      -0.11627488270277239,
+      42.53595958883239
+     ],
+     "drives": {
+      "intake_roller_drive": 3.770902812846833
+     },
+     "hingesDeg": {}
+    },
+    "trace": {
+     "columns": [
+      "tS",
+      "xMm",
+      "zMm",
+      "spinRadps",
+      "drive.intake_roller_drive.speedMps",
+      "drive.intake_roller_drive.currentA",
+      "drive.intake_roller_drive.supplyA"
+     ],
+     "rows": [
+      [
+       0.0,
+       660.0,
+       57.15,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.01,
+       648.2679,
+       57.0472,
+       2.2674,
+       1.8028,
+       55.0,
+       31.2651
+      ],
+      [
+       0.02,
+       637.2581,
+       57.0752,
+       4.4347,
+       3.299,
+       37.3746,
+       35.0
+      ],
+      [
+       0.03,
+       626.8629,
+       57.0679,
+       6.6906,
+       3.7642,
+       0.8826,
+       0.8826
+      ],
+      [
+       0.04,
+       617.111,
+       57.0697,
+       8.9078,
+       3.7696,
+       0.008,
+       0.008
+      ],
+      [
+       0.05,
+       607.9951,
+       57.0693,
+       11.1387,
+       3.7696,
+       0.0001,
+       0.0001
+      ],
+      [
+       0.06,
+       599.4188,
+       56.8398,
+       18.3035,
+       3.6954,
+       8.2267,
+       8.2267
+      ],
+      [
+       0.07,
+       585.4048,
+       55.3143,
+       37.7769,
+       3.5577,
+       29.284,
+       29.284
+      ],
+      [
+       0.08,
+       563.9322,
+       55.0698,
+       36.5718,
+       3.7675,
+       0.8358,
+       0.8358
+      ],
+      [
+       0.09,
+       542.9251,
+       56.0938,
+       36.1303,
+       3.8947,
+       0.0,
+       0.0
+      ],
+      [
+       0.1,
+       523.2903,
+       58.3168,
+       28.8526,
+       3.9244,
+       0.0,
+       0.0
+      ],
+      [
+       0.11,
+       515.6601,
+       73.1365,
+       42.8888,
+       3.5545,
+       29.9321,
+       29.9321
+      ],
+      [
+       0.12,
+       505.1332,
+       91.905,
+       36.6922,
+       3.6986,
+       8.7534,
+       8.7534
+      ],
+      [
+       0.13,
+       499.5965,
+       110.9212,
+       38.9138,
+       3.6595,
+       14.0996,
+       14.0996
+      ],
+      [
+       0.14,
+       497.1003,
+       131.5571,
+       39.2184,
+       3.7584,
+       2.4315,
+       2.4315
+      ],
+      [
+       0.15,
+       496.5294,
+       154.2011,
+       39.9597,
+       4.0454,
+       0.0,
+       0.0
+      ],
+      [
+       0.16,
+       497.3906,
+       175.9111,
+       39.4734,
+       4.1621,
+       0.0,
+       0.0
+      ],
+      [
+       0.17,
+       498.4258,
+       196.5313,
+       39.4734,
+       4.1621,
+       0.0,
+       0.0
+      ],
+      [
+       0.18,
+       499.4609,
+       216.1708,
+       39.4734,
+       4.1621,
+       0.0,
+       0.0
+      ],
+      [
+       0.19,
+       492.1591,
+       224.5275,
+       69.6831,
+       3.79,
+       0.0,
+       0.0
+      ],
+      [
+       0.2,
+       482.2307,
+       220.5104,
+       57.684,
+       3.877,
+       0.0,
+       0.0
+      ],
+      [
+       0.21,
+       478.9192,
+       225.4176,
+       60.2423,
+       3.7242,
+       6.2027,
+       6.2027
+      ],
+      [
+       0.22,
+       473.6246,
+       229.8,
+       55.5245,
+       3.7244,
+       5.7275,
+       5.7275
+      ],
+      [
+       0.23,
+       465.3444,
+       235.4013,
+       48.2275,
+       3.7424,
+       3.7481,
+       3.7481
+      ],
+      [
+       0.24,
+       452.8625,
+       241.4731,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.25,
+       439.8038,
+       246.4634,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.26,
+       426.7451,
+       250.473,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.27,
+       413.6865,
+       253.5019,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.28,
+       400.6278,
+       255.5502,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.29,
+       387.5691,
+       256.6178,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.3,
+       374.5105,
+       256.7047,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.31,
+       361.4518,
+       255.811,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.32,
+       348.3931,
+       253.9366,
+       44.7129,
+       3.7709,
+       0.0,
+       0.0
+      ],
+      [
+       0.33,
+       334.9788,
+       252.0083,
+       42.536,
+       3.7709,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "contacts": {
+     "carpet_floor": [
+      [
+       0.001,
+       0.0505,
+       0.1038
+      ],
+      [
+       0.051,
+       0.096,
+       2.1391
+      ]
+     ],
+     "intake_roller": [
+      [
+       0.058,
+       0.0965,
+       6.2009
+      ],
+      [
+       0.1045,
+       0.154,
+       12.5722
+      ],
+      [
+       0.1545,
+       0.159,
+       4.4339
+      ]
+     ],
+     "intake_scoop": [
+      [
+       0.099,
+       0.1485,
+       5.0155
+      ],
+      [
+       0.149,
+       0.1585,
+       3.07
+      ],
+      [
+       0.199,
+       0.2385,
+       1.1076
+      ]
+     ],
+     "intake_upper_roller": [
+      [
+       0.182,
+       0.197,
+       5.6943
+      ],
+      [
+       0.205,
+       0.241,
+       4.0033
+      ]
+     ],
+     "intake_ramp": [
+      [
+       0.3245,
+       0.33,
+       0.1923
+      ]
+     ]
+    }
+   },
+   "stepComparison": {
+    "coarseS": 0.0005,
+    "fineS": 0.00025,
+    "coarseOutcome": "acquired",
+    "fineOutcome": "acquired",
+    "sameOutcome": true,
+    "measures": {},
+    "converged": true
+   },
+   "control": {
+    "note": "Unpowering the intake roller leaves floor CORAL outside the bumper instead of pulling it into the funnel bay.",
+    "change": {
+     "commands.intake_roller_drive.busV": null
+    },
+    "outcome": "timeout",
+    "met": false,
+    "rejected": true,
+    "firstUnmet": "outcome was \"timeout\""
+   },
+   "ranges": [
+    {
+     "input": "pieces.coral.massKg",
+     "unit": "",
+     "nominal": 0.6577,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.499,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "pieces.coral.massKg = 0.499"
+      },
+      {
+       "value": 0.8165,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "pieces.coral.massKg = 0.8165"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.499,
+      0.8165
+     ]
+    },
+    {
+     "input": "materials.carpet_floor.stiffnessNPerM",
+     "unit": "",
+     "nominal": 80000.0,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 55000.0,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.carpet_floor.stiffnessNPerM = 55000"
+      },
+      {
+       "value": 110000.0,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.carpet_floor.stiffnessNPerM = 110000"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      55000.0,
+      110000.0
+     ]
+    },
+    {
+     "input": "materials.carpet_floor.restitution",
+     "unit": "",
+     "nominal": 0.3,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.22,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.carpet_floor.restitution = 0.22"
+      },
+      {
+       "value": 0.38,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.carpet_floor.restitution = 0.38"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.22,
+      0.38
+     ]
+    },
+    {
+     "input": "materials.carpet_floor.friction",
+     "unit": "",
+     "nominal": 0.65,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.5,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.carpet_floor.friction = 0.5"
+      },
+      {
+       "value": 0.8,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.carpet_floor.friction = 0.8"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.5,
+      0.8
+     ]
+    },
+    {
+     "input": "materials.polycarb_ramp.stiffnessNPerM",
+     "unit": "",
+     "nominal": 65000.0,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 45000.0,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.polycarb_ramp.stiffnessNPerM = 45000"
+      },
+      {
+       "value": 90000.0,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.polycarb_ramp.stiffnessNPerM = 90000"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      45000.0,
+      90000.0
+     ]
+    },
+    {
+     "input": "materials.polycarb_ramp.restitution",
+     "unit": "",
+     "nominal": 0.22,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.15,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.polycarb_ramp.restitution = 0.15"
+      },
+      {
+       "value": 0.3,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.polycarb_ramp.restitution = 0.3"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.15,
+      0.3
+     ]
+    },
+    {
+     "input": "materials.polycarb_ramp.friction",
+     "unit": "",
+     "nominal": 0.28,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.22,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.polycarb_ramp.friction = 0.22"
+      },
+      {
+       "value": 0.35,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.polycarb_ramp.friction = 0.35"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.22,
+      0.35
+     ]
+    },
+    {
+     "input": "materials.urethane_roller.stiffnessNPerM",
+     "unit": "",
+     "nominal": 24000.0,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 18000.0,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.urethane_roller.stiffnessNPerM = 18000"
+      },
+      {
+       "value": 30000.0,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.urethane_roller.stiffnessNPerM = 30000"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      18000.0,
+      30000.0
+     ]
+    },
+    {
+     "input": "materials.urethane_roller.restitution",
+     "unit": "",
+     "nominal": 0.25,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.18,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.urethane_roller.restitution = 0.18"
+      },
+      {
+       "value": 0.32,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.urethane_roller.restitution = 0.32"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.18,
+      0.32
+     ]
+    },
+    {
+     "input": "materials.urethane_roller.friction",
+     "unit": "",
+     "nominal": 1.0,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.8,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.urethane_roller.friction = 0.8"
+      },
+      {
+       "value": 1.2,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "materials.urethane_roller.friction = 1.2"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.8,
+      1.2
+     ]
+    },
+    {
+     "input": "motors.kraken_x60.ktNmPerA",
+     "unit": "",
+     "nominal": 0.0194,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.018,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "motors.kraken_x60.ktNmPerA = 0.018"
+      },
+      {
+       "value": 0.0208,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "motors.kraken_x60.ktNmPerA = 0.0208"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.018,
+      0.0208
+     ]
+    },
+    {
+     "input": "motors.kraken_x60.ohm",
+     "unit": "",
+     "nominal": 0.0249,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.022,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "motors.kraken_x60.ohm = 0.022"
+      },
+      {
+       "value": 0.03,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "motors.kraken_x60.ohm = 0.03"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.022,
+      0.03
+     ]
+    },
+    {
+     "input": "motors.kraken_x60.keVsPerRad",
+     "unit": "",
+     "nominal": 0.0191,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.018,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "motors.kraken_x60.keVsPerRad = 0.018"
+      },
+      {
+       "value": 0.0205,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "motors.kraken_x60.keVsPerRad = 0.0205"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.018,
+      0.0205
+     ]
+    },
+    {
+     "input": "drives.intake_roller_drive.efficiency",
+     "unit": "",
+     "nominal": 0.88,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.82,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "drives.intake_roller_drive.efficiency = 0.82"
+      },
+      {
+       "value": 0.93,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "drives.intake_roller_drive.efficiency = 0.93"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.82,
+      0.93
+     ]
+    },
+    {
+     "input": "drives.intake_roller_drive.inertiaKgM2",
+     "unit": "",
+     "nominal": 0.0005,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.0003,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "drives.intake_roller_drive.inertiaKgM2 = 0.0003"
+      },
+      {
+       "value": 0.0008,
+       "met": true,
+       "outcome": "acquired",
+       "measures": {},
+       "run": "drives.intake_roller_drive.inertiaKgM2 = 0.0008"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.0003,
+      0.0008
+     ]
+    }
+   ],
+   "coverage": [],
+   "grid": null,
+   "sensitivity": [
+    {
+     "input": "drives.intake_roller_drive.efficiency",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "drives.intake_roller_drive.inertiaKgM2",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.carpet_floor.friction",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.carpet_floor.restitution",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.carpet_floor.stiffnessNPerM",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.polycarb_ramp.friction",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.polycarb_ramp.restitution",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.polycarb_ramp.stiffnessNPerM",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.urethane_roller.friction",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.urethane_roller.restitution",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.urethane_roller.stiffnessNPerM",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "motors.kraken_x60.keVsPerRad",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "motors.kraken_x60.ktNmPerA",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "motors.kraken_x60.ohm",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "pieces.coral.massKg",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    }
+   ],
+   "handForward": {
+    "nominal": {
+     "pieces.coral.massKg": 0.6577,
+     "materials.carpet_floor.stiffnessNPerM": 80000.0,
+     "materials.carpet_floor.restitution": 0.3,
+     "materials.carpet_floor.friction": 0.65,
+     "materials.polycarb_ramp.stiffnessNPerM": 65000.0,
+     "materials.polycarb_ramp.restitution": 0.22,
+     "materials.polycarb_ramp.friction": 0.28,
+     "materials.urethane_roller.stiffnessNPerM": 24000.0,
+     "materials.urethane_roller.restitution": 0.25,
+     "materials.urethane_roller.friction": 1.0,
+     "motors.kraken_x60.ktNmPerA": 0.0194,
+     "motors.kraken_x60.ohm": 0.0249,
+     "motors.kraken_x60.keVsPerRad": 0.0191,
+     "drives.intake_roller_drive.efficiency": 0.88,
+     "drives.intake_roller_drive.inertiaKgM2": 0.0005
+    },
+    "passingRanges": {
+     "pieces.coral.massKg": [
+      0.499,
+      0.8165
+     ],
+     "materials.carpet_floor.stiffnessNPerM": [
+      55000.0,
+      110000.0
+     ],
+     "materials.carpet_floor.restitution": [
+      0.22,
+      0.38
+     ],
+     "materials.carpet_floor.friction": [
+      0.5,
+      0.8
+     ],
+     "materials.polycarb_ramp.stiffnessNPerM": [
+      45000.0,
+      90000.0
+     ],
+     "materials.polycarb_ramp.restitution": [
+      0.15,
+      0.3
+     ],
+     "materials.polycarb_ramp.friction": [
+      0.22,
+      0.35
+     ],
+     "materials.urethane_roller.stiffnessNPerM": [
+      18000.0,
+      30000.0
+     ],
+     "materials.urethane_roller.restitution": [
+      0.18,
+      0.32
+     ],
+     "materials.urethane_roller.friction": [
+      0.8,
+      1.2
+     ],
+     "motors.kraken_x60.ktNmPerA": [
+      0.018,
+      0.0208
+     ],
+     "motors.kraken_x60.ohm": [
+      0.022,
+      0.03
+     ],
+     "motors.kraken_x60.keVsPerRad": [
+      0.018,
+      0.0205
+     ],
+     "drives.intake_roller_drive.efficiency": [
+      0.82,
+      0.93
+     ],
+     "drives.intake_roller_drive.inertiaKgM2": [
+      0.0003,
+      0.0008
+     ]
+    },
+    "marginalEdges": [],
+    "sensitivity": [
+     "drives.intake_roller_drive.efficiency",
+     "drives.intake_roller_drive.inertiaKgM2",
+     "materials.carpet_floor.friction",
+     "materials.carpet_floor.restitution",
+     "materials.carpet_floor.stiffnessNPerM",
+     "materials.polycarb_ramp.friction",
+     "materials.polycarb_ramp.restitution",
+     "materials.polycarb_ramp.stiffnessNPerM",
+     "materials.urethane_roller.friction",
+     "materials.urethane_roller.restitution",
+     "materials.urethane_roller.stiffnessNPerM",
+     "motors.kraken_x60.keVsPerRad",
+     "motors.kraken_x60.ktNmPerA",
+     "motors.kraken_x60.ohm",
+     "pieces.coral.massKg"
+    ],
+    "control": {
+     "commands.intake_roller_drive.busV": null
+    },
+    "adjustmentSettings": [],
+    "assumptionIds": [
+     "square-coral-approach",
+     "in-plane",
+     "single-piece",
+     "round-piece",
+     "rigid-surfaces",
+     "spring-contact",
+     "section-outline",
+     "no-air",
+     "fixed-step"
+    ]
+   },
+   "runs": [
+    {
+     "id": "nominal",
+     "changes": {},
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33000000000000024,
+     "steps": 660,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.33,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "half step",
+     "changes": {},
+     "stepS": 0.00025,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.3297499999999914,
+     "steps": 1319,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.32975,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "control",
+     "changes": {
+      "commands.intake_roller_drive.busV": null
+     },
+     "stepS": 0.0005,
+     "outcome": "timeout",
+     "met": false,
+     "firstUnmet": "outcome was \"timeout\"",
+     "endS": 1.1004999999999343,
+     "steps": 2201,
+     "measures": {},
+     "events": []
+    },
+    {
+     "id": "pieces.coral.massKg = 0.499",
+     "changes": {
+      "pieces.coral.massKg": 0.499
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.32350000000000023,
+     "steps": 647,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3235,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "pieces.coral.massKg = 0.8165",
+     "changes": {
+      "pieces.coral.massKg": 0.8165
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33800000000000024,
+     "steps": 676,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.338,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.stiffnessNPerM = 55000",
+     "changes": {
+      "materials.carpet_floor.stiffnessNPerM": 55000.0
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33150000000000024,
+     "steps": 663,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3315,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.stiffnessNPerM = 110000",
+     "changes": {
+      "materials.carpet_floor.stiffnessNPerM": 110000.0
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33000000000000024,
+     "steps": 660,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.33,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.restitution = 0.22",
+     "changes": {
+      "materials.carpet_floor.restitution": 0.22
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33050000000000024,
+     "steps": 661,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3305,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.restitution = 0.38",
+     "changes": {
+      "materials.carpet_floor.restitution": 0.38
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33000000000000024,
+     "steps": 660,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.33,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.friction = 0.5",
+     "changes": {
+      "materials.carpet_floor.friction": 0.5
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.32750000000000024,
+     "steps": 655,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3275,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.friction = 0.8",
+     "changes": {
+      "materials.carpet_floor.friction": 0.8
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33400000000000024,
+     "steps": 668,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.334,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.stiffnessNPerM = 45000",
+     "changes": {
+      "materials.polycarb_ramp.stiffnessNPerM": 45000.0
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.36850000000000027,
+     "steps": 737,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3685,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.stiffnessNPerM = 90000",
+     "changes": {
+      "materials.polycarb_ramp.stiffnessNPerM": 90000.0
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.3140000000000002,
+     "steps": 628,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.314,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.restitution = 0.15",
+     "changes": {
+      "materials.polycarb_ramp.restitution": 0.15
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.32800000000000024,
+     "steps": 656,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.328,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.restitution = 0.3",
+     "changes": {
+      "materials.polycarb_ramp.restitution": 0.3
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33150000000000024,
+     "steps": 663,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3315,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.friction = 0.22",
+     "changes": {
+      "materials.polycarb_ramp.friction": 0.22
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.35850000000000026,
+     "steps": 717,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3585,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.friction = 0.35",
+     "changes": {
+      "materials.polycarb_ramp.friction": 0.35
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.3135000000000002,
+     "steps": 627,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3135,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.stiffnessNPerM = 18000",
+     "changes": {
+      "materials.urethane_roller.stiffnessNPerM": 18000.0
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.32900000000000024,
+     "steps": 658,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.329,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.stiffnessNPerM = 30000",
+     "changes": {
+      "materials.urethane_roller.stiffnessNPerM": 30000.0
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33650000000000024,
+     "steps": 673,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3365,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.restitution = 0.18",
+     "changes": {
+      "materials.urethane_roller.restitution": 0.18
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.35750000000000026,
+     "steps": 715,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3575,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.restitution = 0.32",
+     "changes": {
+      "materials.urethane_roller.restitution": 0.32
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33100000000000024,
+     "steps": 662,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.331,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.friction = 0.8",
+     "changes": {
+      "materials.urethane_roller.friction": 0.8
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33650000000000024,
+     "steps": 673,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3365,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.friction = 1.2",
+     "changes": {
+      "materials.urethane_roller.friction": 1.2
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.35550000000000026,
+     "steps": 711,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3555,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.ktNmPerA = 0.018",
+     "changes": {
+      "motors.kraken_x60.ktNmPerA": 0.018
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33100000000000024,
+     "steps": 662,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.331,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.ktNmPerA = 0.0208",
+     "changes": {
+      "motors.kraken_x60.ktNmPerA": 0.0208
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33100000000000024,
+     "steps": 662,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.331,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.ohm = 0.022",
+     "changes": {
+      "motors.kraken_x60.ohm": 0.022
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33100000000000024,
+     "steps": 662,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.331,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.ohm = 0.03",
+     "changes": {
+      "motors.kraken_x60.ohm": 0.03
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33150000000000024,
+     "steps": 663,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3315,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.keVsPerRad = 0.018",
+     "changes": {
+      "motors.kraken_x60.keVsPerRad": 0.018
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.3170000000000002,
+     "steps": 634,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.317,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.keVsPerRad = 0.0205",
+     "changes": {
+      "motors.kraken_x60.keVsPerRad": 0.0205
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.34950000000000025,
+     "steps": 699,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3495,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "drives.intake_roller_drive.efficiency = 0.82",
+     "changes": {
+      "drives.intake_roller_drive.efficiency": 0.82
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33100000000000024,
+     "steps": 662,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.331,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "drives.intake_roller_drive.efficiency = 0.93",
+     "changes": {
+      "drives.intake_roller_drive.efficiency": 0.93
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.32950000000000024,
+     "steps": 659,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.3295,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "drives.intake_roller_drive.inertiaKgM2 = 0.0003",
+     "changes": {
+      "drives.intake_roller_drive.inertiaKgM2": 0.0003
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.32900000000000024,
+     "steps": 658,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.329,
+       "event": "acquired"
+      }
+     ]
+    },
+    {
+     "id": "drives.intake_roller_drive.inertiaKgM2 = 0.0008",
+     "changes": {
+      "drives.intake_roller_drive.inertiaKgM2": 0.0008
+     },
+     "stepS": 0.0005,
+     "outcome": "acquired",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.33200000000000024,
+     "steps": 664,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.332,
+       "event": "acquired"
+      }
+     ]
+    }
+   ],
+   "fit": {
+    "operation": {
+     "kind": "path",
+     "curve": "straight",
+     "throughMm": [
+      [
+       660.0,
+       0.0,
+       57.15
+      ],
+      [
+       607.9951,
+       0.0,
+       57.0693
+      ],
+      [
+       523.2903,
+       0.0,
+       58.3168
+      ],
+      [
+       505.1332,
+       0.0,
+       91.905
+      ],
+      [
+       497.1003,
+       0.0,
+       131.5571
+      ],
+      [
+       499.4609,
+       0.0,
+       216.1708
+      ],
+      [
+       492.1591,
+       0.0,
+       224.5275
+      ],
+      [
+       482.2307,
+       0.0,
+       220.5104
+      ],
+      [
+       473.6246,
+       0.0,
+       229.8
+      ],
+      [
+       465.3444,
+       0.0,
+       235.4013
+      ],
+      [
+       400.6278,
+       0.0,
+       255.5502
+      ],
+      [
+       334.9788,
+       0.0,
+       252.0083
+      ]
+     ],
+     "turnDeg": [
+      0.0,
+      15.9682,
+      101.2118,
+      144.5625,
+      188.6053,
+      279.2772,
+      310.5483,
+      347.0362,
+      413.9844,
+      443.7071,
+      572.807,
+      700.2764
+     ],
+     "turnAxis": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "points": 12,
+    "samples": 34,
+    "maxDeviationMm": 2.969675063986128,
+    "toleranceMm": 4.0,
+    "atS": [
+     0.0,
+     0.05,
+     0.1,
+     0.12,
+     0.14,
+     0.18,
+     0.19,
+     0.2,
+     0.22,
+     0.23,
+     0.28,
+     0.33
+    ],
+    "turnToleranceDeg": 5.0,
+    "maxTurnDeviationDeg": 4.4181163069782
+   }
+  },
+  "coral_l4_place": {
+   "engine": {
+    "name": "mujoco",
+    "version": "4.2.0"
+   },
+   "definition": {
+    "engine": "mujoco",
+    "assumes": [
+     {
+      "id": "l4-chute-spit",
+      "text": "3D 114.3 mm OD x 301.6 mm CORAL is ejected from the raised two-stage carriage chute onto the 3D L4 REEF branch."
+     }
+    ],
+    "plane": {
+     "normal": "y",
+     "atMm": 0.0
+    },
+    "pose": "l4_scoring",
+    "stepS": 0.001,
+    "durationS": 0.9,
+    "traceS": 0.01,
+    "fitToleranceMm": 4.0,
+    "piece": {
+     "use": "coral",
+     "start": {
+      "atMm": [
+       45.0,
+       2002.5
+      ],
+      "velocityMps": [
+       0.8,
+       0.0
+      ]
+     }
+    },
+    "surfaces": [
+     {
+      "solid": "field_carpet",
+      "material": "carpet_floor"
+     },
+     {
+      "solid": "carriage_chute_floor",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "carriage_wall_l",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "carriage_wall_r",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "carriage_spit_roller",
+      "material": "urethane_roller"
+     },
+     {
+      "solid": "reef_branch_l4",
+      "material": "polycarb_ramp"
+     },
+     {
+      "solid": "reef_post",
+      "material": "polycarb_ramp"
+     }
+    ],
+    "commands": {
+     "carriage_spit_drive": {
+      "mode": "speed",
+      "setpointMps": 7.0,
+      "busV": 12.0
+     }
+    },
+    "events": [
+     {
+      "name": "placed",
+      "when": {
+       "all": [
+        {
+         "signal": "xMm",
+         "above": 540.0
+        },
+        {
+         "signal": "zMm",
+         "above": 1720.0
+        },
+        {
+         "signal": "zMm",
+         "below": 1960.0
+        }
+       ]
+      },
+      "outcome": "placed"
+     }
+    ],
+    "pass": {
+     "outcomes": [
+      "placed"
+     ]
+    },
+    "control": {
+     "change": {
+      "commands.carriage_spit_drive.setpointMps": 0.2
+     },
+     "note": "Stalled/low-speed carriage spit-roller drops CORAL short of the L4 REEF branch."
+    },
+    "pieces": {
+     "coral": {
+      "shape": {
+       "kind": "cylinder",
+       "fromMm": [
+        0.0,
+        -150.81,
+        0.0
+       ],
+       "toMm": [
+        0.0,
+        150.81,
+        0.0
+       ],
+       "radiusMm": 57.15
+      },
+      "massKg": {
+       "value": 0.6577,
+       "assumed": [
+        0.499,
+        0.8165
+       ]
+      }
+     }
+    },
+    "materials": {
+     "carpet_floor": {
+      "stiffnessNPerM": {
+       "value": 80000.0,
+       "assumed": [
+        55000.0,
+        110000.0
+       ]
+      },
+      "restitution": {
+       "value": 0.3,
+       "assumed": [
+        0.22,
+        0.38
+       ]
+      },
+      "friction": {
+       "value": 0.65,
+       "assumed": [
+        0.5,
+        0.8
+       ]
+      }
+     },
+     "polycarb_ramp": {
+      "stiffnessNPerM": {
+       "value": 65000.0,
+       "assumed": [
+        45000.0,
+        90000.0
+       ]
+      },
+      "restitution": {
+       "value": 0.22,
+       "assumed": [
+        0.15,
+        0.3
+       ]
+      },
+      "friction": {
+       "value": 0.28,
+       "assumed": [
+        0.22,
+        0.35
+       ]
+      }
+     },
+     "urethane_roller": {
+      "stiffnessNPerM": {
+       "value": 24000.0,
+       "assumed": [
+        18000.0,
+        30000.0
+       ]
+      },
+      "restitution": {
+       "value": 0.25,
+       "assumed": [
+        0.18,
+        0.32
+       ]
+      },
+      "friction": {
+       "value": 1.0,
+       "assumed": [
+        0.8,
+        1.2
+       ]
+      }
+     }
+    },
+    "drives": {
+     "carriage_spit_drive": {
+      "motor": "kraken_x60",
+      "motorSolid": "carriage_spit_motor",
+      "gear": 2.4,
+      "efficiency": {
+       "value": 0.88,
+       "assumed": [
+        0.82,
+        0.93
+       ]
+      },
+      "supplyLimitA": 40,
+      "statorLimitA": 60,
+      "radiusMm": 24.0,
+      "inertiaKgM2": {
+       "value": 0.0004,
+       "assumed": [
+        0.00025,
+        0.00065
+       ]
+      },
+      "turns": [
+       {
+        "solid": "carriage_spit_roller",
+        "axis": [
+         0,
+         -1,
+         0
+        ]
+       }
+      ],
+      "note": "Carriage CORAL spit-roller ejecting CORAL forward (+X) onto REEF branches."
+     }
+    },
+    "motors": {
+     "kraken_x60": {
+      "note": "FOC brushless traction/elevator motor class (12 V nominal).",
+      "ktNmPerA": {
+       "value": 0.0194,
+       "assumed": [
+        0.018,
+        0.0208
+       ]
+      },
+      "ohm": {
+       "value": 0.0249,
+       "assumed": [
+        0.022,
+        0.03
+       ]
+      },
+      "keVsPerRad": {
+       "value": 0.0191,
+       "assumed": [
+        0.018,
+        0.0205
+       ]
+      }
+     }
+    }
+   },
+   "assumptions": {
+    "stated": [
+     {
+      "id": "l4-chute-spit",
+      "text": "3D 114.3 mm OD x 301.6 mm CORAL is ejected from the raised two-stage carriage chute onto the 3D L4 REEF branch."
+     }
+    ],
+    "engine": [
+     {
+      "id": "rigid-bodies",
+      "text": "Every body is rigid. All give is in the contact between the piece and a surface."
+     },
+     {
+      "id": "listed-pieces",
+      "text": "The trial's piece and any others the trial lists are the only free bodies."
+     },
+     {
+      "id": "convex-shapes",
+      "text": "Every solid is run as convex pieces: from its construction where that allows, otherwise split at its own faces. A bore, a countersink, a wrap or any other inward round face is cut into wedges about its axis and run as flat facets, at most 0.2 mm inside it; the record states by how much. Only a piece with a free-form face or an inward ball is used as its convex hull, which fills it in; the record lists the solids with such a piece, and says when the piece touched one."
+     },
+     {
+      "id": "own-contact-law",
+      "text": "MuJoCo finds where shapes overlap and moves the bodies. The forces there are this library's spring, damper and friction law, the same as the planar engine's."
+     },
+     {
+      "id": "shared-spring",
+      "text": "Where a piece touches one surface at several points, the surface's spring is shared among the points by depth."
+     },
+     {
+      "id": "driven-not-driving",
+      "text": "A moved group follows its motion and a driven surface runs at its drive's speed; contact loads the drive's motor model but cannot push a mechanism off its motion."
+     },
+     {
+      "id": "driven-surface-still",
+      "text": "A roller, wheel or belt that a drive turns is a still shape whose surface runs at the drive's speed across the turn's axis."
+     },
+     {
+      "id": "teleported-paths",
+      "text": "A group whose motion is not one hinge or one slider is carried along its path without its speed being felt in contact."
+     },
+     {
+      "id": "flap-as-drawn",
+      "text": "A flap is its drawn solid on a sprung hinge about the plane's normal; its stops do not bounce."
+     },
+     {
+      "id": "ring-of-capsules",
+      "text": "A ring piece is a closed chain of straight round segments; the record says how many."
+     },
+     {
+      "id": "pieces-alike",
+      "text": "With more than one piece, piece against piece takes the one material the trial names; only the trial's own piece is reported contact by contact."
+     },
+     {
+      "id": "not-yet-run",
+      "text": "Custom forces are not run by this engine yet; a trial that has them is refused."
+     },
+     {
+      "id": "no-air",
+      "text": "No air drag or lift."
+     },
+     {
+      "id": "fixed-step",
+      "text": "Time moves in fixed steps; the half-step repeat is the check on the step."
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "path": "pieces.coral.massKg",
+     "value": 0.6577,
+     "source": "assumed",
+     "range": [
+      0.499,
+      0.8165
+     ]
+    },
+    {
+     "path": "materials.carpet_floor.stiffnessNPerM",
+     "value": 80000.0,
+     "source": "assumed",
+     "range": [
+      55000.0,
+      110000.0
+     ]
+    },
+    {
+     "path": "materials.carpet_floor.restitution",
+     "value": 0.3,
+     "source": "assumed",
+     "range": [
+      0.22,
+      0.38
+     ]
+    },
+    {
+     "path": "materials.carpet_floor.friction",
+     "value": 0.65,
+     "source": "assumed",
+     "range": [
+      0.5,
+      0.8
+     ]
+    },
+    {
+     "path": "materials.polycarb_ramp.stiffnessNPerM",
+     "value": 65000.0,
+     "source": "assumed",
+     "range": [
+      45000.0,
+      90000.0
+     ]
+    },
+    {
+     "path": "materials.polycarb_ramp.restitution",
+     "value": 0.22,
+     "source": "assumed",
+     "range": [
+      0.15,
+      0.3
+     ]
+    },
+    {
+     "path": "materials.polycarb_ramp.friction",
+     "value": 0.28,
+     "source": "assumed",
+     "range": [
+      0.22,
+      0.35
+     ]
+    },
+    {
+     "path": "materials.urethane_roller.stiffnessNPerM",
+     "value": 24000.0,
+     "source": "assumed",
+     "range": [
+      18000.0,
+      30000.0
+     ]
+    },
+    {
+     "path": "materials.urethane_roller.restitution",
+     "value": 0.25,
+     "source": "assumed",
+     "range": [
+      0.18,
+      0.32
+     ]
+    },
+    {
+     "path": "materials.urethane_roller.friction",
+     "value": 1.0,
+     "source": "assumed",
+     "range": [
+      0.8,
+      1.2
+     ]
+    },
+    {
+     "path": "motors.kraken_x60.ktNmPerA",
+     "value": 0.0194,
+     "source": "assumed",
+     "range": [
+      0.018,
+      0.0208
+     ]
+    },
+    {
+     "path": "motors.kraken_x60.ohm",
+     "value": 0.0249,
+     "source": "assumed",
+     "range": [
+      0.022,
+      0.03
+     ]
+    },
+    {
+     "path": "motors.kraken_x60.keVsPerRad",
+     "value": 0.0191,
+     "source": "assumed",
+     "range": [
+      0.018,
+      0.0205
+     ]
+    },
+    {
+     "path": "drives.carriage_spit_drive.efficiency",
+     "value": 0.88,
+     "source": "assumed",
+     "range": [
+      0.82,
+      0.93
+     ]
+    },
+    {
+     "path": "drives.carriage_spit_drive.inertiaKgM2",
+     "value": 0.0004,
+     "source": "assumed",
+     "range": [
+      0.00025,
+      0.00065
+     ]
+    }
+   ],
+   "saw": {
+    "plane": {
+     "normal": "y",
+     "atMm": 0.0
+    },
+    "pose": "l4_scoring",
+    "geoms": {
+     "field_carpet": [
+      "box"
+     ],
+     "carriage_chute_floor": [
+      "mesh"
+     ],
+     "carriage_wall_l": [
+      "mesh"
+     ],
+     "carriage_wall_r": [
+      "mesh"
+     ],
+     "carriage_spit_roller": [
+      "cylinder"
+     ],
+     "reef_branch_l4": [
+      "mesh"
+     ],
+     "reef_post": [
+      "box"
+     ]
+    },
+    "hulled": [],
+    "hulledShare": {},
+    "faceted": {},
+    "sections": [
+     {
+      "solid": "field_carpet",
+      "surface": "field_carpet"
+     },
+     {
+      "solid": "carriage_chute_floor",
+      "surface": "carriage_chute_floor"
+     },
+     {
+      "solid": "carriage_wall_l",
+      "surface": "carriage_wall_l"
+     },
+     {
+      "solid": "carriage_wall_r",
+      "surface": "carriage_wall_r"
+     },
+     {
+      "solid": "carriage_spit_roller",
+      "surface": "carriage_spit_roller"
+     },
+     {
+      "solid": "reef_branch_l4",
+      "surface": "reef_branch_l4"
+     },
+     {
+      "solid": "reef_post",
+      "surface": "reef_post"
+     }
+    ],
+    "typedSurfaces": [],
+    "bodies": {},
+    "driven": {
+     "carriage_spit_roller": "carriage_spit_drive"
+    },
+    "others": {},
+    "piece": {
+     "piece": "coral",
+     "shape": "cylinder",
+     "radiusMm": 57.15
+    },
+    "contactLaw": "the library's own spring, damper and friction law at the points MuJoCo finds; where a piece touches one surface at several points, the surface's spring is shared among them by depth; a round piece's point against a mesh or a cylinder is worked out again from the piece's core"
+   },
+   "result": "passed",
+   "findings": [],
+   "touchedHulled": [],
+   "firstUnmet": null,
+   "nominal": {
+    "id": "nominal",
+    "changes": {},
+    "stepS": 0.001,
+    "outcome": "placed",
+    "met": true,
+    "firstUnmet": null,
+    "endS": 0.20600000000000016,
+    "steps": 206,
+    "measures": {},
+    "events": [
+     {
+      "t": 0.206,
+      "event": "placed"
+     }
+    ],
+    "end": {
+     "piece": [
+      0.5456648633975923,
+      1.9594973743948074,
+      3.231251597492484,
+      -0.9496585309794165,
+      -54.21981056754637
+     ],
+     "drives": {
+      "carriage_spit_drive": 6.282722513088279
+     },
+     "hingesDeg": {},
+     "offPlaneMm": -0.3828362645981916,
+     "tiltDeg": 3.2802535746351418
+    },
+    "trace": {
+     "columns": [
+      "tS",
+      "xMm",
+      "zMm",
+      "spinRadps",
+      "offPlaneMm",
+      "tiltDeg",
+      "drive.carriage_spit_drive.speedMps",
+      "drive.carriage_spit_drive.currentA",
+      "drive.carriage_spit_drive.supplyA"
+     ],
+     "rows": [
+      [
+       0.0,
+       45.0,
+       2002.5,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.01,
+       52.9808,
+       2002.0291,
+       -0.4581,
+       -0.0,
+       0.0,
+       1.475,
+       60.0,
+       20.1478
+      ],
+      [
+       0.02,
+       60.549,
+       2002.0514,
+       -2.0273,
+       0.0,
+       0.0,
+       2.95,
+       60.0,
+       34.2343
+      ],
+      [
+       0.03,
+       67.8488,
+       2002.0515,
+       -2.8572,
+       0.0,
+       0.0,
+       4.3474,
+       51.3824,
+       40.0
+      ],
+      [
+       0.04,
+       74.8742,
+       2002.0505,
+       -3.8446,
+       0.0,
+       0.0,
+       5.4792,
+       42.3956,
+       40.0
+      ],
+      [
+       0.05,
+       81.6248,
+       2002.0509,
+       -4.7991,
+       0.0,
+       0.0,
+       6.1668,
+       10.9566,
+       10.9566
+      ],
+      [
+       0.06,
+       89.5901,
+       2001.1908,
+       -22.0669,
+       -0.0,
+       0.0,
+       5.9988,
+       19.6387,
+       19.6387
+      ],
+      [
+       0.07,
+       107.2405,
+       2000.3455,
+       -53.2541,
+       0.0199,
+       0.176,
+       5.5202,
+       40.8802,
+       40.0
+      ],
+      [
+       0.08,
+       138.5272,
+       2001.927,
+       -54.2198,
+       0.0128,
+       0.2044,
+       6.085,
+       18.6885,
+       18.6885
+      ],
+      [
+       0.09,
+       170.8397,
+       2004.2474,
+       -54.2198,
+       -0.0186,
+       0.4029,
+       6.2583,
+       2.3124,
+       2.3124
+      ],
+      [
+       0.1,
+       203.1522,
+       2005.5872,
+       -54.2198,
+       -0.05,
+       0.6462,
+       6.2797,
+       0.2861,
+       0.2861
+      ],
+      [
+       0.11,
+       235.4647,
+       2005.9463,
+       -54.2198,
+       -0.0814,
+       0.8993,
+       6.2823,
+       0.0354,
+       0.0354
+      ],
+      [
+       0.12,
+       267.7772,
+       2005.3247,
+       -54.2198,
+       -0.1128,
+       1.1555,
+       6.2827,
+       0.0044,
+       0.0044
+      ],
+      [
+       0.13,
+       300.0897,
+       2003.7225,
+       -54.2198,
+       -0.1442,
+       1.4126,
+       6.2827,
+       0.0005,
+       0.0005
+      ],
+      [
+       0.14,
+       332.4023,
+       2001.1396,
+       -54.2198,
+       -0.1756,
+       1.669,
+       6.2827,
+       0.0001,
+       0.0001
+      ],
+      [
+       0.15,
+       364.7148,
+       1997.576,
+       -54.2198,
+       -0.207,
+       1.9237,
+       6.2827,
+       0.0,
+       0.0
+      ],
+      [
+       0.16,
+       397.0273,
+       1993.0318,
+       -54.2198,
+       -0.2384,
+       2.1759,
+       6.2827,
+       0.0,
+       0.0
+      ],
+      [
+       0.17,
+       429.3398,
+       1987.5069,
+       -54.2198,
+       -0.2698,
+       2.4247,
+       6.2827,
+       0.0,
+       0.0
+      ],
+      [
+       0.18,
+       461.6523,
+       1981.0013,
+       -54.2198,
+       -0.3012,
+       2.6693,
+       6.2827,
+       0.0,
+       0.0
+      ],
+      [
+       0.19,
+       493.9648,
+       1973.5151,
+       -54.2198,
+       -0.3326,
+       2.9089,
+       6.2827,
+       0.0,
+       0.0
+      ],
+      [
+       0.2,
+       526.2774,
+       1965.0482,
+       -54.2198,
+       -0.364,
+       3.1429,
+       6.2827,
+       0.0,
+       0.0
+      ],
+      [
+       0.206,
+       545.6649,
+       1959.4974,
+       -54.2198,
+       -0.3828,
+       3.2803,
+       6.2827,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "contacts": {
+     "carriage_chute_floor": [
+      [
+       0.008,
+       0.057,
+       0.7098
+      ],
+      [
+       0.058,
+       0.08,
+       2.0496
+      ]
+     ],
+     "carriage_spit_roller": [
+      [
+       0.05,
+       0.08,
+       3.6568
+      ]
+     ]
+    }
+   },
+   "stepComparison": {
+    "coarseS": 0.001,
+    "fineS": 0.0005,
+    "coarseOutcome": "placed",
+    "fineOutcome": "placed",
+    "sameOutcome": true,
+    "measures": {},
+    "converged": true
+   },
+   "control": {
+    "note": "Stalled/low-speed carriage spit-roller drops CORAL short of the L4 REEF branch.",
+    "change": {
+     "commands.carriage_spit_drive.setpointMps": 0.2
+    },
+    "outcome": "timeout",
+    "met": false,
+    "rejected": true,
+    "firstUnmet": "outcome was \"timeout\""
+   },
+   "ranges": [
+    {
+     "input": "pieces.coral.massKg",
+     "unit": "",
+     "nominal": 0.6577,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.499,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "pieces.coral.massKg = 0.499"
+      },
+      {
+       "value": 0.8165,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "pieces.coral.massKg = 0.8165"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.499,
+      0.8165
+     ]
+    },
+    {
+     "input": "materials.carpet_floor.stiffnessNPerM",
+     "unit": "",
+     "nominal": 80000.0,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 55000.0,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.carpet_floor.stiffnessNPerM = 55000"
+      },
+      {
+       "value": 110000.0,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.carpet_floor.stiffnessNPerM = 110000"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      55000.0,
+      110000.0
+     ]
+    },
+    {
+     "input": "materials.carpet_floor.restitution",
+     "unit": "",
+     "nominal": 0.3,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.22,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.carpet_floor.restitution = 0.22"
+      },
+      {
+       "value": 0.38,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.carpet_floor.restitution = 0.38"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.22,
+      0.38
+     ]
+    },
+    {
+     "input": "materials.carpet_floor.friction",
+     "unit": "",
+     "nominal": 0.65,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.5,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.carpet_floor.friction = 0.5"
+      },
+      {
+       "value": 0.8,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.carpet_floor.friction = 0.8"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.5,
+      0.8
+     ]
+    },
+    {
+     "input": "materials.polycarb_ramp.stiffnessNPerM",
+     "unit": "",
+     "nominal": 65000.0,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 45000.0,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.polycarb_ramp.stiffnessNPerM = 45000"
+      },
+      {
+       "value": 90000.0,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.polycarb_ramp.stiffnessNPerM = 90000"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      45000.0,
+      90000.0
+     ]
+    },
+    {
+     "input": "materials.polycarb_ramp.restitution",
+     "unit": "",
+     "nominal": 0.22,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.15,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.polycarb_ramp.restitution = 0.15"
+      },
+      {
+       "value": 0.3,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.polycarb_ramp.restitution = 0.3"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.15,
+      0.3
+     ]
+    },
+    {
+     "input": "materials.polycarb_ramp.friction",
+     "unit": "",
+     "nominal": 0.28,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.22,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.polycarb_ramp.friction = 0.22"
+      },
+      {
+       "value": 0.35,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.polycarb_ramp.friction = 0.35"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.22,
+      0.35
+     ]
+    },
+    {
+     "input": "materials.urethane_roller.stiffnessNPerM",
+     "unit": "",
+     "nominal": 24000.0,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 18000.0,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.urethane_roller.stiffnessNPerM = 18000"
+      },
+      {
+       "value": 30000.0,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.urethane_roller.stiffnessNPerM = 30000"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      18000.0,
+      30000.0
+     ]
+    },
+    {
+     "input": "materials.urethane_roller.restitution",
+     "unit": "",
+     "nominal": 0.25,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.18,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.urethane_roller.restitution = 0.18"
+      },
+      {
+       "value": 0.32,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.urethane_roller.restitution = 0.32"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.18,
+      0.32
+     ]
+    },
+    {
+     "input": "materials.urethane_roller.friction",
+     "unit": "",
+     "nominal": 1.0,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.8,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.urethane_roller.friction = 0.8"
+      },
+      {
+       "value": 1.2,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "materials.urethane_roller.friction = 1.2"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.8,
+      1.2
+     ]
+    },
+    {
+     "input": "motors.kraken_x60.ktNmPerA",
+     "unit": "",
+     "nominal": 0.0194,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.018,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "motors.kraken_x60.ktNmPerA = 0.018"
+      },
+      {
+       "value": 0.0208,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "motors.kraken_x60.ktNmPerA = 0.0208"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.018,
+      0.0208
+     ]
+    },
+    {
+     "input": "motors.kraken_x60.ohm",
+     "unit": "",
+     "nominal": 0.0249,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.022,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "motors.kraken_x60.ohm = 0.022"
+      },
+      {
+       "value": 0.03,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "motors.kraken_x60.ohm = 0.03"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.022,
+      0.03
+     ]
+    },
+    {
+     "input": "motors.kraken_x60.keVsPerRad",
+     "unit": "",
+     "nominal": 0.0191,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.018,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "motors.kraken_x60.keVsPerRad = 0.018"
+      },
+      {
+       "value": 0.0205,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "motors.kraken_x60.keVsPerRad = 0.0205"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.018,
+      0.0205
+     ]
+    },
+    {
+     "input": "drives.carriage_spit_drive.efficiency",
+     "unit": "",
+     "nominal": 0.88,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.82,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "drives.carriage_spit_drive.efficiency = 0.82"
+      },
+      {
+       "value": 0.93,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "drives.carriage_spit_drive.efficiency = 0.93"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.82,
+      0.93
+     ]
+    },
+    {
+     "input": "drives.carriage_spit_drive.inertiaKgM2",
+     "unit": "",
+     "nominal": 0.0004,
+     "source": "assumed",
+     "values": [
+      {
+       "value": 0.00025,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "drives.carriage_spit_drive.inertiaKgM2 = 0.00025"
+      },
+      {
+       "value": 0.00065,
+       "met": true,
+       "outcome": "placed",
+       "measures": {},
+       "run": "drives.carriage_spit_drive.inertiaKgM2 = 0.00065"
+      }
+     ],
+     "held": true,
+     "flips": [],
+     "range": [
+      0.00025,
+      0.00065
+     ]
+    }
+   ],
+   "coverage": [],
+   "grid": null,
+   "sensitivity": [
+    {
+     "input": "drives.carriage_spit_drive.efficiency",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "drives.carriage_spit_drive.inertiaKgM2",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.carpet_floor.friction",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.carpet_floor.restitution",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.carpet_floor.stiffnessNPerM",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.polycarb_ramp.friction",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.polycarb_ramp.restitution",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.polycarb_ramp.stiffnessNPerM",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.urethane_roller.friction",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.urethane_roller.restitution",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "materials.urethane_roller.stiffnessNPerM",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "motors.kraken_x60.keVsPerRad",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "motors.kraken_x60.ktNmPerA",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "motors.kraken_x60.ohm",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    },
+    {
+     "input": "pieces.coral.massKg",
+     "changesOutcome": false,
+     "largestChange": {
+      "measure": null,
+      "relativeChange": 0.0
+     }
+    }
+   ],
+   "handForward": {
+    "nominal": {
+     "pieces.coral.massKg": 0.6577,
+     "materials.carpet_floor.stiffnessNPerM": 80000.0,
+     "materials.carpet_floor.restitution": 0.3,
+     "materials.carpet_floor.friction": 0.65,
+     "materials.polycarb_ramp.stiffnessNPerM": 65000.0,
+     "materials.polycarb_ramp.restitution": 0.22,
+     "materials.polycarb_ramp.friction": 0.28,
+     "materials.urethane_roller.stiffnessNPerM": 24000.0,
+     "materials.urethane_roller.restitution": 0.25,
+     "materials.urethane_roller.friction": 1.0,
+     "motors.kraken_x60.ktNmPerA": 0.0194,
+     "motors.kraken_x60.ohm": 0.0249,
+     "motors.kraken_x60.keVsPerRad": 0.0191,
+     "drives.carriage_spit_drive.efficiency": 0.88,
+     "drives.carriage_spit_drive.inertiaKgM2": 0.0004
+    },
+    "passingRanges": {
+     "pieces.coral.massKg": [
+      0.499,
+      0.8165
+     ],
+     "materials.carpet_floor.stiffnessNPerM": [
+      55000.0,
+      110000.0
+     ],
+     "materials.carpet_floor.restitution": [
+      0.22,
+      0.38
+     ],
+     "materials.carpet_floor.friction": [
+      0.5,
+      0.8
+     ],
+     "materials.polycarb_ramp.stiffnessNPerM": [
+      45000.0,
+      90000.0
+     ],
+     "materials.polycarb_ramp.restitution": [
+      0.15,
+      0.3
+     ],
+     "materials.polycarb_ramp.friction": [
+      0.22,
+      0.35
+     ],
+     "materials.urethane_roller.stiffnessNPerM": [
+      18000.0,
+      30000.0
+     ],
+     "materials.urethane_roller.restitution": [
+      0.18,
+      0.32
+     ],
+     "materials.urethane_roller.friction": [
+      0.8,
+      1.2
+     ],
+     "motors.kraken_x60.ktNmPerA": [
+      0.018,
+      0.0208
+     ],
+     "motors.kraken_x60.ohm": [
+      0.022,
+      0.03
+     ],
+     "motors.kraken_x60.keVsPerRad": [
+      0.018,
+      0.0205
+     ],
+     "drives.carriage_spit_drive.efficiency": [
+      0.82,
+      0.93
+     ],
+     "drives.carriage_spit_drive.inertiaKgM2": [
+      0.00025,
+      0.00065
+     ]
+    },
+    "marginalEdges": [],
+    "sensitivity": [
+     "drives.carriage_spit_drive.efficiency",
+     "drives.carriage_spit_drive.inertiaKgM2",
+     "materials.carpet_floor.friction",
+     "materials.carpet_floor.restitution",
+     "materials.carpet_floor.stiffnessNPerM",
+     "materials.polycarb_ramp.friction",
+     "materials.polycarb_ramp.restitution",
+     "materials.polycarb_ramp.stiffnessNPerM",
+     "materials.urethane_roller.friction",
+     "materials.urethane_roller.restitution",
+     "materials.urethane_roller.stiffnessNPerM",
+     "motors.kraken_x60.keVsPerRad",
+     "motors.kraken_x60.ktNmPerA",
+     "motors.kraken_x60.ohm",
+     "pieces.coral.massKg"
+    ],
+    "control": {
+     "commands.carriage_spit_drive.setpointMps": 0.2
+    },
+    "adjustmentSettings": [],
+    "assumptionIds": [
+     "l4-chute-spit",
+     "rigid-bodies",
+     "listed-pieces",
+     "convex-shapes",
+     "own-contact-law",
+     "shared-spring",
+     "driven-not-driving",
+     "driven-surface-still",
+     "teleported-paths",
+     "flap-as-drawn",
+     "ring-of-capsules",
+     "pieces-alike",
+     "not-yet-run",
+     "no-air",
+     "fixed-step"
+    ]
+   },
+   "runs": [
+    {
+     "id": "nominal",
+     "changes": {},
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "half step",
+     "changes": {},
+     "stepS": 0.0005,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20500000000000015,
+     "steps": 410,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.205,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "control",
+     "changes": {
+      "commands.carriage_spit_drive.setpointMps": 0.2
+     },
+     "stepS": 0.001,
+     "outcome": "timeout",
+     "met": false,
+     "firstUnmet": "outcome was \"timeout\"",
+     "endS": 0.9000000000000007,
+     "steps": 900,
+     "measures": {},
+     "events": []
+    },
+    {
+     "id": "pieces.coral.massKg = 0.499",
+     "changes": {
+      "pieces.coral.massKg": 0.499
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20400000000000015,
+     "steps": 204,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.204,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "pieces.coral.massKg = 0.8165",
+     "changes": {
+      "pieces.coral.massKg": 0.8165
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.21600000000000016,
+     "steps": 216,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.216,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.stiffnessNPerM = 55000",
+     "changes": {
+      "materials.carpet_floor.stiffnessNPerM": 55000.0
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.stiffnessNPerM = 110000",
+     "changes": {
+      "materials.carpet_floor.stiffnessNPerM": 110000.0
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.restitution = 0.22",
+     "changes": {
+      "materials.carpet_floor.restitution": 0.22
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.restitution = 0.38",
+     "changes": {
+      "materials.carpet_floor.restitution": 0.38
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.friction = 0.5",
+     "changes": {
+      "materials.carpet_floor.friction": 0.5
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.carpet_floor.friction = 0.8",
+     "changes": {
+      "materials.carpet_floor.friction": 0.8
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.stiffnessNPerM = 45000",
+     "changes": {
+      "materials.polycarb_ramp.stiffnessNPerM": 45000.0
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20900000000000016,
+     "steps": 209,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.209,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.stiffnessNPerM = 90000",
+     "changes": {
+      "materials.polycarb_ramp.stiffnessNPerM": 90000.0
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20400000000000015,
+     "steps": 204,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.204,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.restitution = 0.15",
+     "changes": {
+      "materials.polycarb_ramp.restitution": 0.15
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.restitution = 0.3",
+     "changes": {
+      "materials.polycarb_ramp.restitution": 0.3
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.21000000000000016,
+     "steps": 210,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.21,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.friction = 0.22",
+     "changes": {
+      "materials.polycarb_ramp.friction": 0.22
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.21100000000000016,
+     "steps": 211,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.211,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.polycarb_ramp.friction = 0.35",
+     "changes": {
+      "materials.polycarb_ramp.friction": 0.35
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20500000000000015,
+     "steps": 205,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.205,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.stiffnessNPerM = 18000",
+     "changes": {
+      "materials.urethane_roller.stiffnessNPerM": 18000.0
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20900000000000016,
+     "steps": 209,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.209,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.stiffnessNPerM = 30000",
+     "changes": {
+      "materials.urethane_roller.stiffnessNPerM": 30000.0
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.21400000000000016,
+     "steps": 214,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.214,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.restitution = 0.18",
+     "changes": {
+      "materials.urethane_roller.restitution": 0.18
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20900000000000016,
+     "steps": 209,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.209,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.restitution = 0.32",
+     "changes": {
+      "materials.urethane_roller.restitution": 0.32
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.friction = 0.8",
+     "changes": {
+      "materials.urethane_roller.friction": 0.8
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.21200000000000016,
+     "steps": 212,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.212,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "materials.urethane_roller.friction = 1.2",
+     "changes": {
+      "materials.urethane_roller.friction": 1.2
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20400000000000015,
+     "steps": 204,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.204,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.ktNmPerA = 0.018",
+     "changes": {
+      "motors.kraken_x60.ktNmPerA": 0.018
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20700000000000016,
+     "steps": 207,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.207,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.ktNmPerA = 0.0208",
+     "changes": {
+      "motors.kraken_x60.ktNmPerA": 0.0208
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20500000000000015,
+     "steps": 205,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.205,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.ohm = 0.022",
+     "changes": {
+      "motors.kraken_x60.ohm": 0.022
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20500000000000015,
+     "steps": 205,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.205,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.ohm = 0.03",
+     "changes": {
+      "motors.kraken_x60.ohm": 0.03
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20800000000000016,
+     "steps": 208,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.208,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.keVsPerRad = 0.018",
+     "changes": {
+      "motors.kraken_x60.keVsPerRad": 0.018
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.21000000000000016,
+     "steps": 210,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.21,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "motors.kraken_x60.keVsPerRad = 0.0205",
+     "changes": {
+      "motors.kraken_x60.keVsPerRad": 0.0205
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.21200000000000016,
+     "steps": 212,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.212,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "drives.carriage_spit_drive.efficiency = 0.82",
+     "changes": {
+      "drives.carriage_spit_drive.efficiency": 0.82
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20700000000000016,
+     "steps": 207,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.207,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "drives.carriage_spit_drive.efficiency = 0.93",
+     "changes": {
+      "drives.carriage_spit_drive.efficiency": 0.93
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20500000000000015,
+     "steps": 205,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.205,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "drives.carriage_spit_drive.inertiaKgM2 = 0.00025",
+     "changes": {
+      "drives.carriage_spit_drive.inertiaKgM2": 0.00025
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.20600000000000016,
+     "steps": 206,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.206,
+       "event": "placed"
+      }
+     ]
+    },
+    {
+     "id": "drives.carriage_spit_drive.inertiaKgM2 = 0.00065",
+     "changes": {
+      "drives.carriage_spit_drive.inertiaKgM2": 0.00065
+     },
+     "stepS": 0.001,
+     "outcome": "placed",
+     "met": true,
+     "firstUnmet": null,
+     "endS": 0.22300000000000017,
+     "steps": 223,
+     "measures": {},
+     "events": [
+      {
+       "t": 0.223,
+       "event": "placed"
+      }
+     ]
+    }
+   ],
+   "fit": {
+    "operation": {
+     "kind": "path",
+     "curve": "straight",
+     "throughMm": [
+      [
+       45.0,
+       0.0,
+       2002.5
+      ],
+      [
+       81.6248,
+       0.0,
+       2002.0509
+      ],
+      [
+       235.4647,
+       0.0,
+       2005.9463
+      ],
+      [
+       332.4023,
+       0.0,
+       2001.1396
+      ],
+      [
+       429.3398,
+       0.0,
+       1987.5069
+      ],
+      [
+       545.6649,
+       0.0,
+       1959.4974
+      ]
+     ],
+     "turnDeg": [
+      0.0,
+      -6.6387,
+      -159.8991,
+      -253.0961,
+      -346.2931,
+      -458.1294
+     ],
+     "turnAxis": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "points": 6,
+    "samples": 22,
+    "maxDeviationMm": 2.353264163853207,
+    "toleranceMm": 4.0,
+    "atS": [
+     0.0,
+     0.05,
+     0.11,
+     0.14,
+     0.17,
+     0.206
+    ],
+    "turnToleranceDeg": 5.0,
+    "maxTurnDeviationDeg": 3.8145556755246233
+   }
+  }
+ }
+}

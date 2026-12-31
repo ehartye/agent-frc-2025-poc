@@ -1,0 +1,2653 @@
+{
+  "schema": "frc-design-kernel/manifest@1",
+  "design": {
+    "name": "Reef and Net 1.0",
+    "source": "design.json",
+    "sourceSha256": "0015f33966dfc6517228ebb79aedfe2185f654471784ce46d8ef345e10111444",
+    "frame": "Origin on floor (Z = 0) at robot center; +X forward, +Y left, +Z up, millimetres."
+  },
+  "units": {
+    "length": "mm",
+    "mass": "kg"
+  },
+  "generator": {
+    "library": "frc-design-kernel",
+    "version": "0.1.0",
+    "commit": null
+  },
+  "pose": null,
+  "files": {
+    "design": "design.step",
+    "fixtures": "fixtures.step"
+  },
+  "robotBoundsMm": [
+    -430.0,
+    -430.0,
+    0.0,
+    430.0,
+    430.0,
+    610.0
+  ],
+  "mass": {
+    "totalKg": 48.9577,
+    "rangeKg": [
+      46.899,
+      51.0165
+    ],
+    "groups": {
+      "structure": {
+        "massKg": 9.8,
+        "rangeKg": [
+          9.5,
+          10.1
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "storage": {
+        "massKg": 1.8,
+        "rangeKg": [
+          1.7,
+          1.9
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "bumper": {
+        "massKg": 2.8,
+        "rangeKg": [
+          2.65,
+          2.95
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "drive": {
+        "massKg": 9.5,
+        "rangeKg": [
+          9.2,
+          9.8
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "battery": {
+        "massKg": 5.8,
+        "rangeKg": [
+          5.6,
+          6.0
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "coral_intake": {
+        "massKg": 3.2,
+        "rangeKg": [
+          3.05,
+          3.35
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "elevator_stage1": {
+        "massKg": 4.4,
+        "rangeKg": [
+          4.2,
+          4.6
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "carriage": {
+        "massKg": 4.2,
+        "rangeKg": [
+          4.0,
+          4.4
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "algae_arm": {
+        "massKg": 3.4,
+        "rangeKg": [
+          3.25,
+          3.55
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "climber": {
+        "massKg": 3.4,
+        "rangeKg": [
+          3.25,
+          3.55
+        ],
+        "from": "group massKg",
+        "extra": []
+      },
+      "payload": {
+        "massKg": 0.6577,
+        "rangeKg": [
+          0.499,
+          0.8165
+        ],
+        "from": "group massKg",
+        "extra": []
+      }
+    },
+    "unweighed": []
+  },
+  "solids": [
+    {
+      "name": "frame_belly_pan",
+      "group": "structure",
+      "kind": "difference",
+      "volumeMm3": 2737800.0,
+      "boundsMm": [
+        -350.0,
+        -350.0,
+        50.0,
+        350.0,
+        350.0,
+        56.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "frame_perimeter_ring",
+      "group": "structure",
+      "kind": "difference",
+      "volumeMm3": 6337865.205,
+      "boundsMm": [
+        -350.0,
+        -350.0,
+        56.0,
+        350.0,
+        350.0,
+        106.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "frame_cross_mid",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 2550000.0,
+      "boundsMm": [
+        -70.0,
+        -300.0,
+        56.0,
+        15.0,
+        300.0,
+        106.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "battery_tray",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 184320.0,
+      "boundsMm": [
+        -235.0,
+        -96.0,
+        24.0,
+        -75.0,
+        96.0,
+        30.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "battery_tray_hanger_l",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 24960.0,
+      "boundsMm": [
+        -235.0,
+        90.0,
+        30.0,
+        -75.0,
+        96.0,
+        56.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "battery_tray_hanger_r",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 24960.0,
+      "boundsMm": [
+        -235.0,
+        -96.0,
+        30.0,
+        -75.0,
+        -90.0,
+        56.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "electronics_deck",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 834900.0,
+      "boundsMm": [
+        -295.0,
+        -165.0,
+        56.0,
+        -240.0,
+        165.0,
+        102.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "elev_base_plate",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 294000.0,
+      "boundsMm": [
+        -70.0,
+        -210.0,
+        106.0,
+        0.0,
+        210.0,
+        116.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "elev_mast_l",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 444600.0,
+      "boundsMm": [
+        -68.0,
+        155.0,
+        116.0,
+        -32.0,
+        180.0,
+        610.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "elev_mast_r",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 444600.0,
+      "boundsMm": [
+        -68.0,
+        -180.0,
+        116.0,
+        -32.0,
+        -155.0,
+        610.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "elev_mast_top",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 126000.0,
+      "boundsMm": [
+        -82.0,
+        -180.0,
+        585.0,
+        -68.0,
+        180.0,
+        610.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "elev_brace_l",
+      "group": "structure",
+      "kind": "prism",
+      "volumeMm3": 107370.0,
+      "boundsMm": [
+        -220.0,
+        158.0,
+        106.0,
+        -68.0,
+        176.0,
+        380.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "elev_brace_r",
+      "group": "structure",
+      "kind": "prism",
+      "volumeMm3": 107370.0,
+      "boundsMm": [
+        -220.0,
+        -176.0,
+        106.0,
+        -68.0,
+        -158.0,
+        380.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "elev_motor",
+      "group": "structure",
+      "kind": "cylinder",
+      "volumeMm3": 54286.721054,
+      "boundsMm": [
+        -69.0,
+        -210.0,
+        126.0,
+        -21.0,
+        -180.0,
+        174.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "funnel_floor",
+      "group": "storage",
+      "kind": "box",
+      "volumeMm3": 835200.0,
+      "boundsMm": [
+        15.0,
+        -180.0,
+        106.0,
+        305.0,
+        180.0,
+        114.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "funnel_wall_l",
+      "group": "storage",
+      "kind": "box",
+      "volumeMm3": 303920.0,
+      "boundsMm": [
+        15.0,
+        172.0,
+        114.0,
+        305.0,
+        180.0,
+        245.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "funnel_wall_r",
+      "group": "storage",
+      "kind": "box",
+      "volumeMm3": 303920.0,
+      "boundsMm": [
+        15.0,
+        -180.0,
+        114.0,
+        305.0,
+        -172.0,
+        245.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "funnel_wall_rear",
+      "group": "storage",
+      "kind": "box",
+      "volumeMm3": 360512.0,
+      "boundsMm": [
+        15.0,
+        -172.0,
+        114.0,
+        23.0,
+        172.0,
+        245.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "funnel_wall_front",
+      "group": "storage",
+      "kind": "box",
+      "volumeMm3": 231168.0,
+      "boundsMm": [
+        297.0,
+        -172.0,
+        114.0,
+        305.0,
+        172.0,
+        198.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_ramp",
+      "group": "storage",
+      "kind": "prism",
+      "volumeMm3": 118336.0,
+      "boundsMm": [
+        305.0,
+        -172.0,
+        184.0,
+        348.0,
+        172.0,
+        196.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_pivot_bracket_l",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 64800.0,
+      "boundsMm": [
+        290.0,
+        195.0,
+        106.0,
+        335.0,
+        205.0,
+        250.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_pivot_bracket_r",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 64800.0,
+      "boundsMm": [
+        290.0,
+        -205.0,
+        106.0,
+        335.0,
+        -195.0,
+        250.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_deploy_motor",
+      "group": "structure",
+      "kind": "cylinder",
+      "volumeMm3": 22393.272435,
+      "boundsMm": [
+        292.0,
+        205.0,
+        137.0,
+        328.0,
+        227.0,
+        173.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "climber_mount_l",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 92092.0,
+      "boundsMm": [
+        -298.0,
+        105.0,
+        106.0,
+        -252.0,
+        118.0,
+        260.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "climber_mount_r",
+      "group": "structure",
+      "kind": "box",
+      "volumeMm3": 92092.0,
+      "boundsMm": [
+        -298.0,
+        -118.0,
+        106.0,
+        -252.0,
+        -105.0,
+        260.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "bumper_front",
+      "group": "bumper",
+      "kind": "box",
+      "volumeMm3": 7112000.0,
+      "boundsMm": [
+        350.0,
+        -350.0,
+        50.0,
+        430.0,
+        350.0,
+        177.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "bumper_left",
+      "group": "bumper",
+      "kind": "prism",
+      "volumeMm3": 7381935.96,
+      "boundsMm": [
+        -313.137,
+        350.0,
+        50.0,
+        430.0,
+        430.0,
+        177.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "bumper_right",
+      "group": "bumper",
+      "kind": "prism",
+      "volumeMm3": 7381935.96,
+      "boundsMm": [
+        -313.137,
+        -430.0,
+        50.0,
+        430.0,
+        -350.0,
+        177.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "bumper_rear",
+      "group": "bumper",
+      "kind": "prism",
+      "volumeMm3": 6026271.92,
+      "boundsMm": [
+        -430.0,
+        -313.137,
+        50.0,
+        -350.0,
+        313.137,
+        177.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "bumper_chamfer_rl",
+      "group": "bumper",
+      "kind": "prism",
+      "volumeMm3": 1342461.071168,
+      "boundsMm": [
+        -430.0,
+        280.0,
+        50.0,
+        -280.0,
+        430.0,
+        177.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "bumper_chamfer_rr",
+      "group": "bumper",
+      "kind": "prism",
+      "volumeMm3": 1342461.071168,
+      "boundsMm": [
+        -430.0,
+        -430.0,
+        50.0,
+        -280.0,
+        -280.0,
+        177.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "module_fl",
+      "group": "drive",
+      "kind": "box",
+      "volumeMm3": 405000.0,
+      "boundsMm": [
+        205.0,
+        205.0,
+        0.0,
+        295.0,
+        295.0,
+        50.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "module_fr",
+      "group": "drive",
+      "kind": "box",
+      "volumeMm3": 405000.0,
+      "boundsMm": [
+        205.0,
+        -295.0,
+        0.0,
+        295.0,
+        -205.0,
+        50.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "module_bl",
+      "group": "drive",
+      "kind": "box",
+      "volumeMm3": 405000.0,
+      "boundsMm": [
+        -260.0,
+        205.0,
+        0.0,
+        -170.0,
+        295.0,
+        50.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "module_br",
+      "group": "drive",
+      "kind": "box",
+      "volumeMm3": 405000.0,
+      "boundsMm": [
+        -260.0,
+        -295.0,
+        0.0,
+        -170.0,
+        -205.0,
+        50.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "swerve_motor_fl",
+      "group": "drive",
+      "kind": "cylinder",
+      "volumeMm3": 86858.753686,
+      "boundsMm": [
+        226.0,
+        216.0,
+        56.0,
+        274.0,
+        264.0,
+        104.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "swerve_motor_fr",
+      "group": "drive",
+      "kind": "cylinder",
+      "volumeMm3": 86858.753686,
+      "boundsMm": [
+        226.0,
+        -264.0,
+        56.0,
+        274.0,
+        -216.0,
+        104.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "swerve_motor_bl",
+      "group": "drive",
+      "kind": "cylinder",
+      "volumeMm3": 86858.753686,
+      "boundsMm": [
+        -239.0,
+        216.0,
+        56.0,
+        -191.0,
+        264.0,
+        104.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "swerve_motor_br",
+      "group": "drive",
+      "kind": "cylinder",
+      "volumeMm3": 86858.753686,
+      "boundsMm": [
+        -239.0,
+        -264.0,
+        56.0,
+        -191.0,
+        -216.0,
+        104.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "battery_pack",
+      "group": "battery",
+      "kind": "box",
+      "volumeMm3": 1960800.0,
+      "boundsMm": [
+        -230.0,
+        -86.0,
+        30.0,
+        -80.0,
+        86.0,
+        106.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_arm_l",
+      "group": "coral_intake",
+      "kind": "prism",
+      "volumeMm3": 494585.21255,
+      "boundsMm": [
+        129.75,
+        205.0,
+        227.54,
+        395.82,
+        218.0,
+        523.28
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_arm_r",
+      "group": "coral_intake",
+      "kind": "prism",
+      "volumeMm3": 494585.21255,
+      "boundsMm": [
+        129.75,
+        -218.0,
+        227.54,
+        395.82,
+        -205.0,
+        523.28
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_scoop",
+      "group": "coral_intake",
+      "kind": "prism",
+      "volumeMm3": 485507.076,
+      "boundsMm": [
+        276.72,
+        -205.0,
+        365.34,
+        395.82,
+        205.0,
+        500.36
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_roller",
+      "group": "coral_intake",
+      "kind": "cylinder",
+      "volumeMm3": 693060.472123,
+      "boundsMm": [
+        225.18,
+        -205.0,
+        480.93,
+        273.18,
+        178.0,
+        528.93
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_upper_roller",
+      "group": "coral_intake",
+      "kind": "cylinder",
+      "volumeMm3": 515221.195189,
+      "boundsMm": [
+        127.28,
+        -205.0,
+        342.78,
+        167.28,
+        205.0,
+        382.78
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "intake_roller_motor",
+      "group": "coral_intake",
+      "kind": "cylinder",
+      "volumeMm3": 20106.192983,
+      "boundsMm": [
+        233.18,
+        180.0,
+        488.93,
+        265.18,
+        205.0,
+        520.93
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "stage1_rail_l",
+      "group": "elevator_stage1",
+      "kind": "box",
+      "volumeMm3": 330480.0,
+      "boundsMm": [
+        -62.0,
+        135.0,
+        120.0,
+        -28.0,
+        155.0,
+        606.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "stage1_rail_r",
+      "group": "elevator_stage1",
+      "kind": "box",
+      "volumeMm3": 330480.0,
+      "boundsMm": [
+        -62.0,
+        -155.0,
+        120.0,
+        -28.0,
+        -135.0,
+        606.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "stage1_cross_top",
+      "group": "elevator_stage1",
+      "kind": "box",
+      "volumeMm3": 145800.0,
+      "boundsMm": [
+        -62.0,
+        -135.0,
+        588.0,
+        -32.0,
+        135.0,
+        606.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "stage1_cross_bot",
+      "group": "elevator_stage1",
+      "kind": "box",
+      "volumeMm3": 145800.0,
+      "boundsMm": [
+        -62.0,
+        -135.0,
+        120.0,
+        -32.0,
+        135.0,
+        138.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "carriage_backplate",
+      "group": "carriage",
+      "kind": "box",
+      "volumeMm3": 1895040.0,
+      "boundsMm": [
+        -28.0,
+        -188.0,
+        260.0,
+        -12.0,
+        188.0,
+        575.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "carriage_chute_floor",
+      "group": "carriage",
+      "kind": "prism",
+      "volumeMm3": 476280.0,
+      "boundsMm": [
+        -12.0,
+        -162.0,
+        400.0,
+        135.0,
+        162.0,
+        410.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "carriage_wall_l",
+      "group": "carriage",
+      "kind": "prism",
+      "volumeMm3": 220500.0,
+      "boundsMm": [
+        -12.0,
+        162.0,
+        400.0,
+        135.0,
+        172.0,
+        550.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "carriage_wall_r",
+      "group": "carriage",
+      "kind": "prism",
+      "volumeMm3": 220500.0,
+      "boundsMm": [
+        -12.0,
+        -172.0,
+        400.0,
+        135.0,
+        -162.0,
+        550.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "carriage_spit_roller",
+      "group": "carriage",
+      "kind": "cylinder",
+      "volumeMm3": 586296.587384,
+      "boundsMm": [
+        86.0,
+        -162.0,
+        519.0,
+        134.0,
+        162.0,
+        567.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "carriage_spit_motor",
+      "group": "carriage",
+      "kind": "cylinder",
+      "volumeMm3": 19301.945264,
+      "boundsMm": [
+        94.0,
+        172.0,
+        527.0,
+        126.0,
+        196.0,
+        559.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "algae_arm_l",
+      "group": "algae_arm",
+      "kind": "box",
+      "volumeMm3": 73710.0,
+      "boundsMm": [
+        -20.0,
+        174.0,
+        575.0,
+        175.0,
+        188.0,
+        602.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "algae_arm_r",
+      "group": "algae_arm",
+      "kind": "box",
+      "volumeMm3": 73710.0,
+      "boundsMm": [
+        -20.0,
+        -188.0,
+        575.0,
+        175.0,
+        -174.0,
+        602.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "algae_roller",
+      "group": "algae_arm",
+      "kind": "cylinder",
+      "volumeMm3": 354220.854878,
+      "boundsMm": [
+        147.0,
+        -174.0,
+        572.0,
+        183.0,
+        174.0,
+        608.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "algae_wrist_motor",
+      "group": "algae_arm",
+      "kind": "cylinder",
+      "volumeMm3": 6333.45079,
+      "boundsMm": [
+        0.0,
+        -202.0,
+        576.0,
+        24.0,
+        -188.0,
+        600.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "climber_rail_l",
+      "group": "climber",
+      "kind": "box",
+      "volumeMm3": 236980.0,
+      "boundsMm": [
+        -292.0,
+        88.0,
+        150.0,
+        -258.0,
+        105.0,
+        560.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "climber_rail_r",
+      "group": "climber",
+      "kind": "box",
+      "volumeMm3": 236980.0,
+      "boundsMm": [
+        -292.0,
+        -105.0,
+        150.0,
+        -258.0,
+        -88.0,
+        560.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "climber_hook_bar",
+      "group": "climber",
+      "kind": "box",
+      "volumeMm3": 231000.0,
+      "boundsMm": [
+        -292.0,
+        -105.0,
+        540.0,
+        -248.0,
+        105.0,
+        565.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "climber_winch_motor",
+      "group": "climber",
+      "kind": "cylinder",
+      "volumeMm3": 60821.233773,
+      "boundsMm": [
+        -297.0,
+        -88.0,
+        158.0,
+        -253.0,
+        -48.0,
+        202.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "coral_staged",
+      "group": "payload",
+      "kind": "cylinder",
+      "volumeMm3": 3094870.474369,
+      "boundsMm": [
+        102.85,
+        -150.81,
+        114.0,
+        217.15,
+        150.81,
+        228.3
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "field_carpet",
+      "group": "fixtures",
+      "kind": "box",
+      "volumeMm3": 129600000.0,
+      "boundsMm": [
+        -1200.0,
+        -1200.0,
+        -20.0,
+        1500.0,
+        1200.0,
+        0.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "reef_post",
+      "group": "fixtures",
+      "kind": "box",
+      "volumeMm3": 7875000.0,
+      "boundsMm": [
+        660.0,
+        -45.0,
+        0.0,
+        710.0,
+        45.0,
+        1750.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "reef_branch_l4",
+      "group": "fixtures",
+      "kind": "prism",
+      "volumeMm3": 154000.0,
+      "boundsMm": [
+        560.0,
+        -22.0,
+        1650.0,
+        660.0,
+        22.0,
+        1775.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "cage_support_post",
+      "group": "fixtures",
+      "kind": "box",
+      "volumeMm3": 1956000.0,
+      "boundsMm": [
+        -560.0,
+        -30.0,
+        0.0,
+        -520.0,
+        30.0,
+        815.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    },
+    {
+      "name": "deep_cage_bar",
+      "group": "fixtures",
+      "kind": "box",
+      "volumeMm3": 600000.0,
+      "boundsMm": [
+        -520.0,
+        -30.0,
+        775.0,
+        -270.0,
+        30.0,
+        815.0
+      ],
+      "massKg": null,
+      "massRangeKg": null,
+      "massFrom": null
+    }
+  ],
+  "groups": {
+    "structure": {
+      "role": "structure",
+      "carriedBy": null,
+      "members": [
+        "frame_belly_pan",
+        "frame_perimeter_ring",
+        "frame_cross_mid",
+        "battery_tray",
+        "battery_tray_hanger_l",
+        "battery_tray_hanger_r",
+        "electronics_deck",
+        "elev_base_plate",
+        "elev_mast_l",
+        "elev_mast_r",
+        "elev_mast_top",
+        "elev_brace_l",
+        "elev_brace_r",
+        "elev_motor",
+        "intake_pivot_bracket_l",
+        "intake_pivot_bracket_r",
+        "intake_deploy_motor",
+        "climber_mount_l",
+        "climber_mount_r"
+      ]
+    },
+    "storage": {
+      "role": "mechanism",
+      "carriedBy": "structure",
+      "members": [
+        "funnel_floor",
+        "funnel_wall_l",
+        "funnel_wall_r",
+        "funnel_wall_rear",
+        "funnel_wall_front",
+        "intake_ramp"
+      ]
+    },
+    "bumper": {
+      "role": "bumper",
+      "carriedBy": null,
+      "members": [
+        "bumper_front",
+        "bumper_left",
+        "bumper_right",
+        "bumper_rear",
+        "bumper_chamfer_rl",
+        "bumper_chamfer_rr"
+      ]
+    },
+    "drive": {
+      "role": "drive",
+      "carriedBy": null,
+      "members": [
+        "module_fl",
+        "module_fr",
+        "module_bl",
+        "module_br",
+        "swerve_motor_fl",
+        "swerve_motor_fr",
+        "swerve_motor_bl",
+        "swerve_motor_br"
+      ]
+    },
+    "battery": {
+      "role": "battery",
+      "carriedBy": null,
+      "members": [
+        "battery_pack"
+      ]
+    },
+    "coral_intake": {
+      "role": "mechanism",
+      "carriedBy": "structure",
+      "members": [
+        "intake_arm_l",
+        "intake_arm_r",
+        "intake_scoop",
+        "intake_roller",
+        "intake_upper_roller",
+        "intake_roller_motor"
+      ]
+    },
+    "elevator_stage1": {
+      "role": "mechanism",
+      "carriedBy": "structure",
+      "members": [
+        "stage1_rail_l",
+        "stage1_rail_r",
+        "stage1_cross_top",
+        "stage1_cross_bot"
+      ]
+    },
+    "carriage": {
+      "role": "mechanism",
+      "carriedBy": "elevator_stage1",
+      "members": [
+        "carriage_backplate",
+        "carriage_chute_floor",
+        "carriage_wall_l",
+        "carriage_wall_r",
+        "carriage_spit_roller",
+        "carriage_spit_motor"
+      ]
+    },
+    "algae_arm": {
+      "role": "mechanism",
+      "carriedBy": "carriage",
+      "members": [
+        "algae_arm_l",
+        "algae_arm_r",
+        "algae_roller",
+        "algae_wrist_motor"
+      ]
+    },
+    "climber": {
+      "role": "mechanism",
+      "carriedBy": "structure",
+      "members": [
+        "climber_rail_l",
+        "climber_rail_r",
+        "climber_hook_bar",
+        "climber_winch_motor"
+      ]
+    },
+    "payload": {
+      "role": "payload",
+      "carriedBy": "structure",
+      "members": [
+        "coral_staged"
+      ]
+    },
+    "fixtures": {
+      "role": "fixture",
+      "carriedBy": null,
+      "members": [
+        "field_carpet",
+        "reef_post",
+        "reef_branch_l4",
+        "cage_support_post",
+        "deep_cage_bar"
+      ]
+    }
+  },
+  "extraMass": [],
+  "mounts": [
+    {
+      "group": "algae_arm",
+      "member": "algae_arm_l",
+      "on": "carriage_backplate",
+      "atMm": [
+        -16.0,
+        180.0,
+        575.0
+      ]
+    },
+    {
+      "group": "climber",
+      "member": "climber_rail_l",
+      "on": "climber_mount_l",
+      "atMm": [
+        -275.0,
+        105.0,
+        200.0
+      ]
+    },
+    {
+      "group": "carriage",
+      "member": "carriage_backplate",
+      "on": "stage1_rail_l",
+      "atMm": [
+        -28.0,
+        145.0,
+        380.0
+      ]
+    },
+    {
+      "group": "elevator_stage1",
+      "member": "stage1_rail_l",
+      "on": "elev_mast_l",
+      "atMm": [
+        -45.0,
+        155.0,
+        300.0
+      ]
+    },
+    {
+      "group": "storage",
+      "member": "funnel_floor",
+      "on": "frame_cross_mid",
+      "atMm": [
+        15.0,
+        0.0,
+        106.0
+      ]
+    },
+    {
+      "group": "coral_intake",
+      "member": "intake_arm_l",
+      "on": "intake_pivot_bracket_l",
+      "atMm": [
+        310.0,
+        205.0,
+        235.0
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "pair": [
+        "algae_arm_l",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "algae_arm_r",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "algae_roller",
+        "algae_arm_l"
+      ]
+    },
+    {
+      "pair": [
+        "algae_roller",
+        "algae_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "algae_wrist_motor",
+        "algae_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "battery_pack",
+        "battery_tray"
+      ]
+    },
+    {
+      "pair": [
+        "battery_tray",
+        "battery_tray_hanger_l"
+      ]
+    },
+    {
+      "pair": [
+        "battery_tray",
+        "battery_tray_hanger_r"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_chamfer_rl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_chamfer_rl",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_chamfer_rr",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_chamfer_rr",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_front",
+        "bumper_left"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_front",
+        "bumper_right"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_front",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_front",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_left",
+        "bumper_chamfer_rl"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_left",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_left",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_rear",
+        "bumper_chamfer_rl"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_rear",
+        "bumper_chamfer_rr"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_rear",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_rear",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_right",
+        "bumper_chamfer_rr"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_right",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_right",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "cage_support_post",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_backplate",
+        "stage1_rail_l"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_backplate",
+        "stage1_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_chute_floor",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_spit_motor",
+        "carriage_wall_l"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_spit_roller",
+        "carriage_wall_l"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_spit_roller",
+        "carriage_wall_r"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_wall_l",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_wall_l",
+        "carriage_chute_floor"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_wall_r",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_wall_r",
+        "carriage_chute_floor"
+      ]
+    },
+    {
+      "pair": [
+        "climber_hook_bar",
+        "climber_rail_l"
+      ]
+    },
+    {
+      "pair": [
+        "climber_hook_bar",
+        "climber_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "climber_mount_l",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "climber_mount_r",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "climber_rail_l",
+        "climber_mount_l"
+      ]
+    },
+    {
+      "pair": [
+        "climber_rail_r",
+        "climber_mount_r"
+      ]
+    },
+    {
+      "pair": [
+        "climber_winch_motor",
+        "climber_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "coral_staged",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    },
+    {
+      "pair": [
+        "electronics_deck",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "elev_base_plate",
+        "frame_cross_mid"
+      ]
+    },
+    {
+      "pair": [
+        "elev_brace_l",
+        "elev_mast_l"
+      ]
+    },
+    {
+      "pair": [
+        "elev_brace_r",
+        "elev_mast_r"
+      ]
+    },
+    {
+      "pair": [
+        "elev_mast_l",
+        "elev_base_plate"
+      ]
+    },
+    {
+      "pair": [
+        "elev_mast_r",
+        "elev_base_plate"
+      ]
+    },
+    {
+      "pair": [
+        "elev_mast_top",
+        "elev_mast_l"
+      ]
+    },
+    {
+      "pair": [
+        "elev_mast_top",
+        "elev_mast_r"
+      ]
+    },
+    {
+      "pair": [
+        "elev_motor",
+        "elev_mast_r"
+      ]
+    },
+    {
+      "pair": [
+        "frame_belly_pan",
+        "battery_tray_hanger_l"
+      ]
+    },
+    {
+      "pair": [
+        "frame_belly_pan",
+        "battery_tray_hanger_r"
+      ]
+    },
+    {
+      "pair": [
+        "frame_belly_pan",
+        "frame_cross_mid"
+      ]
+    },
+    {
+      "pair": [
+        "frame_belly_pan",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "frame_perimeter_ring",
+        "frame_cross_mid"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_floor",
+        "frame_cross_mid"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_floor",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_front",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_l",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_l",
+        "funnel_wall_front"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_l",
+        "funnel_wall_rear"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_r",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_r",
+        "funnel_wall_front"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_r",
+        "funnel_wall_rear"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_rear",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "intake_arm_l",
+        "intake_pivot_bracket_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_arm_r",
+        "intake_pivot_bracket_r"
+      ]
+    },
+    {
+      "pair": [
+        "intake_deploy_motor",
+        "intake_pivot_bracket_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_pivot_bracket_l",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "intake_pivot_bracket_r",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "intake_ramp",
+        "funnel_wall_front"
+      ]
+    },
+    {
+      "pair": [
+        "intake_ramp",
+        "funnel_wall_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_ramp",
+        "funnel_wall_r"
+      ]
+    },
+    {
+      "pair": [
+        "intake_roller",
+        "intake_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "intake_roller_motor",
+        "intake_arm_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_scoop",
+        "intake_arm_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_scoop",
+        "intake_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "intake_upper_roller",
+        "intake_arm_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_upper_roller",
+        "intake_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "module_bl",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "module_bl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "module_br",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "module_br",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "module_fl",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "module_fl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "module_fr",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "module_fr",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "reef_branch_l4",
+        "reef_post"
+      ]
+    },
+    {
+      "pair": [
+        "reef_post",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_cross_bot",
+        "stage1_rail_l"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_cross_bot",
+        "stage1_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_cross_top",
+        "stage1_rail_l"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_cross_top",
+        "stage1_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_rail_l",
+        "elev_mast_l"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_rail_r",
+        "elev_mast_r"
+      ]
+    },
+    {
+      "pair": [
+        "swerve_motor_bl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "swerve_motor_br",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "swerve_motor_fl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "swerve_motor_fr",
+        "frame_belly_pan"
+      ]
+    }
+  ],
+  "poses": {
+    "stowed": {
+      "groups": {},
+      "robotBoundsMm": [
+        -430.0,
+        -430.0,
+        0.0,
+        430.0,
+        430.0,
+        610.0
+      ]
+    },
+    "intake_deployed": {
+      "groups": {
+        "coral_intake": [
+          {
+            "kind": "rotation",
+            "originMm": [
+              310.0,
+              0.0,
+              235.0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "travelDeg": 125.0
+          }
+        ]
+      },
+      "robotBoundsMm": [
+        -430.0,
+        -430.0,
+        0.0,
+        589.99863,
+        430.0,
+        610.0
+      ]
+    },
+    "l4_scoring": {
+      "groups": {
+        "elevator_stage1": [
+          {
+            "kind": "translation",
+            "travelMm": [
+              0.0,
+              0.0,
+              767.5
+            ]
+          }
+        ],
+        "carriage": [
+          {
+            "kind": "translation",
+            "travelMm": [
+              0.0,
+              0.0,
+              767.5
+            ]
+          }
+        ]
+      },
+      "robotBoundsMm": [
+        -430.0,
+        -430.0,
+        0.0,
+        430.0,
+        430.0,
+        2143.0
+      ]
+    },
+    "net_scoring": {
+      "groups": {
+        "elevator_stage1": [
+          {
+            "kind": "translation",
+            "travelMm": [
+              0.0,
+              0.0,
+              825.0
+            ]
+          }
+        ],
+        "carriage": [
+          {
+            "kind": "translation",
+            "travelMm": [
+              0.0,
+              0.0,
+              825.0
+            ]
+          }
+        ],
+        "algae_arm": [
+          {
+            "kind": "rotation",
+            "originMm": [
+              -10.0,
+              0.0,
+              588.0
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "travelDeg": -20.0
+          }
+        ]
+      },
+      "robotBoundsMm": [
+        -430.0,
+        -430.0,
+        0.0,
+        430.0,
+        430.0,
+        2317.73291
+      ]
+    },
+    "climb_deployed": {
+      "groups": {
+        "climber": [
+          {
+            "kind": "translation",
+            "travelMm": [
+              0.0,
+              0.0,
+              200.0
+            ]
+          }
+        ]
+      },
+      "robotBoundsMm": [
+        -430.0,
+        -430.0,
+        0.0,
+        430.0,
+        430.0,
+        765.0
+      ]
+    }
+  },
+  "motions": {
+    "acquire": {
+      "from": "stowed",
+      "drive": {
+        "intake_deploy": {
+          "to": 125.0
+        }
+      },
+      "alsoRunning": [
+        {
+          "drive": "intake_roller_drive",
+          "currentA": {
+            "value": 14.0,
+            "assumed": [
+              9.0,
+              20.0
+            ]
+          }
+        }
+      ],
+      "durationS": {
+        "value": 0.52,
+        "assumed": [
+          0.44,
+          0.62
+        ]
+      },
+      "note": "Deploy front over-bumper CORAL intake to sweep floor CORAL into funnel bay.",
+      "commands": {
+        "intake_deploy": {
+          "group": "coral_intake",
+          "kind": "rotation",
+          "from": 0.0,
+          "to": 125.0,
+          "change": 125.0,
+          "motorTurns": 10.416667
+        }
+      }
+    },
+    "retain": {
+      "from": {
+        "after": "acquire"
+      },
+      "drive": {
+        "intake_deploy": {
+          "to": 0.0
+        }
+      },
+      "durationS": {
+        "value": 0.5,
+        "assumed": [
+          0.42,
+          0.6
+        ]
+      },
+      "note": "Retract intake inside frame perimeter while retaining CORAL in funnel bay.",
+      "commands": {
+        "intake_deploy": {
+          "group": "coral_intake",
+          "kind": "rotation",
+          "from": 125.0,
+          "to": 0.0,
+          "change": -125.0,
+          "motorTurns": -10.416667
+        }
+      }
+    },
+    "transfer": {
+      "from": {
+        "after": "retain"
+      },
+      "drive": {
+        "elevator_stage1_drive": {
+          "to": 720.0
+        },
+        "carriage_drive": {
+          "to": 720.0
+        }
+      },
+      "durationS": {
+        "value": 1.0,
+        "assumed": [
+          0.9,
+          1.15
+        ]
+      },
+      "note": "Raise two-stage continuous elevator and carriage to L4 REEF approach height.",
+      "commands": {
+        "carriage_drive": {
+          "group": "carriage",
+          "kind": "slide",
+          "from": 0.0,
+          "to": 720.0,
+          "change": 720.0,
+          "motorTurns": 27.067669
+        },
+        "elevator_stage1_drive": {
+          "group": "elevator_stage1",
+          "kind": "slide",
+          "from": 0.0,
+          "to": 720.0,
+          "change": 720.0,
+          "motorTurns": 27.067669
+        }
+      }
+    },
+    "deliver_l4": {
+      "from": {
+        "after": "transfer"
+      },
+      "drive": {
+        "elevator_stage1_drive": {
+          "to": 767.5
+        },
+        "carriage_drive": {
+          "to": 767.5
+        }
+      },
+      "alsoRunning": [
+        {
+          "drive": "carriage_spit_drive",
+          "currentA": {
+            "value": 12.0,
+            "assumed": [
+              8.0,
+              18.0
+            ]
+          }
+        }
+      ],
+      "durationS": {
+        "value": 0.35,
+        "assumed": [
+          0.28,
+          0.45
+        ]
+      },
+      "note": "Fine-position carriage to L4 REEF branch elevation and run spit-roller to score CORAL.",
+      "commands": {
+        "carriage_drive": {
+          "group": "carriage",
+          "kind": "slide",
+          "from": 720.0,
+          "to": 767.5,
+          "change": 47.5,
+          "motorTurns": 1.785714
+        },
+        "elevator_stage1_drive": {
+          "group": "elevator_stage1",
+          "kind": "slide",
+          "from": 720.0,
+          "to": 767.5,
+          "change": 47.5,
+          "motorTurns": 1.785714
+        }
+      }
+    },
+    "deliver_net": {
+      "from": {
+        "after": "deliver_l4"
+      },
+      "drive": {
+        "elevator_stage1_drive": {
+          "to": 825.0
+        },
+        "carriage_drive": {
+          "to": 825.0
+        },
+        "algae_wrist_drive": {
+          "to": -20.0
+        }
+      },
+      "durationS": {
+        "value": 0.45,
+        "assumed": [
+          0.38,
+          0.55
+        ]
+      },
+      "note": "Extend two-stage elevator and pitch ALGAE arm to BARGE NET scoring elevation (<= 2350 mm).",
+      "commands": {
+        "algae_wrist_drive": {
+          "group": "algae_arm",
+          "kind": "rotation",
+          "from": 0.0,
+          "to": -20.0,
+          "change": -20.0,
+          "motorTurns": -2.5
+        },
+        "carriage_drive": {
+          "group": "carriage",
+          "kind": "slide",
+          "from": 767.5,
+          "to": 825.0,
+          "change": 57.5,
+          "motorTurns": 2.161654
+        },
+        "elevator_stage1_drive": {
+          "group": "elevator_stage1",
+          "kind": "slide",
+          "from": 767.5,
+          "to": 825.0,
+          "change": 57.5,
+          "motorTurns": 2.161654
+        }
+      }
+    },
+    "reset": {
+      "from": {
+        "after": "deliver_net"
+      },
+      "drive": {
+        "elevator_stage1_drive": {
+          "to": 0.0
+        },
+        "carriage_drive": {
+          "to": 0.0
+        },
+        "algae_wrist_drive": {
+          "to": 0.0
+        }
+      },
+      "durationS": {
+        "value": 1.05,
+        "assumed": [
+          0.95,
+          1.2
+        ]
+      },
+      "note": "Lower elevator and fold ALGAE arm to stowed travel envelope (<= 610 mm).",
+      "commands": {
+        "algae_wrist_drive": {
+          "group": "algae_arm",
+          "kind": "rotation",
+          "from": -20.0,
+          "to": 0.0,
+          "change": 20.0,
+          "motorTurns": 2.5
+        },
+        "carriage_drive": {
+          "group": "carriage",
+          "kind": "slide",
+          "from": 825.0,
+          "to": 0.0,
+          "change": -825.0,
+          "motorTurns": -31.015038
+        },
+        "elevator_stage1_drive": {
+          "group": "elevator_stage1",
+          "kind": "slide",
+          "from": 825.0,
+          "to": 0.0,
+          "change": -825.0,
+          "motorTurns": -31.015038
+        }
+      }
+    },
+    "endgame_climb": {
+      "from": {
+        "after": "reset"
+      },
+      "drive": {
+        "climber_winch": {
+          "to": 200.0
+        }
+      },
+      "durationS": {
+        "value": 1.2,
+        "assumed": [
+          1.0,
+          1.5
+        ]
+      },
+      "note": "Extend rear telescoping DEEP CAGE climber hook to 760 mm cage bar height.",
+      "commands": {
+        "climber_winch": {
+          "group": "climber",
+          "kind": "slide",
+          "from": 0.0,
+          "to": 200.0,
+          "change": 200.0,
+          "motorTurns": 19.093079
+        }
+      }
+    },
+    "park": {
+      "from": {
+        "after": "endgame_climb"
+      },
+      "drive": {
+        "climber_winch": {
+          "to": 0.0
+        }
+      },
+      "durationS": {
+        "value": 1.1,
+        "assumed": [
+          0.95,
+          1.35
+        ]
+      },
+      "note": "Retract climber to stowed starting configuration (<= 610 mm).",
+      "commands": {
+        "climber_winch": {
+          "group": "climber",
+          "kind": "slide",
+          "from": 200.0,
+          "to": 0.0,
+          "change": -200.0,
+          "motorTurns": -19.093079
+        }
+      }
+    },
+    "service_carriage": {
+      "from": "stowed",
+      "by": "hand",
+      "moves": {
+        "carriage": [
+          {
+            "kind": "translation",
+            "travelMm": [
+              0.0,
+              0.0,
+              380.0
+            ]
+          }
+        ]
+      },
+      "note": "Unpin and slide carriage upward clear of outer mast for pit spit-roller service."
+    }
+  },
+  "parameters": {
+    "intake_deploy_deg": 125.0,
+    "intake_slot_mm": 0.0,
+    "stage1_l4_mm": 767.5,
+    "carriage_l4_mm": 767.5,
+    "stage1_net_mm": 825.0,
+    "carriage_net_mm": 825.0,
+    "algae_net_deg": -20.0,
+    "climber_deploy_mm": 200.0
+  },
+  "parts": [],
+  "custom": []
+}

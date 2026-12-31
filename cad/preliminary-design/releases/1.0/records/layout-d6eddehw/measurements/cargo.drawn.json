@@ -1,0 +1,163 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "cargo.drawn",
+ "job": {
+  "kind": "cargo",
+  "pose": null,
+  "absent": []
+ },
+ "result": {
+  "pose": "stowed",
+  "group": "payload",
+  "capacity": 1,
+  "pieceShape": "cylinder",
+  "pieceNarrowMm": 114.3,
+  "pieceVolumeM3": 0.00309492,
+  "packingFactor": 0.65,
+  "theoreticalPackingFraction": 0.7853981633974483,
+  "stowedEnvelopeBoundsMm": [
+   -430.0,
+   -430.0,
+   0.0,
+   430.0,
+   430.0,
+   610.0
+  ],
+  "bays": [
+   {
+    "name": "coral_funnel_bay",
+    "declaredBoundsMm": [
+     23.0,
+     -172.0,
+     114.0,
+     297.0,
+     172.0,
+     240.0
+    ],
+    "clippedBoundsMm": [
+     23.0,
+     -172.0,
+     114.0,
+     297.0,
+     172.0,
+     240.0
+    ],
+    "exceedsEnvelope": false
+   }
+  ],
+  "bayEnvelopeOk": true,
+  "bayEnvelopeViolations": [],
+  "bayContainmentOk": true,
+  "bayContainmentFailures": [],
+  "bayContainment": [
+   {
+    "bay": "coral_funnel_bay",
+    "floorCoverage": 1.0,
+    "floorHits": 35,
+    "floorSamples": 35,
+    "floorOk": true,
+    "wallCheckTopZMm": 177.135,
+    "faces": {
+     "+X": {
+      "lowerCoverage": 1.0,
+      "upperCoverage": 1.0,
+      "lowerChecked": 24,
+      "upperChecked": 32,
+      "ok": true
+     },
+     "-X": {
+      "lowerCoverage": 1.0,
+      "upperCoverage": 1.0,
+      "lowerChecked": 24,
+      "upperChecked": 32,
+      "ok": true
+     },
+     "+Y": {
+      "lowerCoverage": 1.0,
+      "upperCoverage": 1.0,
+      "lowerChecked": 18,
+      "upperChecked": 24,
+      "ok": true
+     },
+     "-Y": {
+      "lowerCoverage": 1.0,
+      "upperCoverage": 1.0,
+      "lowerChecked": 18,
+      "upperChecked": 24,
+      "ok": true
+     }
+    },
+    "ok": true
+   }
+  ],
+  "clearVolumeM3": 0.011876,
+  "theoreticalMaxCount": 3,
+  "packedCapacityEstimate": 2,
+  "packedGridCount": 2,
+  "capacityOk": true,
+  "ignoredSolids": [
+   "intake_scoop",
+   "intake_upper_roller"
+  ],
+  "invalidIgnoredSolids": [],
+  "ignoreAuditOk": true,
+  "passages": [
+   {
+    "name": "coral_transit",
+    "samplesChecked": 10,
+    "minClearanceMm": 8.85,
+    "worstPointMm": [
+     150.0,
+     0.0,
+     180.0
+    ],
+    "worstSolid": "funnel_floor",
+    "ok": true
+   }
+  ],
+  "minPassageClearanceMm": 8.85,
+  "passagesOk": true,
+  "launchClearanceOk": true,
+  "minLaunchClearanceMm": null,
+  "launchPorts": [],
+  "launchClearanceFailures": [],
+  "bayBlocked": false,
+  "bayBlockages": [],
+  "dryInspectionMassKg": {
+   "value": 48.3,
+   "range": [
+    46.4,
+    50.2
+   ]
+  },
+  "modeledPayloadMassKg": {
+   "value": 0.6577,
+   "range": [
+    0.499,
+    0.8165
+   ]
+  },
+  "expectedFullLoadKg": {
+   "value": 0.6577,
+   "range": [
+    0.499,
+    0.8165
+   ]
+  },
+  "loadedOperatingMassKg": {
+   "value": 48.9577,
+   "range": [
+    46.899,
+    51.0165
+   ]
+  },
+  "payloadMassOk": true,
+  "ok": true,
+  "failures": []
+ }
+}

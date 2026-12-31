@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/concept-handoff@1",
   "handoffId": "ch-reef-and-net-638adbd15d",
-  "createdAt": "2026-12-31T07:39:59.641Z",
+  "createdAt": "2026-12-31T08:08:04.420Z",
   "origin": {
     "mode": "promoted",
     "selectionFile": "kickoff/concept-selection.json",
@@ -15,8 +15,8 @@
     }
   },
   "gameRef": {
-    "selectionFile": "kickoff/concept-selection.json",
-    "season": null,
+    "selectionFile": "kickoff/game-selection.json",
+    "season": "2025",
     "snapshot": null
   },
   "conceptSnapshot": {

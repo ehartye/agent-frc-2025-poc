@@ -1,0 +1,29 @@
+{
+  "schema": "agent-frc/prelim-trials-risks-checkpoint@1",
+  "checkpoint": "PD2",
+  "status": "approved",
+  "recordedAt": "2026-12-31T08:32:07.005Z",
+  "actor": {
+    "kind": "students",
+    "who": "2025 Mechanical Subteam"
+  },
+  "rationale": "Verified planar coral_floor_acquire (15/15, intake_roller_slot +/-3 mm) and 3D MuJoCo coral_l4_place (15/15) with control rejections and half-step agreement; ALGAE NET and DEEP CAGE climb carried as quantitative bench tests.",
+  "interactionsCount": 2,
+  "missionCasesCount": 2,
+  "risksSummary": {
+    "total": 4,
+    "closedByDesign": 2,
+    "benchTests": 2,
+    "open": 0
+  },
+  "reviewedRun": {
+    "issue": "reef-and-net-1.0",
+    "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06",
+    "status": "layout-checked",
+    "weightRangeKg": [
+      46.899,
+      51.0165
+    ],
+    "minBusV": 9.582470486379059
+  }
+}

@@ -1,0 +1,779 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "attachment.pose.intake-deployed",
+ "job": {
+  "kind": "attachment",
+  "pose": "intake_deployed",
+  "touchGapMm": 0.0,
+  "floorZMm": 0.0,
+  "ignore": [],
+  "base": null,
+  "contacts": "declared",
+  "absent": [],
+  "pairs": true
+ },
+ "result": {
+  "pose": "intake_deployed",
+  "touchGapMm": 0.0,
+  "floorZMm": 0.0,
+  "ignored": [],
+  "robotSolids": 65,
+  "baseSolids": 65,
+  "connectedSets": [
+   [
+    "algae_arm_l",
+    "algae_arm_r",
+    "algae_roller",
+    "algae_wrist_motor",
+    "battery_pack",
+    "battery_tray",
+    "battery_tray_hanger_l",
+    "battery_tray_hanger_r",
+    "bumper_chamfer_rl",
+    "bumper_chamfer_rr",
+    "bumper_front",
+    "bumper_left",
+    "bumper_rear",
+    "bumper_right",
+    "carriage_backplate",
+    "carriage_chute_floor",
+    "carriage_spit_motor",
+    "carriage_spit_roller",
+    "carriage_wall_l",
+    "carriage_wall_r",
+    "climber_hook_bar",
+    "climber_mount_l",
+    "climber_mount_r",
+    "climber_rail_l",
+    "climber_rail_r",
+    "climber_winch_motor",
+    "coral_staged",
+    "electronics_deck",
+    "elev_base_plate",
+    "elev_brace_l",
+    "elev_brace_r",
+    "elev_mast_l",
+    "elev_mast_r",
+    "elev_mast_top",
+    "elev_motor",
+    "frame_belly_pan",
+    "frame_cross_mid",
+    "frame_perimeter_ring",
+    "funnel_floor",
+    "funnel_wall_front",
+    "funnel_wall_l",
+    "funnel_wall_r",
+    "funnel_wall_rear",
+    "intake_arm_l",
+    "intake_arm_r",
+    "intake_deploy_motor",
+    "intake_pivot_bracket_l",
+    "intake_pivot_bracket_r",
+    "intake_ramp",
+    "intake_roller",
+    "intake_roller_motor",
+    "intake_scoop",
+    "intake_upper_roller",
+    "module_bl",
+    "module_br",
+    "module_fl",
+    "module_fr",
+    "stage1_cross_bot",
+    "stage1_cross_top",
+    "stage1_rail_l",
+    "stage1_rail_r",
+    "swerve_motor_bl",
+    "swerve_motor_br",
+    "swerve_motor_fl",
+    "swerve_motor_fr"
+   ]
+  ],
+  "notConnectedToBase": [],
+  "heldByMountOnly": [
+   "climber_hook_bar",
+   "climber_mount_l",
+   "climber_mount_r",
+   "climber_rail_l",
+   "climber_rail_r",
+   "climber_winch_motor",
+   "electronics_deck",
+   "intake_arm_l",
+   "intake_arm_r",
+   "intake_roller",
+   "intake_roller_motor",
+   "intake_scoop",
+   "intake_upper_roller",
+   "module_bl",
+   "module_br",
+   "module_fl",
+   "module_fr",
+   "swerve_motor_bl",
+   "swerve_motor_br",
+   "swerve_motor_fl",
+   "swerve_motor_fr"
+  ],
+  "touching": [
+   {
+    "pair": [
+     "algae_arm_l",
+     "algae_roller"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "algae_arm_l",
+     "carriage_backplate"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "algae_arm_r",
+     "algae_roller"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "algae_arm_r",
+     "algae_wrist_motor"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "algae_arm_r",
+     "carriage_backplate"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "battery_pack",
+     "battery_tray"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "battery_tray",
+     "battery_tray_hanger_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "battery_tray",
+     "battery_tray_hanger_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "battery_tray_hanger_l",
+     "frame_belly_pan"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "battery_tray_hanger_r",
+     "frame_belly_pan"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_chamfer_rl",
+     "bumper_left"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_chamfer_rl",
+     "bumper_rear"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_chamfer_rl",
+     "frame_belly_pan"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_chamfer_rl",
+     "frame_perimeter_ring"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_chamfer_rr",
+     "bumper_rear"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_chamfer_rr",
+     "bumper_right"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_chamfer_rr",
+     "frame_belly_pan"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_chamfer_rr",
+     "frame_perimeter_ring"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_front",
+     "bumper_left"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_front",
+     "bumper_right"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_front",
+     "frame_belly_pan"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_front",
+     "frame_perimeter_ring"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_left",
+     "frame_belly_pan"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_left",
+     "frame_perimeter_ring"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_rear",
+     "frame_belly_pan"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_rear",
+     "frame_perimeter_ring"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_right",
+     "frame_belly_pan"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "bumper_right",
+     "frame_perimeter_ring"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_backplate",
+     "carriage_chute_floor"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_backplate",
+     "carriage_wall_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_backplate",
+     "carriage_wall_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_backplate",
+     "stage1_rail_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_backplate",
+     "stage1_rail_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_chute_floor",
+     "carriage_wall_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_chute_floor",
+     "carriage_wall_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_spit_motor",
+     "carriage_wall_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_spit_roller",
+     "carriage_wall_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "carriage_spit_roller",
+     "carriage_wall_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "climber_hook_bar",
+     "climber_rail_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "climber_hook_bar",
+     "climber_rail_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "climber_mount_l",
+     "climber_rail_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "climber_mount_r",
+     "climber_rail_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "climber_rail_r",
+     "climber_winch_motor"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "coral_staged",
+     "funnel_floor"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_base_plate",
+     "elev_mast_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_base_plate",
+     "elev_mast_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_base_plate",
+     "frame_cross_mid"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_brace_l",
+     "elev_mast_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_brace_r",
+     "elev_mast_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_mast_l",
+     "elev_mast_top"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_mast_l",
+     "stage1_rail_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_mast_r",
+     "elev_mast_top"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_mast_r",
+     "elev_motor"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "elev_mast_r",
+     "stage1_rail_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "frame_belly_pan",
+     "frame_perimeter_ring"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "frame_cross_mid",
+     "frame_perimeter_ring"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "frame_cross_mid",
+     "funnel_floor"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "frame_perimeter_ring",
+     "funnel_floor"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "frame_perimeter_ring",
+     "intake_pivot_bracket_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "frame_perimeter_ring",
+     "intake_pivot_bracket_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_floor",
+     "funnel_wall_front"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_floor",
+     "funnel_wall_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_floor",
+     "funnel_wall_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_floor",
+     "funnel_wall_rear"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_wall_front",
+     "funnel_wall_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_wall_front",
+     "funnel_wall_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_wall_front",
+     "intake_ramp"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_wall_l",
+     "funnel_wall_rear"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_wall_l",
+     "intake_ramp"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_wall_r",
+     "funnel_wall_rear"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "funnel_wall_r",
+     "intake_ramp"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "intake_arm_l",
+     "intake_roller_motor"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "intake_arm_l",
+     "intake_scoop"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "intake_arm_l",
+     "intake_upper_roller"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "intake_arm_r",
+     "intake_roller"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "intake_arm_r",
+     "intake_scoop"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "intake_arm_r",
+     "intake_upper_roller"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "intake_deploy_motor",
+     "intake_pivot_bracket_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "stage1_cross_bot",
+     "stage1_rail_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "stage1_cross_bot",
+     "stage1_rail_r"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "stage1_cross_top",
+     "stage1_rail_l"
+    ],
+    "gapMm": 0.0
+   },
+   {
+    "pair": [
+     "stage1_cross_top",
+     "stage1_rail_r"
+    ],
+    "gapMm": 0.0
+   }
+  ],
+  "mounts": [
+   {
+    "group": "algae_arm",
+    "member": "algae_arm_l",
+    "on": "carriage_backplate",
+    "atMm": [
+     -16.0,
+     180.0,
+     575.0
+    ],
+    "gapMm": 0.0,
+    "pointToMemberMm": 0.0,
+    "pointToOnMm": 0.0
+   },
+   {
+    "group": "climber",
+    "member": "climber_rail_l",
+    "on": "climber_mount_l",
+    "atMm": [
+     -275.0,
+     105.0,
+     200.0
+    ],
+    "gapMm": 0.0,
+    "pointToMemberMm": 0.0,
+    "pointToOnMm": 0.0
+   },
+   {
+    "group": "carriage",
+    "member": "carriage_backplate",
+    "on": "stage1_rail_l",
+    "atMm": [
+     -28.0,
+     145.0,
+     380.0
+    ],
+    "gapMm": 0.0,
+    "pointToMemberMm": 0.0,
+    "pointToOnMm": 0.0
+   },
+   {
+    "group": "elevator_stage1",
+    "member": "stage1_rail_l",
+    "on": "elev_mast_l",
+    "atMm": [
+     -45.0,
+     155.0,
+     300.0
+    ],
+    "gapMm": 0.0,
+    "pointToMemberMm": 0.0,
+    "pointToOnMm": 0.0
+   },
+   {
+    "group": "storage",
+    "member": "funnel_floor",
+    "on": "frame_cross_mid",
+    "atMm": [
+     15.0,
+     0.0,
+     106.0
+    ],
+    "gapMm": 0.0,
+    "pointToMemberMm": 0.0,
+    "pointToOnMm": 0.0
+   },
+   {
+    "group": "coral_intake",
+    "member": "intake_arm_l",
+    "on": "intake_pivot_bracket_l",
+    "atMm": [
+     310.0,
+     205.0,
+     235.0
+    ],
+    "gapMm": 2.842170943040401e-14,
+    "pointToMemberMm": 5.684341886080802e-14,
+    "pointToOnMm": 0.0
+   }
+  ],
+  "fixtures": 5,
+  "fixturesOffFloor": []
+ }
+}

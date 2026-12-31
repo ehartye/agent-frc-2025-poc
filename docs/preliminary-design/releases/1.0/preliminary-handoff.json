@@ -1,0 +1,758 @@
+{
+  "schema": "agent-frc/preliminary-handoff@1",
+  "handoffId": "ph-1-0-4675189be8",
+  "createdAt": "2026-12-31T08:32:07.154Z",
+  "origin": {
+    "mode": "promoted",
+    "preliminaryRelease": "1.0",
+    "architectureName": "Reef and Net",
+    "issue": "reef-and-net-1.0",
+    "gateVerdict": "layout-checked",
+    "upstreamConceptHandoffId": "ch-reef-and-net-638adbd15d"
+  },
+  "frameAndDatums": {
+    "datum": null,
+    "mounts": [
+      {
+        "group": "storage",
+        "member": "funnel_floor",
+        "on": "frame_cross_mid",
+        "atMm": [
+          15,
+          0,
+          106
+        ]
+      },
+      {
+        "group": "coral_intake",
+        "member": "intake_arm_l",
+        "on": "intake_pivot_bracket_l",
+        "atMm": [
+          310,
+          205,
+          235
+        ]
+      },
+      {
+        "group": "elevator_stage1",
+        "member": "stage1_rail_l",
+        "on": "elev_mast_l",
+        "atMm": [
+          -45,
+          155,
+          300
+        ]
+      },
+      {
+        "group": "carriage",
+        "member": "carriage_backplate",
+        "on": "stage1_rail_l",
+        "atMm": [
+          -28,
+          145,
+          380
+        ]
+      },
+      {
+        "group": "algae_arm",
+        "member": "algae_arm_l",
+        "on": "carriage_backplate",
+        "atMm": [
+          -16,
+          180,
+          575
+        ]
+      },
+      {
+        "group": "climber",
+        "member": "climber_rail_l",
+        "on": "climber_mount_l",
+        "atMm": [
+          -275,
+          105,
+          200
+        ]
+      }
+    ],
+    "pose": "stowed",
+    "posesChecked": [
+      "stowed",
+      "intake_deployed",
+      "l4_scoring",
+      "net_scoring",
+      "climb_deployed"
+    ],
+    "stowedHeightMm": 610,
+    "maxHeightMm": 2317.733,
+    "frameLengthMm": 700,
+    "frameWidthMm": 700,
+    "bumperLengthMm": 860,
+    "bumperWidthMm": 860,
+    "maxReachMm": 239.999,
+    "stowedBoundsMm": [
+      -430,
+      -430,
+      0,
+      430,
+      430,
+      610
+    ],
+    "maxBoundsMm": [
+      -430,
+      -430,
+      0,
+      589.999,
+      430,
+      2317.733
+    ]
+  },
+  "envelopesMm": {
+    "pose": "stowed",
+    "posesChecked": [
+      "stowed",
+      "intake_deployed",
+      "l4_scoring",
+      "net_scoring",
+      "climb_deployed"
+    ],
+    "stowedHeightMm": 610,
+    "maxHeightMm": 2317.733,
+    "frameLengthMm": 700,
+    "frameWidthMm": 700,
+    "bumperLengthMm": 860,
+    "bumperWidthMm": 860,
+    "maxReachMm": 239.999,
+    "stowedBoundsMm": [
+      -430,
+      -430,
+      0,
+      430,
+      430,
+      610
+    ],
+    "maxBoundsMm": [
+      -430,
+      -430,
+      0,
+      589.999,
+      430,
+      2317.733
+    ]
+  },
+  "budgets": {
+    "minBusV": 9,
+    "massRangeKg": [
+      46.899,
+      51.0165
+    ],
+    "massLimits": [
+      {
+        "name": "ROBOT weight",
+        "rule": "limit.r103",
+        "reading": null,
+        "status": "pass",
+        "nativeStatus": "PASS",
+        "detail": "when INSPECTION; if always",
+        "coverage": "accounted",
+        "reason": "when INSPECTION; if always",
+        "limitKg": 52.16312255,
+        "rangeKg": [
+          38.15,
+          41.25
+        ],
+        "excludesGroups": [
+          "bumper",
+          "battery"
+        ],
+        "countedGroups": [
+          "algae_arm",
+          "carriage",
+          "climber",
+          "coral_intake",
+          "drive",
+          "elevator_stage1",
+          "storage",
+          "structure"
+        ],
+        "accounting": {
+          "thing.bumpers": {
+            "groups": [
+              "bumper"
+            ],
+            "basis": "The bumper group models all six mitered rear-chamfered bumper segments (80 mm deep, Z = 50-177 mm).",
+            "binding": "BUMPERS"
+          },
+          "thing.robot-battery": {
+            "groups": [
+              "battery"
+            ],
+            "basis": "The battery group models the complete 12 V 18 Ah SLA pack and Anderson lead assembly.",
+            "binding": "BATTERY"
+          },
+          "thing.event-location-tag": {
+            "groups": [],
+            "basis": "Preliminary blockout models no separate event location tag solid; small mounting allowance sits in structure.",
+            "binding": "LOCATION_TAG"
+          }
+        },
+        "margin": {
+          "q": "Mass",
+          "si": 10.91312255,
+          "num": 218262451,
+          "den": 20000000,
+          "base": "kg",
+          "shown": "lb"
+        },
+        "marginKg": 10.91312255,
+        "basis": "Drawn mass range at inspection from the layout's measured mass record",
+        "source": {
+          "rows": [
+            "limit.r103"
+          ],
+          "labels": [
+            "ROBOT weight"
+          ],
+          "sources": [
+            "R103"
+          ]
+        }
+      },
+      {
+        "name": "ROBOT weight with BUMPERS",
+        "rule": "limit.r408",
+        "reading": null,
+        "status": "pass",
+        "nativeStatus": "PASS",
+        "detail": "when INSPECTION; if always",
+        "coverage": "accounted",
+        "reason": "when INSPECTION; if always",
+        "limitKg": 61.23496995,
+        "rangeKg": [
+          40.8,
+          44.2
+        ],
+        "excludesGroups": [
+          "battery"
+        ],
+        "countedGroups": [
+          "algae_arm",
+          "bumper",
+          "carriage",
+          "climber",
+          "coral_intake",
+          "drive",
+          "elevator_stage1",
+          "storage",
+          "structure"
+        ],
+        "accounting": {
+          "thing.robot-battery": {
+            "groups": [
+              "battery"
+            ],
+            "basis": "The battery group models the complete 12 V 18 Ah SLA pack and Anderson lead assembly.",
+            "binding": "BATTERY"
+          },
+          "thing.event-location-tag": {
+            "groups": [],
+            "basis": "Preliminary blockout models no separate event location tag solid; small mounting allowance sits in structure.",
+            "binding": "LOCATION_TAG"
+          }
+        },
+        "margin": {
+          "q": "Mass",
+          "si": 17.03496995,
+          "num": 340699399,
+          "den": 20000000,
+          "base": "kg",
+          "shown": "lb"
+        },
+        "marginKg": 17.03496995,
+        "basis": "Drawn mass range at inspection from the layout's measured mass record",
+        "source": {
+          "rows": [
+            "limit.r408"
+          ],
+          "labels": [
+            "ROBOT weight with BUMPERS"
+          ],
+          "sources": [
+            "8.4",
+            "R408"
+          ]
+        }
+      }
+    ],
+    "massAccounting": {
+      "BATTERY": {
+        "groups": [
+          "battery"
+        ],
+        "basis": "The battery group models the complete 12 V 18 Ah SLA pack and Anderson lead assembly."
+      },
+      "BUMPERS": {
+        "groups": [
+          "bumper"
+        ],
+        "basis": "The bumper group models all six mitered rear-chamfered bumper segments (80 mm deep, Z = 50-177 mm)."
+      },
+      "LOCATION_TAG": {
+        "groups": [],
+        "basis": "Preliminary blockout models no separate event location tag solid; small mounting allowance sits in structure."
+      }
+    }
+  },
+  "reservations": {
+    "groups": {
+      "structure": {
+        "role": "structure",
+        "massKg": {
+          "value": 9.8,
+          "assumed": [
+            9.5,
+            10.1
+          ]
+        },
+        "note": "Rear-chamfered 700 x 700 mm 6061-T6 frame, belly pan with lowered battery pocket, braced outer elevator mast (<= 610 mm stowed), brackets and electronics."
+      },
+      "storage": {
+        "role": "mechanism",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 1.8,
+          "assumed": [
+            1.7,
+            1.9
+          ]
+        },
+        "note": "Enclosed front CORAL funnel bay and entry ramp bolted to chassis frame."
+      },
+      "bumper": {
+        "role": "bumper",
+        "massKg": {
+          "value": 2.8,
+          "assumed": [
+            2.65,
+            2.95
+          ]
+        },
+        "note": "Six mitered rear-chamfered bumper segments (80 mm deep, 127 mm tall, Z = 50-177 mm)."
+      },
+      "drive": {
+        "role": "drive",
+        "massKg": {
+          "value": 9.5,
+          "assumed": [
+            9.2,
+            9.8
+          ]
+        },
+        "note": "Four corner swerve modules and brushless drive/steer motors."
+      },
+      "battery": {
+        "role": "battery",
+        "massKg": {
+          "value": 5.8,
+          "assumed": [
+            5.6,
+            6
+          ]
+        },
+        "note": "12 V 18 Ah SLA battery pack and Anderson lead assembly in lowered belly-pan pocket."
+      },
+      "coral_intake": {
+        "role": "mechanism",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 3.2,
+          "assumed": [
+            3.05,
+            3.35
+          ]
+        },
+        "note": "Front over-bumper pivoting CORAL roller intake with +/-3 mm slotted bearing adjustment."
+      },
+      "elevator_stage1": {
+        "role": "mechanism",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 4.4,
+          "assumed": [
+            4.2,
+            4.6
+          ]
+        },
+        "note": "First moving stage of nested two-stage continuous elevator (+825 mm stroke)."
+      },
+      "carriage": {
+        "role": "mechanism",
+        "carriedBy": "elevator_stage1",
+        "massKg": {
+          "value": 4.2,
+          "assumed": [
+            4,
+            4.4
+          ]
+        },
+        "note": "Second-stage continuous carriage (+840 mm relative stroke) carrying angled CORAL spit-roller chute."
+      },
+      "algae_arm": {
+        "role": "mechanism",
+        "carriedBy": "carriage",
+        "massKg": {
+          "value": 3.4,
+          "assumed": [
+            3.25,
+            3.55
+          ]
+        },
+        "note": "Carriage-mounted pivoting ALGAE claw/flicker for REEF removal and BARGE NET / PROCESSOR scoring."
+      },
+      "climber": {
+        "role": "mechanism",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 3.4,
+          "assumed": [
+            3.25,
+            3.55
+          ]
+        },
+        "note": "Rear telescoping DEEP CAGE winch climber reaching 760 mm in endgame."
+      },
+      "payload": {
+        "role": "payload",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 0.6577,
+          "assumed": [
+            0.499,
+            0.8165
+          ]
+        },
+        "note": "One staged 114.3 mm OD x 301.6 mm CORAL inside the enclosed front funnel bay."
+      },
+      "fixtures": {
+        "role": "fixture",
+        "note": "2025 REEFSCAPE physical trial fixtures (carpet, 3D L4 REEF branch, DEEP CAGE bar)."
+      }
+    },
+    "solidsCount": 65
+  },
+  "motionContract": {
+    "cycle": [
+      {
+        "phase": "acquire",
+        "motions": [
+          "acquire"
+        ]
+      },
+      {
+        "phase": "retain",
+        "motions": [
+          "retain"
+        ]
+      },
+      {
+        "phase": "transfer",
+        "motions": [
+          "transfer"
+        ]
+      },
+      {
+        "phase": "deliver",
+        "motions": [
+          "deliver_l4",
+          "deliver_net"
+        ]
+      },
+      {
+        "phase": "reset",
+        "motions": [
+          "reset"
+        ]
+      },
+      {
+        "phase": "endgame",
+        "motions": [
+          "endgame_climb"
+        ]
+      },
+      {
+        "phase": "park",
+        "motions": [
+          "park"
+        ]
+      },
+      {
+        "phase": "service",
+        "motions": [
+          "service_carriage"
+        ]
+      }
+    ],
+    "motions": {
+      "acquire": {
+        "from": "stowed",
+        "drive": {
+          "intake_deploy": {
+            "to": "=intake_deploy_deg"
+          }
+        },
+        "alsoRunning": [
+          {
+            "drive": "intake_roller_drive",
+            "currentA": {
+              "value": 14,
+              "assumed": [
+                9,
+                20
+              ]
+            }
+          }
+        ],
+        "durationS": {
+          "value": 0.52,
+          "assumed": [
+            0.44,
+            0.62
+          ]
+        },
+        "note": "Deploy front over-bumper CORAL intake to sweep floor CORAL into funnel bay."
+      },
+      "retain": {
+        "from": {
+          "after": "acquire"
+        },
+        "drive": {
+          "intake_deploy": {
+            "to": 0
+          }
+        },
+        "durationS": {
+          "value": 0.5,
+          "assumed": [
+            0.42,
+            0.6
+          ]
+        },
+        "note": "Retract intake inside frame perimeter while retaining CORAL in funnel bay."
+      },
+      "transfer": {
+        "from": {
+          "after": "retain"
+        },
+        "drive": {
+          "elevator_stage1_drive": {
+            "to": 720
+          },
+          "carriage_drive": {
+            "to": 720
+          }
+        },
+        "durationS": {
+          "value": 1,
+          "assumed": [
+            0.9,
+            1.15
+          ]
+        },
+        "note": "Raise two-stage continuous elevator and carriage to L4 REEF approach height."
+      },
+      "deliver_l4": {
+        "from": {
+          "after": "transfer"
+        },
+        "drive": {
+          "elevator_stage1_drive": {
+            "to": "=stage1_l4_mm"
+          },
+          "carriage_drive": {
+            "to": "=carriage_l4_mm"
+          }
+        },
+        "alsoRunning": [
+          {
+            "drive": "carriage_spit_drive",
+            "currentA": {
+              "value": 12,
+              "assumed": [
+                8,
+                18
+              ]
+            }
+          }
+        ],
+        "durationS": {
+          "value": 0.35,
+          "assumed": [
+            0.28,
+            0.45
+          ]
+        },
+        "note": "Fine-position carriage to L4 REEF branch elevation and run spit-roller to score CORAL."
+      },
+      "deliver_net": {
+        "from": {
+          "after": "deliver_l4"
+        },
+        "drive": {
+          "elevator_stage1_drive": {
+            "to": "=stage1_net_mm"
+          },
+          "carriage_drive": {
+            "to": "=carriage_net_mm"
+          },
+          "algae_wrist_drive": {
+            "to": "=algae_net_deg"
+          }
+        },
+        "durationS": {
+          "value": 0.45,
+          "assumed": [
+            0.38,
+            0.55
+          ]
+        },
+        "note": "Extend two-stage elevator and pitch ALGAE arm to BARGE NET scoring elevation (<= 2350 mm)."
+      },
+      "reset": {
+        "from": {
+          "after": "deliver_net"
+        },
+        "drive": {
+          "elevator_stage1_drive": {
+            "to": 0
+          },
+          "carriage_drive": {
+            "to": 0
+          },
+          "algae_wrist_drive": {
+            "to": 0
+          }
+        },
+        "durationS": {
+          "value": 1.05,
+          "assumed": [
+            0.95,
+            1.2
+          ]
+        },
+        "note": "Lower elevator and fold ALGAE arm to stowed travel envelope (<= 610 mm)."
+      },
+      "endgame_climb": {
+        "from": {
+          "after": "reset"
+        },
+        "drive": {
+          "climber_winch": {
+            "to": "=climber_deploy_mm"
+          }
+        },
+        "durationS": {
+          "value": 1.2,
+          "assumed": [
+            1,
+            1.5
+          ]
+        },
+        "note": "Extend rear telescoping DEEP CAGE climber hook to 760 mm cage bar height."
+      },
+      "park": {
+        "from": {
+          "after": "endgame_climb"
+        },
+        "drive": {
+          "climber_winch": {
+            "to": 0
+          }
+        },
+        "durationS": {
+          "value": 1.1,
+          "assumed": [
+            0.95,
+            1.35
+          ]
+        },
+        "note": "Retract climber to stowed starting configuration (<= 610 mm)."
+      },
+      "service_carriage": {
+        "from": "stowed",
+        "by": "hand",
+        "moves": {
+          "carriage": [
+            {
+              "kind": "translation",
+              "travelMm": [
+                0,
+                0,
+                380
+              ]
+            }
+          ]
+        },
+        "note": "Unpin and slide carriage upward clear of outer mast for pit spit-roller service."
+      }
+    },
+    "control": {
+      "motion": "acquire",
+      "displaced": "bumper_front",
+      "moving": "intake_arm_l",
+      "offsetMm": [
+        0,
+        0,
+        150
+      ],
+      "basis": "Raise fixed bumper_front 150 mm into the sweeping path of intake_arm_l during acquire to prove collision rejection."
+    },
+    "missionCases": [
+      {
+        "name": "coral-floor-acquire",
+        "trial": "coral_floor_acquire",
+        "accomplishes": "acquired",
+        "objective": "Acquire 114.3 mm OD floor CORAL over continuous front bumper into funnel bay"
+      },
+      {
+        "name": "coral-l4-place-3d",
+        "trial": "coral_l4_place",
+        "accomplishes": "scored",
+        "objective": "Score CORAL on L1-L4 REEF branches and ALGAE in BARGE NET / PROCESSOR via two-stage elevator"
+      }
+    ]
+  },
+  "blockout": {
+    "designFile": "cad/preliminary-design/releases/1.0/design.json",
+    "judgementFile": "cad/preliminary-design/releases/1.0/judgement.json",
+    "verdictFile": "cad/preliminary-design/releases/1.0/records/layout-d6eddehw/layout-verdict.json"
+  },
+  "benchTests": [
+    {
+      "id": "algae-reef-pull-and-net-bench",
+      "risk": "Carriage-mounted ALGAE claw extraction grip and BARGE NET release consistency at 2.28 m elevation.",
+      "measure": "Consecutive REEF ALGAE extraction and BARGE NET release success rate on full-height mock-up",
+      "pass": 0.9,
+      "fail": 0.7,
+      "unit": "ratio"
+    },
+    {
+      "id": "deep-cage-climb-latch-bench",
+      "risk": "Telescoping DEEP CAGE winch hook engagement and 51.2 kg loaded climb current under 9.0 V bus floor.",
+      "measure": "Time to lift 51.5 kg chassis clear of floor while maintaining V_bus >= 9.0 V",
+      "pass": 3.5,
+      "fail": 5.5,
+      "unit": "s"
+    }
+  ],
+  "firstWorkItems": [
+    {
+      "id": "bench-algae-reef-pull-and-net-bench",
+      "title": "Plan and run bench test: algae-reef-pull-and-net-bench",
+      "basis": "Consecutive REEF ALGAE extraction and BARGE NET release success rate on full-height mock-up (pass 0.9, fail 0.7 ratio)"
+    },
+    {
+      "id": "bench-deep-cage-climb-latch-bench",
+      "title": "Plan and run bench test: deep-cage-climb-latch-bench",
+      "basis": "Time to lift 51.5 kg chassis clear of floor while maintaining V_bus >= 9.0 V (pass 3.5, fail 5.5 s)"
+    }
+  ]
+}

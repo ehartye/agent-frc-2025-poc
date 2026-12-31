@@ -1,0 +1,43 @@
+{
+  "schema": "agent-frc/prelim-effective-checkpoint@1",
+  "checkpoint": "PD3",
+  "status": "approved",
+  "recordedAt": "2026-12-31T08:32:07.096Z",
+  "actor": {
+    "kind": "mentor",
+    "who": "Lead Mechanical Mentor"
+  },
+  "rationale": "3 of 3 effective-readiness criteria met with zero waivers; approving Reef and Net 1.0 as effective preliminary baseline for detailed design handoff.",
+  "prerequisites": {
+    "pd1": {
+      "status": "approved",
+      "actor": {
+        "kind": "students",
+        "who": "2025 Mechanical Subteam"
+      },
+      "recordedAt": "2026-12-31T08:32:06.920Z"
+    },
+    "pd2": {
+      "status": "approved",
+      "actor": {
+        "kind": "students",
+        "who": "2025 Mechanical Subteam"
+      },
+      "recordedAt": "2026-12-31T08:32:07.005Z"
+    }
+  },
+  "handoff": {
+    "file": "preliminary-handoff.json",
+    "handoffId": "ph-1-0-4675189be8"
+  },
+  "reviewedRun": {
+    "issue": "reef-and-net-1.0",
+    "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06",
+    "status": "layout-checked",
+    "weightRangeKg": [
+      46.899,
+      51.0165
+    ],
+    "minBusV": 9.582470486379059
+  }
+}

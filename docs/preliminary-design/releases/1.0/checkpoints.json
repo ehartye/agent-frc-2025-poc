@@ -1,0 +1,171 @@
+{
+  "schema": "agent-frc/prelim-checkpoints@1",
+  "release": "1.0",
+  "updatedAt": "2026-12-31T08:32:07.100Z",
+  "steps": [
+    {
+      "id": "pd1",
+      "title": "Layout, Mass & Power",
+      "schema": "agent-frc/prelim-layout-checkpoint@1",
+      "status": "approved",
+      "actor": {
+        "kind": "students",
+        "who": "2025 Mechanical Subteam"
+      },
+      "recordedAt": "2026-12-31T08:32:06.920Z",
+      "rationale": "Verified 65-solid rear-chamfered blockout, all 9 cycle motions clear, 0 floating, all 8 conceptual North Star premises within, cargo bay containment ok, loaded mass 46.9-51.0 kg <= 51.5 kg, min V_bus 9.58 V >= 9.0 V.",
+      "reviewedRun": {
+        "issue": "reef-and-net-1.0",
+        "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.899,
+          51.0165
+        ],
+        "minBusV": 9.582470486379059
+      }
+    },
+    {
+      "id": "pd2",
+      "title": "Deciding Trials & Risks",
+      "schema": "agent-frc/prelim-trials-risks-checkpoint@1",
+      "status": "approved",
+      "actor": {
+        "kind": "students",
+        "who": "2025 Mechanical Subteam"
+      },
+      "recordedAt": "2026-12-31T08:32:07.005Z",
+      "rationale": "Verified planar coral_floor_acquire (15/15, intake_roller_slot +/-3 mm) and 3D MuJoCo coral_l4_place (15/15) with control rejections and half-step agreement; ALGAE NET and DEEP CAGE climb carried as quantitative bench tests.",
+      "reviewedRun": {
+        "issue": "reef-and-net-1.0",
+        "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.899,
+          51.0165
+        ],
+        "minBusV": 9.582470486379059
+      }
+    },
+    {
+      "id": "pd3",
+      "title": "Effective Gate & Handoff",
+      "schema": "agent-frc/prelim-effective-checkpoint@1",
+      "status": "approved",
+      "actor": {
+        "kind": "mentor",
+        "who": "Lead Mechanical Mentor"
+      },
+      "recordedAt": "2026-12-31T08:32:07.096Z",
+      "rationale": "3 of 3 effective-readiness criteria met with zero waivers; approving Reef and Net 1.0 as effective preliminary baseline for detailed design handoff.",
+      "reviewedRun": {
+        "issue": "reef-and-net-1.0",
+        "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.899,
+          51.0165
+        ],
+        "minBusV": 9.582470486379059
+      }
+    }
+  ],
+  "checkpoints": {
+    "pd1": {
+      "schema": "agent-frc/prelim-layout-checkpoint@1",
+      "checkpoint": "PD1",
+      "status": "approved",
+      "recordedAt": "2026-12-31T08:32:06.920Z",
+      "actor": {
+        "kind": "students",
+        "who": "2025 Mechanical Subteam"
+      },
+      "rationale": "Verified 65-solid rear-chamfered blockout, all 9 cycle motions clear, 0 floating, all 8 conceptual North Star premises within, cargo bay containment ok, loaded mass 46.9-51.0 kg <= 51.5 kg, min V_bus 9.58 V >= 9.0 V.",
+      "objectivesCount": 5,
+      "openObjectivesCount": 0,
+      "unwaivedReopenCount": 0,
+      "reviewedRun": {
+        "issue": "reef-and-net-1.0",
+        "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.899,
+          51.0165
+        ],
+        "minBusV": 9.582470486379059
+      }
+    },
+    "pd2": {
+      "schema": "agent-frc/prelim-trials-risks-checkpoint@1",
+      "checkpoint": "PD2",
+      "status": "approved",
+      "recordedAt": "2026-12-31T08:32:07.005Z",
+      "actor": {
+        "kind": "students",
+        "who": "2025 Mechanical Subteam"
+      },
+      "rationale": "Verified planar coral_floor_acquire (15/15, intake_roller_slot +/-3 mm) and 3D MuJoCo coral_l4_place (15/15) with control rejections and half-step agreement; ALGAE NET and DEEP CAGE climb carried as quantitative bench tests.",
+      "interactionsCount": 2,
+      "missionCasesCount": 2,
+      "risksSummary": {
+        "total": 4,
+        "closedByDesign": 2,
+        "benchTests": 2,
+        "open": 0
+      },
+      "reviewedRun": {
+        "issue": "reef-and-net-1.0",
+        "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.899,
+          51.0165
+        ],
+        "minBusV": 9.582470486379059
+      }
+    },
+    "pd3": {
+      "schema": "agent-frc/prelim-effective-checkpoint@1",
+      "checkpoint": "PD3",
+      "status": "approved",
+      "recordedAt": "2026-12-31T08:32:07.096Z",
+      "actor": {
+        "kind": "mentor",
+        "who": "Lead Mechanical Mentor"
+      },
+      "rationale": "3 of 3 effective-readiness criteria met with zero waivers; approving Reef and Net 1.0 as effective preliminary baseline for detailed design handoff.",
+      "prerequisites": {
+        "pd1": {
+          "status": "approved",
+          "actor": {
+            "kind": "students",
+            "who": "2025 Mechanical Subteam"
+          },
+          "recordedAt": "2026-12-31T08:32:06.920Z"
+        },
+        "pd2": {
+          "status": "approved",
+          "actor": {
+            "kind": "students",
+            "who": "2025 Mechanical Subteam"
+          },
+          "recordedAt": "2026-12-31T08:32:07.005Z"
+        }
+      },
+      "handoff": {
+        "file": "preliminary-handoff.json",
+        "handoffId": "ph-1-0-4675189be8"
+      },
+      "reviewedRun": {
+        "issue": "reef-and-net-1.0",
+        "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.899,
+          51.0165
+        ],
+        "minBusV": 9.582470486379059
+      }
+    }
+  }
+}

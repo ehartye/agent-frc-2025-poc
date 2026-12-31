@@ -1,0 +1,26 @@
+{
+  "schema": "agent-frc/design-criteria@1",
+  "basis": "2025 REEFSCAPE competition limits (R103 52.16 kg inspection / R408 61.23 kg with battery and bumpers) and 9.0 V minimum loaded bus floor for brushless swerve, elevator, and manipulator controls.",
+  "minBusV": 9.0,
+  "game": {
+    "file": "kickoff/game-selection.json"
+  },
+  "massAccounting": {
+    "BATTERY": {
+      "groups": [
+        "battery"
+      ],
+      "basis": "The battery group models the complete 12 V 18 Ah SLA pack and Anderson lead assembly."
+    },
+    "BUMPERS": {
+      "groups": [
+        "bumper"
+      ],
+      "basis": "The bumper group models all six mitered rear-chamfered bumper segments (80 mm deep, Z = 50-177 mm)."
+    },
+    "LOCATION_TAG": {
+      "groups": [],
+      "basis": "Preliminary blockout models no separate event location tag solid; small mounting allowance sits in structure."
+    }
+  }
+}

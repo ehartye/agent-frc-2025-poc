@@ -1,0 +1,55 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "withdrawal.service-carriage",
+ "job": {
+  "kind": "withdrawal",
+  "motion": "service_carriage",
+  "absent": [
+   "cage_support_post",
+   "deep_cage_bar",
+   "reef_branch_l4",
+   "reef_post"
+  ]
+ },
+ "result": {
+  "motion": "service_carriage",
+  "moving": [
+   "algae_arm_l",
+   "algae_arm_r",
+   "algae_roller",
+   "algae_wrist_motor",
+   "carriage_backplate",
+   "carriage_chute_floor",
+   "carriage_spit_motor",
+   "carriage_spit_roller",
+   "carriage_wall_l",
+   "carriage_wall_r"
+  ],
+  "restBoundsMm": [
+   -1200.0,
+   -1200.0,
+   -20.0,
+   1500.0,
+   1200.0,
+   610.0
+  ],
+  "boxGapMm": {
+   "algae_arm_l": 345.0,
+   "algae_arm_r": 345.0,
+   "algae_roller": 342.0,
+   "algae_wrist_motor": 346.0,
+   "carriage_backplate": 30.0,
+   "carriage_chute_floor": 170.0,
+   "carriage_spit_motor": 297.0,
+   "carriage_spit_roller": 289.0,
+   "carriage_wall_l": 170.0,
+   "carriage_wall_r": 170.0
+  },
+  "smallestBoxGapMm": 30.0
+ }
+}
