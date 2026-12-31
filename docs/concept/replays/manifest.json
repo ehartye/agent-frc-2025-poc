@@ -3,423 +3,6 @@
   "seasonLabel": "ranking",
   "runs": [
     {
-      "id": "solo-reef-and-net-s2",
-      "title": "#3 reef-and-net [solo] (seed 2, 161-0)",
-      "mode": "physics3d",
-      "trace": "solo-reef-and-net-s2.trace.json.gz",
-      "native": "solo-reef-and-net-s2.native.json",
-      "score": {
-        "blue": 161.0,
-        "red": 0.0
-      },
-      "candidates": [
-        {
-          "id": "reef-and-net",
-          "name": "Reef and Net",
-          "slots": [
-            "B1"
-          ]
-        }
-      ],
-      "why": "Rank #3 (reef-and-net) median-margin trial on solo (seed 2, margin +161 pts).",
-      "roleId": "reef-and-net",
-      "contextId": "solo",
-      "studyId": "solo-scoring",
-      "focalSlot": "B1",
-      "solo": true,
-      "qcPassed": true,
-      "violationCount": 0,
-      "focalViolationCount": 0,
-      "offFocalViolationCount": 0,
-      "focalQcPassed": true,
-      "fleetQcPassed": true,
-      "peakPitchDeg": 3.07,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
-      },
-      "bonusRankingPoints": {
-        "BLUE": [],
-        "RED": []
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 142.8,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ]
-      },
-      "bankedCounts": {
-        "B1": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      },
-      "soloAudit": {
-        "runId": "solo-reef-and-net-s2",
-        "studyId": "solo-scoring",
-        "contextId": "solo",
-        "candidateId": "reef-and-net",
-        "botId": "B1",
-        "expectedTotalPts": 136.6,
-        "expectedRangePts": [
-          95.6,
-          177.6
-        ],
-        "actualTotalPts": 161.0,
-        "deltaPts": 24.4,
-        "autoPts": 23.0,
-        "teleopPts": 138.0,
-        "climbPts": 12.0,
-        "humanPts": 0,
-        "captured": 32,
-        "shots": 33,
-        "placed": 33,
-        "banked": 0,
-        "primaryLane": "direct",
-        "laneSummary": "direct",
-        "sharpReversals": 14,
-        "uncommandedReversals": 2,
-        "minInwardFacingDot": 0.964,
-        "mannequinAlliances": [
-          "BLUE"
-        ],
-        "serialIntakeOk": true,
-        "pathSmoothnessOk": true,
-        "laneFidelityOk": true,
-        "climbDockingOk": true,
-        "routeExercisedOk": true,
-        "humanPlayersOk": true,
-        "expectedVsActualExplainedOk": true,
-        "allChecksPassed": true,
-        "failureCodes": [],
-        "explanation": "PASS: actual 161.0 pts vs expected 136.6 [95.6, 177.6] (direct)."
-      }
-    },
-    {
-      "id": "solo-median-reference-s1",
-      "title": "#2 median-reference [solo] (seed 1, 134-0)",
-      "mode": "physics3d",
-      "trace": "solo-median-reference-s1.trace.json.gz",
-      "native": "solo-median-reference-s1.native.json",
-      "score": {
-        "blue": 134,
-        "red": 0
-      },
-      "candidates": [
-        {
-          "id": "median-cycler",
-          "name": "Median Regional Cycler (Seeded Reference)",
-          "slots": [
-            "B1"
-          ]
-        }
-      ],
-      "why": "Rank #2 (median-reference) median-margin trial on solo (seed 1, margin +134 pts).",
-      "roleId": "median-reference",
-      "contextId": "solo",
-      "studyId": "solo-scoring",
-      "focalSlot": "B1",
-      "solo": true,
-      "qcPassed": true,
-      "peakPitchDeg": 3.51,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 3,
-        "red": 0
-      },
-      "bonusRankingPoints": {
-        "BLUE": [],
-        "RED": []
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 143.7,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ]
-      },
-      "bankedCounts": {
-        "B1": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      },
-      "soloAudit": {
-        "runId": "solo-median-reference-s1",
-        "studyId": "solo-scoring",
-        "contextId": "solo",
-        "candidateId": "median-reference",
-        "botId": "B1",
-        "expectedTotalPts": 114.8,
-        "expectedRangePts": [
-          80.4,
-          149.2
-        ],
-        "actualTotalPts": 134,
-        "deltaPts": 19.2,
-        "autoPts": 28,
-        "teleopPts": 106,
-        "climbPts": 12,
-        "humanPts": 0,
-        "captured": 24,
-        "shots": 25,
-        "placed": 25,
-        "banked": 0,
-        "primaryLane": "direct",
-        "laneSummary": "direct",
-        "sharpReversals": 1,
-        "uncommandedReversals": 0,
-        "minInwardFacingDot": 0.964,
-        "mannequinAlliances": [
-          "BLUE"
-        ],
-        "serialIntakeOk": true,
-        "pathSmoothnessOk": true,
-        "laneFidelityOk": true,
-        "climbDockingOk": true,
-        "routeExercisedOk": true,
-        "humanPlayersOk": true,
-        "expectedVsActualExplainedOk": true,
-        "allChecksPassed": true,
-        "failureCodes": [],
-        "explanation": "PASS: actual 134.0 pts vs expected 114.8 [80.4, 149.2] (direct)."
-      }
-    },
-    {
-      "id": "solo-l4-express-s3",
-      "title": "#3 l4-express [solo] (seed 3, 125-0)",
-      "mode": "physics3d",
-      "trace": "solo-l4-express-s3.trace.json.gz",
-      "native": "solo-l4-express-s3.native.json",
-      "score": {
-        "blue": 125,
-        "red": 0
-      },
-      "candidates": [
-        {
-          "id": "l4-express",
-          "name": "L4 Express",
-          "slots": [
-            "B1"
-          ]
-        }
-      ],
-      "why": "Rank #3 (l4-express) median-margin trial on solo (seed 3, margin +125 pts).",
-      "roleId": "l4-express",
-      "contextId": "solo",
-      "studyId": "solo-scoring",
-      "focalSlot": "B1",
-      "solo": true,
-      "qcPassed": true,
-      "peakPitchDeg": 3.12,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 3,
-        "red": 0
-      },
-      "bonusRankingPoints": {
-        "BLUE": [],
-        "RED": []
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 3",
-            "levelRank": 1,
-            "latchedAtS": 143.3,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ]
-      },
-      "bankedCounts": {
-        "B1": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      },
-      "soloAudit": {
-        "runId": "solo-l4-express-s3",
-        "studyId": "solo-scoring",
-        "contextId": "solo",
-        "candidateId": "l4-express",
-        "botId": "B1",
-        "expectedTotalPts": 119.1,
-        "expectedRangePts": [
-          83.4,
-          154.8
-        ],
-        "actualTotalPts": 125,
-        "deltaPts": 5.9,
-        "autoPts": 35,
-        "teleopPts": 90,
-        "climbPts": 12,
-        "humanPts": 0,
-        "captured": 21,
-        "shots": 22,
-        "placed": 22,
-        "banked": 0,
-        "primaryLane": "direct",
-        "laneSummary": "direct",
-        "sharpReversals": 5,
-        "uncommandedReversals": 0,
-        "minInwardFacingDot": 0.964,
-        "mannequinAlliances": [
-          "BLUE"
-        ],
-        "serialIntakeOk": true,
-        "pathSmoothnessOk": true,
-        "laneFidelityOk": true,
-        "climbDockingOk": true,
-        "routeExercisedOk": true,
-        "humanPlayersOk": true,
-        "expectedVsActualExplainedOk": true,
-        "allChecksPassed": true,
-        "failureCodes": [],
-        "explanation": "PASS: actual 125.0 pts vs expected 119.1 [83.4, 154.8] (direct)."
-      }
-    },
-    {
-      "id": "solo-low-reef-sprinter-s3",
-      "title": "#4 low-reef-sprinter [solo] (seed 3, 107-0)",
-      "mode": "physics3d",
-      "trace": "solo-low-reef-sprinter-s3.trace.json.gz",
-      "native": "solo-low-reef-sprinter-s3.native.json",
-      "score": {
-        "blue": 107,
-        "red": 0
-      },
-      "candidates": [
-        {
-          "id": "low-reef-sprinter",
-          "name": "Low Reef Sprinter",
-          "slots": [
-            "B1"
-          ]
-        }
-      ],
-      "why": "Rank #4 (low-reef-sprinter) median-margin trial on solo (seed 3, margin +107 pts).",
-      "roleId": "low-reef-sprinter",
-      "contextId": "solo",
-      "studyId": "solo-scoring",
-      "focalSlot": "B1",
-      "solo": true,
-      "qcPassed": true,
-      "peakPitchDeg": 3.17,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 3,
-        "red": 0
-      },
-      "bonusRankingPoints": {
-        "BLUE": [],
-        "RED": []
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 143.1,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ]
-      },
-      "bankedCounts": {
-        "B1": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      },
-      "soloAudit": {
-        "runId": "solo-low-reef-sprinter-s3",
-        "studyId": "solo-scoring",
-        "contextId": "solo",
-        "candidateId": "low-reef-sprinter",
-        "botId": "B1",
-        "expectedTotalPts": 102.5,
-        "expectedRangePts": [
-          71.7,
-          133.3
-        ],
-        "actualTotalPts": 107,
-        "deltaPts": 4.5,
-        "autoPts": 24,
-        "teleopPts": 83,
-        "climbPts": 12,
-        "humanPts": 0,
-        "captured": 23,
-        "shots": 24,
-        "placed": 24,
-        "banked": 0,
-        "primaryLane": "direct",
-        "laneSummary": "direct",
-        "sharpReversals": 0,
-        "uncommandedReversals": 0,
-        "minInwardFacingDot": 0.964,
-        "mannequinAlliances": [
-          "BLUE"
-        ],
-        "serialIntakeOk": true,
-        "pathSmoothnessOk": true,
-        "laneFidelityOk": true,
-        "climbDockingOk": true,
-        "routeExercisedOk": true,
-        "humanPlayersOk": true,
-        "expectedVsActualExplainedOk": true,
-        "allChecksPassed": true,
-        "failureCodes": [],
-        "explanation": "PASS: actual 107.0 pts vs expected 102.5 [71.7, 133.3] (direct)."
-      }
-    },
-    {
       "id": "reef-and-net-net-priority-s1",
       "title": "#1 reef-and-net [net-priority] (seed 1, 161-0)",
       "mode": "physics3d",
@@ -1451,282 +1034,18 @@
     },
     {
       "id": "reef-and-net-s4",
-      "title": "#1 reef-and-net (seed 4, 247-225)",
+      "title": "#1 reef-and-net (seed 4, 263-227)",
       "mode": "physics3d",
       "trace": "reef-and-net-s4.trace.json.gz",
       "native": "reef-and-net-s4.native.json",
       "score": {
-        "blue": 229,
-        "red": 205
+        "blue": 273.0,
+        "red": 221.0
       },
       "candidates": [
         {
           "id": "reef-and-net",
           "name": "Reef and Net",
-          "slots": [
-            "B1"
-          ]
-        },
-        {
-          "id": "kit-workhorse",
-          "name": "Kit Workhorse (Seeded Baseline)",
-          "slots": [
-            "B2",
-            "B3"
-          ]
-        },
-        {
-          "id": "median-cycler",
-          "name": "Median Regional Cycler (Seeded Reference)",
-          "slots": [
-            "R1",
-            "R2",
-            "R3"
-          ]
-        }
-      ],
-      "why": "Rank #1 (reef-and-net) median-margin trial on regional-weak-partners (seed 4, margin +22 pts).",
-      "roleId": "reef-and-net",
-      "contextId": "regional-weak-partners",
-      "studyId": "ranking",
-      "focalSlot": "B1",
-      "qcPassed": true,
-      "peakPitchDeg": 14.58,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 4,
-        "red": 1
-      },
-      "bonusRankingPoints": {
-        "BLUE": [
-          "award.coral-rp"
-        ],
-        "RED": [
-          "award.barge-rp"
-        ]
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 141,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "B2": [],
-        "B3": [],
-        "R1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 1",
-            "levelRank": 1,
-            "latchedAtS": 145.6,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R2": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
-            "levelRank": 1,
-            "latchedAtS": 146,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R3": []
-      },
-      "bankedCounts": {
-        "B1": 0,
-        "B2": 0,
-        "B3": 0,
-        "R1": 0,
-        "R2": 0,
-        "R3": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      }
-    },
-    {
-      "id": "median-reference-s2",
-      "title": "#2 median-reference (seed 2, 233-227)",
-      "mode": "physics3d",
-      "trace": "median-reference-s2.trace.json.gz",
-      "native": "median-reference-s2.native.json",
-      "score": {
-        "blue": 195,
-        "red": 191
-      },
-      "candidates": [
-        {
-          "id": "median-cycler",
-          "name": "Median Regional Cycler (Seeded Reference)",
-          "slots": [
-            "B1",
-            "R1",
-            "R2",
-            "R3"
-          ]
-        },
-        {
-          "id": "kit-workhorse",
-          "name": "Kit Workhorse (Seeded Baseline)",
-          "slots": [
-            "B2",
-            "B3"
-          ]
-        }
-      ],
-      "why": "Rank #2 (median-reference) median-margin trial on regional-weak-partners (seed 2, margin +6 pts).",
-      "roleId": "median-reference",
-      "contextId": "regional-weak-partners",
-      "studyId": "ranking",
-      "focalSlot": "B1",
-      "qcPassed": true,
-      "peakPitchDeg": 4.44,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 3,
-        "red": 1
-      },
-      "bonusRankingPoints": {
-        "BLUE": [],
-        "RED": [
-          "award.barge-rp"
-        ]
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 145.9,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "B2": [],
-        "B3": [],
-        "R1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 1",
-            "levelRank": 1,
-            "latchedAtS": 142.7,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R2": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
-            "levelRank": 1,
-            "latchedAtS": 146.6,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R3": []
-      },
-      "bankedCounts": {
-        "B1": 0,
-        "B2": 0,
-        "B3": 0,
-        "R1": 0,
-        "R2": 0,
-        "R3": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      }
-    },
-    {
-      "id": "l4-express-s3",
-      "title": "#4 l4-express (seed 3, 231-225)",
-      "mode": "physics3d",
-      "trace": "l4-express-s3.trace.json.gz",
-      "native": "l4-express-s3.native.json",
-      "score": {
-        "blue": 217.0,
-        "red": 215.0
-      },
-      "candidates": [
-        {
-          "id": "l4-express",
-          "name": "L4 Express",
           "slots": [
             "B1"
           ]
@@ -1743,18 +1062,18 @@
           ]
         }
       ],
-      "why": "Rank #4 (l4-express) median-margin trial on regional (seed 3, margin +6 pts).",
-      "roleId": "l4-express",
+      "why": "Rank #1 (reef-and-net) median-margin trial on regional (seed 4, margin +36 pts).",
+      "roleId": "reef-and-net",
       "contextId": "regional",
       "studyId": "ranking",
       "focalSlot": "B1",
-      "qcPassed": false,
+      "qcPassed": true,
       "violationCount": 0,
       "focalViolationCount": 0,
       "offFocalViolationCount": 0,
       "focalQcPassed": true,
-      "fleetQcPassed": false,
-      "peakPitchDeg": 16.74,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 5.57,
       "missedShots": {
         "B1": {
           "total": 0,
@@ -1805,9 +1124,9 @@
         "B1": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
+            "targetKey": "thing.cage blue 2",
             "levelRank": 1,
-            "latchedAtS": 142.2,
+            "latchedAtS": 141.1,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -1815,20 +1134,29 @@
         "B2": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage blue 3",
+            "targetKey": "thing.cage blue 1",
             "levelRank": 1,
-            "latchedAtS": 144.6,
+            "latchedAtS": 143.5,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
         ],
-        "B3": [],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 3",
+            "levelRank": 1,
+            "latchedAtS": 142.0,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
         "R1": [
           {
             "period": "TELEOP",
             "targetKey": "thing.cage red 1",
             "levelRank": 1,
-            "latchedAtS": 144.1,
+            "latchedAtS": 142.5,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -1836,14 +1164,23 @@
         "R2": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
+            "targetKey": "thing.cage red 2",
             "levelRank": 1,
-            "latchedAtS": 143.2,
+            "latchedAtS": 142.6,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
         ],
-        "R3": []
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 3",
+            "levelRank": 1,
+            "latchedAtS": 143.3,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
       },
       "bankedCounts": {
         "B1": 0,
@@ -1857,6 +1194,114 @@
         "ALLOWED": {},
         "UNRESOLVED": {},
         "VIOLATION": {}
+      }
+    },
+    {
+      "id": "solo-median-reference-s2",
+      "title": "#5 median-reference [solo] (seed 2, 139-0)",
+      "mode": "physics3d",
+      "trace": "solo-median-reference-s2.trace.json.gz",
+      "native": "solo-median-reference-s2.native.json",
+      "score": {
+        "blue": 139.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #5 (median-reference) median-margin trial on solo (seed 2, margin +139 pts).",
+      "roleId": "median-reference",
+      "contextId": "solo",
+      "studyId": "solo-scoring",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 5.84,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.0,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "median-reference-s2",
+        "studyId": "solo-scoring",
+        "contextId": "solo",
+        "candidateId": "median-reference",
+        "botId": "B1",
+        "expectedTotalPts": 114.8,
+        "expectedRangePts": [
+          80.4,
+          149.2
+        ],
+        "actualTotalPts": 139.0,
+        "deltaPts": 24.2,
+        "autoPts": 35.0,
+        "teleopPts": 104.0,
+        "climbPts": 12.0,
+        "humanPts": 0,
+        "captured": 25,
+        "shots": 26,
+        "placed": 26,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 2,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.964,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 139.0 pts vs expected 114.8 [80.4, 149.2] (direct)."
       }
     },
     {
@@ -2702,8 +2147,8 @@
       "trace": "cp3a-split-lane-offense-vs-choke-control.trace.json.gz",
       "native": "cp3a-split-lane-offense-vs-choke-control.native.json",
       "score": {
-        "blue": 253.0,
-        "red": 238.0
+        "blue": 245.0,
+        "red": 242.0
       },
       "candidates": [
         {
@@ -2742,9 +2187,9 @@
       "violationCount": 0,
       "focalViolationCount": 0,
       "offFocalViolationCount": 0,
-      "focalQcPassed": false,
+      "focalQcPassed": true,
       "fleetQcPassed": false,
-      "peakPitchDeg": 15.77,
+      "peakPitchDeg": 7.69,
       "missedShots": {
         "B1": {
           "total": 0,
@@ -2778,12 +2223,11 @@
         }
       },
       "rankingPoints": {
-        "blue": 5.0,
+        "blue": 4.0,
         "red": 2.0
       },
       "bonusRankingPoints": {
         "BLUE": [
-          "award.coral-rp",
           "award.barge-rp"
         ],
         "RED": [
@@ -2795,9 +2239,9 @@
         "B1": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
+            "targetKey": "thing.cage blue 2",
             "levelRank": 1,
-            "latchedAtS": 143.3,
+            "latchedAtS": 141.6,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -2807,7 +2251,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 3",
             "levelRank": 1,
-            "latchedAtS": 142.6,
+            "latchedAtS": 144.2,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -2816,9 +2260,9 @@
         "R1": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage red 1",
+            "targetKey": "thing.cage red 2",
             "levelRank": 1,
-            "latchedAtS": 143.4,
+            "latchedAtS": 143.1,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -2827,9 +2271,9 @@
         "R3": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
+            "targetKey": "thing.cage red 1",
             "levelRank": 1,
-            "latchedAtS": 145.6,
+            "latchedAtS": 142.4,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -2850,13 +2294,229 @@
       }
     },
     {
+      "id": "solo-algae-net-specialist-s2",
+      "title": "#1 algae-net-specialist [solo] (seed 2, 164-0)",
+      "mode": "physics3d",
+      "trace": "solo-algae-net-specialist-s2.trace.json.gz",
+      "native": "solo-algae-net-specialist-s2.native.json",
+      "score": {
+        "blue": 164.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "algae-net-specialist",
+          "name": "Algae Net Specialist",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #1 (algae-net-specialist) median-margin trial on solo (seed 2, margin +164 pts).",
+      "roleId": "algae-net-specialist",
+      "contextId": "solo",
+      "studyId": "solo-scoring",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 3.48,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 3",
+            "levelRank": 1,
+            "latchedAtS": 142.8,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "algae-net-specialist-s2",
+        "studyId": "solo-scoring",
+        "contextId": "solo",
+        "candidateId": "algae-net-specialist",
+        "botId": "B1",
+        "expectedTotalPts": 126.9,
+        "expectedRangePts": [
+          88.8,
+          165.0
+        ],
+        "actualTotalPts": 164.0,
+        "deltaPts": 37.1,
+        "autoPts": 23.0,
+        "teleopPts": 141.0,
+        "climbPts": 12.0,
+        "humanPts": 0,
+        "captured": 33,
+        "shots": 34,
+        "placed": 34,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 24,
+        "uncommandedReversals": 3,
+        "minInwardFacingDot": 0.964,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 164.0 pts vs expected 126.9 [88.8, 165.0] (direct)."
+      }
+    },
+    {
+      "id": "solo-reef-and-net-s2",
+      "title": "#2 reef-and-net [solo] (seed 2, 161-0)",
+      "mode": "physics3d",
+      "trace": "solo-reef-and-net-s2.trace.json.gz",
+      "native": "solo-reef-and-net-s2.native.json",
+      "score": {
+        "blue": 161.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "reef-and-net",
+          "name": "Reef and Net",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #2 (reef-and-net) median-margin trial on solo (seed 2, margin +161 pts).",
+      "roleId": "reef-and-net",
+      "contextId": "solo",
+      "studyId": "solo-scoring",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 3.19,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.8,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "reef-and-net-s2",
+        "studyId": "solo-scoring",
+        "contextId": "solo",
+        "candidateId": "reef-and-net",
+        "botId": "B1",
+        "expectedTotalPts": 136.6,
+        "expectedRangePts": [
+          95.6,
+          177.6
+        ],
+        "actualTotalPts": 161.0,
+        "deltaPts": 24.4,
+        "autoPts": 23.0,
+        "teleopPts": 138.0,
+        "climbPts": 12.0,
+        "humanPts": 0,
+        "captured": 32,
+        "shots": 33,
+        "placed": 33,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 14,
+        "uncommandedReversals": 2,
+        "minInwardFacingDot": 0.964,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 161.0 pts vs expected 136.6 [95.6, 177.6] (direct)."
+      }
+    },
+    {
       "id": "solo-reef-and-net-shallow-s1",
-      "title": "#1 reef-and-net-shallow [solo] (seed 1, 163-0)",
+      "title": "#3 reef-and-net-shallow [solo] (seed 1, 157-0)",
       "mode": "physics3d",
       "trace": "solo-reef-and-net-shallow-s1.trace.json.gz",
       "native": "solo-reef-and-net-shallow-s1.native.json",
       "score": {
-        "blue": 163.0,
+        "blue": 157.0,
         "red": 0.0
       },
       "candidates": [
@@ -2868,7 +2528,7 @@
           ]
         }
       ],
-      "why": "Rank #1 (reef-and-net-shallow) median-margin trial on solo (seed 1, margin +163 pts).",
+      "why": "Rank #3 (reef-and-net-shallow) median-margin trial on solo (seed 1, margin +157 pts).",
       "roleId": "reef-and-net-shallow",
       "contextId": "solo",
       "studyId": "solo-scoring",
@@ -2880,7 +2540,7 @@
       "offFocalViolationCount": 0,
       "focalQcPassed": true,
       "fleetQcPassed": true,
-      "peakPitchDeg": 3.12,
+      "peakPitchDeg": 2.89,
       "missedShots": {
         "B1": {
           "total": 0,
@@ -2917,7 +2577,7 @@
         "VIOLATION": {}
       },
       "soloAudit": {
-        "runId": "solo-reef-and-net-shallow-s1",
+        "runId": "reef-and-net-shallow-s1",
         "studyId": "solo-scoring",
         "contextId": "solo",
         "candidateId": "reef-and-net-shallow",
@@ -2927,11 +2587,11 @@
           92.5,
           171.9
         ],
-        "actualTotalPts": 163.0,
-        "deltaPts": 30.8,
+        "actualTotalPts": 157.0,
+        "deltaPts": 24.8,
         "autoPts": 23.0,
-        "teleopPts": 140.0,
-        "climbPts": 12.0,
+        "teleopPts": 134.0,
+        "climbPts": 6.0,
         "humanPts": 0,
         "captured": 34,
         "shots": 34,
@@ -2954,7 +2614,7 @@
         "expectedVsActualExplainedOk": true,
         "allChecksPassed": true,
         "failureCodes": [],
-        "explanation": "PASS: actual 163.0 pts vs expected 132.2 [92.5, 171.9] (direct)."
+        "explanation": "PASS: actual 157.0 pts vs expected 132.2 [92.5, 171.9] (direct)."
       }
     },
     {
@@ -3008,9 +2668,9 @@
         "B1": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage blue 3",
+            "targetKey": "thing.cage blue 2",
             "levelRank": 1,
-            "latchedAtS": 147.7,
+            "latchedAtS": 147.1,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -3025,7 +2685,7 @@
         "VIOLATION": {}
       },
       "soloAudit": {
-        "runId": "solo-l4-express-s2",
+        "runId": "l4-express-s2",
         "studyId": "solo-scoring",
         "contextId": "solo",
         "candidateId": "l4-express",
@@ -3063,114 +2723,6 @@
         "allChecksPassed": true,
         "failureCodes": [],
         "explanation": "PASS: actual 139.0 pts vs expected 128.4 [89.9, 166.9] (direct)."
-      }
-    },
-    {
-      "id": "solo-median-reference-s2",
-      "title": "#5 median-reference [solo] (seed 2, 139-0)",
-      "mode": "physics3d",
-      "trace": "solo-median-reference-s2.trace.json.gz",
-      "native": "solo-median-reference-s2.native.json",
-      "score": {
-        "blue": 139.0,
-        "red": 0.0
-      },
-      "candidates": [
-        {
-          "id": "median-cycler",
-          "name": "Median Regional Cycler (Seeded Reference)",
-          "slots": [
-            "B1"
-          ]
-        }
-      ],
-      "why": "Rank #5 (median-reference) median-margin trial on solo (seed 2, margin +139 pts).",
-      "roleId": "median-reference",
-      "contextId": "solo",
-      "studyId": "solo-scoring",
-      "focalSlot": "B1",
-      "solo": true,
-      "qcPassed": true,
-      "violationCount": 0,
-      "focalViolationCount": 0,
-      "offFocalViolationCount": 0,
-      "focalQcPassed": true,
-      "fleetQcPassed": true,
-      "peakPitchDeg": 5.84,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
-      },
-      "bonusRankingPoints": {
-        "BLUE": [],
-        "RED": []
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 143.0,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ]
-      },
-      "bankedCounts": {
-        "B1": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      },
-      "soloAudit": {
-        "runId": "solo-median-reference-s2",
-        "studyId": "solo-scoring",
-        "contextId": "solo",
-        "candidateId": "median-reference",
-        "botId": "B1",
-        "expectedTotalPts": 114.8,
-        "expectedRangePts": [
-          80.4,
-          149.2
-        ],
-        "actualTotalPts": 139.0,
-        "deltaPts": 24.2,
-        "autoPts": 35.0,
-        "teleopPts": 104.0,
-        "climbPts": 12.0,
-        "humanPts": 0,
-        "captured": 25,
-        "shots": 26,
-        "placed": 26,
-        "banked": 0,
-        "primaryLane": "direct",
-        "laneSummary": "direct",
-        "sharpReversals": 2,
-        "uncommandedReversals": 0,
-        "minInwardFacingDot": 0.964,
-        "mannequinAlliances": [
-          "BLUE"
-        ],
-        "serialIntakeOk": true,
-        "pathSmoothnessOk": true,
-        "laneFidelityOk": true,
-        "climbDockingOk": true,
-        "routeExercisedOk": true,
-        "humanPlayersOk": true,
-        "expectedVsActualExplainedOk": true,
-        "allChecksPassed": true,
-        "failureCodes": [],
-        "explanation": "PASS: actual 139.0 pts vs expected 114.8 [80.4, 149.2] (direct)."
       }
     },
     {
@@ -3241,7 +2793,7 @@
         "VIOLATION": {}
       },
       "soloAudit": {
-        "runId": "solo-low-reef-sprinter-s1",
+        "runId": "low-reef-sprinter-s1",
         "studyId": "solo-scoring",
         "contextId": "solo",
         "candidateId": "low-reef-sprinter",
@@ -3282,14 +2834,14 @@
       }
     },
     {
-      "id": "solo-algae-net-specialist-s2",
-      "title": "#2 algae-net-specialist [solo] (seed 2, 164-0)",
+      "id": "algae-net-specialist-s4",
+      "title": "#2 algae-net-specialist (seed 4, 272-229)",
       "mode": "physics3d",
-      "trace": "solo-algae-net-specialist-s2.trace.json.gz",
-      "native": "solo-algae-net-specialist-s2.native.json",
+      "trace": "algae-net-specialist-s4.trace.json.gz",
+      "native": "algae-net-specialist-s4.native.json",
       "score": {
-        "blue": 164.0,
-        "red": 0.0
+        "blue": 284.0,
+        "red": 223.0
       },
       "candidates": [
         {
@@ -3298,38 +2850,263 @@
           "slots": [
             "B1"
           ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
         }
       ],
-      "why": "Rank #2 (algae-net-specialist) median-margin trial on solo (seed 2, margin +164 pts).",
+      "why": "Rank #2 (algae-net-specialist) neighboring-seed trial on regional (seed 4, margin +43 pts; fallback after QC failure on median seed 1).",
       "roleId": "algae-net-specialist",
-      "contextId": "solo",
-      "studyId": "solo-scoring",
+      "contextId": "regional",
+      "studyId": "ranking",
       "focalSlot": "B1",
-      "solo": true,
       "qcPassed": true,
       "violationCount": 0,
       "focalViolationCount": 0,
       "offFocalViolationCount": 0,
       "focalQcPassed": true,
       "fleetQcPassed": true,
-      "peakPitchDeg": 3.48,
+      "peakPitchDeg": 4.8,
       "missedShots": {
         "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
           "total": 0,
           "accuracyRollMiss": 0,
           "rimOrWallCollision": 0
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 5.0,
+        "red": 2.0
       },
       "bonusRankingPoints": {
-        "BLUE": [],
-        "RED": []
+        "BLUE": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ],
+        "RED": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ]
       },
       "climbs": {
         "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 147.1,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 2",
+            "levelRank": 1,
+            "latchedAtS": 142.9,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 3",
+            "levelRank": 1,
+            "latchedAtS": 142.0,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 2",
+            "levelRank": 1,
+            "latchedAtS": 144.6,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 3",
+            "levelRank": 1,
+            "latchedAtS": 141.8,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.6,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "l4-express-s1",
+      "title": "#3 l4-express (seed 1, 247-239)",
+      "mode": "physics3d",
+      "trace": "l4-express-s1.trace.json.gz",
+      "native": "l4-express-s1.native.json",
+      "score": {
+        "blue": 233.0,
+        "red": 231.0
+      },
+      "candidates": [
+        {
+          "id": "l4-express",
+          "name": "L4 Express",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #3 (l4-express) median-margin trial on regional (seed 1, margin +8 pts).",
+      "roleId": "l4-express",
+      "contextId": "regional",
+      "studyId": "ranking",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 8.33,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 5.0,
+        "red": 2.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ],
+        "RED": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 141.5,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 2",
+            "levelRank": 1,
+            "latchedAtS": 144.8,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "B3": [
           {
             "period": "TELEOP",
             "targetKey": "thing.cage blue 3",
@@ -3338,66 +3115,61 @@
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 3",
+            "levelRank": 1,
+            "latchedAtS": 144.6,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 2",
+            "levelRank": 1,
+            "latchedAtS": 140.9,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.9,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
         ]
       },
       "bankedCounts": {
-        "B1": 0
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
       },
       "deliveryRoutes": {
         "ALLOWED": {},
         "UNRESOLVED": {},
         "VIOLATION": {}
-      },
-      "soloAudit": {
-        "runId": "solo-algae-net-specialist-s2",
-        "studyId": "solo-scoring",
-        "contextId": "solo",
-        "candidateId": "algae-net-specialist",
-        "botId": "B1",
-        "expectedTotalPts": 126.9,
-        "expectedRangePts": [
-          88.8,
-          165.0
-        ],
-        "actualTotalPts": 164.0,
-        "deltaPts": 37.1,
-        "autoPts": 23.0,
-        "teleopPts": 141.0,
-        "climbPts": 12.0,
-        "humanPts": 0,
-        "captured": 33,
-        "shots": 34,
-        "placed": 34,
-        "banked": 0,
-        "primaryLane": "direct",
-        "laneSummary": "direct",
-        "sharpReversals": 24,
-        "uncommandedReversals": 3,
-        "minInwardFacingDot": 0.964,
-        "mannequinAlliances": [
-          "BLUE"
-        ],
-        "serialIntakeOk": true,
-        "pathSmoothnessOk": true,
-        "laneFidelityOk": true,
-        "climbDockingOk": true,
-        "routeExercisedOk": true,
-        "humanPlayersOk": true,
-        "expectedVsActualExplainedOk": true,
-        "allChecksPassed": true,
-        "failureCodes": [],
-        "explanation": "PASS: actual 164.0 pts vs expected 126.9 [88.8, 165.0] (direct)."
       }
     },
     {
-      "id": "reef-and-net-shallow-s4",
-      "title": "#1 reef-and-net-shallow (seed 4, 269-227)",
+      "id": "reef-and-net-shallow-s2",
+      "title": "#4 reef-and-net-shallow (seed 2, 261-231)",
       "mode": "physics3d",
-      "trace": "reef-and-net-shallow-s4.trace.json.gz",
-      "native": "reef-and-net-shallow-s4.native.json",
+      "trace": "reef-and-net-shallow-s2.trace.json.gz",
+      "native": "reef-and-net-shallow-s2.native.json",
       "score": {
-        "blue": 261.0,
-        "red": 221.0
+        "blue": 271.0,
+        "red": 219.0
       },
       "candidates": [
         {
@@ -3419,18 +3191,181 @@
           ]
         }
       ],
-      "why": "Rank #1 (reef-and-net-shallow) neighboring-seed trial on regional (seed 4, margin +42 pts; fallback after QC failure on median seed 5).",
+      "why": "Rank #4 (reef-and-net-shallow) median-margin trial on regional (seed 2, margin +30 pts).",
       "roleId": "reef-and-net-shallow",
       "contextId": "regional",
       "studyId": "ranking",
       "focalSlot": "B1",
-      "qcPassed": false,
+      "qcPassed": true,
       "violationCount": 0,
       "focalViolationCount": 0,
       "offFocalViolationCount": 0,
       "focalQcPassed": true,
-      "fleetQcPassed": false,
-      "peakPitchDeg": 6.26,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 4.71,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 5.0,
+        "red": 1.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.coral-rp",
+          "award.barge-rp"
+        ],
+        "RED": [
+          "award.barge-rp"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 2",
+            "levelRank": 1,
+            "latchedAtS": 144.3,
+            "unlatchedAtS": null,
+            "awardId": "award.shallow-cage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.8,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 3",
+            "levelRank": 1,
+            "latchedAtS": 142.7,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 2",
+            "levelRank": 1,
+            "latchedAtS": 142.3,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.6,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 3",
+            "levelRank": 1,
+            "latchedAtS": 145.4,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "low-reef-sprinter-s2",
+      "title": "#5 low-reef-sprinter (seed 2, 251-237)",
+      "mode": "physics3d",
+      "trace": "low-reef-sprinter-s2.trace.json.gz",
+      "native": "low-reef-sprinter-s2.native.json",
+      "score": {
+        "blue": 233.0,
+        "red": 229.0
+      },
+      "candidates": [
+        {
+          "id": "low-reef-sprinter",
+          "name": "Low Reef Sprinter",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #5 (low-reef-sprinter) median-margin trial on regional (seed 2, margin +14 pts).",
+      "roleId": "low-reef-sprinter",
+      "contextId": "regional",
+      "studyId": "ranking",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 9.13,
       "missedShots": {
         "B1": {
           "total": 0,
@@ -3483,174 +3418,37 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 2",
             "levelRank": 1,
-            "latchedAtS": 144.3,
+            "latchedAtS": 142.2,
             "unlatchedAtS": null,
-            "awardId": "award.shallow-cage"
+            "awardId": "award.deep-cage"
           }
         ],
-        "B2": [],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 1",
+            "levelRank": 1,
+            "latchedAtS": 141.6,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
         "B3": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 144.1,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 1",
-            "levelRank": 1,
-            "latchedAtS": 143.9,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R2": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
-            "levelRank": 1,
-            "latchedAtS": 150.2,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R3": []
-      },
-      "bankedCounts": {
-        "B1": 0,
-        "B2": 0,
-        "B3": 0,
-        "R1": 0,
-        "R2": 0,
-        "R3": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      }
-    },
-    {
-      "id": "reef-and-net-s5",
-      "title": "#2 reef-and-net (seed 5, 257-221)",
-      "mode": "physics3d",
-      "trace": "reef-and-net-s5.trace.json.gz",
-      "native": "reef-and-net-s5.native.json",
-      "score": {
-        "blue": 269.0,
-        "red": 213.0
-      },
-      "candidates": [
-        {
-          "id": "reef-and-net",
-          "name": "Reef and Net",
-          "slots": [
-            "B1"
-          ]
-        },
-        {
-          "id": "median-cycler",
-          "name": "Median Regional Cycler (Seeded Reference)",
-          "slots": [
-            "B2",
-            "B3",
-            "R1",
-            "R2",
-            "R3"
-          ]
-        }
-      ],
-      "why": "Rank #2 (reef-and-net) median-margin trial on regional (seed 5, margin +36 pts).",
-      "roleId": "reef-and-net",
-      "contextId": "regional",
-      "studyId": "ranking",
-      "focalSlot": "B1",
-      "qcPassed": false,
-      "violationCount": 0,
-      "focalViolationCount": 0,
-      "offFocalViolationCount": 0,
-      "focalQcPassed": true,
-      "fleetQcPassed": false,
-      "peakPitchDeg": 49.37,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 5.0,
-        "red": 2.0
-      },
-      "bonusRankingPoints": {
-        "BLUE": [
-          "award.coral-rp",
-          "award.barge-rp"
-        ],
-        "RED": [
-          "award.coral-rp",
-          "award.barge-rp"
-        ]
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
             "targetKey": "thing.cage blue 3",
             "levelRank": 1,
-            "latchedAtS": 147.3,
+            "latchedAtS": 144.6,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
         ],
-        "B2": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 143.0,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "B3": [],
         "R1": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage red 1",
+            "targetKey": "thing.cage red 2",
             "levelRank": 1,
-            "latchedAtS": 142.3,
+            "latchedAtS": 143.8,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -3658,161 +3456,24 @@
         "R2": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
+            "targetKey": "thing.cage red 1",
             "levelRank": 1,
-            "latchedAtS": 144.8,
+            "latchedAtS": 142.9,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
         ],
-        "R3": []
-      },
-      "bankedCounts": {
-        "B1": 0,
-        "B2": 0,
-        "B3": 0,
-        "R1": 0,
-        "R2": 0,
-        "R3": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      }
-    },
-    {
-      "id": "algae-net-specialist-s3",
-      "title": "#3 algae-net-specialist (seed 3, 256-219)",
-      "mode": "physics3d",
-      "trace": "algae-net-specialist-s3.trace.json.gz",
-      "native": "algae-net-specialist-s3.native.json",
-      "score": {
-        "blue": 262.0,
-        "red": 219.0
-      },
-      "candidates": [
-        {
-          "id": "algae-net-specialist",
-          "name": "Algae Net Specialist",
-          "slots": [
-            "B1"
-          ]
-        },
-        {
-          "id": "median-cycler",
-          "name": "Median Regional Cycler (Seeded Reference)",
-          "slots": [
-            "B2",
-            "B3",
-            "R1",
-            "R2",
-            "R3"
-          ]
-        }
-      ],
-      "why": "Rank #3 (algae-net-specialist) neighboring-seed trial on regional (seed 3, margin +37 pts; fallback after QC failure on median seed 4).",
-      "roleId": "algae-net-specialist",
-      "contextId": "regional",
-      "studyId": "ranking",
-      "focalSlot": "B1",
-      "qcPassed": false,
-      "violationCount": 0,
-      "focalViolationCount": 0,
-      "offFocalViolationCount": 0,
-      "focalQcPassed": true,
-      "fleetQcPassed": false,
-      "peakPitchDeg": 6.43,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 5.0,
-        "red": 2.0
-      },
-      "bonusRankingPoints": {
-        "BLUE": [
-          "award.coral-rp",
-          "award.barge-rp"
-        ],
-        "RED": [
-          "award.coral-rp",
-          "award.barge-rp"
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 3",
+            "levelRank": 1,
+            "latchedAtS": 147.0,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
         ]
       },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 3",
-            "levelRank": 1,
-            "latchedAtS": 146.8,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "B2": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 142.8,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "B3": [],
-        "R1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 1",
-            "levelRank": 1,
-            "latchedAtS": 143.7,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R2": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
-            "levelRank": 1,
-            "latchedAtS": 142.8,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R3": []
-      },
       "bankedCounts": {
         "B1": 0,
         "B2": 0,
@@ -3828,160 +3489,14 @@
       }
     },
     {
-      "id": "low-reef-sprinter-s5",
-      "title": "#5 low-reef-sprinter (seed 5, 239-235)",
+      "id": "median-reference-s5",
+      "title": "#6 median-reference (seed 5, 237-239)",
       "mode": "physics3d",
-      "trace": "low-reef-sprinter-s5.trace.json.gz",
-      "native": "low-reef-sprinter-s5.native.json",
+      "trace": "median-reference-s5.trace.json.gz",
+      "native": "median-reference-s5.native.json",
       "score": {
-        "blue": 217.0,
-        "red": 219.0
-      },
-      "candidates": [
-        {
-          "id": "low-reef-sprinter",
-          "name": "Low Reef Sprinter",
-          "slots": [
-            "B1"
-          ]
-        },
-        {
-          "id": "median-cycler",
-          "name": "Median Regional Cycler (Seeded Reference)",
-          "slots": [
-            "B2",
-            "B3",
-            "R1",
-            "R2",
-            "R3"
-          ]
-        }
-      ],
-      "why": "Rank #5 (low-reef-sprinter) neighboring-seed trial on regional (seed 5, margin +4 pts; fallback after QC failure on median seed 6).",
-      "roleId": "low-reef-sprinter",
-      "contextId": "regional",
-      "studyId": "ranking",
-      "focalSlot": "B1",
-      "qcPassed": false,
-      "violationCount": 0,
-      "focalViolationCount": 0,
-      "offFocalViolationCount": 0,
-      "focalQcPassed": true,
-      "fleetQcPassed": false,
-      "peakPitchDeg": 8.49,
-      "missedShots": {
-        "B1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "B3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R1": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R2": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        },
-        "R3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
-          "rimOrWallCollision": 0
-        }
-      },
-      "rankingPoints": {
-        "blue": 2.0,
-        "red": 5.0
-      },
-      "bonusRankingPoints": {
-        "BLUE": [
-          "award.coral-rp",
-          "award.barge-rp"
-        ],
-        "RED": [
-          "award.coral-rp",
-          "award.barge-rp"
-        ]
-      },
-      "climbs": {
-        "B1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 1",
-            "levelRank": 1,
-            "latchedAtS": 142.3,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "B2": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage blue 3",
-            "levelRank": 1,
-            "latchedAtS": 142.3,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "B3": [],
-        "R1": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
-            "levelRank": 1,
-            "latchedAtS": 142.8,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R2": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.cage red 1",
-            "levelRank": 1,
-            "latchedAtS": 142.0,
-            "unlatchedAtS": null,
-            "awardId": "award.deep-cage"
-          }
-        ],
-        "R3": []
-      },
-      "bankedCounts": {
-        "B1": 0,
-        "B2": 0,
-        "B3": 0,
-        "R1": 0,
-        "R2": 0,
-        "R3": 0
-      },
-      "deliveryRoutes": {
-        "ALLOWED": {},
-        "UNRESOLVED": {},
-        "VIOLATION": {}
-      }
-    },
-    {
-      "id": "median-reference-s4",
-      "title": "#6 median-reference (seed 4, 231-225)",
-      "mode": "physics3d",
-      "trace": "median-reference-s4.trace.json.gz",
-      "native": "median-reference-s4.native.json",
-      "score": {
-        "blue": 211.0,
-        "red": 215.0
+        "blue": 227.0,
+        "red": 205.0
       },
       "candidates": [
         {
@@ -3997,7 +3512,7 @@
           ]
         }
       ],
-      "why": "Rank #6 (median-reference) median-margin trial on regional (seed 4, margin +6 pts).",
+      "why": "Rank #6 (median-reference) median-margin trial on regional (seed 5, margin -2 pts).",
       "roleId": "median-reference",
       "contextId": "regional",
       "studyId": "ranking",
@@ -4008,7 +3523,7 @@
       "offFocalViolationCount": 0,
       "focalQcPassed": true,
       "fleetQcPassed": false,
-      "peakPitchDeg": 8.67,
+      "peakPitchDeg": 34.87,
       "missedShots": {
         "B1": {
           "total": 0,
@@ -4042,8 +3557,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 5.0
+        "blue": 5.0,
+        "red": 1.0
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -4051,7 +3566,6 @@
           "award.barge-rp"
         ],
         "RED": [
-          "award.coral-rp",
           "award.barge-rp"
         ]
       },
@@ -4061,7 +3575,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 1",
             "levelRank": 1,
-            "latchedAtS": 143.2,
+            "latchedAtS": 142.9,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -4069,20 +3583,29 @@
         "B2": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage blue 3",
+            "targetKey": "thing.cage blue 2",
             "levelRank": 1,
-            "latchedAtS": 141.4,
+            "latchedAtS": 142.3,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
         ],
-        "B3": [],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage blue 3",
+            "levelRank": 1,
+            "latchedAtS": 143.1,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ],
         "R1": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage red 3",
+            "targetKey": "thing.cage red 1",
             "levelRank": 1,
-            "latchedAtS": 143.6,
+            "latchedAtS": 143.7,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -4090,14 +3613,23 @@
         "R2": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.cage red 1",
+            "targetKey": "thing.cage red 3",
             "levelRank": 1,
-            "latchedAtS": 142.6,
+            "latchedAtS": 144.4,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
         ],
-        "R3": []
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.cage red 2",
+            "levelRank": 1,
+            "latchedAtS": 143.1,
+            "unlatchedAtS": null,
+            "awardId": "award.deep-cage"
+          }
+        ]
       },
       "bankedCounts": {
         "B1": 0,

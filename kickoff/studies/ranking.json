@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/concept-study@2",
   "id": "ranking",
-  "basis": "5-context, 6-seed comparative ranking on kernel 41c9d3dc covering regional, strong-opponents, emergent-champion-mirror, best-counter (choke-control), and playoff-defense-pressure (corridor_warden + pin_and_release + source_denier), gated by 3D solo-scoring foundation.",
+  "basis": "5-context, 6-seed comparative ranking on kernel f9e87f9 covering regional, strong-opponents, emergent-champion-mirror, best-counter (choke-control), and playoff-defense-pressure (corridor_warden + pin_and_release + source_denier), gated by 3D solo-scoring foundation.",
   "side": "blue",
   "mode": "kinematic",
   "seconds": 156,
@@ -13,7 +13,7 @@
     5,
     6
   ],
-  "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
+  "kernelRevision": "f9e87f958d0b99003c23745cd15923ba0ba94f16",
   "roles": [
     {
       "id": "reef-and-net",

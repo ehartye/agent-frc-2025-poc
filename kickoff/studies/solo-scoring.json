@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/concept-study@2",
   "id": "solo-scoring",
-  "basis": "3D MuJoCo solo-robot scoring capability study (B1 only, full native 2025 field, seeds 1-3) on kernel 41c9d3dc. Verifies all 5 Championship-rerun candidates plus median-reference control across L1-L4 (maxPieces=1), NET, PROCESSOR, DEEP/SHALLOW CAGE, human-player QC, and expected-vs-actual parity.",
+  "basis": "3D MuJoCo solo-robot scoring capability study (B1 only, full native 2025 field, seeds 1-3) on kernel f9e87f9. Verifies all 5 Championship-rerun candidates plus median-reference control across L1-L4 (maxPieces=1), NET, PROCESSOR, DEEP/SHALLOW CAGE, human-player QC, and expected-vs-actual parity.",
   "side": "blue",
   "mode": "physics3d",
   "seconds": 156,
@@ -10,7 +10,7 @@
     2,
     3
   ],
-  "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
+  "kernelRevision": "f9e87f958d0b99003c23745cd15923ba0ba94f16",
   "roles": [
     {
       "id": "reef-and-net",

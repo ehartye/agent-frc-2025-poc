@@ -19,7 +19,7 @@
       "status": "approved",
       "statusLabel": "SELECTED",
       "syncState": "Synced",
-      "summary": "Selected concept: reef-and-net-shallow."
+      "summary": "Selected concept: reef-and-net."
     },
     {
       "id": "preliminary",
@@ -30,7 +30,7 @@
       "version": "1.0",
       "status": "effective",
       "statusLabel": "EFFECTIVE",
-      "syncState": "Upstream Advanced",
+      "syncState": "Synced",
       "summary": "1 published preliminary release (active: 1.0).",
       "count": 1
     }
