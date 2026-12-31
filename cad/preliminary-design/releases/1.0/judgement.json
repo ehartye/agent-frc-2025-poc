@@ -1,0 +1,236 @@
+{
+  "schema": "agent-frc/layout-judgement@2",
+  "issue": "reef-and-net-1.0",
+  "source": {
+    "file": "cad/preliminary-design/releases/1.0/design.json"
+  },
+  "records": {
+    "folder": "cad/preliminary-design/releases/1.0/records"
+  },
+  "requirements": {
+    "file": "cad/preliminary-design/requirements.json"
+  },
+  "narrative": {
+    "file": "cad/preliminary-design/releases/1.0/narrative.md",
+    "objectives": [
+      {
+        "objective": "Stay within 700 x 700 mm rear-chamfered frame, <= 620 mm stowed height, <= 2350 mm max height, and <= 250 mm reach",
+        "disposition": "represented",
+        "basis": "Verified across all operating, endgame, park, and service motions against the 8 promoted conceptual North Star premises."
+      },
+      {
+        "objective": "Hold >= 1 CORAL and >= 1 ALGAE capacity with enclosed CORAL bay and clear transit passage",
+        "disposition": "represented",
+        "basis": "Verified via kernel cargo job: enclosed front funnel bay (bayContainmentOk = true, packedGridCount >= 1), unobstructed coral_transit passage, and full-load swerve_drive.movingKg."
+      },
+      {
+        "objective": "Acquire 114.3 mm OD floor CORAL over continuous front bumper into funnel bay",
+        "disposition": "represented",
+        "basis": "Front over-bumper coral_intake deploys in acquire motion; planar coral_floor_acquire trial passes across all parameter brackets with intake_roller_slot (+/-3 mm) adjustment and unpowered control rejection."
+      },
+      {
+        "objective": "Score CORAL on L1-L4 REEF branches and ALGAE in BARGE NET / PROCESSOR via two-stage elevator",
+        "disposition": "represented",
+        "basis": "Two-stage continuous elevator raises carriage to L4 REEF and BARGE NET heights <= 2350 mm; 3D MuJoCo coral_l4_place trial verifies CORAL placement onto 3D reef_branch_l4 with low-speed control rejection."
+      },
+      {
+        "objective": "Climb DEEP CAGE in endgame while holding dry mass <= 51.5 kg (R103 <= 52.16 kg less bumpers/battery)",
+        "disposition": "represented",
+        "basis": "Rear telescoping climber deploys in endgame_climb to 760 mm DEEP CAGE bar height while total mass stays within 46.9-51.0 kg loaded (46.4-50.2 kg dry)."
+      }
+    ]
+  },
+  "conceptHandoff": {
+    "file": "cad/preliminary-design/releases/1.0/concept-handoff.json"
+  },
+  "premises": [],
+  "rules": {
+    "minGapMm": 1,
+    "depth": 9,
+    "allowanceBasis": "1 mm minimum clearance reserve across blockout envelope and moving groups",
+    "pathToleranceMm": 20
+  },
+  "purposes": {
+    "park": [
+      "park"
+    ],
+    "service": {
+      "service_carriage": {
+        "extract": true
+      }
+    }
+  },
+  "motions": {
+    "acquire": {
+      "absent": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    },
+    "retain": {
+      "absent": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    },
+    "transfer": {
+      "absent": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    },
+    "deliver_l4": {
+      "absent": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    },
+    "deliver_net": {
+      "absent": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    },
+    "reset": {
+      "absent": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    },
+    "park": {
+      "absent": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    },
+    "service_carriage": {
+      "absent": [
+        "reef_branch_l4",
+        "reef_post",
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    }
+  },
+  "cycle": [
+    {
+      "phase": "acquire",
+      "motions": [
+        "acquire"
+      ]
+    },
+    {
+      "phase": "retain",
+      "motions": [
+        "retain"
+      ]
+    },
+    {
+      "phase": "transfer",
+      "motions": [
+        "transfer"
+      ]
+    },
+    {
+      "phase": "deliver",
+      "motions": [
+        "deliver_l4",
+        "deliver_net"
+      ]
+    },
+    {
+      "phase": "reset",
+      "motions": [
+        "reset"
+      ]
+    },
+    {
+      "phase": "endgame",
+      "motions": [
+        "endgame_climb"
+      ]
+    },
+    {
+      "phase": "park",
+      "motions": [
+        "park"
+      ]
+    },
+    {
+      "phase": "service",
+      "motions": [
+        "service_carriage"
+      ]
+    }
+  ],
+  "control": {
+    "motion": "acquire",
+    "displaced": "bumper_front",
+    "moving": "intake_arm_l",
+    "offsetMm": [
+      0,
+      0,
+      150
+    ],
+    "basis": "Raise fixed bumper_front 150 mm into the sweeping path of intake_arm_l during acquire to prove collision rejection."
+  },
+  "missionCases": [
+    {
+      "name": "coral-floor-acquire",
+      "trial": "coral_floor_acquire",
+      "accomplishes": "acquired",
+      "objective": "Acquire 114.3 mm OD floor CORAL over continuous front bumper into funnel bay"
+    },
+    {
+      "name": "coral-l4-place-3d",
+      "trial": "coral_l4_place",
+      "accomplishes": "scored",
+      "objective": "Score CORAL on L1-L4 REEF branches and ALGAE in BARGE NET / PROCESSOR via two-stage elevator"
+    }
+  ],
+  "interactions": {
+    "coral_floor_acquire": {
+      "decides": "Whether the over-bumper roller intake sweeps 114.3 mm OD floor CORAL over the 177 mm front bumper into the funnel bay across friction and compression tolerances, and what slotted bearing adjustment covers them.",
+      "trial": "coral_floor_acquire"
+    },
+    "coral_l4_place": {
+      "decides": "Whether the raised two-stage elevator carriage spit-roller ejects 114.3 mm OD CORAL cleanly onto/over the 3D L4 REEF branch target.",
+      "trial": "coral_l4_place"
+    }
+  },
+  "risks": [
+    {
+      "id": "coral-floor-acquire-risk",
+      "risk": "Over-bumper roller must nip and lift 114.3 mm OD rigid PVC CORAL over the 177 mm front bumper across friction and stiffness tolerances.",
+      "closedBy": "Trial coral_floor_acquire (covered by adjustment intake_roller_slot +/-3 mm across all parameter brackets with half-step agreement and unpowered control rejection)."
+    },
+    {
+      "id": "coral-l4-place-risk",
+      "risk": "Raised carriage spit-roller must eject CORAL cleanly onto the 3D L4 REEF branch without snagging or dropping short.",
+      "closedBy": "3D MuJoCo trial coral_l4_place (passed all parameter brackets with half-step agreement and low-speed spit-roller control rejection)."
+    },
+    {
+      "id": "algae-reef-pull-and-net-bench",
+      "risk": "Carriage-mounted ALGAE claw extraction grip and BARGE NET release consistency at 2.28 m elevation.",
+      "benchTest": {
+        "measure": "Consecutive REEF ALGAE extraction and BARGE NET release success rate on full-height mock-up",
+        "pass": 0.9,
+        "fail": 0.7,
+        "unit": "ratio"
+      }
+    },
+    {
+      "id": "deep-cage-climb-latch-bench",
+      "risk": "Telescoping DEEP CAGE winch hook engagement and 51.2 kg loaded climb current under 9.0 V bus floor.",
+      "benchTest": {
+        "measure": "Time to lift 51.5 kg chassis clear of floor while maintaining V_bus >= 9.0 V",
+        "pass": 3.5,
+        "fail": 5.5,
+        "unit": "s"
+      }
+    }
+  ],
+  "page": {
+    "file": "cad/preliminary-design/releases/1.0/page.json"
+  }
+}

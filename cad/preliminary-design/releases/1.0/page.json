@@ -1,0 +1,155 @@
+{
+  "schema": "agent-frc/review-page@1",
+  "title": "Reef and Net 1.0",
+  "context": "2025 REEFSCAPE · Preliminary Design",
+  "architecture": "Rear-chamfered 700 x 700 mm swerve drivetrain, lowered belly-pan battery pocket, front over-bumper CORAL intake with enclosed funnel bay, nested two-stage continuous elevator (<= 610 mm stowed, ~2,290 mm max height), angled CORAL spit-roller carriage, carriage-mounted pivoting ALGAE arm for REEF/NET/PROCESSOR, and rear telescoping DEEP CAGE climber.",
+  "focus": "Verify all 8 conceptual North Star premises (700 x 700 mm frame, <= 620 mm stowed, <= 2,350 mm max height, <= 250 mm reach, CORAL/ALGAE capacity >= 1, loaded mass 46.9-51.0 kg <= 51.5 kg), enclosed CORAL funnel bay containment, planar floor CORAL acquisition with +/-3 mm slotted roller adjustment, and 3D MuJoCo L4 REEF CORAL placement.",
+  "alliance": "blue",
+  "notes": [
+    "Promoted from conceptual winner reef-and-net with all 8 conceptual North Star premises satisfied (0 unwaived reopen).",
+    "Loaded robot mass 46.9-51.0 kg (46.4-50.2 kg dry) stays under the 51.5 kg conceptual cap and 52.16 kg R103 inspection limit (excluding battery and bumpers).",
+    "Slotted bearing block adjustment (intake_roller_slot, +/-3 mm) tunes over-bumper roller compression on 114.3 mm OD CORAL without altering stowed envelope.",
+    "Official 2025 field GLB aligns the robot at [2.90 m, 0.0 m] facing +X straight at Blue REEF face 21 [3.453 m, 0.0 m] with BARGE/NET behind; synthetic trial fixtures hide automatically when field GLB is active."
+  ],
+  "links": [
+    {
+      "label": "Project Hub",
+      "href": "../../../index.html"
+    }
+  ],
+  "opening": "acquire",
+  "phases": {
+    "acquire": {
+      "title": "Deploy over-bumper intake and acquire floor CORAL",
+      "headline": true
+    },
+    "retain": {
+      "title": "Retract intake and retain staged CORAL in funnel bay",
+      "headline": false
+    },
+    "transfer": {
+      "title": "Elevate two-stage carriage to L4 REEF scoring height",
+      "headline": true
+    },
+    "deliver": {
+      "title": "Score CORAL onto L4 REEF branch and ALGAE into BARGE NET",
+      "headline": true
+    },
+    "reset": {
+      "title": "Lower two-stage elevator and fold ALGAE arm",
+      "headline": false
+    },
+    "endgame": {
+      "title": "Deploy rear telescoping climber to DEEP CAGE bar",
+      "headline": true
+    },
+    "park": {
+      "title": "Stow all mechanisms within 610 mm starting height",
+      "headline": false
+    },
+    "service": {
+      "title": "Extract carriage subassembly vertically for pit service",
+      "headline": false
+    }
+  },
+  "solids": {
+    "frame_belly_pan": {
+      "subsystem": "Chassis",
+      "material": "6061-T6 aluminum plate",
+      "description": "Rear-chamfered 700 x 700 mm belly pan at 50 mm ground clearance with lowered battery cutout."
+    },
+    "bumper_front": {
+      "subsystem": "Bumpers",
+      "material": "3/4 in plywood + 2.5 in foam + blue Cordura",
+      "description": "Continuous 80 mm front bumper segment (Z = 50-177 mm)."
+    },
+    "battery_pack": {
+      "subsystem": "Power",
+      "material": "12 V 18 Ah SLA",
+      "description": "Low-CG battery pack nested flat in lowered belly-pan pocket."
+    },
+    "intake_roller": {
+      "subsystem": "CORAL Intake",
+      "material": "Urethane-treaded 46 mm OD roller",
+      "description": "Over-bumper CORAL acquisition roller on +/-3 mm slotted bearing blocks."
+    },
+    "elev_mast_l": {
+      "subsystem": "Elevator",
+      "material": "6061-T6 aluminum extrusion",
+      "description": "Fixed outer elevator mast rail (stowed height 610 mm)."
+    },
+    "stage1_rail_l": {
+      "subsystem": "Elevator",
+      "material": "6061-T6 aluminum extrusion",
+      "description": "First moving stage of nested two-stage continuous elevator (+840 mm stroke)."
+    },
+    "carriage_chute_floor": {
+      "subsystem": "CORAL Carriage",
+      "material": "Polycarbonate / aluminum chute",
+      "description": "Angled CORAL delivery chute carried on stage 2 (+840 mm relative stroke)."
+    },
+    "carriage_spit_roller": {
+      "subsystem": "CORAL Carriage",
+      "material": "Urethane-treaded 48 mm OD roller",
+      "description": "Driven CORAL spit-roller ejecting CORAL cleanly onto L1-L4 REEF branches."
+    },
+    "algae_roller": {
+      "subsystem": "ALGAE Arm",
+      "material": "Compliant urethane roller",
+      "description": "Carriage-mounted pivoting ALGAE claw roller for REEF extraction and BARGE NET scoring."
+    },
+    "climber_hook_bar": {
+      "subsystem": "Climber",
+      "material": "7075-T6 aluminum hook bar",
+      "description": "Rear telescoping DEEP CAGE climber hook reaching 760 mm in endgame."
+    },
+    "field_carpet": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Physical trial contact floor; hidden when official 2025 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    },
+    "reef_branch_l4": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Physical 3D L4 REEF branch target; hidden when official 2025 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    },
+    "reef_post": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Support post for L4 REEF branch fixture; hidden when official 2025 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    },
+    "deep_cage_bar": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Physical DEEP CAGE bar reference at 760 mm; hidden when official 2025 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    },
+    "cage_support_post": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Support post for DEEP CAGE bar fixture; hidden when official 2025 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    }
+  },
+  "fieldTransformMm": [
+    1000.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1000.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1000.0,
+    0.0,
+    -2900.0,
+    0.0,
+    0.0,
+    1.0
+  ]
+}

@@ -1,0 +1,195 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "mass.pose.stowed",
+ "job": {
+  "kind": "mass",
+  "pose": "stowed",
+  "absent": []
+ },
+ "result": {
+  "pose": "stowed",
+  "totalKg": 48.9577,
+  "rangeKg": [
+   46.899,
+   51.0165
+  ],
+  "groups": {
+   "structure": {
+    "massKg": 9.8,
+    "rangeKg": [
+     9.5,
+     10.1
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     -23.058980178222786,
+     -0.3935164238880588,
+     101.76426929010512
+    ],
+    "solids": 19
+   },
+   "storage": {
+    "massKg": 1.8,
+    "rangeKg": [
+     1.7,
+     1.9
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     160.68063255205627,
+     -2.631678875071221e-15,
+     150.59396132752704
+    ],
+    "solids": 6
+   },
+   "bumper": {
+    "massKg": 2.8,
+    "rangeKg": [
+     2.65,
+     2.95
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     15.528074524505847,
+     -2.2615159124044686e-15,
+     113.50000000000001
+    ],
+    "solids": 6
+   },
+   "drive": {
+    "massKg": 9.5,
+    "rangeKg": [
+     9.2,
+     9.8
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     17.500000000000007,
+     0.0,
+     34.712608379844276
+    ],
+    "solids": 8
+   },
+   "battery": {
+    "massKg": 5.8,
+    "rangeKg": [
+     5.6,
+     6.0
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     -155.0,
+     -1.116923317966754e-15,
+     68.0
+    ],
+    "solids": 1
+   },
+   "coral_intake": {
+    "massKg": 3.2,
+    "rangeKg": [
+     3.05,
+     3.35
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     251.01509075681946,
+     -2.029501137038315,
+     426.26878498910355
+    ],
+    "solids": 6
+   },
+   "elevator_stage1": {
+    "massKg": 4.4,
+    "rangeKg": [
+     4.2,
+     4.6
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     -45.61224489795918,
+     -6.444832070386395e-17,
+     363.00000000000006
+    ],
+    "solids": 4
+   },
+   "carriage": {
+    "massKg": 4.2,
+    "rangeKg": [
+     4.0,
+     4.4
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     24.906315869752387,
+     1.0390996434200976,
+     445.4136600056205
+    ],
+    "solids": 6
+   },
+   "algae_arm": {
+    "massKg": 3.4,
+    "rangeKg": [
+     3.25,
+     3.55
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     137.6988790257819,
+     -2.4312704209656673,
+     589.5397465994423
+    ],
+    "solids": 4
+   },
+   "climber": {
+    "massKg": 3.4,
+    "rangeKg": [
+     3.25,
+     3.55
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     -273.49173634837115,
+     -5.4008164658435405,
+     400.67725421694485
+    ],
+    "solids": 4
+   },
+   "payload": {
+    "massKg": 0.6577,
+    "rangeKg": [
+     0.499,
+     0.8165
+    ],
+    "from": "group massKg",
+    "extra": [],
+    "centreMm": [
+     160.0,
+     2.4073965804474173e-15,
+     171.15
+    ],
+    "solids": 1
+   }
+  },
+  "unweighed": [],
+  "centreMm": [
+   -5.623773867181405,
+   -0.6662024871554932,
+   216.95523667994112
+  ]
+ }
+}

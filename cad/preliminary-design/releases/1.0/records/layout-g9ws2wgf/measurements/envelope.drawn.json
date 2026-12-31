@@ -1,0 +1,47 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "envelope.drawn",
+ "job": {
+  "kind": "envelope",
+  "pose": null,
+  "absent": []
+ },
+ "result": {
+  "pose": "stowed",
+  "posesChecked": [
+   "stowed",
+   "intake_deployed",
+   "l4_scoring",
+   "net_scoring",
+   "climb_deployed"
+  ],
+  "stowedHeightMm": 610.0,
+  "maxHeightMm": 2317.733,
+  "frameLengthMm": 700.0,
+  "frameWidthMm": 700.0,
+  "bumperLengthMm": 860.0,
+  "bumperWidthMm": 860.0,
+  "maxReachMm": 239.999,
+  "stowedBoundsMm": [
+   -430.0,
+   -430.0,
+   0.0,
+   430.0,
+   430.0,
+   610.0
+  ],
+  "maxBoundsMm": [
+   -430.0,
+   -430.0,
+   0.0,
+   589.999,
+   430.0,
+   2317.733
+  ]
+ }
+}

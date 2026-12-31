@@ -1,0 +1,260 @@
+{
+ "schema": "frc-design-kernel/adjustments@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "adjustments": {
+  "intake_roller_slot": {
+   "parameter": "intake_slot_mm",
+   "kind": "mechanical",
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "settings": [
+    {
+     "setting": -3.0,
+     "motions": {
+      "acquire": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "bumper_front",
+         "intake_scoop"
+        ],
+        "gapMm": 2.561921263505152,
+        "t": 1.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "retain": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "bumper_front",
+         "intake_scoop"
+        ],
+        "gapMm": 2.5619212635232502,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "transfer": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "deliver_l4": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "deliver_net": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "algae_arm_l",
+         "carriage_spit_roller"
+        ],
+        "gapMm": 14.422205101855956,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "reset": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "carriage_backplate",
+         "elev_mast_l"
+        ],
+        "gapMm": 4.0,
+        "t": 0.7880859375,
+        "overlapMm3": 0.0
+       }
+      },
+      "endgame_climb": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "park": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "service_carriage": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      }
+     },
+     "poses": [
+      {
+       "pose": null,
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "stowed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "intake_deployed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "l4_scoring",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "net_scoring",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "climb_deployed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      }
+     ]
+    },
+    {
+     "setting": 3.0,
+     "motions": {
+      "acquire": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "bumper_front",
+         "intake_scoop"
+        ],
+        "gapMm": 2.561921263505152,
+        "t": 1.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "retain": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "bumper_front",
+         "intake_scoop"
+        ],
+        "gapMm": 2.5619212635232502,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "transfer": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "deliver_l4": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "deliver_net": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "algae_arm_l",
+         "carriage_spit_roller"
+        ],
+        "gapMm": 14.422205101855956,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "reset": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "carriage_backplate",
+         "elev_mast_l"
+        ],
+        "gapMm": 4.0,
+        "t": 0.7880859375,
+        "overlapMm3": 0.0
+       }
+      },
+      "endgame_climb": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "park": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "service_carriage": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      }
+     },
+     "poses": [
+      {
+       "pose": null,
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "stowed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "intake_deployed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "l4_scoring",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "net_scoring",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "climb_deployed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

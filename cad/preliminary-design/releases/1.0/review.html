@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preliminary design review</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23142f63'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M197.3 88H314.7A86 86 0 0 0 424 197.3V314.7A86 86 0 0 0 314.7 424H197.3A86 86 0 0 0 88 314.7V197.3A86 86 0 0 0 197.3 88ZM256 134Q286 226 378 256Q286 286 256 378Q226 286 134 256Q226 226 256 134Z'/%3E%3Cpath fill='%23ff8c42' d='M256 168Q270 242 344 256Q270 270 256 344Q242 270 168 256Q242 242 256 168Z'/%3E%3Cpath stroke='%23ff8c42' stroke-width='54' stroke-linecap='round' d='M86.3 145.7 145.7 86.3M366.3 86.3 425.7 145.7M425.7 366.3 366.3 425.7M145.7 425.7 86.3 366.3'/%3E%3C/svg%3E"><link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{--navy:#0f2447;--rail-bg:rgba(15,36,71,.96);--subnav-bg:#e8eff6;--royal:#1850b5;--blue:#1850b5;--accent:#ff8c42;--orange:#ff9d5c;--gold:#ff8c42;--paper:#f2f6f9;--card:#ffffff;--ink:#13263e;--muted:#4c6278;--line:#c2d1dc;--steel:#4c6278;--good:#0e6245;--good-bg:#dcf3ea;--display:"Barlow Condensed","Franklin Gothic Medium","Arial Narrow",sans-serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background-color:var(--paper);background-image:radial-gradient(rgba(15,36,71,.06) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:15px/1.45 var(--body)}main{max-width:1920px;margin:auto;padding:0 2vw 3rem}
+a{color:var(--blue)}h1,h2,h3,p{margin:0}h2{font:600 20px var(--display);margin:0 0 10px;color:var(--navy)}h3{font:600 15px var(--display);margin:10px 0 2px;color:var(--navy)}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 -2vw;padding:10px 2vw;background:var(--navy);border-bottom:3px solid var(--accent);color:white;font:600 14px var(--display);letter-spacing:.045em}header>span:first-child{margin-right:auto}header a{color:#ffbd8f;font:13px var(--body);letter-spacing:0}
+.pit-phase-switcher{margin:0 -2vw;background:#091833;border-bottom:1px solid rgba(255,255,255,.12);color:#dbe6f4}
+.pit-phase-bar{max-width:1920px;margin:0 auto;padding:5px 2vw;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.pit-phase-hub,.pit-phase-item{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:3px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#dbe6f4;text-decoration:none;font:600 12px var(--body);white-space:nowrap}
+.pit-phase-hub{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.pit-phase-item.is-active,.pit-phase-item[aria-current="page"],.pit-phase-item:hover,.pit-phase-hub:hover{background:rgba(255,140,66,.2);border-color:var(--accent);color:#fff}
+.cp-console-sticky{position:sticky;top:0;z-index:35;margin:6px -2vw 10px;background:var(--rail-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid #091833;border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(9,24,51,.12)}
+.cp-stepper{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid rgba(255,255,255,.12)}
+.cp-step{display:flex;flex-direction:column;gap:2px;padding:7px 12px;min-width:0;text-decoration:none;color:#dbe6f4;border-right:1px solid rgba(255,255,255,.09);border-bottom:3px solid transparent}
+.cp-step:last-child{border-right:0}.cp-step:hover{background:rgba(255,255,255,.08);color:#fff}
+.cp-step.is-active,.cp-step[aria-selected="true"]{background:rgba(255,255,255,.12);border-bottom-color:var(--accent);color:#fff}
+.cp-step-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.cp-step-num{display:inline-flex;align-items:center;gap:5px;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#a9bfd8}
+.cp-step.is-active .cp-step-num{color:var(--accent)}
+.cp-step-dot{width:7px;height:7px;border-radius:50%;background:#6d849f;display:inline-block;flex:none}
+.cp-step[data-status="approved"] .cp-step-dot{background:#34d399}.cp-step[data-status="exploratory"] .cp-step-dot{background:#fbbf24}.cp-step[data-status="next-up"] .cp-step-dot{background:var(--accent)}
+.cp-step-title{font:700 15px/1.1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-subnav-shelf{padding:5px 12px;background:var(--subnav-bg);display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.cp-subnav-label{font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-right:6px;border-right:1px solid var(--line);white-space:nowrap}
+.cp-subnav-link{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font:600 12px var(--body);color:var(--navy);text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.cp-subnav-link:hover,.cp-subnav-link.is-active{background:var(--navy);color:#fff}
+.cp-pill{display:inline-flex;align-items:center;padding:1px 6px;border-radius:3px;font:700 10px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid transparent;white-space:nowrap}
+.cp-pill--approved,.cp-pill--effective,.cp-pill--synced,.cp-pill--met{background:var(--good-bg);color:var(--good);border-color:#96ccb4}
+.cp-pill--exploratory,.cp-pill--in-progress,.cp-pill--warn{background:#fae3ce;color:#8a4018;border-color:#d79b68}
+.cp-pill--stale,.cp-pill--unmet,.cp-pill--open{background:#fbe1dc;color:#932917;border-color:#d98b7c}
+.cp-pill--upcoming,.cp-pill--standalone{background:#edf2f5;color:var(--muted);border-color:#d0dce2}
+.cp-step .cp-pill--approved{background:rgba(52,211,153,.18);color:#a7f3d0;border-color:rgba(52,211,153,.42)}
+.cp-step .cp-pill--exploratory{background:rgba(251,191,36,.18);color:#fde68a;border-color:rgba(251,191,36,.42)}
+.cp-step .cp-pill--upcoming{background:rgba(255,255,255,.1);color:#cbd5e1;border-color:rgba(255,255,255,.18)}
+.cp-wb-bar{margin:0 0 10px;background:var(--navy);color:#fff;border:1px solid #091833;border-left:5px solid var(--accent);border-radius:5px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.cp-wb-left{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.cp-wb-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:3px;background:rgba(255,140,66,.18);border:1px solid var(--accent);color:var(--accent);font:700 11px var(--mono);letter-spacing:.07em}
+.cp-wb-actor{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cp-wb-actor label{display:inline-flex;align-items:center;gap:5px;font:600 11px var(--mono);color:#dbe7f4;text-transform:uppercase}
+.cp-wb-actor select,.cp-wb-actor input{padding:3px 7px;border-radius:3px;border:1px solid rgba(255,255,255,.32);background:#15315c;color:#fff;font:500 13px var(--body)}
+.cp-wb-toast{padding:3px 9px;border-radius:3px;font:600 12px var(--mono);background:rgba(255,255,255,.12);color:#e6eef7}
+.cp-wb-toast[data-tone="ok"]{background:#d4efe3;color:#0f5132}.cp-wb-toast[data-tone="error"]{background:#fbe1dc;color:#932917}.cp-wb-toast[data-tone="busy"]{background:#fff0e0;color:#8a4018}
+.cp-about-phase{margin:0 0 10px;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:5px;background:#fff;overflow:hidden}
+.cp-about-phase>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 12px;background:#eaeff5;cursor:pointer;list-style:none;font-size:13px}
+.cp-about-phase>summary::-webkit-details-marker{display:none}
+.cp-about-tag{padding:1px 6px;border-radius:3px;font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--navy);color:#fff}
+.cp-about-title{font-weight:700;color:var(--ink)}.cp-about-sub{color:var(--muted);font-size:12px}
+.cp-about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:#d6e1e9}
+.cp-about-cell{background:#fff;padding:10px 12px}.cp-about-eyebrow{margin:0 0 5px;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.cp-about-cell ul{margin:0;padding-left:1.05rem;display:grid;gap:4px;font-size:13px;color:var(--ink)}
+.north-star,.cargo-card,.risk-card,.cp-signoff-bar{margin-top:14px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:7px}
+.north-star{border-left:4px solid var(--accent)}.north-star .bad{color:#932917;font-weight:600;margin:4px 0 8px}
+.cargo-card{border-left:4px solid var(--blue)}.cargo-grid,.adj-grid,.readiness-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:8px}
+.adj-card,.readiness-card,.cargo-stat{padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:#f8fbfd}
+.readiness-card.met{border-left:4px solid var(--good);background:#f3fbf7}.readiness-card.unmet{border-left:4px solid #c2452d;background:#fff7f5}
+.cp-signoff-bar{background:#f3f7fa;border-left:4px solid var(--navy);display:grid;gap:8px}
+.cp-signoff-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.cp-wb-btn{padding:5px 11px;border-radius:4px;font:700 13px var(--body);cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff}
+.cp-wb-btn:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.cp-wb-btn--primary{background:var(--accent);color:var(--ink);border-color:#b55414}.cp-wb-btn--primary:hover:not(:disabled){background:#ffa166}
+.cp-wb-btn--secondary{background:#fff;color:var(--navy);border-color:var(--line)}
+.cp-wb-form{display:grid;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.cp-wb-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.cp-wb-form input,.cp-wb-form select,.cp-wb-form textarea{width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:4px;font:13px var(--body);background:#fff;color:var(--ink)}
+.handoff-pre{margin:8px 0 0;padding:10px;background:#0f2447;color:#dbe6f4;border-radius:5px;font:12px/1.45 var(--mono);overflow-x:auto;max-height:240px}
+.gate-checklist{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px}
+.gate-checklist li{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 9px;background:#f8fbfd;border:1px solid var(--line);border-radius:4px}
+.title-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:45%}#unmetInline{margin:0;font-size:13px;color:#7a1d10;text-align:right}
+.title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px}.title p{color:var(--royal);font:600 12px var(--mono);margin-bottom:4px}.title h1{font:600 clamp(25px,2.4vw,38px)/1.05 var(--display);letter-spacing:-.025em}
+.chip{display:inline-block;padding:6px 12px;border-radius:4px;color:#684100;background:#fff0bf;border:1px solid #e5c56b;font-weight:700}.chip.layout-checked{color:#0f5130;background:#dff3e6;border-color:#8cc8a2}.chip.blocked,.chip.reopen{color:#7a1d10;background:#fde0da;border-color:#e3a093}
+#review-basis{margin:0 0 10px;font-size:13px}#review-basis>summary{color:var(--royal);font-weight:600}#review-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:4px 18px;margin:6px 0 0;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:6px}#review-summary dt{font:600 11px var(--display);text-transform:uppercase;letter-spacing:.07em;color:var(--steel)}#review-summary dd{margin:0;font-size:13px;overflow-wrap:anywhere}#review-summary .wide{grid-column:1/-1}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,20vw,330px);gap:12px;align-items:start}
+.viewer,aside,.lower>div,.checks,.decision,.notes{border:1px solid var(--line);border-radius:7px;background:white;min-width:0;overflow:hidden}
+.viewer{background:var(--navy);border-color:#213b5a}.bar,#legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:9px 12px}.viewer .bar{background:#f8fbff}.viewer .bar:first-child{border-top:3px solid var(--royal)}.bar b{margin-right:auto;font:600 18px var(--display);color:var(--navy)}label{font-size:13px}
+#stage{position:relative;height:clamp(420px,65vh,930px);background:#152c48}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#names{position:absolute;inset:0;pointer-events:none;overflow:hidden}#names[hidden]{display:none}#sceneStatus{position:absolute;left:10px;bottom:8px;color:#d5e3f4;font-size:12px;background:#102746cc;padding:2px 6px}
+.viewer small{display:block;padding:6px 12px;background:#153150;color:#d5e3f4;font-size:12px}
+button,select,input:not([type=checkbox]):not([type=range]){font:inherit;padding:5px 9px;border-radius:4px;border:1px solid #a9bacd;background:#fff;color:inherit}button{cursor:pointer}button:hover{background:#e4eefb}button:disabled{opacity:.5;cursor:default}input{accent-color:#007f78}select{max-width:100%;min-width:0}
+.playback select{min-width:0;max-width:100%;flex:0 1 auto}.playback #play{background:#ffd365;color:#162f50;border-color:#d2a942;font-weight:650}.playback input[type=range]{flex:1;min-width:70px}.playback output{font:12px var(--mono);min-width:3.5em}
+.mission-readout{padding:12px 18px;border-left:4px solid #edbc46;background:#eff6ff;color:#15345a;display:grid;gap:6px}.mission-readout small{line-height:1.45}#events{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px}#events button{padding:0 7px;font:12px var(--mono);min-width:26px}#events button.past{background:#dff3e6;border-color:#8cc8a2}
+#legend{background:#f3f7fb;color:var(--ink);gap:6px 12px;font-size:12px}.swatch{display:inline-block;width:12px;height:12px;margin-right:4px;border-radius:2px;border:1px solid #142b4033;vertical-align:-1px}
+button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.callout-diagram{width:100%;height:100%;display:block;overflow:hidden}.callout-diagram polyline{stroke:#c4d8ee;stroke-opacity:.82;fill:none;stroke-width:1;vector-effect:non-scaling-stroke}.callout-diagram circle{fill:#ffcf5b;stroke:#142842;stroke-width:1}.callout-diagram .tag{fill:#edf5ff;font:600 12px var(--body);paint-order:stroke;stroke:#112641;stroke-width:3;stroke-linejoin:round;pointer-events:auto;cursor:pointer}.callout-diagram .chosen polyline{stroke:#ffcf5b;stroke-width:1.7}.callout-diagram .chosen .tag{fill:#ffcf5b}
+#labelPages:not([hidden]){display:inline-flex;align-items:center;gap:5px}#labelPages button{padding:0 7px;font-size:18px;min-width:26px;line-height:22px}#labelPageCount{font:12px var(--mono)}
+aside{padding:16px;align-self:start}aside label{display:block;margin-bottom:5px}aside select,aside input{display:block;width:100%;margin:3px 0 9px}aside p{font-size:13px;color:var(--steel)}
+#inspector{border-left:3px solid var(--gold);padding:12px 14px;margin:-16px -16px 18px;background:#183961;color:white}#inspector .eyebrow{font:600 10px var(--mono);color:#ffda76;letter-spacing:.1em;text-transform:uppercase}#inspector h2{font:600 24px/1.1 var(--display);margin:6px 0;color:white}#inspector p{color:#e1eaf7;margin:5px 0}#inspector input{color:var(--ink)}#inspector label{color:#e1eaf7}
+#inspector dl{margin:6px 0}#inspector dt{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ffda76;margin-top:6px}#inspector dd{margin:0;font-size:13px;color:#f1f6fd}#inspector dd ul{margin:0;padding-left:1.1rem}#inspector .missing{color:#ffb7a8;font-style:italic}#inspector button{color:#162e49;margin:5px 5px 0 0}#inspectStatus{font-size:12px}
+#summary p{border-top:1px solid #d8e1e0;padding:7px 0;font-variant-numeric:tabular-nums}#summary b{display:block;color:var(--navy);font-size:16px}#lines{font-size:13px;color:var(--steel)}
+#resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;background:white;color:#162f50;border:1px solid var(--line)}.budget-meter{border-top:3px solid #3466ad;padding:9px 16px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px}.budget-meter>span{font:12px var(--mono);color:#425c74}.budget-meter b{grid-column:1/3;grid-row:2;font:600 clamp(20px,2vw,27px)/1.15 var(--display);font-variant-numeric:tabular-nums}.budget-meter small{grid-column:1/3;grid-row:3;font-size:11px;color:#425c74}.budget-meter>a{grid-column:2;grid-row:1;font-size:12px}.budget-meter.over{border-top-color:#da9b1a}
+.lower{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin:16px 0}.lower>div{padding:clamp(16px,2vw,30px)}.lower p{font-size:13px;margin:6px 0 10px}.power-ledger{grid-template-columns:1fr 1.1fr;margin-bottom:0}.power-ledger h2,.checks h2,.decision h2{font-size:26px}
+.power-ledger td:not(:first-child),.power-ledger th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.grand-total{background:#e5ecf5;font-weight:bold}
+.weight-ruler{height:32px;position:relative;background:#e7edf4;margin:24px 0 18px}.weight-ruler:after{content:'';position:absolute;left:50%;height:100%;width:2px;background:#26394b}.weight-ruler b{position:absolute;left:50%;bottom:90%;white-space:nowrap;transform:translateX(-50%);font:600 11px var(--mono)}.weight-ruler i{position:absolute;top:12px;height:10px;background:#c9981c;border-radius:3px}
+.load-bar{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;gap:3px 7px;text-align:left;margin:4px 0;padding:6px!important;border:0!important;background:#f1f5fa!important}.load-bar>i{display:block;height:6px;background:#dbe4ee;grid-column:1/3}.load-bar>i>i{display:block;height:100%}.load-bar strong{font:600 12px var(--mono)}
+.power-ledger details{border-top:1px solid var(--line);padding:6px 0}.power-ledger details summary{font-weight:650}.member-buttons{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}.member-buttons button{font-size:12px}
+.checks,.decision{background:white;padding:16px;margin-top:16px}.checks #attachmentHeading{margin-top:16px}.checks #required,.checks #attachment{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px}.role-row{padding:5px 0;border-bottom:1px solid #d9e2ea;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.role-row strong{min-width:55px;color:#247669;font:600 12px var(--mono)}.role-row.warn strong{color:#975200}.role-row button{padding:1px 8px}.role-row small{color:var(--steel)}.swatch.hatched{background:repeating-linear-gradient(135deg,#8a9199 0 3px,#eef2f7 3px 6px)}
+#findings,#inventory{max-height:300px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px;text-align:left;border-bottom:1px solid #dbe4e3;vertical-align:top}thead{position:sticky;top:0;background:#f2f6f6}tr[data-name],tr[data-finding],tr[data-members]{cursor:pointer}tr:hover{background:#edf6f4}tr.located td{background:#fff1cc}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}#evidenceTable{min-width:44rem}.case-table{min-width:60rem}tr.phase td{font-variant-numeric:tabular-nums}tr.phase.attention td:first-child{border-left:4px solid #c2452d}tr.phase:hover,tr.phase-cases:hover{background:none}tr.phase-cases>td{padding:0 0 10px 14px;background:#f7fafd}tr.phase-cases .scroll{max-height:min(70vh,34rem);overflow:auto}.case-table td:last-child{min-width:17rem}.case-table .actions button{padding:1px 8px;font-size:12px}#checkNote{font-size:13px;margin:0 0 10px;max-width:70rem}tr.control td{background:#fff6dd}tr.unmet td{background:#fde0da}tr.uncovered td{color:var(--steel);font-style:italic}tr.replay td{background:#eff6ff}tr.stale td{background:#fff6dd}td ul{margin:0;padding-left:1.1rem}td .actions{display:flex;flex-wrap:wrap;gap:4px}
+.notes{margin-top:16px;padding:16px;font-size:13px;color:var(--steel)}.notes summary,details summary{cursor:pointer}#notes{overflow-wrap:anywhere}.not-supplied{color:#975200;font-style:italic}
+.viewer:fullscreen{display:flex;flex-direction:column}.viewer:fullscreen #stage{flex:1;height:auto}[hidden]{display:none!important}
+@media(max-width:60rem){.grid{grid-template-columns:1fr}#stage{height:65vh;min-height:340px}}
+@media(max-width:800px){.lower,.power-ledger{grid-template-columns:1fr}#resources{display:flex;flex-wrap:wrap}.budget-meter{flex:1 1 185px}.title{align-items:start;flex-direction:column}.bar{gap:6px}}
+@media(max-width:560px){#resources{display:grid;grid-template-columns:1fr}}
+</style></head>
+<main>
+<header><span>Agent FRC　/　Engineering review</span><span id="links"></span></header>
+<nav id="pit-phase-switcher" class="pit-phase-switcher" aria-label="Project phases" hidden><div class="pit-phase-bar"><div class="pit-phase-list" id="pit-phase-list"></div></div></nav>
+<div class="title"><div><p id="context">Preliminary design</p><h1 id="heading">Preliminary design review</h1></div><div class="title-side"><strong id="state" class="chip" title="Design status from the release index · verdict judged from the library's records">Loading geometry…</strong><p id="unmetInline" hidden></p></div></div>
+<div id="cp-console-sticky" class="cp-console-sticky" role="navigation" aria-label="Preliminary design checkpoints">
+ <div class="cp-stepper" role="tablist">
+  <a class="cp-step is-active" id="tab-pd1" href="#pd1-section" data-checkpoint="pd1" data-status="upcoming" role="tab" aria-selected="true"><div class="cp-step-head"><span class="cp-step-num"><span class="cp-step-dot"></span>PD1</span><span class="cp-pill cp-pill--upcoming" id="pill-pd1">upcoming</span></div><div class="cp-step-title">Layout, Mass &amp; Power</div></a>
+  <a class="cp-step" id="tab-pd2" href="#motion-evidence" data-checkpoint="pd2" data-status="upcoming" role="tab" aria-selected="false"><div class="cp-step-head"><span class="cp-step-num"><span class="cp-step-dot"></span>PD2</span><span class="cp-pill cp-pill--upcoming" id="pill-pd2">upcoming</span></div><div class="cp-step-title">Deciding Trials &amp; Risks</div></a>
+  <a class="cp-step" id="tab-pd3" href="#pd3-gate-panel" data-checkpoint="pd3" data-status="upcoming" role="tab" aria-selected="false"><div class="cp-step-head"><span class="cp-step-num"><span class="cp-step-dot"></span>PD3</span><span class="cp-pill cp-pill--upcoming" id="pill-pd3">upcoming</span></div><div class="cp-step-title">Effective Gate &amp; Handoff</div></a>
+ </div>
+ <div class="cp-subnav-shelf" id="cp-subnav-shelf">
+  <span class="cp-subnav-label">Jump</span>
+  <a class="cp-subnav-link is-active" href="#pd1-section">3D Blockout</a>
+  <a class="cp-subnav-link" href="#resources">Mass &amp; Power</a>
+  <a class="cp-subnav-link" href="#motion-evidence">Trials &amp; Interactions</a>
+  <a class="cp-subnav-link" href="#riskRegisterCard">Risk Register</a>
+  <a class="cp-subnav-link" href="#pd3-gate-panel">Effective Gate</a>
+ </div>
+</div>
+<div id="cp-workbench-bar" class="cp-wb-bar" hidden></div>
+<details class="cp-about-phase" id="about-preliminary-phase">
+ <summary><span class="cp-about-tag">Phase Guide</span><span class="cp-about-title">About Preliminary Design</span><span class="cp-about-sub">Objectives, engineering considerations &amp; things to explore</span></summary>
+ <div class="cp-about-grid">
+  <div class="cp-about-cell"><p class="cp-about-eyebrow">01 · OBJECTIVES</p><ul><li>Verify whole-cycle clearances, weight bounds, bus voltage headroom, and attachment (nothing floats) before detailed CAD.</li><li>Confirm every deciding interaction with a planar or 3D trial, and close or bench-test every open risk.</li><li>Emit an audited <code>preliminary-handoff@1</code> contract to seed Detailed Design cleanly.</li></ul></div>
+  <div class="cp-about-cell"><p class="cp-about-eyebrow">02 · CONSIDERATIONS</p><ul><li>Every effective baseline requires human student or mentor sign-off across PD1, PD2, and PD3.</li><li>Conceptual North Star bounds that are outgrown must be deliberately waived or returned to Conceptual Design.</li><li>Checkpoints record authority and provenance only; the stage gate always reruns the full layout check from committed inputs.</li></ul></div>
+  <div class="cp-about-cell"><p class="cp-about-eyebrow">03 · THINGS TO EXPLORE</p><ul><li>Scrub mission animations and jump directly to tightest clearance poses or displaced-control witnesses.</li><li>Inspect individual solids, group mass allocations, and weak-pack drive current demands.</li><li>Review mechanical adjustment windows, cargo self-clearance, and bench-test pass/fail criteria before handoff.</li></ul></div>
+ </div>
+</details>
+<details id="review-basis"><summary>Review basis</summary><p id="basisNote">Preliminary design: not the released detailed model. The checked result is the verdict judged from the library's records when this page was built.</p>
+<dl id="review-summary" aria-label="Review basis">
+ <div><dt>Selected architecture</dt><dd id="architecture"></dd></div><div><dt>Datum</dt><dd id="datum"></dd></div><div><dt>Units</dt><dd id="units"></dd></div><div><dt>Strategic narrative</dt><dd id="narrativeSource"></dd></div>
+ <div class="wide"><dt>Current decision</dt><dd><span id="decision"></span> <span id="decisionSource"></span></dd></div><div class="wide"><dt>First unmet requirement</dt><dd id="firstUnmet"></dd></div>
+</dl></details>
+<div class="grid" id="pd1-section">
+<section class="viewer" aria-label="Model and controls">
+ <div class="bar"><b>Assembly layout</b><label><input id="labels" type="checkbox"> Labels</label><span id="labelPages" hidden><button id="labelPrev" aria-label="Previous callouts">‹</button><output id="labelPageCount"></output><button id="labelNext" aria-label="Next callouts">›</button></span><label><input id="floor" type="checkbox" checked> Floor</label><label><input id="perspective" type="checkbox"> Perspective</label><label id="hideFieldToggle" hidden><input id="hideField" type="checkbox"> Hide field parts</label><label id="cutawayToggle" hidden><input type="checkbox" id="cutaway"> <span id="cutawayLabel"></span></label><label id="conceptBoxToggle" hidden><input type="checkbox" id="conceptBox" checked> Conceptual box</label><button id="reset">Fit robot</button><button id="field" aria-describedby="fieldWhy">Fit field interaction</button><button id="wholeField" hidden>Fit whole field</button><button id="expand" aria-label="Expand model viewer">Expand</button></div>
+ <div id="stage"><canvas id="canvas" tabindex="0" aria-label="Solid model. Drag to orbit, Shift-drag to pan. Arrow keys rotate, Shift and arrow keys pan."></canvas><div id="names"></div><div id="sceneStatus" role="status">Loading geometry…</div></div>
+ <small>Drag to orbit · Shift-drag or right-drag to pan · Scroll to zoom · Arrows rotate · Home fits robot</small>
+ <div class="bar playback"><select aria-label="Mission animation" id="motion"></select><button id="play">Play</button><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".25">¼×</option><option value="4">4×</option><option value="10">10×</option></select><input id="time" aria-label="Position on path" type="range" min="0" max="24" value="0"><output id="fraction">0%</output></div>
+ <div class="mission-readout"><strong id="liveMeasure"></strong><div id="events" hidden><span id="eventNow"></span><span id="eventJumps"></span></div><small id="basis"></small><small id="fieldWhy" class="not-supplied" hidden></small></div>
+ <div id="legend"></div>
+</section>
+<aside aria-label="Component inspector and selection budget">
+ <section id="inspector"><span class="eyebrow">Component inspector</span><h2 id="inspName">Inspect a component</h2><p id="inspId">Click a solid or choose a part in the inventory.</p>
+  <label for="componentSearch">Find by name or ID</label><input id="componentSearch" type="search" list="componentNames" autocomplete="off" placeholder="Type a name, then Enter"><datalist id="componentNames"></datalist>
+  <dl id="inspFields"></dl><div id="inspActions" hidden><button id="focusPart">Focus part</button><button id="showAssembly">Show assembly</button><button id="locate">Locate in ledger</button></div><p id="inspectStatus" role="status"></p></section>
+ <h2>Selection budget</h2>
+ <label>Group by<select id="group"><option>Whole robot</option><option>Category</option><option>Subsystem</option><option>Custom subsystem</option></select></label>
+ <select aria-label="Selected group" id="subset" hidden></select>
+ <div id="editor" hidden><label>Subsystem name<input id="subname" maxlength="70"></label><button id="save">Save checked components</button><p>Use the checkboxes in the inventory below.</p></div>
+ <label>Electrical motion<select id="duty"></select></label><div id="summary"></div><details><summary>Allocation detail</summary><div id="lines"></div></details>
+</aside>
+</div>
+<section id="northStarCard" class="north-star" hidden aria-label="Conceptual North Star"></section>
+<section id="resources" aria-label="Weight and power budgets"></section>
+<section class="lower power-ledger"><div id="weightCard"><h2>Weight budget</h2><div id="weightBody"></div></div><div id="powerCard"><h2>Power by drive</h2><p>Each running drive's peak current drawn from the battery in the selected motion, from its electrical record. Choose a bar to inspect its motor.</p><div id="powerBars"></div><div id="loads"></div></div></section>
+<section class="checks"><details><summary>Strategic narrative review</summary><div id="narrative"></div></details><div id="cargoCard" class="cargo-card" hidden aria-label="Cargo and launch-cone self-clearance"></div><h2>Required roles</h2><p id="warningText"></p><div id="required"></div><h2 id="attachmentHeading">Attachment: nothing floats</h2><p id="attachmentText"></p><div id="attachment"></div><div id="pd1-checkpoint-card" class="cp-signoff-bar" hidden></div></section>
+<section class="lower"><div><h2>Clearance evidence</h2><p id="validation"></p><label>Evidence set <select id="set"><option>Current motion</option><option>Parked assembly</option></select></label><label> Outcome <select id="filter"><option value="adverse">Failed or open</option><option value="all">All recorded pairs</option></select></label><p id="count"></p><div id="findings"></div><p id="witness"></p></div><div><h2>Component inventory</h2><p id="inventoryScope"></p><div id="inventory"></div></div></section>
+<section class="decision" id="motion-evidence" aria-label="Check results and decision"><h2>Check results and decision</h2>
+ <p id="checkNote">The animations above show the mission. This list is the evidence. Each row is one motion of the design source that the library measured, grouped here by phase of the cycle. Open a phase to see its motions, and jump from a motion to its pose in the model.</p>
+ <div class="scroll"><table id="evidenceTable"></table></div>
+ <p id="replayNote" hidden>A replay plays back a trial's nominal run from the trial record named in its row. It is not a clearance case: the judgement does not run it or credit it, and the decision above does not depend on it.</p>
+ <h3>Interactions</h3>
+ <p id="interactionNote">Each interaction is a piece meeting the robot or the field. The screen says, before any trial runs, whether one section can answer it, whether it needs a 3D trial, or whether a simulated result is only a best guess to cover with an adjustment.<span id="interactionNone" hidden> This design declares no interaction.</span></p>
+ <div class="scroll"><table id="interactionTable"></table></div>
+ <div id="adjustmentCards" hidden></div>
+ <div id="riskRegisterCard" class="risk-card" aria-label="Risk and bench-test register"></div>
+ <div id="pd2-checkpoint-card" class="cp-signoff-bar" hidden></div>
+ <p>Judged from <span id="recordsNote"></span></p>
+ <h3>Return to an earlier phase</h3><p>Return to <strong>preliminary design</strong> when:</p><ul id="returnPreliminary"></ul><p>Return to <strong>conceptual design</strong> when:</p><ul id="returnConceptual"></ul><p>Currently triggered:</p><ul id="triggered"></ul></section>
+<section class="decision" id="pd3-gate-panel" aria-label="Effective gate and handoff">
+ <h2>PD3 · Effective Gate &amp; Handoff</h2>
+ <div id="readinessScorecard"></div>
+ <h3>Pre-Gate Authority Checklist</h3>
+ <ul id="authorityChecklist" class="gate-checklist"></ul>
+ <div id="handoffPreview"></div>
+ <div id="pd3-checkpoint-card" class="cp-signoff-bar" hidden></div>
+</section>
+<details class="notes"><summary>Model basis and limits</summary><div id="notes"></div></details>
+</main>
+<script id="review-logic">
+// Pure helpers. Tested outside the browser from this exact file.
+const MISSING='Missing from this review',NOT_SUPPLIED='Not supplied in this review';
+const fmt=(n,d=2)=>Number(n).toFixed(d),range=(r,n=2)=>r.map(v=>fmt(v,n)).join('–');
+// Whether the case shows a field fixture to fit, and the reason when it does not.
+function fieldFitState(ids,scene,hasFieldGlb=false){
+ if(hasFieldGlb||ids.some(id=>scene.bodies[id].fixture))return {enabled:true,reason:''};
+ if(Object.values(scene.bodies).some(b=>b.fixture))return {enabled:false,reason:'This case places no field fixture, so Fit field interaction is off.'};
+ return {enabled:false,reason:'No case registers a field fixture, so Fit field interaction is off.'};
+}
+const DEFAULT_FIELD_XFORM=[1000,0,0,0,0,1000,0,0,0,0,1000,0,0,0,0,1];
+function fieldMatrix4(cs,scene){
+ if(Array.isArray(cs?.fieldXform)&&cs.fieldXform.length===16)return cs.fieldXform;
+ if(Array.isArray(scene?.fieldTransformMm)&&scene.fieldTransformMm.length===16)return scene.fieldTransformMm;
+ return DEFAULT_FIELD_XFORM;
+}
+function transformPoint16(m,p){
+ return [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+}
+function fieldGlbTint(name){
+ const low=String(name||'').toLowerCase();
+ if(low.includes('carpet')||low.endsWith('.floor'))return [.502,.502,.502];
+ if(low.includes('blue'))return [.27,.48,.78];
+ if(low.includes('red'))return [.76,.31,.29];
+ if(low.includes('tape')||low.includes('line'))return [.92,.94,.96];
+ return [.48,.54,.61];
+}
+function isCarpetFieldNode(name){
+ const low=String(name||'').toLowerCase();
+ return low.includes('carpet')||low.endsWith('.floor');
+}
+function parseFieldGlb(buffer){
+ if(!buffer||buffer.byteLength<20)return null;
+ const view=new DataView(buffer);
+ if(view.getUint32(0,true)!==0x46546C67||view.getUint32(4,true)!==2)return null;
+ let offset=12,gltf=null,binOffset=0,binLength=0;
+ while(offset+8<=buffer.byteLength){
+  const len=view.getUint32(offset,true),type=view.getUint32(offset+4,true);
+  if(offset+8+len>buffer.byteLength)break;
+  if(type===0x4E4F534A)gltf=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,offset+8,len)));
+  else if(type===0x004E4942){binOffset=offset+8;binLength=len;}
+  offset+=8+len;
+ }
+ if(!gltf||!binLength||!Array.isArray(gltf.meshes))return null;
+ const buckets=new Map(),bvs=gltf.bufferViews||[],accs=gltf.accessors||[],mats=Array.isArray(gltf.materials)?gltf.materials:[];
+ const sceneNodes=gltf.scenes?.[gltf.scene??0]?.nodes;
+ const nodeList=Array.isArray(sceneNodes)?sceneNodes.map(i=>gltf.nodes?.[i]).filter(Boolean):(gltf.nodes||[]);
+ const meshEntries=[];
+ if(nodeList.length){for(const n of nodeList)if(Number.isInteger(n.mesh))meshEntries.push({name:n.name||gltf.meshes[n.mesh]?.name||'',mesh:gltf.meshes[n.mesh]})}
+ else{for(const m of gltf.meshes)meshEntries.push({name:m.name||'',mesh:m})}
+ const lo=[1/0,1/0,1/0],hi=[-1/0,-1/0,-1/0];
+ const parsedNodes=[];
+ let triTotal=0;
+ for(const entry of meshEntries){
+  if(!entry.mesh?.primitives)continue;
+  const fallbackCol=fieldGlbTint(entry.name),isCarpet=isCarpetFieldNode(entry.name);
+  const nLo=[1/0,1/0,1/0],nHi=[-1/0,-1/0,-1/0],nodeTriChunks=[];
+  let nodeTris=0;
+  for(const prim of entry.mesh.primitives){
+   if(prim.mode!==undefined&&prim.mode!==4)continue;
+   const pa=accs[prim.attributes?.POSITION];if(!pa||pa.type!=='VEC3'||pa.componentType!==5126)continue;
+   const pbv=bvs[pa.bufferView];if(!pbv)continue;
+   const pStride=pbv.byteStride||12,pBase=binOffset+(pbv.byteOffset||0)+(pa.byteOffset||0);
+   const getPos=(idx,out)=>{const p=pBase+idx*pStride;out[0]=view.getFloat32(p,true);out[1]=view.getFloat32(p+4,true);out[2]=view.getFloat32(p+8,true);};
+   const readIdx=prim.indices!=null?(()=>{
+    const ia=accs[prim.indices],ibv=bvs[ia?.bufferView];if(!ia||!ibv)return null;
+    const iBase=binOffset+(ibv.byteOffset||0)+(ia.byteOffset||0),ct=ia.componentType;
+    const stride=ibv.byteStride||(ct===5123?2:ct===5125?4:1);
+    return {count:ia.count,at:k=>ct===5123?view.getUint16(iBase+k*stride,true):ct===5125?view.getUint32(iBase+k*stride,true):view.getUint8(iBase+k*stride)};
+   })():{count:pa.count,at:k=>k};
+   if(!readIdx)continue;
+   const nTris=Math.floor(readIdx.count/3);if(!nTris)continue;
+   const bcf=Number.isInteger(prim.material)?mats[prim.material]?.pbrMetallicRoughness?.baseColorFactor:null;
+   const col=Array.isArray(bcf)&&bcf.length>=3&&bcf.slice(0,3).every(Number.isFinite)?[Number(bcf[0]),Number(bcf[1]),Number(bcf[2])]:fallbackCol;
+   const key=(isCarpet?'carpet:':'part:')+col.map(v=>Math.round(v*1000)).join(',');
+   let bucket=buckets.get(key);if(!bucket){bucket={color:col,isCarpet,chunks:[]};buckets.set(key,bucket)}
+   const chunk=new Float32Array(nTris*18),triPos=new Float32Array(nTris*9),a=[0,0,0],b=[0,0,0],c=[0,0,0];
+   let w=0,tw=0;
+   for(let t=0;t<nTris;t++){
+    getPos(readIdx.at(3*t),a);getPos(readIdx.at(3*t+1),b);getPos(readIdx.at(3*t+2),c);
+    for(const p of [a,b,c])for(let k=0;k<3;k++){if(p[k]<lo[k])lo[k]=p[k];if(p[k]>hi[k])hi[k]=p[k];if(p[k]<nLo[k])nLo[k]=p[k];if(p[k]>nHi[k])nHi[k]=p[k]}
+    const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz)||1,nxn=nx/l,nyn=ny/l,nzn=nz/l;
+    for(const p of [a,b,c]){chunk[w++]=p[0];chunk[w++]=p[1];chunk[w++]=p[2];chunk[w++]=nxn;chunk[w++]=nyn;chunk[w++]=nzn;triPos[tw++]=p[0];triPos[tw++]=p[1];triPos[tw++]=p[2];}
+   }
+   bucket.chunks.push(chunk);nodeTriChunks.push(triPos);nodeTris+=nTris;triTotal+=nTris;
+  }
+  if(nodeTris){
+   const mergedTris=new Float32Array(nodeTris*9);let at=0;
+   for(const tc of nodeTriChunks){mergedTris.set(tc,at);at+=tc.length}
+   parsedNodes.push({name:entry.name||'field_node_'+(parsedNodes.length+1),isCarpet,bounds:[nLo,nHi],tris:mergedTris});
+  }
+ }
+ if(!triTotal)return null;
+ const groups=[];
+ for(const {color,isCarpet,chunks} of buckets.values()){
+  const total=chunks.reduce((s,a)=>s+a.length,0);if(!total)continue;
+  const merged=new Float32Array(total);let at=0;
+  for(const ch of chunks){merged.set(ch,at);at+=ch.length}
+  groups.push({color,isCarpet,data:merged,count:total/6});
+ }
+ const samplePoints=[[lo[0],lo[1],lo[2]],[hi[0],lo[1],lo[2]],[lo[0],hi[1],lo[2]],[hi[0],hi[1],lo[2]],[lo[0],lo[1],hi[2]],[hi[0],lo[1],hi[2]],[lo[0],hi[1],hi[2]],[hi[0],hi[1],hi[2]]];
+ return {groups,bounds:[lo,hi],samplePoints,triangleCount:triTotal,nodes:parsedNodes,hasCarpet:groups.some(g=>g.isCarpet)};
+}
+function aabbCorners(lo,hi){
+ return [[lo[0],lo[1],lo[2]],[hi[0],lo[1],lo[2]],[lo[0],hi[1],lo[2]],[hi[0],hi[1],lo[2]],[lo[0],lo[1],hi[2]],[hi[0],lo[1],hi[2]],[lo[0],hi[1],hi[2]],[hi[0],hi[1],hi[2]]];
+}
+function transformAabb16(m,bounds){
+ const nLo=[1/0,1/0,1/0],nHi=[-1/0,-1/0,-1/0];
+ for(const p of aabbCorners(bounds[0],bounds[1])){
+  const q=transformPoint16(m,p);
+  for(let k=0;k<3;k++){if(q[k]<nLo[k])nLo[k]=q[k];if(q[k]>nHi[k])nHi[k]=q[k]}
+ }
+ return [nLo,nHi];
+}
+function aabbDistance(a,b){
+ let d2=0;
+ for(let k=0;k<3;k++){
+  const gap=a[1][k]<b[0][k]?b[0][k]-a[1][k]:b[1][k]<a[0][k]?a[0][k]-b[1][k]:0;
+  d2+=gap*gap;
+ }
+ return Math.sqrt(d2);
+}
+function fieldDepthMm(cs,scene,activeFieldGlb,baseDepth=1){
+ if(!activeFieldGlb?.bounds)return baseDepth;
+ const [fLo,fHi]=transformAabb16(fieldMatrix4(cs,scene),activeFieldGlb.bounds);
+ const diag=Math.hypot(fHi[0]-fLo[0],fHi[1]-fLo[1],fHi[2]-fLo[2]);
+ return Math.max(baseDepth,2.2*diag,60000);
+}
+function localFieldSamplePoints(cs,scene,activeFieldGlb,radiusMm=2800,refPoints=null){
+ if(!activeFieldGlb)return [];
+ const fm=fieldMatrix4(cs,scene);
+ const nodes=(Array.isArray(activeFieldGlb.nodes)?activeFieldGlb.nodes:[]).filter(n=>!n.isCarpet&&!isCarpetFieldNode(n.name));
+ if(!nodes.length)return (activeFieldGlb.samplePoints||[]).map(p=>transformPoint16(fm,p));
+ const rLo=[1/0,1/0,1/0],rHi=[-1/0,-1/0,-1/0];
+ const addRef=p=>{for(let k=0;k<3;k++){if(p[k]<rLo[k])rLo[k]=p[k];if(p[k]>rHi[k])rHi[k]=p[k]}};
+ if(Array.isArray(refPoints)&&refPoints.length){for(const p of refPoints)addRef(p)}
+ else if(cs&&scene?.meshes){
+  for(const [id,body] of Object.entries(cs.bodies||{})){
+   const m=body.matrices?.[0];const mesh=scene.meshes[body.mesh];if(!m||!mesh)continue;
+   for(const v of mesh.v)addRef([m[0]*v[0]+m[1]*v[1]+m[2]*v[2]+m[3],m[4]*v[0]+m[5]*v[1]+m[6]*v[2]+m[7],m[8]*v[0]+m[9]*v[1]+m[10]*v[2]+m[11]]);
+  }
+ }
+ if(rLo[0]===1/0)return (activeFieldGlb.samplePoints||[]).map(p=>transformPoint16(fm,p));
+ const scored=nodes.map(n=>{const tb=transformAabb16(fm,n.bounds);return {node:n,tb,dist:aabbDistance([rLo,rHi],tb)}});
+ let picked=scored.filter(s=>s.dist<=radiusMm);
+ if(!picked.length){scored.sort((a,b)=>a.dist-b.dist);picked=scored.slice(0,Math.min(2,scored.length))}
+ const pts=[];
+ for(const s of picked)for(const c of aabbCorners(s.tb[0],s.tb[1]))pts.push(c);
+ return pts;
+}
+// One row per interaction: the screen verdict and why, the trial and what it found, and what it assumed and leans on.
+function interactionRows(scene){
+ const adjustments=new Map((scene.adjustments||[]).map(a=>[a.name,a]));
+ const source=i=>i.source==='assumed'&&i.range?'assumed '+i.range.join(' to '):i.source==='measured'?'measured'+(i.reference?' ('+i.reference+')':''):'unstated';
+ return (scene.interactions||[]).map(row=>{
+  const t=row.trial||null,stale=t?.state==='stale';
+  const window=(t?.coverage||[]).map(c=>c.adjustment+' on '+c.input+': '+(c.someSettingPassesEach?'low end '+(c.atLow||[]).join(' to ')+', high end '+(c.atHigh||[]).join(' to ')
+   +(c.oneSettingPassesBoth?'; '+c.setting+' passes at both':''):'no setting passes at each end'));
+  for(const name of t?.adjustments||[]){const a=adjustments.get(name);if(a?.kind==='mechanical')window.push(name+' '+a.range.join(' to ')+': '+(a.measured?(a.findings.length?a.findings.join('; '):'clear at both ends'):'ends not measured'));}
+  return {id:row.id,stale,
+   verdict:row.verdict+(row.override?' (overridden from '+row.screened+': '+row.override+')':''),reasons:row.reasons||[],
+   trial:t?t.name+(t.engine?' · '+t.engine:'')+': '+(t.state==='not run'?'not run yet; it decides '+row.decides:t.result)+(stale?' · stale: '+(t.changes||[]).join('; '):''):row.noTrial?'No trial: '+row.noTrial:'No trial named',
+   assumptions:(t?.assumptions||[]).map(a=>a.text),inputs:(t?.inputs||[]).map(i=>i.path+' = '+i.value+', '+source(i)),
+   sensitivity:t?.sensitivity||[],adjustment:window};
+ });
+}
+// The weight of a set of solids from the design source: the sum of the ranges of those weighed one by one, and how many are weighed only
+// as part of their group or not at all.
+function weightOf(ids,scene){
+ const kg=[0,0];let lumped=0,unweighed=0;
+ for(const id of ids){const b=scene.bodies[id];if(!b||b.fixture||b.massExcluded)continue;if(b.massRangeKg){kg[0]+=b.massRangeKg[0];kg[1]+=b.massRangeKg[1]}else if(b.massFrom==='group')lumped++;else unweighed++}
+ return {kg,lumped,unweighed};
+}
+// What the layout check's attachment report says about one body, or null. Only floating and off-floor are findings.
+function attachmentNote(id,scene){
+ const a=scene.attachment;if(!a)return null;const name=n=>scene.bodies[n]?.name||n;
+ const f=(a.floating||[]).find(r=>r.solid===id);if(f)return {kind:'floating',finding:true,text:'Floating: nothing holds it within '+a.gapMm+' mm. Nearest attached solid: '+(f.nearest?name(f.nearest)+', '+fmt(f.gapMm,1)+' mm away':'not resolved')};
+ const u=(a.unmountedAllowances||[]).find(r=>r.solid===id);if(u)return {kind:'allowance',finding:false,text:'Unmounted allowance: '+u.reason};
+ if((a.onUnmountedAllowance||[]).includes(id))return {kind:'carried',finding:false,text:'Carried by an unmounted allowance'};
+ if((a.heldByMountOnly||[]).includes(id))return {kind:'mount',finding:false,text:'Held across a gap by a registered mount alone; no modelled solid touches it'};
+ const o=(a.fixturesOffFloor||[]).find(r=>r.fixture===id);if(o)return {kind:'off-floor',finding:true,text:'Off the floor: lowest point '+fmt(o.lowestAboveFloorMm,1)+' mm above it, and not labelled suspended'};
+ const h=(a.suspendedFixtures||[]).find(r=>r.fixture===id);if(h)return {kind:'suspended',finding:false,text:'Suspended: '+h.reason};
+ return null;
+}
+// The rows of the attachment list: [label, body id, detail, finding, other bodies to mark].
+function attachmentRows(scene){
+ const a=scene.attachment||{},name=n=>scene.bodies[n]?.name||n;
+ return [...(a.floating||[]).map(r=>['Floating',r.solid,r.nearest?'nearest attached solid '+name(r.nearest)+', '+fmt(r.gapMm,1)+' mm away':'nearest attached solid not resolved',true,r.nearest?[r.nearest]:[]]),
+  ...(a.fixturesOffFloor||[]).map(r=>['Off floor',r.fixture,'field fixture, lowest point '+fmt(r.lowestAboveFloorMm,1)+' mm above the floor',true,[]]),
+  ...(a.unmountedAllowances||[]).map(r=>['Allowance',r.solid,'unmounted allowance: '+r.reason+(r.reachesFrame?' (it reaches the frame, so the label can go)':''),false,[]]),
+  ...(a.onUnmountedAllowance||[]).map(n=>['Carried',n,'carried by an unmounted allowance',false,[]]),
+  ...(a.heldByMountOnly||[]).map(n=>['Mount only',n,'held across a gap by a registered mount alone',false,[]]),
+  ...(a.suspendedFixtures||[]).map(r=>['Suspended',r.fixture,'suspended field fixture: '+r.reason,false,[]])];
+}
+function inspectorFields(id,scene){
+ const b=scene.bodies[id];if(!b)return [['Component',MISSING,true]];
+ const page=v=>v==null||v===''?[NOT_SUPPLIED,false]:[v,false];
+ const volume=b.volumeMm3==null?[MISSING,true]:[fmt(b.volumeMm3/1000,1)+' cm³',false];
+ const group=scene.weight?.groups?.[b.motionGroup];
+ const weight=b.massExcluded?[b.massExcluded,false]:b.massRangeKg?[fmt(b.massKg)+' kg, '+range(b.massRangeKg)+' kg · from the design source ('+b.massFrom+')',false]
+  :b.massFrom==='group'?['In the weight of its group, '+b.motionGroup+(group?': '+fmt(group.massKg)+' kg, '+range(group.rangeKg)+' kg':''),false]:['Unweighed: the design source gives it no massKg or densityKgM3',true];
+ const runs=(scene.power?.motions||[]).flatMap(m=>m.drives.filter(d=>b.motorOf.includes(d.drive)).map(d=>[d,m.motion]));
+ const motor=b.motorOf.length?b.motorOf.map(name=>{const hit=runs.find(([d])=>d.drive===name);if(!hit)return name+': runs in no powered motion';const [d,m]=hit;
+  return name+': '+(d.kind==='rotation'?'turns ':'slides ')+d.group+' ('+d.kind+') · up to '+fmt(d.currentA[1],1)+' A per motor, '+fmt(d.motorV[1])+' V needed in '+m}):'Not a motor';
+ const moving=new Set(scene.cases.filter(c=>c.bodies[id]?.matrices.length>1).map(c=>c.id)),phases=animationsOf(scene);
+ // Named by phase of the cycle: a phase moves a body when any of its motions does.
+ const moves=[...phases.filter(a=>a.cases.some(c=>moving.has(c))).map(a=>a.title),...[...moving].filter(c=>!phases.some(a=>a.cases.includes(c))),...(scene.replays||[]).filter(r=>r.bodies[id]&&r.bodies[id].group!==null).map(r=>r.id)];
+ // Mounts the design source registers against this member, then what the attachment report says of it.
+ const note=attachmentNote(id,scene),mounts=(b.mounts||[]).map(m=>'Mounted on '+(scene.bodies[m.on]?.name||m.on)+' at ('+m.pointMm.map(v=>fmt(v,1)).join(', ')+') mm · '+m.basis);
+ const support=note?[[note.text,...(b.fixture?['Field fixture']:mounts)],note.finding]:b.fixture?['Field fixture',false]:mounts.length?[mounts,false]
+  :scene.attachment&&!scene.attachment.skipped?['Attached: contacts or registered mounts trace it to the frame',false]:[NOT_SUPPLIED,false];
+ return [['Category',b.category+(b.category!==b.role&&!b.fixture?' (colour of role '+b.role+')':''),false,'swatch'],['Subsystem',...page(b.subsystem)],['Motion group',b.motionGroup,false],
+  ['Material',...page(b.material)],['Occupied volume',...volume],['Weight',...weight],['Support and load path',...support],['Description',...page(b.description)],
+  ['Motor of',motor,false],['Moves in',moves.length?moves:'Stationary in every motion',false]];
+}
+function visibleBodies(names,isolated){return isolated&&isolated.size?names.filter(n=>isolated.has(n)):names.slice()}
+function findComponent(query,bodies,exact=false){
+ const q=String(query||'').trim().toLowerCase();if(!q)return null;
+ const rows=Object.entries(bodies||{}).map(([id,b])=>({id,name:String(b.name??id)}));
+ const whole=rows.find(r=>r.id.toLowerCase()===q||r.name.toLowerCase()===q);
+ if(whole||exact)return whole?.id??null;
+ return rows.find(r=>r.id.toLowerCase().includes(q)||r.name.toLowerCase().includes(q))?.id??null;
+}
+function frameCount(c){return c.replay?c.time.length:Math.max(1,...Object.values(c.bodies).map(b=>b.matrices.length))}
+// The animation list of a scene: one entry per phase of the cycle, each naming the motions it plays end to end.
+function animationsOf(scene){return scene.animations}
+// One entry of the animation list as a single clip: its segments end to end, sharing the frame where one ends and the next begins.
+// A segment with no time of its own takes a tenth of a second a frame, shortened so the untimed part of a clip lasts six seconds at most.
+function clipOf(entry,segments){
+ const untimed=segments.reduce((n,c)=>n+(c.time?0:frameCount(c)-1),0),step=Math.min(.1,6/Math.max(1,untimed)),offsets=[],times=[];
+ let frames=1,clock=segments[0].time?.[0]??0;
+ for(const c of segments){const n=frameCount(c),local=c.time?c.time.map(t=>t-c.time[0]):Array.from({length:n},(_,i)=>i*step);
+  offsets.push(frames-1);for(let i=0;i<n;i++)times[frames-1+i]=clock+local[i];clock+=local[n-1];frames+=n-1}
+ return {...entry,segments,offsets,times,frames,timed:segments.every(c=>c.time)};
+}
+// The segment a clip shows at a frame, and the frame within that segment: [segment index, local frame].
+function clipFrame(clip,t){let k=clip.offsets.length-1;while(k&&t<clip.offsets[k])k--;return [k,t-clip.offsets[k]]}
+// The frame of a clip that shows a fraction of the way along one of its segments.
+function clipSeek(clip,k,fraction=0){return clip.offsets[k]+Math.round(Math.min(1,Math.max(0,fraction))*(frameCount(clip.segments[k])-1))}
+// The clearance a check row leaves: negative for an overlap, unbounded when no pair came within range.
+function rowClearance(row){const v=row.limitingValue;if(!v)return 1/0;if(v.volumeMm3>0)return -v.volumeMm3;return v.gapMm??v.lowerBoundMm??1/0}
+// The check list grouped by mission phase: how many cases were checked, their results, the tightest clearance and the tolerances used.
+// Rows outside every phase, the displaced control and the uncovered conditions, form a last group.
+function checkGroups(scene){
+ const rows=scene.motionEvidence||[],by=new Map(rows.map(r=>[r.case,r])),used=new Set(),span=v=>v.length?[Math.min(...v),Math.max(...v)]:null;
+ const group=(id,title,list,phase)=>{const counts={};for(const r of list)counts[r.result]=(counts[r.result]||0)+1;
+  const measured=list.filter(r=>r.limitingPair),tightest=measured.reduce((a,r)=>!a||rowClearance(r)<rowClearance(a)?r:a,null);
+  const bad=list.find(r=>['fail','open'].includes(r.result)),tol=list.map(r=>r.pathToleranceMm).filter(Number.isFinite);
+  return {id,title,phase,rows:list,counts,tightest,focus:bad||tightest,allowanceMm:span(list.map(r=>r.allowanceMm).filter(Number.isFinite)),pathToleranceMm:span(tol),undeclaredTolerance:phase?list.length-tol.length:0,
+   attention:list.some(r=>['fail','open','not run','not rejected','missing','skipped'].includes(r.result))}};
+ const out=animationsOf(scene).map(a=>{const list=a.cases.map(id=>by.get(id)).filter(Boolean);list.forEach(r=>used.add(r));return group(a.id,a.title,list,true)}).filter(g=>g.rows.length);
+ const rest=rows.filter(r=>!used.has(r));if(rest.length)out.push(group(null,'Displaced control and uncovered conditions',rest,false));
+ return out;
+}
+// A replay in the shape the page gives a case: one entry of the one animation list.
+function replayMotion(r){return {...r,replay:true,kind:'replay',stage:'replay',status:'replay',removed:[],results:[]}}
+// The latest named event at or before a frame, as [count, label], or null before the first.
+function eventAt(events,t){let n=0;for(const e of events||[]){if(e.frame>t)break;n++}return n?[n,events[n-1].label]:null}
+// Triangles of a round tube along a centerline: position and normal per vertex, six numbers each.
+function tubeTriangles(points,radius,sides=8){
+ const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const rings=[];let side=null;
+ points.forEach((p,i)=>{
+  const along=unit(sub(points[Math.min(i+1,points.length-1)],points[Math.max(i-1,0)]));
+  // Carry the previous ring's side direction along the bend so the tube does not twist.
+  const seed=side||(Math.abs(along[2])<.9?[0,0,1]:[1,0,0]),d=dot(seed,along);
+  side=unit(seed.map((x,k)=>x-d*along[k]));const other=cross(along,side);
+  rings.push(Array.from({length:sides},(_,k)=>{const a=2*Math.PI*k/sides,n=side.map((x,j)=>Math.cos(a)*x+Math.sin(a)*other[j]);return [p.map((x,j)=>x+radius*n[j]),n]}));
+ });
+ const out=new Float32Array(Math.max(0,rings.length-1)*sides*36);let at=0;
+ for(let i=0;i+1<rings.length;i++)for(let k=0;k<sides;k++){const a=rings[i][k],b=rings[i][(k+1)%sides],c=rings[i+1][k],d=rings[i+1][(k+1)%sides];
+  for(const [point,n] of [a,b,c,b,d,c]){out.set(point,at);out.set(n,at+3);at+=6}}
+ return out;
+}
+// Triangle soup of a mesh: position and face normal per vertex, six numbers each.
+function triangleValues(m){const out=new Float32Array(m.f.length*18);let at=0;
+ for(const f of m.f){const a=m.v[f[0]],b=m.v[f[1]],c=m.v[f[2]],ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz)||1;
+  for(const p of [a,b,c]){out[at]=p[0];out[at+1]=p[1];out[at+2]=p[2];out[at+3]=nx/l;out[at+4]=ny/l;out[at+5]=nz/l;at+=6}}
+ return out}
+// Where a point sits along a centerline: the segment index plus the fraction along it, at the nearest point.
+function alongCenterline(p,line){let best=1/0,at=0;for(let i=0;i+1<line.length;i++){const a=line[i],b=line[i+1],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[p[0]-a[0],p[1]-a[1],p[2]-a[2]],len=d[0]*d[0]+d[1]*d[1]+d[2]*d[2]||1,f=Math.min(1,Math.max(0,(w[0]*d[0]+w[1]*d[1]+w[2]*d[2])/len)),q=Math.hypot(w[0]-f*d[0],w[1]-f*d[1],w[2]-f*d[2]);if(q<best){best=q;at=i+f}}return at}
+// A mesh carried by a moving centerline: each vertex moves by the displacement, since the first centerline, of the nearest point on it.
+function carriedValues(base,param,rest,now,out){
+ for(let k=0;k<param.length;k++){const f=param[k],i=Math.min(Math.floor(f),rest.length-2),w=f-i,a=now[i],b=now[i+1],ra=rest[i],rb=rest[i+1];
+  for(let j=0;j<3;j++)out[6*k+j]=base[6*k+j]+(a[j]-ra[j])*(1-w)+(b[j]-rb[j])*w}
+ return out}
+function cameraProjection(cam,center,width,height,rail,effDepth,perspective=false){
+ const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el),sc=cam.scale;
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],sxNdc=(2*cam.x+rail)/width,syNdc=-2*cam.y/height;
+ if(perspective){
+  const fovF=1/Math.tan(19*Math.PI/180),u0=[-sa,ca,0],v0=[-se*ca,-se*sa,ce],fwd=[-ce*ca,-ce*sa,-se];
+  const sx=2*sc/width,sy=2*sc/height,dist=fovF/Math.max(1e-8,sy);
+  const eye=center.map((q,i)=>q-dist*fwd[i]),halfSpan=.65*effDepth,near=Math.max(25,dist-halfSpan),far=Math.max(near+100,dist+halfSpan);
+  const fx=sx*dist,fy=sy*dist,A=(far+near)/(far-near),B=(-2*far*near)/(far-near);
+  const uE=dot(u0,eye),vE=dot(v0,eye),dE=dot(fwd,eye);
+  const cxV=u0.map((q,i)=>fx*q+sxNdc*fwd[i]),cyV=v0.map((q,i)=>fy*q+syNdc*fwd[i]),czV=fwd.map(q=>A*q);
+  const cOff=[-(fx*uE+sxNdc*dE),-(fy*vE+syNdc*dE),B-A*dE,-dE];
+  return {
+   matrix:[cxV[0],cyV[0],czV[0],fwd[0],cxV[1],cyV[1],czV[1],fwd[1],cxV[2],cyV[2],czV[2],fwd[2],...cOff],
+   project:p=>{const cw=dot(fwd,p)+cOff[3];const inv=cw>1?1/cw:1;return [(dot(cxV,p)+cOff[0])*inv,(dot(cyV,p)+cOff[1])*inv,(dot(czV,p)+cOff[2])*inv,cw]},
+  };
+ }
+ const u=[-sa,ca,0].map(v=>v*2*sc/width),v=[-se*ca,-se*sa,ce].map(v=>v*2*sc/height),z=[ce*ca,ce*sa,se].map(v=>-v/effDepth);
+ const off=[sxNdc-dot(u,center),syNdc-dot(v,center),-dot(z,center)];
+ return {
+  matrix:[u[0],v[0],z[0],0,u[1],v[1],z[1],0,u[2],v[2],z[2],0,...off,1],
+  project:p=>[dot(u,p)+off[0],dot(v,p)+off[1],dot(z,p)+off[2],1],
+ };
+}
+function followable(href,base){try{const u=new URL(href,base);return u.protocol==='https:'||u.origin===new URL(base).origin?u:null}catch{return null}}
+if(typeof globalThis!=='undefined')globalThis.__preliminaryReviewHelpers={fieldFitState,parseFieldGlb,fieldMatrix4,transformPoint16,transformAabb16,fieldDepthMm,localFieldSamplePoints,cameraProjection,DEFAULT_FIELD_XFORM};
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const text=(tag,value)=>Object.assign(document.createElement(tag),{textContent:value});
+const notSupplied=what=>Object.assign(text('span',NOT_SUPPLIED+(what?' ('+what+')':'')),{className:'not-supplied'});
+const signed=(v,unit,d)=>(v>=0?'+':'−')+Math.abs(v).toFixed(d)+' '+unit;
+const sum=(rows,key)=>rows.reduce((s,r)=>s.map((v,i)=>v+r[key][i]),[0,0]);
+const flat=(m,p)=>[0,4,8].map(k=>m[k]*p[0]+m[k+1]*p[1]+m[k+2]*p[2]+m[k+3]);
+const rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255);
+const short=s=>s?s.slice(0,12):'';
+let scene,entries,motions,custom=Object.create(null),selNames=new Set(),picked=new Set(),marked=[],selected=null,isolated=null,timer,cam,gl,program,position,normal,locations={},gpu,lastProjection,paintPending=false,extent=1,locatedId=null,allowanceIds=new Set(),activeFieldGlb=null,userInteracted=false;
+// The selected entry of the animation list is a clip of one or more motions, or one replay. Drawing and inspection
+// read the case the clip shows now and the frame within it.
+const entry=()=>motions[$('motion').selectedIndex];
+const shown=()=>clipFrame(entry(),+$('time').value);
+const current=()=>entry().segments[shown()[0]];
+const duty=()=>scene.power.motions[$('duty').selectedIndex];
+const frameOf=()=>shown()[1];
+// Where an animation, a replay or a case sits in the list: [entry index, segment index].
+function placeOf(id){let i=motions.findIndex(m=>m.id===id);if(i>=0)return [i,0];i=motions.findIndex(m=>m.segments.some(c=>c.id===id));return i<0?null:[i,motions[i].segments.findIndex(c=>c.id===id)]}
+// Show a case at a fraction along it, inside the animation that plays it. Returns false for an unknown ID.
+function show(id,fraction=0){const at=placeOf(id);if(!at)return false;if($('motion').selectedIndex!==at[0]){$('motion').selectedIndex=at[0];activate()}else stop();
+ $('time').value=clipSeek(motions[at[0]],at[1],fraction);draw();return true}
+const storageKey=()=>'agent-frc/preliminary/groups/'+scene.sources.design.sha256;
+function readGroups(){const groups=Object.create(null);try{Object.assign(groups,JSON.parse(localStorage.getItem(storageKey())||'{}'))}catch{}return groups}
+function writeGroups(){try{localStorage.setItem(storageKey(),JSON.stringify(custom))}catch{}}
+const UNMOVED=[1,0,0,0,0,1,0,0,0,0,1,0];
+// A replay body takes its group's transform for the frame; null means the group is hidden in that frame.
+function poseAt(c,id,t){const b=c.bodies[id];if(c.replay)return b.group===null?UNMOVED:c.groups[b.group][Math.min(t,c.time.length-1)];
+ return b.matrices[Math.min(t,b.matrices.length-1)]}
+function presentIds(c){const t=frameOf(),noField=$('hideField').checked,hideOverlay=!!(activeFieldGlb&&!noField);return Object.keys(c.bodies).filter(id=>!c.removed.includes(id)&&!(noField&&scene.bodies[id].fixture)&&!(hideOverlay&&(scene.bodies[id].fixture||scene.bodies[id].overlayHiddenWhenFieldGlb))&&!(scene.cutaway&&$('cutaway').checked&&scene.cutaway.hides.includes(id))&&!(c.replay&&!poseAt(c,id,t)))}
+// Where the followed group sits in the field at a frame; a case has no field position of this kind.
+function followPoint(c,t){if(!c.replay)return null;const m=c.groups[c.follow][Math.min(t,c.time.length-1)];return [m[3],m[7],m[11]]}
+function tubePoints(tube,t){return tube.points[Math.min(t,tube.points.length-1)]}
+// A tube that names a body draws that body's mesh carried along the centerline, such as chain links on a sagging chain.
+const carriedParts=new Map();
+function carriedMesh(tube,t){let c=carriedParts.get(tube);
+ if(!c){const base=triangleValues(scene.meshes[tube.mesh]),param=new Float32Array(base.length/6);for(let k=0;k<param.length;k++)param[k]=alongCenterline([base[6*k],base[6*k+1],base[6*k+2]],tube.points[0]);carriedParts.set(tube,c={base,param,out:base.slice()})}
+ return carriedValues(c.base,c.param,tube.points[0],tubePoints(tube,t),c.out)}
+
+// Region 1
+function header(){
+ const heading=scene.title||scene.issue;
+ document.title=heading+' · Preliminary design review';
+ $('heading').textContent=heading;
+ context();
+ for(const link of scene.links||[]){const url=followable(link.href,location.href);if(!url)continue;const a=text('a',link.label);a.href=url.href;a.target='_top';$('links').append(a)}
+ const show=(id,value,what)=>value?($(id).textContent=value):$(id).replaceChildren(notSupplied(what));
+ show('architecture',scene.architecture,'page.json architecture');show('datum',scene.datum);$('units').textContent=scene.units;
+ const n=scene.narrativeReview?.source;$('narrativeSource').textContent=n?n.file+' · '+short(n.sha256):'Narrative pre-read missing';
+ decide(scene.decision.status,scene.decision.firstUnmet,"(judged from the library's records when this page was built)");
+ triggered([...scene.reopen,...scene.unmet.filter(r=>BLOCKING.includes(r.kind)&&(r.status||'fail')==='fail').map(r=>r.text)]);
+ const jobs=scene.records.jobs;$('recordsNote').textContent=jobs.length+' record'+(jobs.length===1?'':'s')+' in '+scene.records.folder+' ('+jobs.map(j=>j.id).join(', ')+')'+(scene.records.trials?' and '+scene.records.trials.file:'')+'.';
+}
+const BLOCKING=['clearance','weight','voltage','floating','cargo'];
+let designStatus=null,draft=0,designTitle='',phase='Preliminary design',builtOn='',decision='';
+const releaseId=()=>decodeURIComponent(new URL('.',location.href).pathname.split('/').filter(Boolean).at(-1)||'');
+// A version reads NAME MAJOR.MINOR once the release index is read; until then the ID stands.
+function context(){$('context').textContent=[scene?.context,designTitle||releaseId(),phase,builtOn].filter(Boolean).join('　/　')}
+function chip(){
+ const said=[draft?'draft '+draft:'',designStatus?designStatus.replace('-',' '):''].filter(Boolean).join(' · ');
+ const s=$('state');s.textContent=(said?said[0].toUpperCase()+said.slice(1)+' · ':'')+decision;s.className='chip '+decision}
+function decide(status,unmet,source){
+ decision=status;$('decision').textContent=status;$('decision').className='chip '+status;chip();
+ $('decisionSource').textContent=source;$('firstUnmet').textContent=unmet?unmet.text:'None. Every check of the judgement passes.';
+ $('unmetInline').hidden=!unmet;$('unmetInline').textContent=unmet?'First unmet: '+unmet.text:'';
+}
+function triggered(list){$('triggered').replaceChildren(...(list.length?list:['None recorded']).map(v=>text('li',typeof v==='string'?v:v.phase+': '+v.reason+(v.affected?' ('+v.affected.join(', ')+')':''))))}
+const versionMajor=id=>/^([1-9]\d{0,3})\.(0|[1-9]\d{0,3})$/.exec(id)?.[1];
+// The same page serves a detailed design, staged under designs/ID/ beside designs.json. It reads the design's name, draft and
+// status from that index and names the preliminary design it is built on.
+async function showDetailedStatus(id){
+ const r=await fetch('../../designs.json',{cache:'no-store'});if(!r.ok)return;const index=await r.json();if(!index.designs?.includes?.(id))return;
+ phase='Detailed design';designStatus=index.designStatus?.[id]??'in-progress';
+ // This page is the one viewer of the detailed design, in progress and effective: the same checked model, motion and missions.
+ for(const e of [$('heading'),document.querySelector('title')])e.textContent=e.textContent.replace('Preliminary design review','Detailed design review');
+ $('basisNote').textContent='Detailed design: the model exported from the registered Fusion design, checked on the motions of the preliminary design it is built on.';
+ const edited=index.revision?.[id]?.number;draft=designStatus==='in-progress'&&Number.isInteger(edited)?edited:0;
+ const name=index.architectures?.[versionMajor(id)]?.name,link=index.preliminary?.[id];
+ if(typeof name==='string'&&name.trim()){designTitle=name+' '+id;document.title=designTitle+' · '+document.title.replace(designTitle+' · ','')}
+ if(link){
+  let basis=null;try{const p=await fetch('../../'+String(index.preliminaryIndex||''),{cache:'no-store'});basis=p.ok?await p.json():null}catch{}
+  const said=basis?.designs?.[versionMajor(link)]?.name;
+  builtOn='built on preliminary '+(said?'design '+said+' '+link:'release '+link)}
+ context();chip()}
+// The release index beside the releases says this release's design status; it is display only.
+async function showDesignStatus(){
+ const id=releaseId();
+ if(!(scene.links||[]).some(l=>l.href==='../../../'||l.href==='../../../index.html')){
+  fetch('../../../index.html',{method:'HEAD'}).then(async r=>{if(!r.ok)return;let label='Project index';
+   try{const s=await fetch('../../../replays/manifest.json',{method:'HEAD'});if(s.ok)label='Conceptual showcase'}catch{}
+   const a=text('a',label);a.href='../../../';a.target='_top';$('links').prepend(a)}).catch(()=>{})}
+ try{const r=await fetch('../../releases.json',{cache:'no-store'});if(!r.ok)return showDetailedStatus(id);const index=await r.json();if(!index.releases?.includes(id))return;
+  designStatus=index.designStatus?.[id]??'in-progress';
+  // An in-progress release is revised in place; the index counts each publish as a draft, under revision. An accepted one shows no draft.
+  const edited=index.revision?.[id]?.number;draft=designStatus==='in-progress'&&Number.isInteger(edited)?edited:0;
+  const major=/^([1-9]\d{0,3})\.(0|[1-9]\d{0,3})$/.exec(id)?.[1],name=major&&index.designs?.[major]?.name;
+  if(typeof name==='string'&&name.trim()){designTitle=name+' '+id;context();document.title=designTitle+' · '+document.title.replace(designTitle+' · ','')}
+  chip()}catch{}
+}
+
+// Region 2: renderer
+function initGL(){
+ const c=$('canvas');gl=c.getContext('webgl',{antialias:true,alpha:false});
+ if(!gl)throw Error('Enable WebGL to view the assembly.');
+ const vertex='attribute vec3 point;attribute vec3 normal;uniform mat4 pose;uniform mat4 camera;uniform vec3 tint;varying vec3 shade;void main(){gl_Position=camera*pose*vec4(point,1.0);vec3 rn=mat3(pose)*normal;float nl=length(rn);vec3 n=nl>0.0?rn/nl:vec3(0.,0.,1.);float light=.83+.28*dot(n,vec3(.32,-.42,.84));shade=tint*light+vec3(.035);}';
+ // A hatched body is an unmounted allowance: diagonal screen-space stripes in a pale tone over its own colour.
+ const fragment='precision mediump float;varying vec3 shade;uniform float hatch;void main(){float stripe=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)/10.));gl_FragColor=vec4(mix(shade,vec3(.93,.95,.98),.6*hatch*stripe),1.0);}';
+ program=gl.createProgram();for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
+ gl.linkProgram(program);gl.useProgram(program);for(const k of ['camera','pose','tint','hatch'])locations[k]=gl.getUniformLocation(program,k);
+ position=gl.getAttribLocation(program,'point');normal=gl.getAttribLocation(program,'normal');gl.enableVertexAttribArray(position);gl.enableVertexAttribArray(normal);gl.enable(gl.DEPTH_TEST);
+ const upload=(values,mode)=>{const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);return {buffer,count:values.length/6,mode}};
+ const triangles=m=>upload(triangleValues(m),gl.TRIANGLES);
+ const lines=[],c0=robotCenter(),step=niceStep(extent/8),span=Math.ceil(2.5*extent/step)*step;
+ const x0=Math.round(c0[0]/step)*step,y0=Math.round(c0[1]/step)*step;
+ for(let k=-span;k<=span+1e-9;k+=step){lines.push(x0+k,y0-span,0,0,0,1,x0+k,y0+span,0,0,0,1,x0-span,y0+k,0,0,0,1,x0+span,y0+k,0,0,0,1)}
+ const outline=[];if(scene.cutaway?.outline){const o=scene.cutaway.outline;o.forEach((p,i)=>outline.push(...p,0,0,1,...o[(i+1)%o.length],0,0,1))}
+ const boxLines=[];if(scene.northStar?.envelopeBoxMm){const b=scene.northStar.envelopeBoxMm,hx=(b.frameLengthMm||0)/2,hy=(b.frameWidthMm||0)/2,hz=b.stowedHeightMm||0,mz=b.maxHeightMm||0;
+  const seg=(p,q)=>boxLines.push(...p,0,0,1,...q,0,0,1);
+  if(hx>0&&hy>0&&hz>0){const r=z=>[[-hx,-hy,z],[hx,-hy,z],[hx,hy,z],[-hx,hy,z]],lo=r(0),hi=r(hz);
+   for(let i=0;i<4;i++){seg(lo[i],lo[(i+1)%4]);seg(hi[i],hi[(i+1)%4]);seg(lo[i],hi[i])}
+   if(mz>hz){const top=r(mz);for(let i=0;i<4;i++){seg(top[i],top[(i+1)%4]);seg(hi[i],top[i])}}}}
+ // A mesh is uploaded when a case first draws it, so field parts that only some replays show cost nothing until then.
+ gpu={meshes:[],mesh:k=>gpu.meshes[k]||(gpu.meshes[k]=triangles(scene.meshes[k])),grid:upload(lines,gl.LINES),gridStep:step,outline:outline.length?upload(outline,gl.LINES):null,conceptBox:boxLines.length?upload(boxLines,gl.LINES):null,tube:{buffer:gl.createBuffer(),count:0,mode:gl.TRIANGLES}};
+}
+function niceStep(x){const p=10**Math.floor(Math.log10(x)),m=x/p;return (m<1.5?1:m<3.5?2.5:m<7.5?5:10)*p}
+function robotCenter(){const c=scene.cases.find(x=>x.id===scene.openingCase)||scene.cases[0],lo=[1/0,1/0,1/0],hi=[-1/0,-1/0,-1/0];
+ for(const id of Object.keys(c.bodies)){if(scene.bodies[id].fixture)continue;for(const v of scene.meshes[c.bodies[id].mesh].v){const p=flat(c.bodies[id].matrices[0],v);p.forEach((x,i)=>{lo[i]=Math.min(lo[i],x);hi[i]=Math.max(hi[i],x)})}}
+ extent=Math.max(1,Math.hypot(...hi.map((v,i)=>v-lo[i])));return lo.map((v,i)=>(v+hi[i])/2)}
+const modelMatrix=m=>[m[0],m[4],m[8],0,m[1],m[5],m[9],0,m[2],m[6],m[10],0,m[3],m[7],m[11],1];
+function fit(ids,follow=true,tubes=false,wholeField=false){
+ isolated=null;labelPage=0;const c=$('canvas'),w=c.clientWidth||1000,h=c.clientHeight||600,rail=$('labels').checked?labelRail(w):0;
+ const az=-.88,el=.43,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el),u=[-sa,ca,0],v=[-se*ca,-se*sa,ce],b=[1/0,-1/0,1/0,-1/0],lo=[1/0,1/0,1/0],hi=[-1/0,-1/0,-1/0];
+ const cs=current(),t=frameOf();
+ const grow=p=>{const x=u.reduce((s,a,i)=>s+a*p[i],0),y=v.reduce((s,a,i)=>s+a*p[i],0);b[0]=Math.min(b[0],x);b[1]=Math.max(b[1],x);b[2]=Math.min(b[2],y);b[3]=Math.max(b[3],y);p.forEach((q,i)=>{lo[i]=Math.min(lo[i],q);hi[i]=Math.max(hi[i],q)})};
+ const refPts=[];
+ for(const id of ids){const m=poseAt(cs,id,t);if(m)for(const vertex of scene.meshes[cs.bodies[id].mesh].v){const wp=flat(m,vertex);grow(wp);refPts.push(wp)}}
+ if(tubes){
+  for(const tube of cs.tubes||[])tubePoints(tube,t).forEach(p=>{grow(p);refPts.push(p)});
+  if(activeFieldGlb&&!$('hideField').checked){
+   if(wholeField){const fm=fieldMatrix4(cs,scene);for(const p of activeFieldGlb.samplePoints)grow(transformPoint16(fm,p))}
+   else{for(const p of localFieldSamplePoints(cs,scene,activeFieldGlb,2800,refPts))grow(p)}
+  }
+ }
+ if(lo[0]===1/0)return;
+ const mid=lo.map((q,i)=>(q+hi[i])/2),depth=[ca*ce,sa*ce,se],along=depth.reduce((s,d,i)=>s+d*mid[i],0),midU=(b[0]+b[1])/2,midV=(b[2]+b[3])/2;
+ // Centre the projected bounds; the depth component only orders surfaces.
+ const center=u.map((q,i)=>midU*q+midV*v[i]+along*depth[i]),scale=.8*Math.min((w-rail-24)/Math.max(1e-6,b[1]-b[0]),h/Math.max(1e-6,b[3]-b[2]));
+ const baseDepth=Math.max(12*extent,1.2*Math.hypot(...hi.map((q,i)=>q-lo[i])));
+ // A replay moves the robot through the field: the robot view follows it, the field view stays put.
+ cam={az,el,x:0,y:0,center,scale,follow,anchor:followPoint(cs,t),depth:fieldDepthMm(cs,scene,activeFieldGlb&&!$('hideField').checked?activeFieldGlb:null,baseDepth)};draw()
+}
+const robotIds=()=>presentIds(current()).filter(id=>!scene.bodies[id].fixture);
+function reset(){fit(robotIds())}
+function fieldFit(){fit(presentIds(current()),false,true,false)}
+function wholeFieldFit(){fit(presentIds(current()),false,true,true)}
+function draw(){if(!cam)return;readout();if(paintPending)return;paintPending=true;requestAnimationFrame(render)}
+let labelPage=0,followLabel=null;const calloutNodes=[];
+function labelRail(width){return Math.min(212,Math.max(92,width*.235))}
+function drawLeaders(labels,width,height,rail){
+ const layer=$('names'),nav=$('labelPages'),all=$('labels').checked;
+ if(!labels.length){layer.hidden=true;nav.hidden=true;return}
+ layer.hidden=false;let svg=layer.firstElementChild;const ns='http://www.w3.org/2000/svg',element=k=>document.createElementNS(ns,k);
+ if(!svg){svg=element('svg');svg.classList.add('callout-diagram');svg.setAttribute('aria-label','Component callouts');layer.append(svg)}
+ svg.setAttribute('viewBox','0 0 '+width+' '+height);
+ const rowHeight=24,capacity=Math.min(13,Math.max(1,Math.floor((height-36)/rowHeight))),pages=[];
+ for(const point of labels){let page=pages.find(items=>items.length<capacity&&items.every(o=>Math.abs(o.y-point.y)>=7));if(!page){page=[];pages.push(page)}page.push(point)}
+ if(followLabel){const i=pages.findIndex(p=>p.some(q=>q.name===followLabel));if(i>=0)labelPage=i;followLabel=null}
+ labelPage=Math.min(labelPage,pages.length-1);const page=pages[labelPage].sort((a,b)=>a.y-b.y);
+ nav.hidden=!all||pages.length<2;$('labelPageCount').textContent=(labelPage+1)+' / '+pages.length;$('labelPrev').disabled=labelPage===0;$('labelNext').disabled=labelPage===pages.length-1;
+ // Two vertical rails form an ordered fan; leaders then run horizontally to the material.
+ let previous=-rowHeight;
+ for(let i=0;i<page.length;i++){
+  const p=page[i],row=Math.max(17,previous+rowHeight,Math.min(p.y,height-17-(page.length-i-1)*rowHeight));previous=row;
+  let node=calloutNodes[i];
+  if(!node){const g=element('g'),line=element('polyline'),dot=element('circle'),label=element('text'),title=element('title');dot.setAttribute('r','2.7');label.classList.add('tag');label.setAttribute('text-anchor','end');label.setAttribute('dominant-baseline','middle');g.append(line,dot,label,title);svg.append(g);node={g,line,dot,label,title};calloutNodes.push(node);label.addEventListener('click',()=>inspect(g.dataset.part))}
+  node.g.style.display='';node.g.dataset.part=p.id;node.g.classList.toggle('chosen',p.id===selected||marked.includes(p.id));
+  const start=rail-12,turn=rail+14;node.line.setAttribute('points',[[start,row],[turn,p.y],[p.x,p.y]].map(q=>q.join(',')).join(' '));
+  node.dot.setAttribute('cx',p.x);node.dot.setAttribute('cy',p.y);node.label.setAttribute('x',start-5);node.label.setAttribute('y',row);node.label.textContent=p.name;node.title.textContent=p.name;
+  node.label.removeAttribute('textLength');const max=rail-24;if(node.label.getComputedTextLength()>max){node.label.setAttribute('textLength',max);node.label.setAttribute('lengthAdjust','spacingAndGlyphs')}
+ }
+ for(const node of calloutNodes.slice(page.length))node.g.style.display='none';
+}
+function render(){
+ paintPending=false;if(!gpu)return;
+ const cs=current(),t=frameOf(),canvas=$('canvas'),width=canvas.clientWidth,height=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2),pw=Math.round(width*dpr),ph=Math.round(height*dpr);
+ if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;gl.viewport(0,0,pw,ph)}
+ gl.clearColor(.082,.173,.282,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const rail=$('labels').checked?labelRail(width):0;
+ const effDepth=fieldDepthMm(cs,scene,activeFieldGlb&&!$('hideField').checked&&!isolated?activeFieldGlb:null,cam.depth||12*extent);
+ const at=followPoint(cs,t),center=at&&cam.follow&&cam.anchor?cam.center.map((q,i)=>q+at[i]-cam.anchor[i]):cam.center;
+ const proj=cameraProjection(cam,center,width,height,rail,effDepth,Boolean($('perspective')?.checked));
+ lastProjection=proj.project;
+ gl.uniformMatrix4fv(locations.camera,false,proj.matrix);
+ const paintMat=(item,mat16,col,hatch=0)=>{gl.uniform1f(locations.hatch,hatch);gl.bindBuffer(gl.ARRAY_BUFFER,item.buffer);gl.vertexAttribPointer(position,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,24,12);gl.uniformMatrix4fv(locations.pose,false,mat16);gl.uniform3fv(locations.tint,col);gl.drawArrays(item.mode,0,item.count)};
+ const paint=(item,m,col,hatch=0)=>paintMat(item,modelMatrix(m),col,hatch);
+ const field=[1,0,0,0,0,1,0,0,0,0,1,0];
+ if($('floor').checked){const g=gpu.gridStep,off=at?at.map(x=>-Math.round(x/g)*g):[0,0];paint(gpu.grid,[1,0,0,-off[0],0,1,0,-off[1],0,0,1,0],[.16,.25,.34])}
+ if(gpu.outline&&$('cutaway').checked)paint(gpu.outline,field,[.36,.94,1]);
+ if(gpu.conceptBox&&$('conceptBox').checked)paint(gpu.conceptBox,field,scene.northStar?.reopenCount||scene.northStar?.waivedCount?[1,.48,.18]:[.2,.88,.76]);
+ if(activeFieldGlb&&!$('hideField').checked&&!isolated){
+  const fm=new Float32Array(fieldMatrix4(cs,scene));
+  if($('floor').checked){
+   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,1.5);
+   for(const g of activeFieldGlb.groups)if(g.isCarpet)paintMat(g,fm,g.color,0);
+   gl.disable(gl.POLYGON_OFFSET_FILL);
+  }
+  for(const g of activeFieldGlb.groups)if(!g.isCarpet)paintMat(g,fm,g.color,0);
+ }
+ const labels=[];
+ for(const id of visibleBodies(presentIds(cs),isolated)){
+  const b=scene.bodies[id],m=poseAt(cs,id,t);let col=b.tint;
+  if(marked.includes(id))col=[1,.34,.14];else if(!selNames.has(id)&&!b.fixture)col=b.dim;if(id===selected)col=[1,.79,.27];
+  paint(gpu.mesh(cs.bodies[id].mesh),m,col,allowanceIds.has(id)?1:0);
+  if(rail&&($('labels').checked||marked.includes(id)||id===selected)){const p=lastProjection(flat(m,scene.meshes[cs.bodies[id].mesh].anchor)),x=(p[0]+1)*width/2,y=(1-p[1])*height/2;if((p[3]??1)>0&&x>rail+17&&x<width-4&&y>4&&y<height-4)labels.push({id,name:b.name,x,y})}
+ }
+ if(!isolated)for(const tube of cs.tubes||[]){if(tube.body&&$('hideField').checked)continue;const values=tube.body?carriedMesh(tube,t):tubeTriangles(tubePoints(tube,t),tube.radiusMm);gl.bindBuffer(gl.ARRAY_BUFFER,gpu.tube.buffer);gl.bufferData(gl.ARRAY_BUFFER,values,gl.DYNAMIC_DRAW);gpu.tube.count=values.length/6;paint(gpu.tube,UNMOVED,tube.body?scene.bodies[tube.body].tint:rgb(tube.color))}
+ drawLeaders(labels,width,height,rail);
+}
+// The readouts follow the slider at once; painting waits for the next animation frame.
+function readout(){
+ const cs=current(),t=frameOf();
+ const m=entry(),frame=+$('time').value;$('fraction').textContent=m.replay?fmt(cs.time[t])+' s':m.timed?fmt(m.times[frame])+' s':Math.round(frame/Math.max(1,m.frames-1)*100)+'%';
+ // An animation of several motions names the one on screen, so a reviewer can find it in the check results.
+ const said=(m.replay?'Recorded playback, not a clearance case. ':'')+(m.segments.length>1?'Motion '+(shown()[0]+1)+' of '+m.segments.length+' ('+cs.id+'). ':'')+cs.basis;if($('basis').textContent!==said)$('basis').textContent=said;
+ const row=(scene.motionEvidence||[]).find(r=>r.case===cs.id);
+ $('liveMeasure').textContent=cs.measure?.[t]||(cs.replay?'Recorded playback':row?row.kind+': '+row.result:cs.status==='pass'?'Checked path':cs.status);
+ if(cs.events?.length){const now=eventAt(cs.events,t);$('eventNow').textContent=now?'Event '+now[0]+' of '+cs.events.length+': '+now[1]:'No event yet · '+cs.events.length+' recorded';
+  [...$('eventJumps').children].forEach((b,i)=>b.classList.toggle('past',cs.events[i].frame<=t))}
+}
+function pick(e){
+ const r=$('canvas').getBoundingClientRect(),x=2*(e.clientX-r.left)/r.width-1,y=1-2*(e.clientY-r.top)/r.height,cs=current(),t=frameOf();let best=1/0,hit=null,fieldHit=null,fieldMat=null;
+ for(const id of visibleBodies(presentIds(cs),isolated)){const m=poseAt(cs,id,t),mesh=scene.meshes[cs.bodies[id].mesh],pts=mesh.v.map(p=>lastProjection(flat(m,p)));
+  for(const [i,j,k] of mesh.f){const [a,b,c]=[pts[i],pts[j],pts[k]];if((a[3]??1)<=0||(b[3]??1)<=0||(c[3]??1)<=0)continue;const det=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(det)<1e-14)continue;
+   const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/det,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/det,h=1-u-v;if(Math.min(u,v,h)<0)continue;const z=u*a[2]+v*b[2]+h*c[2];if(z<best){best=z;hit=id}}}
+ if(activeFieldGlb&&!$('hideField').checked&&!isolated&&Array.isArray(activeFieldGlb.nodes)){
+  const fm=fieldMatrix4(cs,scene);
+  for(const node of activeFieldGlb.nodes){
+   const corners=aabbCorners(node.bounds[0],node.bounds[1]).map(p=>lastProjection(transformPoint16(fm,p)));
+   if(corners.every(cp=>(cp[3]??1)>0)){
+    let minX=1/0,maxX=-1/0,minY=1/0,maxY=-1/0;
+    for(const cp of corners){if(cp[0]<minX)minX=cp[0];if(cp[0]>maxX)maxX=cp[0];if(cp[1]<minY)minY=cp[1];if(cp[1]>maxY)maxY=cp[1]}
+    if(x<minX||x>maxX||y<minY||y>maxY)continue;
+   }
+   const tris=node.tris;
+   for(let ti=0;ti+8<tris.length;ti+=9){
+    const a=lastProjection(transformPoint16(fm,[tris[ti],tris[ti+1],tris[ti+2]]));
+    const b=lastProjection(transformPoint16(fm,[tris[ti+3],tris[ti+4],tris[ti+5]]));
+    const c=lastProjection(transformPoint16(fm,[tris[ti+6],tris[ti+7],tris[ti+8]]));
+    if((a[3]??1)<=0||(b[3]??1)<=0||(c[3]??1)<=0)continue;
+    const det=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(det)<1e-14)continue;
+    const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/det,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/det,h=1-u-v;if(Math.min(u,v,h)<0)continue;
+    const z=u*a[2]+v*b[2]+h*c[2];if(z<best){best=z;hit=null;fieldHit=node;fieldMat=fm}
+   }
+  }
+ }
+ if(hit)inspect(hit);
+ else if(fieldHit)inspectFieldNode(fieldHit,fieldMat);
+}
+function inspectFieldNode(node,fm){
+ userInteracted=true;selected=null;marked=[];locatedId=null;markLedger();
+ $('inspectStatus').textContent='';
+ $('inspName').textContent=node.name||'Official field CAD component';
+ $('inspId').textContent='Official field CAD · '+(node.name||'component');
+ const [lo,hi]=transformAabb16(fm,node.bounds);
+ const sz=[hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]];
+ const list=$('inspFields');list.replaceChildren();
+ const rows=[
+  ['Category','Official field CAD (cached GLB)'],
+  ['Component ID',node.name||'—'],
+  ['Bounds X (mm)',fmt(lo[0],1)+' to '+fmt(hi[0],1)+' ('+fmt(sz[0],1)+' mm)'],
+  ['Bounds Y (mm)',fmt(lo[1],1)+' to '+fmt(hi[1],1)+' ('+fmt(sz[1],1)+' mm)'],
+  ['Bounds Z (mm)',fmt(lo[2],1)+' to '+fmt(hi[2],1)+' ('+fmt(sz[2],1)+' mm)'],
+  ['Triangles',String(Math.floor((node.tris?.length||0)/9))],
+ ];
+ for(const [label,value] of rows){const dd=document.createElement('dd');dd.append(document.createTextNode(value));list.append(text('dt',label),dd)}
+ $('inspActions').hidden=true;
+ draw();
+}
+
+// Inspector (region 2, right)
+function inspect(id,also=[]){
+ if(!scene.bodies[id])return;
+ $('inspectStatus').textContent='';
+ if(isolated&&!isolated.has(id)){isolated=null;reset();$('inspectStatus').textContent='Showed the full assembly to inspect '+id+'.'}
+ followLabel=id;selected=id;marked=also.slice();if(locatedId!==id){locatedId=null;markLedger()}
+ const b=scene.bodies[id];
+ $('inspName').textContent=b.name;$('inspId').textContent='Stable ID: '+id+(b.fixture?' · field fixture':'');
+ const list=$('inspFields');list.replaceChildren();
+ for(const [label,value,miss,kind] of inspectorFields(id,scene)){
+  const dd=document.createElement('dd');
+  if(kind==='swatch'){const s=document.createElement('i');s.className='swatch';s.style.background=b.color;dd.append(s)}
+  if(Array.isArray(value)){const ul=document.createElement('ul');for(const v of value)ul.append(text('li',v));dd.append(ul)}else dd.append(document.createTextNode(value));
+  if(miss)dd.classList.add('missing');list.append(text('dt',label),dd);
+ }
+ $('inspActions').hidden=false;
+ draw();
+}
+function focusPart(){
+ if(!selected)return;const cs=current(),ids=[selected,...marked.filter(n=>n!==selected)].filter(n=>cs.bodies[n]);
+ fit(ids);isolated=new Set(ids);$('inspectStatus').textContent='Showing only '+ids.join(', ')+'. Hidden components still count in every check and budget.';draw();
+}
+function showAssembly(){isolated=null;$('inspectStatus').textContent='';reset()}
+function markLedger(){for(const r of document.querySelectorAll('tr[data-members]')){const ids=JSON.parse(r.dataset.members);r.classList.toggle('located',locatedId!==null&&ids.includes(locatedId));r.setAttribute('aria-current',ids.includes(selected)?'true':'false')}}
+function locate(){
+ if(!selected)return;const reset=$('group').value!=='Whole robot';if(reset){$('group').value='Whole robot';group()}
+ locatedId=selected;markLedger();const hits=[...document.querySelectorAll('tr.located')];
+ for(const d of document.querySelectorAll('#loads details'))if(d.dataset.members&&JSON.parse(d.dataset.members).includes(selected))d.open=true;
+ if(hits.length){hits[0].scrollIntoView({block:'center',behavior:'smooth'});hits[0].focus({preventScroll:true})}
+ $('inspectStatus').textContent=(hits.length?selected+' appears in '+hits.length+' ledger row'+(hits.length>1?'s':'')+'.':selected+' has no weight or inventory ledger row.')+(reset?' Group reset to Whole robot.':'');
+}
+
+// Selection budget, resources and ledgers
+function group(){
+ const by=$('group').value,sub=$('subset'),robot=entries.filter(([,b])=>!b.fixture),opts=by==='Category'?[...new Set(robot.map(([,b])=>b.category))]:by==='Subsystem'?[...new Set(robot.map(([,b])=>b.subsystem||'Unassigned'))]:Object.keys(custom);
+ const old=sub.value;sub.replaceChildren(...opts.map(x=>new Option(x,x)));if(opts.includes(old))sub.value=old;sub.hidden=by==='Whole robot'||!opts.length;$('editor').hidden=by!=='Custom subsystem';
+ if(by==='Custom subsystem')picked=new Set(custom[sub.value]||[]);select();
+}
+function select(){
+ const by=$('group').value,val=$('subset').value;
+ selNames=new Set(entries.filter(([n,b])=>!b.fixture&&(by==='Whole robot'||(by==='Category'?val===b.category:by==='Subsystem'?val===(b.subsystem||'Unassigned'):picked.has(n)))).map(([n])=>n));
+ budget();inventory();draw();
+}
+function budget(){
+ resourcePanel();const e=duty(),div=$('summary'),lines=$('lines');div.replaceChildren();lines.replaceChildren();
+ const chosen=entries.filter(([n])=>selNames.has(n)),volume=chosen.reduce((s,[,b])=>s+(b.volumeMm3||0),0)/1e6,w=weightOf([...selNames],scene);
+ const values=[['Component envelopes',selNames.size+' selected · '+fmt(volume)+' L'],['Weight of the selection',range(w.kg,3)+' kg'+(w.lumped?' + '+w.lumped+' in group weights':'')+(w.unweighed?' · '+w.unweighed+' unweighed':'')]];
+ if(e){const own=[...e.drives,...e.alsoRunning].filter(d=>d.members.length&&d.members.every(n=>selNames.has(n))),amps=own.reduce((s,d)=>s.map((v,i)=>v+d.busA[i]),[0,0]);
+  values.push(['Battery current of its motors',range(amps,1)+' A in '+e.motion],['Whole-robot bus in '+e.motion,range(e.busV,2)+' V · '+fmt(e.requiredV)+' V required']);
+  for(const d of own)lines.append(text('p',d.drive+' · '+range(d.busA,1)+' A'))}
+ else values.push(['Battery current of its motors','No powered motion']);
+ for(const [k,v] of values){const row=text('p',k);row.append(text('b',v));div.append(row)}
+ lines.append(text('p','Weights add the ranges the design source states. The bus adds every running drive\'s peak current at once, which is conservative.'));
+}
+function table(headers,members){const el=document.createElement('table'),head=el.createTHead().insertRow();headers.forEach(h=>head.append(text('th',h)));return [el,el.createTBody()]}
+function ledgerRow(body,cells,ids,label){
+ const tr=body.insertRow();cells.forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(i)td.className='num'});
+ if(ids?.length){tr.dataset.members=JSON.stringify(ids);tr.tabIndex=0;tr.setAttribute('aria-label',label+': inspect '+ids.join(', '));const go=()=>inspect(ids.includes(selected)?selected:ids[0],ids);tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+ return tr;
+}
+function resourcePanel(){
+ const total=$('resources');total.replaceChildren();const e=duty(),w=scene.weight;
+ function meter(label,value,message,over,href){const block=document.createElement('section');block.className='budget-meter';block.append(text('span',label),text('b',value),text('small',message));if(href){const a=text('a',href[0]);a.href=href[1];block.append(a)}block.classList.toggle('over',over);total.append(block)}
+ for(const l of w.limits){
+  const basis=l.status==='open'||l.status==='not applicable'?l.reason:l.detail;
+  const figures=l.marginKg==null?'':(' · headroom '+signed(l.marginKg,'kg',2)+' at the high end');
+  meter('Weight · '+l.name,l.rangeKg?range(l.rangeKg,2)+' kg':l.status,
+    l.status+(l.limitKg==null?'':' · limit '+fmt(l.limitKg)+' kg')+figures+(basis?' · '+basis:''),l.status==='fail',['Weight budget ↓','#weightCard']);
+ }
+ if(!w.limits.length)meter('Weight',range(w.rangeKg,2)+' kg','No official weight finding was issued.',false);
+ if(e){meter('Bus voltage under load',fmt(e.busV[0],2)+' V minimum','Needs '+fmt(e.requiredV)+' V ('+e.governs+') · headroom '+signed(e.marginV,'V',2)+' in '+e.motion,e.marginV<0,['Power by drive ↓','#powerCard']);
+  meter('Battery current',fmt(e.loadA[1],1)+' A peak','Weak pack '+fmt(e.openCircuitV[0],1)+' V open circuit, '+fmt(1000*e.resistanceOhm[1],1)+' mΩ'+(e.clamped.length?' · clamped: '+e.clamped.join(', '):''),e.clamped.length>0,['Power by drive ↓','#powerCard'])}
+ else meter('Bus voltage under load','No powered motion','No motion of the design source runs a drive.',false);
+ weightLedger();powerLedger();required();
+}
+function weightLedger(){
+ const root=$('weightBody');root.replaceChildren();const w=scene.weight;
+ root.append(text('p','From the design source: '+fmt(w.totalKg)+' kg nominal, '+range(w.rangeKg)+' kg over the stated ranges.'+(w.unweighed.length?' Unweighed: '+w.unweighed.join(', ')+'.':'')));
+ const authority=w.authority;
+ if(authority){
+  const editions=authority.edition.map(doc=>typeof doc.edition==='string'?doc.edition:'Edition open').join(', ');
+  root.append(text('p','Official screen of the issued model · '+(authority.season??'Invented game')+(editions?' · '+editions:'')+
+    (authority.kernelRevision?' · kernel '+authority.kernelRevision.slice(0,12):'')+
+    (authority.events.length?' · '+authority.events.join(', '):' · event unspecified')));
+ }
+ const [lim,lb]=table(['Weight limit','Low, kg','High, kg','Limit, kg','Headroom, kg','Result']);
+ for(const l of w.limits){
+  const row=ledgerRow(lb,[l.name+(l.rule?' · '+l.rule:''),l.rangeKg?fmt(l.rangeKg[0]):'—',l.rangeKg?fmt(l.rangeKg[1]):'—',
+    l.limitKg==null?'—':fmt(l.limitKg),l.marginKg==null?'—':signed(l.marginKg,'',2).trim(),l.status]);
+  if(l.status==='fail'||l.status==='open')row.className='unmet';
+  row.title=[l.basis,l.reason,l.reading,l.source?.sources.join(', '),l.excludesGroups.length?'Leaves out '+l.excludesGroups.join(', '):''].filter(Boolean).join(' · ');
+ }
+ root.append(lim);
+ const [tab,body]=table(['Group','Low, kg','High, kg']);
+ for(const [name,g] of Object.entries(w.groups))ledgerRow(body,[name+(w.notRobotWeight.includes(name)?' (not robot weight)':''),fmt(g.rangeKg[0],3),fmt(g.rangeKg[1],3)],g.members,name);
+ for(const x of w.extraMass)ledgerRow(body,[x.name+' (no solid, in '+x.group+')',fmt(x.rangeKg[0],3),fmt(x.rangeKg[1],3)],[],x.name);
+ const t=body.insertRow();t.className='grand-total';t.insertCell().textContent='Total';for(const v of w.rangeKg){const td=t.insertCell();td.textContent=fmt(v,3);td.className='num'}
+ const details=document.createElement('details');details.append(text('summary','Weight by group'),tab);root.append(details);markLedger();
+}
+function powerLedger(){
+ const e=duty(),holder=$('powerBars'),mount=$('loads');holder.replaceChildren();mount.replaceChildren();if(!e){holder.append(text('p','No motion of the design source runs a drive.'));return}
+ const lines=[...e.drives.map(d=>({...d,label:d.drive})),...e.alsoRunning.map(d=>({...d,label:d.drive+' (also running)'}))],max=Math.max(1e-9,...lines.map(l=>l.busA[1]));
+ lines.forEach((line,i)=>{const b=document.createElement('button');b.className='load-bar';b.setAttribute('aria-label','Inspect '+line.label);const fill=document.createElement('i'),track=document.createElement('i');fill.style.width=Math.max(.5,100*line.busA[1]/max)+'%';fill.style.background=['#2f66b0','#328a8a','#dfac29'][i%3];track.append(fill);b.append(text('span',line.label),text('strong',fmt(line.busA[1],2)+' A'),track);
+  b.onclick=()=>{const d=mount.children[i+1];d.open=true;d.scrollIntoView({block:'nearest'});isolated=null;selected=null;marked=line.members.slice();draw()};holder.append(b)});
+ mount.append(text('p',e.motion+' · bus '+range(e.busV)+' V under '+range(e.loadA,2)+' A · weak pack '+fmt(e.openCircuitV[0],2)+' V, '+fmt(1000*e.resistanceOhm[1],1)+' mΩ. '+(scene.power.conservative||'')));
+ for(const line of lines){const d=document.createElement('details');d.dataset.members=JSON.stringify(line.members);d.append(text('summary',line.label+'　 '+range(line.busA,2)+' A'));
+  if(line.currentA)d.append(text('p',(line.count>1?line.count+' motors · ':'')+'current '+range(line.currentA,2)+' A per motor'+(line.limitA!=null?' of a '+fmt(line.limitA,0)+' A limit':'')+(line.clamped?', clamped: it cannot make its torque':'')+' · motor needs '+range(line.motorV)+' V'+(line.change!=null?' · '+fmt(line.change,1)+' '+line.unit+' of '+line.kind:'')));
+  const members=document.createElement('div');members.className='member-buttons';for(const n of line.members)if(scene.bodies[n]){const b=text('button',scene.bodies[n].name);b.onclick=()=>{isolated=null;inspect(n);$('stage').scrollIntoView({block:'nearest'})};members.append(b)}d.append(members);
+  if(!line.members.length)d.append(text('p','The design source places no motor solid for this drive.'));mount.append(d)}
+}
+function required(){
+ const v=$('required');v.replaceChildren();let missing=0;
+ for(const r of scene.required){const row=document.createElement('div');row.className='role-row'+(r.ids.length?'':' warn');if(!r.ids.length)missing++;
+  row.append(text('strong',r.ids.length?'Present':'Missing'),text('span',r.role+'　 '+(r.ids.length?r.ids.length+' solid'+(r.ids.length>1?'s':''):'no group')));v.append(row)}
+ const e=duty(),over=scene.weight.limits.some(l=>l.status==='fail');
+ $('warningText').textContent=(missing?missing+' required role'+(missing>1?'s have':' has')+' no group in the design source. ':'Every required role has a group. ')+(over?'A weight limit is exceeded. ':'')+(e&&e.marginV<0?'The selected motion\'s bus falls below what it needs. ':'')+(scene.focus||'');
+ if(!scene.focus)$('warningText').append('Focus: ',notSupplied('page.json focus'));
+}
+// The layout check's attachment report: every floating solid and labelled exception, each selectable in the model.
+function attachmentPanel(){
+ const a=scene.attachment,root=$('attachment'),note=$('attachmentText');root.replaceChildren();
+ if(!a){note.textContent='The judgement made no attachment report.';return}
+ if(a.skipped&&!a.floating){note.textContent=a.skipped;return}
+ const rows=attachmentRows(scene),findings=rows.filter(r=>r[3]).length;
+ note.textContent=(findings?findings+' to fix or label. ':'Nothing floats. ')+a.robotSolids+' robot solids checked at the start of '+a.motion+'; touching means within '+a.gapMm+' mm. Field fixtures, game pieces and service gauges are left out. A floating solid or a fixture off the floor blocks the verdict.';
+ for(const [label,id,detail,finding,also] of rows){
+  const row=document.createElement('div');row.className='role-row'+(finding?' warn':'');const b=text('button',scene.bodies[id]?.name||id);b.setAttribute('aria-label','Inspect '+label.toLowerCase()+' '+id);
+  b.onclick=()=>{if(scene.bodies[id]?.fixture&&$('hideField').checked)$('hideField').checked=false;show(a.motion);isolated=null;inspect(id,also);$('stage').scrollIntoView({block:'nearest'})};
+  row.append(text('strong',label),b,text('small',detail));root.append(row)}
+}
+function inventory(){
+ const edit=$('group').value==='Custom subsystem',[tab,body]=table([edit?'Use':'Category','Component / subsystem','Preliminary material','Volume']);
+ for(const [n,b] of entries){if(!edit&&!selNames.has(n)&&!b.fixture)continue;
+  const r=body.insertRow();r.dataset.name=n;r.dataset.members=JSON.stringify([n]);const first=r.insertCell();
+  if(edit&&!b.fixture){const ck=document.createElement('input');ck.type='checkbox';ck.checked=picked.has(n);ck.setAttribute('aria-label','Include '+n);ck.onclick=ev=>{ev.stopPropagation();ck.checked?picked.add(n):picked.delete(n);selNames=new Set(picked);budget();draw()};first.append(ck)}
+  else{const s=document.createElement('i');s.className='swatch';s.style.background=b.color;first.append(s,b.category)}
+  const cell=r.insertCell();cell.append(text('b',b.name),document.createElement('br'),b.fixture?'Field fixture':b.subsystem||b.motionGroup);r.insertCell().textContent=b.material||NOT_SUPPLIED;const vol=r.insertCell();vol.className='num';vol.textContent=b.volumeMm3==null?MISSING:fmt(b.volumeMm3/1000,1)+' cm³';
+  r.tabIndex=0;r.setAttribute('aria-label','Inspect '+b.name);r.onclick=()=>inspect(n);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(n)}};
+ }
+ $('inventory').replaceChildren(tab);$('inventoryScope').textContent=edit?'Check members, give the subsystem a name and save.':'Each row is one solid of the design source or a field fixture. Select a row to locate it.';markLedger();
+}
+
+// Clearance evidence (region 6 detail)
+function evidence(){
+ const parked=$('set').selectedIndex===1,m=entry(),cs=m.segments[0],many=m.segments.length>1,rows=parked?[...scene.parked.positive.map(x=>({pair:x.pair,status:'overlap',witness:{volumeMm3:x.volumeMm3}})),...scene.parked.unresolved.map(p=>({pair:p,status:'open',witness:{reason:'Unresolved'}}))]:m.segments.flatMap(c=>c.results.map(r=>({...r,of:c.id})));
+ const counts={};rows.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
+ $('count').textContent=parked?'As drawn · '+scene.parked.screenedPairs+' pairs screened. '+scene.parked.positive.length+' positive-volume pairs, '+scene.parked.unresolved.length+' unresolved.':m.title+' · '+(m.replay?'recorded playback, not a clearance case':(many?m.segments.length+' motions · ':'')+(Object.entries(counts).map(([k,v])=>v+' '+k).join(' / ')||'no pair within broad-phase range'))+(many||cs.allowanceMm==null?'':' · clearance allowance '+cs.allowanceMm+' mm');
+ const [tab,body]=table(many&&!parked?['Pair','Motion','Result','Witness']:['Pair','Result','Witness']);
+ for(const f of rows){if($('filter').value==='adverse'&&!['fail','open','overlap'].includes(f.status))continue;
+  const r=body.insertRow();r.dataset.finding='1';r.tabIndex=0;r.insertCell().textContent=f.pair.map(n=>scene.bodies[n]?.name??n).join(' / ');if(many&&!parked)r.insertCell().textContent=f.of;r.insertCell().textContent=f.status;const w=f.witness||{};
+  r.insertCell().textContent=w.reason||(Array.isArray(w)?'Open interval '+w.map(v=>Math.round(v*100)+'%').join('–'):w.volumeMm3>0?fmt(w.volumeMm3)+' mm³':Number.isFinite(w.gapMm)?fmt(w.gapMm)+' mm':Number.isFinite(f.lowerBoundMm)?'≥ '+fmt(f.lowerBoundMm)+' mm':f.method||'Unresolved');
+  const go=()=>{stop();if(!parked&&Number.isFinite(w.t))show(f.of,w.t);marked=f.pair.slice();selected=null;$('witness').textContent=f.pair.join(' / ')+(Number.isFinite(w.t)?' · recorded position '+fmt(100*w.t)+'% · nearest displayed frame':' · parked or interval result');draw()};
+  r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}
+ $('findings').replaceChildren(tab);
+}
+function northStarPanel(){
+ const ns=scene.northStar,el=$('northStarCard');if(!ns||!ns.rows?.length){el.hidden=true;return}
+ el.hidden=false;
+ const kids=[text('h2','Conceptual North Star')];
+ if(ns.waivedCount>0){const b=text('p','WAIVED PREMISE ('+ns.waivedCount+') — Preliminary design exceeds '+ns.waivedCount+' conceptual bound(s) under an audited student waiver.');b.className='bad';kids.push(b)}
+ if(ns.reopenCount>0){const r=text('p','OUTGROWN CONCEPTUAL BOX ('+ns.reopenCount+') — Re-run conceptual with measured bounds (npm run concept:retest) or record a deliberate waiver (npm run concept:waive).');r.className='bad';kids.push(r)}
+ const tbl=document.createElement('table');
+ const editable=Boolean(liveState?.editable);
+ tbl.innerHTML='<thead><tr><th>Premise</th><th>Category</th><th>Observed</th><th>Bound</th><th>Status</th>'+(editable?'<th>Live Action</th>':'')+'</tr></thead><tbody></tbody>';
+ const tb=tbl.querySelector('tbody');
+ for(const r of ns.rows){
+  const tr=document.createElement('tr');
+  const obs=r.value==null?'not observed':Array.isArray(r.value)?range(r.value,2)+' '+r.unit:fmt(r.value,2)+' '+r.unit;
+  const bnd=r.criterion?.range?range(r.criterion.range,2)+' '+r.unit:String(r.criterion?.equals??'');
+  const st=r.status==='waived'?'WAIVED ('+(r.waiver?.basis||'')+')':r.status;
+  [r.id,r.category||'premise',obs,bnd,st].forEach(v=>tr.append(text('td',v)));
+  if(editable){
+   const td=document.createElement('td');
+   if(r.status==='reopen'){
+    const wb=text('button','Waive');wb.className='cp-wb-btn cp-wb-btn--secondary';wb.style.marginRight='4px';
+    wb.onclick=()=>submitWaive(r.id);
+    const rb=text('button','Open Return');rb.className='cp-wb-btn cp-wb-btn--secondary';
+    rb.onclick=()=>submitReturn('conceptual-design','Outgrown conceptual premise '+r.id,'Re-evaluate premise '+r.id+' with measured preliminary bounds.');
+    td.append(wb,rb);
+   }else td.textContent='—';
+   tr.append(td);
+  }
+  tb.append(tr);
+ }
+ kids.push(tbl);el.replaceChildren(...kids);
+}
+
+// Pit Control Deck & Live Workbench state (progressive, 100% read-only when static)
+let liveState=null,progCheckpoints=null,progJudgement=null,progHandoff=null;
+const PLACEHOLDER_ACTOR=/^(agent|ai|bot|llm|assistant|auto|placeholder|tbd|n\/a|none|unknown|agent-exploratory)$/i;
+function activeCheckpoints(){return liveState?.checkpoints||progCheckpoints||null}
+function activeJudgement(){return liveState?.judgement||progJudgement||null}
+function activeHandoff(){return liveState?.handoff||progHandoff||null}
+function setWbToast(msg,tone){const n=$('cp-wb-toast');if(!n)return;n.textContent=String(msg||'');if(tone)n.setAttribute('data-tone',tone);else n.removeAttribute('data-tone')}
+function readWbActor(){
+ const kind=$('cp-wb-actor-kind')?.value||'students';
+ const who=($('cp-wb-actor-who')?.value||'').trim();
+ return {kind,who};
+}
+function requireWbActor(allowExploratory=true){
+ const a=readWbActor();
+ if(a.kind==='agent-exploratory'){
+  if(!allowExploratory){setWbToast('PD3 requires students or mentor sign-off (not agent-exploratory).','error');return null}
+  return {kind:'agent-exploratory',who:a.who||'agent-exploratory',exploratory:true};
+ }
+ if(!a.who||PLACEHOLDER_ACTOR.test(a.who)){setWbToast('Enter approving student or mentor name in "Approved by".','error');$('cp-wb-actor-who')?.focus();return null}
+ return {kind:a.kind,who:a.who,exploratory:false};
+}
+async function postPrelimApi(endpoint,payload){
+ setWbToast('Saving…','busy');
+ try{
+  const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(payload)});
+  const data=await r.json().catch(()=>({ok:false,error:'HTTP '+r.status}));
+  if(!r.ok||data.ok===false)throw Error(data.error||('Request failed ('+r.status+')'));
+  liveState=data;
+  setWbToast('Saved','ok');
+  renderPitDeckSurfaces();
+  return data;
+ }catch(e){setWbToast(e.message||'Save failed','error');return null}
+}
+function submitWaive(premiseId){
+ const actor=requireWbActor(false);if(!actor)return;
+ const basis=window.prompt('Student engineering basis for waiving premise "'+premiseId+'":');
+ if(!basis||!basis.trim())return;
+ postPrelimApi('./__prelim/waive',{release:liveState?.release,premiseId,basis:basis.trim(),decidedBy:actor.who});
+}
+function submitReturn(toPhase,defaultReason,defaultAction){
+ const reason=window.prompt('Reason for returning to '+toPhase+':',defaultReason||'');
+ if(!reason||!reason.trim())return;
+ const requestedAction=window.prompt('Requested action in '+toPhase+':',defaultAction||'');
+ if(!requestedAction||!requestedAction.trim())return;
+ postPrelimApi('./__prelim/return',{release:liveState?.release,toPhase,reason:reason.trim(),requestedAction:requestedAction.trim()});
+}
+function renderWbActorBar(){
+ const bar=$('cp-workbench-bar');if(!bar)return;
+ if(!liveState?.editable){bar.hidden=true;return}
+ bar.hidden=false;
+ if(bar.dataset.bound==='1')return;
+ bar.dataset.bound='1';
+ const left=document.createElement('div');left.className='cp-wb-left';
+ left.append(Object.assign(text('span','LIVE WORKBENCH'),{className:'cp-wb-badge'}));
+ const actorWrap=document.createElement('div');actorWrap.className='cp-wb-actor';
+ const kindLab=document.createElement('label');kindLab.append('Role ');
+ const kindSel=document.createElement('select');kindSel.id='cp-wb-actor-kind';kindSel.setAttribute('aria-label','Reviewer role');
+ for(const [v,l] of [['students','Students'],['mentor','Mentor'],['agent-exploratory','Agent exploratory']])kindSel.add(new Option(l,v));
+ kindSel.value=liveState.defaultActor?.kind||'students';
+ kindLab.append(kindSel);
+ const whoLab=document.createElement('label');whoLab.append('Approved by ');
+ const whoInp=document.createElement('input');whoInp.id='cp-wb-actor-who';whoInp.type='text';whoInp.placeholder='e.g. Mechanical Subteam';whoInp.value=liveState.defaultActor?.who||'';
+ whoLab.append(whoInp);
+ actorWrap.append(kindLab,whoLab);left.append(actorWrap);
+ const toast=Object.assign(text('span','Ready · release '+(liveState.release||'')),{id:'cp-wb-toast',className:'cp-wb-toast'});
+ toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');
+ bar.replaceChildren(left,toast);
+}
+function renderCargoCard(){
+ const el=$('cargoCard');if(!el)return;
+ const c=scene?.cargo;
+ if(!c){el.hidden=true;return}
+ el.hidden=false;
+ const kids=[text('h3','Cargo & Launch-Cone Self-Clearance')];
+ const grid=document.createElement('div');grid.className='cargo-grid';
+ const addStat=(k,v)=>{const d=document.createElement('div');d.className='cargo-stat';d.append(text('strong',k+': '),text('span',String(v)));grid.append(d)};
+ addStat('Status',c.status||'checked');
+ if(c.capacity!=null)addStat('Capacity',c.capacity);
+ if(c.packedCapacityEstimate!=null)addStat('Packed Estimate',c.packedCapacityEstimate);
+ if(c.passagesOk!=null)addStat('Passages & Self-Clearance',c.passagesOk?'Pass':'Check required');
+ if(c.payloadMassOk!=null)addStat('Payload Mass Accounting',c.payloadMassOk?'Pass':'Check required');
+ kids.push(grid);
+ el.replaceChildren(...kids);
+}
+function renderAdjustmentCards(){
+ const el=$('adjustmentCards');if(!el)return;
+ const list=(scene?.adjustments||[]).filter(a=>a&&a.kind==='mechanical');
+ if(!list.length){el.hidden=true;return}
+ el.hidden=false;
+ const kids=[text('h3','Mechanical Adjustment End-Clearance')];
+ const grid=document.createElement('div');grid.className='adj-grid';
+ for(const a of list){
+  const card=document.createElement('div');card.className='adj-card';
+  const ok=a.measured&&!(a.findings||[]).length;
+  const pill=Object.assign(text('span',ok?'clear at ends':a.measured?'findings':'not measured'),{className:'cp-pill '+(ok?'cp-pill--met':'cp-pill--warn')});
+  const head=document.createElement('div');head.className='cp-signoff-row';head.append(text('strong',a.name),pill);
+  card.append(head,text('p','Range: '+(Array.isArray(a.range)?a.range.join(' to '):'—')+(a.input?' · '+a.input:'')));
+  if(a.findings?.length)card.append(text('p',a.findings.join('; ')));
+  grid.append(card);
+ }
+ kids.push(grid);
+ el.replaceChildren(...kids);
+}
+function renderRiskRegister(){
+ const el=$('riskRegisterCard');if(!el)return;
+ const j=activeJudgement();
+ const risks=Array.isArray(j?.risks)?j.risks:null;
+ const kids=[text('h3','Risk & Bench-Test Register')];
+ if(!risks){
+  kids.push(text('p','No judgement.json risk register loaded in this view.'));
+ }else if(!risks.length){
+  kids.push(text('p','No open risks declared in judgement.json.'));
+ }else{
+  const wrap=document.createElement('div');wrap.className='scroll';
+  const [tab,tb]=table(['Risk ID','Description','Disposition / Bench Test','Status']);
+  for(const r of risks){
+   const tr=tb.insertRow();
+   tr.insertCell().textContent=r.id||'—';
+   tr.insertCell().textContent=r.risk||'—';
+   let disp='Open — needs closedBy or benchTest',st='open',tone='cp-pill--open';
+   if(r.closedBy){disp='Closed by design: '+r.closedBy;st='closed';tone='cp-pill--met'}
+   else if(r.benchTest&&r.benchTest.measure&&r.benchTest.pass!=null&&r.benchTest.fail!=null&&r.benchTest.pass!==r.benchTest.fail){
+    const b=r.benchTest;
+    disp='Bench test: '+b.measure+' · pass '+b.pass+', fail '+b.fail+(b.unit?' '+b.unit:'')+(b.tag?' ['+b.tag+']':'');
+    st='bench test';tone='cp-pill--met';
+   }
+   tr.insertCell().textContent=disp;
+   const sc=tr.insertCell();sc.append(Object.assign(text('span',st),{className:'cp-pill '+tone}));
+  }
+  wrap.append(tab);kids.push(wrap);
+ }
+ if(liveState?.editable){
+  const form=document.createElement('div');form.className='cp-wb-form';
+  form.append(text('strong','Add or update risk in judgement.json'));
+  const g=document.createElement('div');g.className='cp-wb-form-grid';
+  const idIn=Object.assign(document.createElement('input'),{placeholder:'Risk ID (e.g. intake-grip)',id:'wb-risk-id'});
+  const descIn=Object.assign(document.createElement('input'),{placeholder:'Risk description',id:'wb-risk-desc'});
+  const closedIn=Object.assign(document.createElement('input'),{placeholder:'Closed by design change (optional)',id:'wb-risk-closed'});
+  const measIn=Object.assign(document.createElement('input'),{placeholder:'Bench test measure (if not closedBy)',id:'wb-risk-measure'});
+  const passIn=Object.assign(document.createElement('input'),{placeholder:'Pass value',id:'wb-risk-pass'});
+  const failIn=Object.assign(document.createElement('input'),{placeholder:'Fail value',id:'wb-risk-fail'});
+  const unitIn=Object.assign(document.createElement('input'),{placeholder:'Unit (optional)',id:'wb-risk-unit'});
+  const tagSel=document.createElement('select');tagSel.id='wb-risk-tag';
+  for(const [v,l] of [['','Tag (optional)'],['before-build','before-build'],['on-robot','on-robot']])tagSel.add(new Option(l,v));
+  g.append(idIn,descIn,closedIn,measIn,passIn,failIn,unitIn,tagSel);
+  const saveBtn=Object.assign(text('button','Save Risk'),{className:'cp-wb-btn cp-wb-btn--primary',type:'button'});
+  saveBtn.onclick=()=>{
+   const payload={release:liveState?.release,id:idIn.value.trim(),risk:descIn.value.trim()};
+   if(closedIn.value.trim())payload.closedBy=closedIn.value.trim();
+   else if(measIn.value.trim()){
+    const numOrStr=v=>{const s=v.trim();const n=Number(s);return s!==''&&Number.isFinite(n)?n:s};
+    payload.benchTest={measure:measIn.value.trim(),pass:numOrStr(passIn.value),fail:numOrStr(failIn.value),...(unitIn.value.trim()?{unit:unitIn.value.trim()}:{}),...(tagSel.value?{tag:tagSel.value}:{})};
+   }
+   postPrelimApi('./__prelim/risk',payload);
+  };
+  form.append(g,saveBtn);
+  kids.push(form);
+ }
+ el.replaceChildren(...kids);
+}
+function computeClientReadiness(){
+ if(liveState?.readiness)return liveState.readiness;
+ const c1Met=scene?.decision?.status==='layout-checked'&&!(scene?.weight?.limits||[]).some(l=>l.status==='fail')&&!(scene?.power?.motions||[]).some(m=>m.status!=='pass');
+ const ints=scene?.interactions||[];
+ const c2Met=ints.every(i=>i.decides&&(i.noTrial||['passed','covered by adjustment'].includes(i.trial?.result)));
+ const j=activeJudgement();
+ const risks=Array.isArray(j?.risks)?j.risks:null;
+ const openObj=(scene?.narrativeReview?.objectives||[]).some(o=>o.disposition==='open');
+ const c3Met=!openObj&&Array.isArray(risks)&&risks.every(r=>r.closedBy||(r.benchTest&&r.benchTest.measure&&r.benchTest.pass!=null&&r.benchTest.fail!=null&&r.benchTest.pass!==r.benchTest.fail));
+ const criteria=[
+  {id:'whole-cycle',title:'1. Whole mission cycle checked for clearance, weight and bus voltage',met:Boolean(c1Met),reasons:c1Met?[]:['Verdict is '+String(scene?.decision?.status||'pending')]},
+  {id:'interactions',title:'2. Deciding interactions & mission cases meet their bar',met:Boolean(c2Met),reasons:c2Met?[]:['One or more deciding interactions need passing trials']},
+  {id:'risks-resolved',title:'3. Every open risk closed by design or carried as a bench test',met:Boolean(c3Met),reasons:c3Met?[]:[risks?'One or more risks or objectives remain open':'Load judgement.json to inspect risk closure']},
+ ];
+ return {met:criteria.filter(c=>c.met).length,of:criteria.length,criteria};
+}
+function renderSignoffCard(elId,cpKey,title,allowExploratory){
+ const el=$(elId);if(!el)return;
+ const cps=activeCheckpoints();
+ const doc=cps?.[cpKey]||cps?.checkpoints?.[cpKey]||null;
+ const editable=Boolean(liveState?.editable);
+ if(!doc&&!editable){el.hidden=true;return}
+ el.hidden=false;
+ const status=doc?.status||'upcoming';
+ const pillClass=status==='approved'?'cp-pill--approved':status==='exploratory'?'cp-pill--exploratory':'cp-pill--upcoming';
+ const head=document.createElement('div');head.className='cp-signoff-row';
+ head.append(text('strong',cpKey.toUpperCase()+' · '+title),Object.assign(text('span',status),{className:'cp-pill '+pillClass}));
+ const kids=[head];
+ if(doc){
+  const who=doc.actor?doc.actor.kind+': '+doc.actor.who:'unknown';
+  kids.push(text('p','Recorded by '+who+(doc.recordedAt?' · '+doc.recordedAt.slice(0,10):'')+(doc.rationale?' — '+doc.rationale:'')));
+  if(doc.reviewedRun?.status)kids.push(text('small','Display-only reviewedRun: '+doc.reviewedRun.status+(doc.reviewedRun.commit?' · commit '+doc.reviewedRun.commit.slice(0,7):'')));
+ }else{
+  kids.push(text('p','Not yet signed off.'));
+ }
+ if(editable){
+  const row=document.createElement('div');row.className='cp-wb-form';
+  const rat=Object.assign(document.createElement('input'),{type:'text',placeholder:'Engineering rationale for '+cpKey.toUpperCase()+' sign-off',value:doc?.rationale||''});
+  const btns=document.createElement('div');btns.className='cp-signoff-row';
+  const approve=Object.assign(text('button',cpKey==='pd3'?'Approve PD3 & Emit Handoff':'Approve '+cpKey.toUpperCase()),{className:'cp-wb-btn cp-wb-btn--primary',type:'button'});
+  approve.onclick=()=>{
+   const a=requireWbActor(false);if(!a)return;
+   if(!rat.value.trim()){setWbToast('Enter rationale before approving '+cpKey.toUpperCase()+'.','error');rat.focus();return}
+   postPrelimApi('./__prelim/'+cpKey,{release:liveState?.release,actorKind:a.kind,who:a.who,rationale:rat.value.trim(),exploratory:false,...(cpKey==='pd3'?{emitHandoff:true}:{})});
+  };
+  btns.append(approve);
+  if(allowExploratory){
+   const exp=Object.assign(text('button','Record Exploratory'),{className:'cp-wb-btn cp-wb-btn--secondary',type:'button'});
+   exp.onclick=()=>{
+    const a=requireWbActor(true);if(!a)return;
+    if(!rat.value.trim()){setWbToast('Enter rationale first.','error');rat.focus();return}
+    postPrelimApi('./__prelim/'+cpKey,{release:liveState?.release,actorKind:a.kind,who:a.who,rationale:rat.value.trim(),exploratory:true});
+   };
+   btns.append(exp);
+  }
+  row.append(rat,btns);kids.push(row);
+ }
+ el.replaceChildren(...kids);
+}
+function renderCheckpointConsole(){
+ const cps=activeCheckpoints();
+ const steps=[['pd1','Layout, Mass & Power'],['pd2','Deciding Trials & Risks'],['pd3','Effective Gate & Handoff']];
+ for(const [key] of steps){
+  const doc=cps?.[key]||cps?.checkpoints?.[key]||null;
+  const st=doc?.status||'upcoming';
+  const tab=$('tab-'+key),pill=$('pill-'+key);
+  if(tab)tab.setAttribute('data-status',st);
+  if(pill){pill.textContent=st;pill.className='cp-pill '+(st==='approved'?'cp-pill--approved':st==='exploratory'?'cp-pill--exploratory':'cp-pill--upcoming')}
+ }
+ renderSignoffCard('pd1-checkpoint-card','pd1','Layout, Mass & Power',true);
+ renderSignoffCard('pd2-checkpoint-card','pd2','Deciding Trials & Risks',true);
+ renderSignoffCard('pd3-checkpoint-card','pd3','Effective Gate & Handoff',false);
+}
+function renderPd3GatePanel(){
+ const sc=$('readinessScorecard');
+ if(sc){
+  const r=computeClientReadiness();
+  const head=document.createElement('div');head.className='cp-signoff-row';
+  head.append(text('strong','Effective-Readiness Scorecard: '+r.met+' of '+r.of+' criteria met'),Object.assign(text('span',r.met===r.of?'READY':'INCOMPLETE'),{className:'cp-pill '+(r.met===r.of?'cp-pill--met':'cp-pill--unmet')}));
+  const grid=document.createElement('div');grid.className='readiness-grid';
+  for(const c of r.criteria||[]){
+   const card=document.createElement('div');card.className='readiness-card '+(c.met?'met':'unmet');
+   card.append(Object.assign(text('span',c.met?'MET':'NOT MET'),{className:'cp-pill '+(c.met?'cp-pill--met':'cp-pill--unmet')}),text('p',c.title));
+   if(c.reasons?.length)card.append(text('small',c.reasons.join('; ')));
+   grid.append(card);
+  }
+  sc.replaceChildren(head,grid);
+ }
+ const cl=$('authorityChecklist');
+ if(cl){
+  const cps=activeCheckpoints();
+  const rows=[['PD1','pd1','Layout, Mass & Power'],['PD2','pd2','Deciding Trials & Risks'],['PD3','pd3','Effective Gate & Handoff']];
+  cl.replaceChildren(...rows.map(([lbl,k,desc])=>{
+   const doc=cps?.[k]||cps?.checkpoints?.[k]||null;
+   const ok=doc?.status==='approved'&&(doc?.actor?.kind==='students'||doc?.actor?.kind==='mentor');
+   const li=document.createElement('li');
+   li.append(Object.assign(text('span',ok?'APPROVED':(doc?.status||'PENDING')),{className:'cp-pill '+(ok?'cp-pill--approved':'cp-pill--upcoming')}),text('span',lbl+' — '+desc+(doc?.actor?.who?' ('+doc.actor.kind+': '+doc.actor.who+')':'')));
+   return li;
+  }));
+ }
+ const hp=$('handoffPreview');
+ if(hp){
+  const h=activeHandoff();
+  if(!h){
+   hp.replaceChildren(text('h3','Preliminary Handoff (preliminary-handoff@1)'),text('p','No preliminary-handoff.json emitted yet. Approve PD3 to emit the handoff contract for Detailed Design.'));
+  }else{
+   const pre=document.createElement('pre');pre.className='handoff-pre';
+   pre.textContent=JSON.stringify({schema:h.schema,handoffId:h.handoffId,origin:h.origin,envelopesMm:h.envelopesMm,benchTests:(h.benchTests||[]).length},null,2);
+   hp.replaceChildren(text('h3','Preliminary Handoff ('+h.handoffId+')'),pre);
+  }
+ }
+}
+function renderPitDeckSurfaces(){
+ renderWbActorBar();
+ northStarPanel();
+ renderCargoCard();
+ renderAdjustmentCards();
+ renderRiskRegister();
+ renderCheckpointConsole();
+ renderPd3GatePanel();
+}
+function bindPitConsoleNav(){
+ const tabs=[...document.querySelectorAll('#cp-console-sticky .cp-step')];
+ for(const tab of tabs){
+  tab.onclick=()=>{
+   for(const t of tabs){const act=t===tab;t.classList.toggle('is-active',act);t.setAttribute('aria-selected',String(act))}
+  };
+ }
+}
+async function probePhaseSwitcher(){
+ if(location.protocol==='file:')return;
+ const nav=$('pit-phase-switcher'),list=$('pit-phase-list');if(!nav||!list)return;
+ for(const candidate of ['../../../phases.json','../../phases.json','../phases.json']){
+  try{
+   const r=await fetch(candidate,{cache:'no-store'});if(!r.ok)continue;
+   const doc=await r.json();
+   const present=(doc?.phases||[]).filter(p=>p&&p.present!==false&&p.href);
+   if(present.length<2){nav.hidden=true;return}
+   const base=candidate.replace(/phases\.json$/,'');
+   list.replaceChildren();
+   for(const p of present){
+    const href=base+String(p.href).replace(/^\.\//,'');
+    if(/^(\.\.\/\.\.\/)(index\.html)?$/.test(href)||/releases\.json$/.test(href))continue;
+    const a=document.createElement('a');a.className='pit-phase-item'+(p.id==='preliminary-design'?' is-active':'');
+    a.href=href;a.target='_top';if(p.id==='preliminary-design')a.setAttribute('aria-current','page');
+    a.append(text('span',p.label||p.id));
+    if(p.status)a.append(Object.assign(text('span',p.status),{className:'cp-pill cp-pill--'+String(p.status).replace(/[^a-z0-9_-]/gi,'-')}));
+    list.append(a);
+   }
+   nav.hidden=list.children.length<2;
+   return;
+  }catch{}
+ }
+}
+async function loadProgressiveArtifacts(){
+ if(location.protocol==='file:')return;
+ const loadOpt=async f=>{try{const r=await fetch(f,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
+ const [cp,jd,ho]=await Promise.all([loadOpt('./checkpoints.json'),loadOpt('./judgement.json'),loadOpt('./preliminary-handoff.json')]);
+ if(cp)progCheckpoints=cp;
+ if(jd)progJudgement=jd;
+ if(ho)progHandoff=ho;
+ renderPitDeckSurfaces();
+}
+async function probeLiveWorkbench(){
+ if(location.protocol==='file:')return;
+ try{
+  const r=await fetch('./__prelim/state',{cache:'no-store'});
+  if(!r.ok)return;
+  const data=await r.json();
+  if(data&&data.editable===true){liveState=data;renderPitDeckSurfaces()}
+ }catch{}
+}
+function validationText(){
+ const all=entries.map(([,b])=>b);$('validation').textContent=all.filter(b=>b.closed).length+'/'+all.length+' closed meshes · '+scene.parked.screenedPairs+' parked pairs screened, '+scene.parked.positive.length+' positive, '+scene.parked.unresolved.length+' unresolved. Motion evidence is scoped to each motion.';
+}
+
+// Region 6: motion evidence and decision
+function limitText(row){
+ if(!row.limitingPair)return row.kind==='uncovered'?'—':'No moving pair within broad-phase range';
+ const v=row.limitingValue||{},bits=[];if('gapMm' in v)bits.push('gap '+fmt(v.gapMm,3)+' mm');if(v.volumeMm3>0)bits.push('overlap '+fmt(v.volumeMm3,1)+' mm³');if('lowerBoundMm' in v)bits.push('≥ '+fmt(v.lowerBoundMm,3)+' mm');
+ return row.limitingPair.join(' / ')+' · '+bits.join(', ')+(row.limitingTime==null?' · bounded over the stroke':' · t = '+fmt(row.limitingTime,3));
+}
+const listOf=(title,items)=>{if(!items?.length)return [];const ul=document.createElement('ul');for(const v of items)ul.append(text('li',v));return [text('b',title),ul]};
+function jumpTo(row){show(row.case,row.limitingTime||0);inspect(row.limitingPair[0],row.limitingPair);$('stage').scrollIntoView({block:'nearest'})}
+// One motion: a row of the table a phase opens to.
+function caseRow(body,row){
+ const r=body.insertRow();r.className=(row.kind==='displaced control'?'control':row.kind)+(['fail','open'].includes(row.result)?' unmet':'');
+ for(const c of [row.case+(row.basis?' — '+row.basis:''),row.kind,row.start||'—',(row.groups||[]).join(', ')||'—',row.environment||'—',row.metric?row.metric+' ('+row.units+')':'—',limitText(row),row.allowanceMm==null?'—':fmt(row.allowanceMm)+' mm · '+(row.allowanceBasis||'basis missing'),row.method||row.note||'—',row.result+(row.expected?' (expected '+row.expected+')':'')])r.insertCell().textContent=c;
+ const actions=document.createElement('div');actions.className='actions';r.insertCell().append(actions);
+ if(row.playable&&placeOf(row.case)){
+  const play=text('button','Play from here');play.onclick=()=>{show(row.case);start();$('stage').scrollIntoView({block:'nearest'})};actions.append(play);
+  if(row.limitingPair){const jump=text('button','Jump to limiting pose');jump.disabled=row.limitingTime==null;if(jump.disabled)jump.title='Interval bound; no single limiting pose';jump.onclick=()=>jumpTo(row);
+   const both=text('button','Inspect both bodies');both.onclick=()=>{show(row.case);inspect(row.limitingPair[0],row.limitingPair);$('stage').scrollIntoView({block:'nearest'})};actions.append(jump,both)}
+ }else if(row.note)actions.append(text('span',row.note));
+}
+// A replay is listed with the check results and marked as playback of the trial record it names.
+function replayRow(body,r){
+ const tr=body.insertRow();tr.className='replay';const fixtures=Object.keys(r.bodies).filter(id=>scene.bodies[id].fixture),cell=v=>{const td=tr.insertCell();td.append(...[v].flat());return td};
+ const pins=document.createElement('details');pins.append(text('summary','Playback of '+r.evidence.length+' trial record'+(r.evidence.length>1?'s':'')));
+ const files=document.createElement('ul');for(const e of r.evidence)files.append(text('li',(e.role?e.role+': ':'')+e.file+' · '+short(e.sha256)));pins.append(files);pins.open=r.evidence.length<3;
+ cell(r.id+' — '+r.basis+(r.objective?' Mission objective: '+r.objective+'.':''));cell('replay');cell('Recorded field pose of '+r.follow);cell(Object.keys(r.groups).join(', '));
+ cell(fixtures.length||r.tubes?.length?'Field fixtures: '+[...fixtures.map(id=>scene.bodies[id].name),...(r.tubes||[]).map(x=>x.name)].join(', '):'No field fixture');
+ cell(fmt(r.time.at(-1)-r.time[0])+' s on the trial clock · '+r.time.length+' frames');cell('—');cell('—');
+ cell([pins,...listOf('Recorded',r.recorded),...listOf('Display only, no contact or load claim',r.display)]);cell('recorded playback · not a clearance case');
+ const actions=document.createElement('div');actions.className='actions';tr.insertCell().append(actions);
+ const play=text('button','Play');play.onclick=()=>{show(r.id);start();$('stage').scrollIntoView({block:'nearest'})};actions.append(play);
+}
+const CASE_COLUMNS=['Motion','Kind','Starting pose','Participating groups','Environment','Metric and units','Limiting pair and time','Clearance allowance','Evidence method','Result','Review'];
+// The check results: one row per phase of the cycle, opening to its motions.
+function motionEvidence(){
+ const t=$('evidenceTable'),head=t.createTHead().insertRow(),spanText=(v,unit)=>v?(v[0]===v[1]?fmt(v[0])+' '+unit:fmt(v[0])+'–'+fmt(v[1])+' '+unit):'—';
+ for(const h of ['Phase','Motions checked','Result','Tightest clearance','Clearance allowance','Path tolerance','Review'])head.append(text('th',h));
+ const body=t.createTBody(),replays=scene.replays||[];
+ const groups=[...checkGroups(scene),...(replays.length?[{title:'Trial replays',replays,rows:[],counts:{'recorded playback':replays.length}}]:[])];
+ groups.forEach((g,n)=>{
+  const tr=body.insertRow();tr.className='phase'+(g.attention?' attention':'');const cell=v=>{const td=tr.insertCell();td.append(...[v].flat());return td};
+  cell(text('b',g.title));cell(String(g.replays?g.replays.length:g.rows.length));cell(Object.entries(g.counts).map(([k,v])=>v+' '+k).join(' · '));
+  cell(g.tightest?limitText(g.tightest)+(g.rows.length>1?' · in '+g.tightest.case:''):'—');cell(spanText(g.allowanceMm,'mm'));
+  cell(g.phase?(g.pathToleranceMm?spanText(g.pathToleranceMm,'mm')+(g.undeclaredTolerance?' · '+g.undeclaredTolerance+' not declared':''):'Not declared'):'—');
+  const actions=document.createElement('div');actions.className='actions';cell(actions);
+  if(g.phase&&placeOf(g.id)){const play=text('button','Play');play.setAttribute('aria-label','Play '+g.title);play.onclick=()=>{show(g.id);start();$('stage').scrollIntoView({block:'nearest'})};actions.append(play)}
+  if(g.focus?.limitingPair&&g.focus.playable&&placeOf(g.focus.case)){const failed=['fail','open'].includes(g.focus.result),jump=text('button',failed?'Jump to failing case':g.focus.limitingTime==null?'Show tightest case':'Jump to tightest pose');jump.setAttribute('aria-label',jump.textContent+' of '+g.title+': '+g.focus.case);jump.onclick=()=>jumpTo(g.focus);actions.append(jump)}
+  const detail=body.insertRow();detail.className='phase-cases';detail.id='checkCases'+n;detail.hidden=true;const holder=detail.insertCell();holder.colSpan=7;
+  const toggle=text('button','Show cases');toggle.setAttribute('aria-controls',detail.id);
+  const open=on=>{detail.hidden=!on;toggle.textContent=on?'Hide cases':'Show cases';toggle.setAttribute('aria-label',toggle.textContent+' of '+g.title);toggle.setAttribute('aria-expanded',String(on));
+   if(on&&!holder.firstChild){const [tab,rows]=table(CASE_COLUMNS);tab.className='case-table';const bad=r=>['fail','open'].includes(r.result)?0:1;for(const row of [...g.rows].sort((a,b)=>bad(a)-bad(b)))caseRow(rows,row);for(const r of g.replays||[])replayRow(rows,r);const wrap=document.createElement('div');wrap.className='scroll';wrap.append(tab);holder.append(wrap)}};
+  toggle.onclick=()=>open(detail.hidden);actions.append(toggle);
+  // A phase that needs attention opens at once, with its failing and open cases first; a passing list stays compact.
+  open(!!g.attention);
+ });
+ $('replayNote').hidden=!replays.length;
+ const ledger=$('interactionTable'),found=interactionRows(scene);
+ ledger.replaceChildren();
+ $('interactionNone').hidden=!!found.length;
+ if(found.length){
+  const top=document.createElement('tr');for(const h of ['Interaction','Screen verdict','Trial and result','Assumptions','Inputs','Leans most on','Adjustment window'])top.append(text('th',h));ledger.append(top);
+  const bullets=items=>{const ul=document.createElement('ul');for(const v of items)ul.append(text('li',v));return ul};
+  for(const r of found){const tr=document.createElement('tr');if(r.stale)tr.className='stale';
+   const verdict=document.createElement('td');verdict.append(text('strong',r.verdict),bullets(r.reasons));
+   tr.append(text('td',r.id),verdict,text('td',r.trial));for(const v of [r.assumptions,r.inputs,r.sensitivity,r.adjustment]){const td=document.createElement('td');td.append(bullets(v));tr.append(td)}
+   ledger.append(tr)}
+ }
+ for(const [id,key] of [['returnPreliminary','preliminary'],['returnConceptual','conceptual']])$(id).replaceChildren(...(scene.returnCriteria[key]||[]).map(v=>text('li',v)));
+}
+
+// Playback
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function start(){
+ if(timer)stop();const {frames,times}=entry();if(+$('time').value>=frames-1)$('time').value=0;
+ const begin=performance.now(),offset=times[+$('time').value],rate=+$('speed').value;$('play').textContent='Pause';
+ timer=setInterval(()=>{const elapsed=offset+(performance.now()-begin)*rate/1000;let t=+$('time').value;while(t<frames-1&&times[t+1]<=elapsed)t++;$('time').value=t;draw();if(t===frames-1)stop()},16);
+}
+let inField=false;
+function activate(opening=false){
+ stop();const m=entry(),c=m.segments[0];$('time').max=m.frames-1;$('time').value=0;marked=[];
+ $('events').hidden=!c.events?.length;$('eventJumps').replaceChildren(...(c.events||[]).map((e,i)=>{const b=text('button',String(i+1));b.title=e.label+' · '+fmt(c.time[e.frame])+' s';b.setAttribute('aria-label','Jump to event '+(i+1)+': '+e.label);b.onclick=()=>{stop();$('time').value=e.frame;draw()};return b}));
+ const link=new URL(location.href);link.searchParams.set('case',m.id);try{history.replaceState({},'',link)}catch{}
+ const match=opening?-1:scene.power.motions.findIndex(e=>m.segments.some(s=>s.id===e.motion));if(match>=0){$('duty').selectedIndex=match;budget()}
+ // The cutaway hides a fixture without removing it from the case, so it does not change this control.
+ const fieldFitting=c.tubes?.length?{enabled:true,reason:''}:fieldFitState([...new Set(m.segments.flatMap(s=>Object.keys(s.bodies).filter(id=>!s.removed.includes(id))))],scene,!!activeFieldGlb);$('field').disabled=!fieldFitting.enabled;$('field').title=fieldFitting.reason;
+ $('fieldWhy').textContent=fieldFitting.reason;$('fieldWhy').hidden=fieldFitting.enabled;
+ $('cutaway').disabled=!scene.cutaway||!scene.cutaway.hides.some(id=>m.segments.some(s=>s.bodies[id]));
+ $('witness').textContent='';evidence();
+ // A replay places the robot in the field, away from the installed pose, so the view is fitted again on entering or leaving one.
+ if(!opening&&cam&&(m.replay||inField)){isolated=null;reset()}inField=!!m.replay;draw();
+}
+
+async function loadFieldGlb(){
+ if(!scene?.fieldCadSha256||location.protocol==='file:')return null;
+ $('sceneStatus').textContent='Loading official field CAD…';
+ try{
+  const resp=await fetch('/__field-cache/'+encodeURIComponent(scene.fieldCadSha256)+'/viewer-field.glb',{cache:'no-store'});
+  if(!resp.ok){$('sceneStatus').textContent='Scene loaded (official field CAD unavailable; using fallback)';return null}
+  const parsed=parseFieldGlb(await resp.arrayBuffer());
+  if(!parsed||!gl){$('sceneStatus').textContent='Scene loaded (official field CAD unavailable; using fallback)';return null}
+  const uploaded=parsed.groups.map(g=>{const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,g.data,gl.STATIC_DRAW);return {buffer,count:g.count,mode:gl.TRIANGLES,color:g.color,isCarpet:Boolean(g.isCarpet)}});
+  activeFieldGlb={groups:uploaded,bounds:parsed.bounds,samplePoints:parsed.samplePoints,triangleCount:parsed.triangleCount,nodes:parsed.nodes||[],hasCarpet:Boolean(parsed.hasCarpet)};
+  $('hideFieldToggle').hidden=false;$('wholeField').hidden=false;
+  const m=entry(),c=m.segments[0];
+  const ff=c.tubes?.length?{enabled:true,reason:''}:fieldFitState([...new Set(m.segments.flatMap(s=>Object.keys(s.bodies).filter(id=>!s.removed.includes(id))))],scene,true);
+  $('field').disabled=!ff.enabled;$('field').title=ff.reason;$('fieldWhy').textContent=ff.reason;$('fieldWhy').hidden=ff.enabled;
+  $('sceneStatus').textContent='Scene loaded · official field CAD ready';
+  if(!userInteracted&&!isolated&&!$('hideField').checked)fieldFit();
+  else draw();
+  return activeFieldGlb;
+ }catch{$('sceneStatus').textContent='Scene loaded (official field CAD unavailable; using fallback)';return null}
+}
+async function loadScene(){
+ const response=await fetch('review-scene.json.gz',{cache:'no-store'});if(!response.ok)throw Error('Review scene unavailable ('+response.status+')');
+ let bytes=new Uint8Array(await response.arrayBuffer());
+ if(bytes[0]===0x1f&&bytes[1]===0x8b){if(typeof DecompressionStream==='undefined')throw Error('This browser cannot decompress the review scene');bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
+ return {scene:JSON.parse(new TextDecoder().decode(bytes))};
+}
+async function init(){
+ const loaded=await loadScene();scene=loaded.scene;
+ if(scene.schema!=='agent-frc/preliminary-review-scene@2')throw Error('Unknown review scene format: '+scene.schema);
+ entries=Object.entries(scene.bodies);custom=readGroups();
+ for(const m of scene.meshes){const c=[0,1,2].map(i=>m.v.reduce((s,p)=>s+p[i],0)/m.v.length);let best=1/0;for(const p of m.v){const d=p.reduce((s,x,i)=>s+(x-c[i])**2,0);if(d<best){best=d;m.anchor=p}}}
+ for(const [,b] of entries){b.tint=rgb(b.color);b.dim=b.tint.map((x,i)=>.20*x+.80*[.64,.73,.83][i])}
+ header();showDesignStatus();
+ // One short list: an animation per phase of the cycle, then the other motions, the displaced control and the trial replays.
+ // A motion is a segment of its phase's animation; it is listed alone only in the check results.
+ const caseOf=new Map(scene.cases.map(c=>[c.id,c])),phases=animationsOf(scene),clips=phases.map(a=>clipOf(a,a.cases.map(id=>caseOf.get(id))));
+ // A control labelled by its case ID reads as plain words here.
+ const controls=scene.cases.filter(c=>!phases.some(a=>a.cases.includes(c.id))).map(c=>clipOf({id:c.id,title:c.kind==='displaced control'&&c.label===c.id+' (displaced control)'?'Displaced control':c.label,mission:false},[c]));
+ const replays=(scene.replays||[]).map(r=>clipOf({id:r.id,title:r.label,replay:true,objective:r.objective},[replayMotion(r)]));
+ const lists=[['Mission animations',clips.filter(c=>c.mission)],['Other checked motions',clips.filter(c=>!c.mission)],['Check control',controls],['Trial replays',replays]].filter(l=>l[1].length);
+ motions=lists.flatMap(l=>l[1]);
+ $('motion').replaceChildren(...lists.map(([label,items])=>{const g=document.createElement('optgroup');g.label=label;g.append(...items.map(c=>new Option(c.title,c.id)));return g}));
+ const opening=placeOf(new URLSearchParams(location.search).get('case'))||placeOf(scene.openingCase)||[0,0];$('motion').selectedIndex=opening[0];
+ const powered=scene.power.motions;$('duty').replaceChildren(...powered.map(e=>new Option(e.motion,e.motion)));$('duty').disabled=!powered.length;
+ if(powered.length)$('duty').selectedIndex=powered.reduce((w,e,i,a)=>e.marginV<a[w].marginV?i:w,0);
+ if(scene.cutaway){$('cutawayToggle').hidden=false;$('cutawayLabel').textContent=scene.cutaway.label}
+ if(scene.northStar?.envelopeBoxMm){$('conceptBoxToggle').hidden=false}
+ for(const [id,b] of entries)$('componentNames').append(new Option(b.name===id?id:b.name+' ('+id+')',id));
+ for(const cat of new Set(entries.map(([,b])=>b.category))){const span=document.createElement('span'),i=document.createElement('i');i.className='swatch';i.style.background=entries.find(([,b])=>b.category===cat)[1].color;span.append(i,cat);$('legend').append(span)}
+ const n=scene.narrativeReview;$('narrative').replaceChildren(...(n?.source?[text('p',n.source.file+' · '+short(n.source.sha256))]:[notSupplied('narrativeReview')]),...(n?.objectives||[]).map(o=>{const p=text('p',o.objective+' — '+o.disposition+'. '+o.basis);
+  for(const r of replays.filter(r=>r.objective===o.objective)){const b=text('button','Play replay: '+r.title);b.style.marginLeft='.5rem';b.onclick=()=>{show(r.id);start();$('stage').scrollIntoView({block:'nearest'})};p.append(b)}return p}));
+ $('notes').replaceChildren(...(scene.notes?.length?scene.notes.map(v=>text('p',v)):[notSupplied('page.json notes')]));
+ allowanceIds=new Set((scene.attachment?.unmountedAllowances||[]).map(r=>r.solid));
+ if(allowanceIds.size){const span=document.createElement('span'),i=document.createElement('i');i.className='swatch hatched';span.append(i,'unmounted allowance');$('legend').append(span)}
+ $('hideFieldToggle').hidden=!entries.some(([,b])=>b.fixture)&&!scene.fieldCadSha256;
+ validationText();renderPitDeckSurfaces();bindPitConsoleNav();motionEvidence();attachmentPanel();initGL();group();
+ activate(true);$('time').value=clipSeek(motions[opening[0]],opening[1]);reset();
+ $('sceneStatus').textContent='Scene loaded';
+ loadFieldGlb();probePhaseSwitcher();loadProgressiveArtifacts();probeLiveWorkbench();
+ $('duty').onchange=budget;$('group').onchange=group;$('subset').onchange=()=>{if($('group').value==='Custom subsystem')picked=new Set(custom[$('subset').value]||[]);select()};
+ $('save').onclick=()=>{const name=$('subname').value.trim();if(!name||!picked.size){$('inventoryScope').textContent='Enter a subsystem name and select at least one component.';return}custom[name]=[...picked];writeGroups();group();$('subset').value=name;$('subset').onchange()};
+ $('motion').onchange=()=>activate();$('time').oninput=()=>{stop();draw()};$('play').onclick=()=>timer?stop():start();$('speed').onchange=stop;
+ $('labelPrev').onclick=()=>{labelPage=Math.max(0,labelPage-1);draw()};$('labelNext').onclick=()=>{labelPage+=1;draw()};
+ for(const id of ['labels','floor','perspective','cutaway','conceptBox','hideField'])$(id).onchange=draw;
+ $('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.viewer').requestFullscreen()}catch{}};
+ document.addEventListener('fullscreenchange',()=>{$('expand').textContent=document.fullscreenElement?'Restore':'Expand';draw()});
+ $('set').onchange=$('filter').onchange=evidence;$('reset').onclick=()=>{userInteracted=true;reset()};$('field').onclick=()=>{userInteracted=true;fieldFit()};$('wholeField').onclick=()=>{userInteracted=true;wholeFieldFit()};
+ $('focusPart').onclick=focusPart;$('showAssembly').onclick=showAssembly;$('locate').onclick=locate;
+ const search=$('componentSearch');search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const id=findComponent(search.value,scene.bodies);if(id){inspect(id);search.value=''}else $('inspectStatus').textContent='No component matches “'+search.value+'”.'}};
+ search.onchange=()=>{const id=findComponent(search.value,scene.bodies,true);if(id){inspect(id);search.value=''}};
+ const c=$('canvas');let drag=null;c.oncontextmenu=e=>e.preventDefault();
+ c.onpointerdown=e=>{userInteracted=true;try{c.setPointerCapture(e.pointerId)}catch{}drag=[e.clientX,e.clientY,e.shiftKey||e.button===2||e.button===1,e.clientX,e.clientY];c.focus()};
+ c.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(drag[2]){cam.x+=dx;cam.y+=dy}else{cam.az-=dx*.009;cam.el+=dy*.009}drag[0]=e.clientX;drag[1]=e.clientY;draw()};
+ c.onpointerup=e=>{if(drag&&!drag[2]&&Math.hypot(e.clientX-drag[3],e.clientY-drag[4])<5)pick(e);drag=null};c.onpointercancel=()=>drag=null;
+ c.addEventListener('wheel',e=>{userInteracted=true;e.preventDefault();cam.scale=Math.max(1e-6,cam.scale*Math.exp(-e.deltaY*.0015));draw()},{passive:false});
+ c.onkeydown=e=>{const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(e.key==='Home'){userInteracted=true;reset()}else if(v){userInteracted=true;if(e.shiftKey){cam.x+=20*v[0];cam.y+=20*v[1]}else{cam.az+=.15*v[0];cam.el-=.15*v[1]}}else if(e.key==='+'||e.key==='-'){userInteracted=true;cam.scale*=e.key==='+'?1.2:1/1.2}else return;e.preventDefault();draw()};
+ new ResizeObserver(draw).observe(c);
+}
+init().catch(e=>{$('state').textContent=e.message;$('sceneStatus').textContent=e.message+(location.protocol==='file:'?' Serve this directory over HTTP to load the scene.':'');console.error(e)});
+</script></html>

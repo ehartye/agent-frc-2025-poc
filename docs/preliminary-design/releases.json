@@ -1,0 +1,24 @@
+{
+  "releases": [
+    "1.0"
+  ],
+  "designs": {
+    "1": {
+      "name": "Reef and Net"
+    }
+  },
+  "revision": {
+    "1.0": {
+      "number": 2,
+      "date": "2026-12-31",
+      "commit": "41deb358effbbe6f8f33fea6b3782e488d3ccb06"
+    }
+  },
+  "designStatus": {
+    "1.0": "effective"
+  },
+  "current": "1.0",
+  "accepted": {
+    "1.0": "2026-12-31"
+  }
+}

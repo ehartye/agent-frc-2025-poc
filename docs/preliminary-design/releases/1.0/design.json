@@ -1,0 +1,3485 @@
+{
+  "schema": "frc-design-kernel/design@1",
+  "name": "Reef and Net 1.0",
+  "units": {
+    "length": "mm",
+    "mass": "kg"
+  },
+  "frame": "Origin on floor (Z = 0) at robot center; +X forward, +Y left, +Z up, millimetres.",
+  "parameters": {
+    "intake_deploy_deg": 125.0,
+    "intake_slot_mm": 0.0,
+    "stage1_l4_mm": 767.5,
+    "carriage_l4_mm": 767.5,
+    "stage1_net_mm": 825.0,
+    "carriage_net_mm": 825.0,
+    "algae_net_deg": -20.0,
+    "climber_deploy_mm": 200.0
+  },
+  "groups": {
+    "structure": {
+      "role": "structure",
+      "massKg": {
+        "value": 9.8,
+        "assumed": [
+          9.5,
+          10.1
+        ]
+      },
+      "note": "Rear-chamfered 700 x 700 mm 6061-T6 frame, belly pan with lowered battery pocket, braced outer elevator mast (<= 610 mm stowed), brackets and electronics."
+    },
+    "storage": {
+      "role": "mechanism",
+      "carriedBy": "structure",
+      "massKg": {
+        "value": 1.8,
+        "assumed": [
+          1.7,
+          1.9
+        ]
+      },
+      "note": "Enclosed front CORAL funnel bay and entry ramp bolted to chassis frame."
+    },
+    "bumper": {
+      "role": "bumper",
+      "massKg": {
+        "value": 2.8,
+        "assumed": [
+          2.65,
+          2.95
+        ]
+      },
+      "note": "Six mitered rear-chamfered bumper segments (80 mm deep, 127 mm tall, Z = 50-177 mm)."
+    },
+    "drive": {
+      "role": "drive",
+      "massKg": {
+        "value": 9.5,
+        "assumed": [
+          9.2,
+          9.8
+        ]
+      },
+      "note": "Four corner swerve modules and brushless drive/steer motors."
+    },
+    "battery": {
+      "role": "battery",
+      "massKg": {
+        "value": 5.8,
+        "assumed": [
+          5.6,
+          6.0
+        ]
+      },
+      "note": "12 V 18 Ah SLA battery pack and Anderson lead assembly in lowered belly-pan pocket."
+    },
+    "coral_intake": {
+      "role": "mechanism",
+      "carriedBy": "structure",
+      "massKg": {
+        "value": 3.2,
+        "assumed": [
+          3.05,
+          3.35
+        ]
+      },
+      "note": "Front over-bumper pivoting CORAL roller intake with +/-3 mm slotted bearing adjustment."
+    },
+    "elevator_stage1": {
+      "role": "mechanism",
+      "carriedBy": "structure",
+      "massKg": {
+        "value": 4.4,
+        "assumed": [
+          4.2,
+          4.6
+        ]
+      },
+      "note": "First moving stage of nested two-stage continuous elevator (+825 mm stroke)."
+    },
+    "carriage": {
+      "role": "mechanism",
+      "carriedBy": "elevator_stage1",
+      "massKg": {
+        "value": 4.2,
+        "assumed": [
+          4.0,
+          4.4
+        ]
+      },
+      "note": "Second-stage continuous carriage (+840 mm relative stroke) carrying angled CORAL spit-roller chute."
+    },
+    "algae_arm": {
+      "role": "mechanism",
+      "carriedBy": "carriage",
+      "massKg": {
+        "value": 3.4,
+        "assumed": [
+          3.25,
+          3.55
+        ]
+      },
+      "note": "Carriage-mounted pivoting ALGAE claw/flicker for REEF removal and BARGE NET / PROCESSOR scoring."
+    },
+    "climber": {
+      "role": "mechanism",
+      "carriedBy": "structure",
+      "massKg": {
+        "value": 3.4,
+        "assumed": [
+          3.25,
+          3.55
+        ]
+      },
+      "note": "Rear telescoping DEEP CAGE winch climber reaching 760 mm in endgame."
+    },
+    "payload": {
+      "role": "payload",
+      "carriedBy": "structure",
+      "massKg": {
+        "value": 0.6577,
+        "assumed": [
+          0.499,
+          0.8165
+        ]
+      },
+      "note": "One staged 114.3 mm OD x 301.6 mm CORAL inside the enclosed front funnel bay."
+    },
+    "fixtures": {
+      "role": "fixture",
+      "note": "2025 REEFSCAPE physical trial fixtures (carpet, 3D L4 REEF branch, DEEP CAGE bar)."
+    }
+  },
+  "solids": [
+    {
+      "name": "frame_belly_pan",
+      "group": "structure",
+      "shape": {
+        "kind": "difference",
+        "from": {
+          "kind": "prism",
+          "plane": "xy",
+          "outlineMm": [
+            [
+              350.0,
+              -350.0
+            ],
+            [
+              350.0,
+              350.0
+            ],
+            [
+              -280.0,
+              350.0
+            ],
+            [
+              -350.0,
+              280.0
+            ],
+            [
+              -350.0,
+              -280.0
+            ],
+            [
+              -280.0,
+              -350.0
+            ]
+          ],
+          "fromMm": 50.0,
+          "toMm": 56.0
+        },
+        "cut": [
+          {
+            "kind": "box",
+            "fromMm": [
+              -235.0,
+              -90.0,
+              48.0
+            ],
+            "toMm": [
+              -75.0,
+              90.0,
+              58.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "frame_perimeter_ring",
+      "group": "structure",
+      "shape": {
+        "kind": "difference",
+        "from": {
+          "kind": "prism",
+          "plane": "xy",
+          "outlineMm": [
+            [
+              350.0,
+              -350.0
+            ],
+            [
+              350.0,
+              350.0
+            ],
+            [
+              -280.0,
+              350.0
+            ],
+            [
+              -350.0,
+              280.0
+            ],
+            [
+              -350.0,
+              -280.0
+            ],
+            [
+              -280.0,
+              -350.0
+            ]
+          ],
+          "fromMm": 56.0,
+          "toMm": 106.0
+        },
+        "cut": [
+          {
+            "kind": "prism",
+            "plane": "xy",
+            "outlineMm": [
+              [
+                300.0,
+                -300.0
+              ],
+              [
+                300.0,
+                300.0
+              ],
+              [
+                -259.29,
+                300.0
+              ],
+              [
+                -300.0,
+                259.29
+              ],
+              [
+                -300.0,
+                -259.29
+              ],
+              [
+                -259.29,
+                -300.0
+              ]
+            ],
+            "fromMm": 55.0,
+            "toMm": 107.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "frame_cross_mid",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -70.0,
+          -300.0,
+          56.0
+        ],
+        "toMm": [
+          15.0,
+          300.0,
+          106.0
+        ]
+      }
+    },
+    {
+      "name": "battery_tray",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -235.0,
+          -96.0,
+          24.0
+        ],
+        "toMm": [
+          -75.0,
+          96.0,
+          30.0
+        ]
+      }
+    },
+    {
+      "name": "battery_tray_hanger_l",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -235.0,
+          90.0,
+          30.0
+        ],
+        "toMm": [
+          -75.0,
+          96.0,
+          56.0
+        ]
+      }
+    },
+    {
+      "name": "battery_tray_hanger_r",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -235.0,
+          -96.0,
+          30.0
+        ],
+        "toMm": [
+          -75.0,
+          -90.0,
+          56.0
+        ]
+      }
+    },
+    {
+      "name": "electronics_deck",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -295.0,
+          -165.0,
+          56.0
+        ],
+        "toMm": [
+          -240.0,
+          165.0,
+          102.0
+        ]
+      }
+    },
+    {
+      "name": "elev_base_plate",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -70.0,
+          -210.0,
+          106.0
+        ],
+        "toMm": [
+          0.0,
+          210.0,
+          116.0
+        ]
+      }
+    },
+    {
+      "name": "elev_mast_l",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -68.0,
+          155.0,
+          116.0
+        ],
+        "toMm": [
+          -32.0,
+          180.0,
+          610.0
+        ]
+      }
+    },
+    {
+      "name": "elev_mast_r",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -68.0,
+          -180.0,
+          116.0
+        ],
+        "toMm": [
+          -32.0,
+          -155.0,
+          610.0
+        ]
+      }
+    },
+    {
+      "name": "elev_mast_top",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -82.0,
+          -180.0,
+          585.0
+        ],
+        "toMm": [
+          -68.0,
+          180.0,
+          610.0
+        ]
+      }
+    },
+    {
+      "name": "elev_brace_l",
+      "group": "structure",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            -220.0,
+            106.0
+          ],
+          [
+            -195.0,
+            106.0
+          ],
+          [
+            -68.0,
+            340.0
+          ],
+          [
+            -68.0,
+            380.0
+          ]
+        ],
+        "fromMm": 158.0,
+        "toMm": 176.0
+      }
+    },
+    {
+      "name": "elev_brace_r",
+      "group": "structure",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            -220.0,
+            106.0
+          ],
+          [
+            -195.0,
+            106.0
+          ],
+          [
+            -68.0,
+            340.0
+          ],
+          [
+            -68.0,
+            380.0
+          ]
+        ],
+        "fromMm": -176.0,
+        "toMm": -158.0
+      }
+    },
+    {
+      "name": "elev_motor",
+      "group": "structure",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          -45.0,
+          -210.0,
+          150.0
+        ],
+        "toMm": [
+          -45.0,
+          -180.0,
+          150.0
+        ],
+        "radiusMm": 24.0
+      }
+    },
+    {
+      "name": "funnel_floor",
+      "group": "storage",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          15.0,
+          -180.0,
+          106.0
+        ],
+        "toMm": [
+          305.0,
+          180.0,
+          114.0
+        ]
+      }
+    },
+    {
+      "name": "funnel_wall_l",
+      "group": "storage",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          15.0,
+          172.0,
+          114.0
+        ],
+        "toMm": [
+          305.0,
+          180.0,
+          245.0
+        ]
+      }
+    },
+    {
+      "name": "funnel_wall_r",
+      "group": "storage",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          15.0,
+          -180.0,
+          114.0
+        ],
+        "toMm": [
+          305.0,
+          -172.0,
+          245.0
+        ]
+      }
+    },
+    {
+      "name": "funnel_wall_rear",
+      "group": "storage",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          15.0,
+          -172.0,
+          114.0
+        ],
+        "toMm": [
+          23.0,
+          172.0,
+          245.0
+        ]
+      }
+    },
+    {
+      "name": "funnel_wall_front",
+      "group": "storage",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          297.0,
+          -172.0,
+          114.0
+        ],
+        "toMm": [
+          305.0,
+          172.0,
+          198.0
+        ]
+      }
+    },
+    {
+      "name": "intake_ramp",
+      "group": "storage",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            305.0,
+            184.0
+          ],
+          [
+            348.0,
+            188.0
+          ],
+          [
+            348.0,
+            196.0
+          ],
+          [
+            305.0,
+            192.0
+          ]
+        ],
+        "fromMm": -172.0,
+        "toMm": 172.0
+      }
+    },
+    {
+      "name": "intake_pivot_bracket_l",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          290.0,
+          195.0,
+          106.0
+        ],
+        "toMm": [
+          335.0,
+          205.0,
+          250.0
+        ]
+      }
+    },
+    {
+      "name": "intake_pivot_bracket_r",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          290.0,
+          -205.0,
+          106.0
+        ],
+        "toMm": [
+          335.0,
+          -195.0,
+          250.0
+        ]
+      }
+    },
+    {
+      "name": "intake_deploy_motor",
+      "group": "structure",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          310.0,
+          205.0,
+          155.0
+        ],
+        "toMm": [
+          310.0,
+          227.0,
+          155.0
+        ],
+        "radiusMm": 18.0
+      }
+    },
+    {
+      "name": "climber_mount_l",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -298.0,
+          105.0,
+          106.0
+        ],
+        "toMm": [
+          -252.0,
+          118.0,
+          260.0
+        ]
+      }
+    },
+    {
+      "name": "climber_mount_r",
+      "group": "structure",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -298.0,
+          -118.0,
+          106.0
+        ],
+        "toMm": [
+          -252.0,
+          -105.0,
+          260.0
+        ]
+      }
+    },
+    {
+      "name": "bumper_front",
+      "group": "bumper",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          350.0,
+          -350.0,
+          50.0
+        ],
+        "toMm": [
+          430.0,
+          350.0,
+          177.0
+        ]
+      }
+    },
+    {
+      "name": "bumper_left",
+      "group": "bumper",
+      "shape": {
+        "kind": "prism",
+        "plane": "xy",
+        "outlineMm": [
+          [
+            -280.0,
+            350.0
+          ],
+          [
+            430.0,
+            350.0
+          ],
+          [
+            430.0,
+            430.0
+          ],
+          [
+            -313.137,
+            430.0
+          ]
+        ],
+        "fromMm": 50.0,
+        "toMm": 177.0
+      }
+    },
+    {
+      "name": "bumper_right",
+      "group": "bumper",
+      "shape": {
+        "kind": "prism",
+        "plane": "xy",
+        "outlineMm": [
+          [
+            -280.0,
+            -350.0
+          ],
+          [
+            -313.137,
+            -430.0
+          ],
+          [
+            430.0,
+            -430.0
+          ],
+          [
+            430.0,
+            -350.0
+          ]
+        ],
+        "fromMm": 50.0,
+        "toMm": 177.0
+      }
+    },
+    {
+      "name": "bumper_rear",
+      "group": "bumper",
+      "shape": {
+        "kind": "prism",
+        "plane": "xy",
+        "outlineMm": [
+          [
+            -350.0,
+            -280.0
+          ],
+          [
+            -350.0,
+            280.0
+          ],
+          [
+            -430.0,
+            313.137
+          ],
+          [
+            -430.0,
+            -313.137
+          ]
+        ],
+        "fromMm": 50.0,
+        "toMm": 177.0
+      }
+    },
+    {
+      "name": "bumper_chamfer_rl",
+      "group": "bumper",
+      "shape": {
+        "kind": "prism",
+        "plane": "xy",
+        "outlineMm": [
+          [
+            -280.0,
+            350.0
+          ],
+          [
+            -313.137,
+            430.0
+          ],
+          [
+            -430.0,
+            313.137
+          ],
+          [
+            -350.0,
+            280.0
+          ]
+        ],
+        "fromMm": 50.0,
+        "toMm": 177.0
+      }
+    },
+    {
+      "name": "bumper_chamfer_rr",
+      "group": "bumper",
+      "shape": {
+        "kind": "prism",
+        "plane": "xy",
+        "outlineMm": [
+          [
+            -280.0,
+            -350.0
+          ],
+          [
+            -350.0,
+            -280.0
+          ],
+          [
+            -430.0,
+            -313.137
+          ],
+          [
+            -313.137,
+            -430.0
+          ]
+        ],
+        "fromMm": 50.0,
+        "toMm": 177.0
+      }
+    },
+    {
+      "name": "module_fl",
+      "group": "drive",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          205.0,
+          205.0,
+          0.0
+        ],
+        "toMm": [
+          295.0,
+          295.0,
+          50.0
+        ]
+      }
+    },
+    {
+      "name": "module_fr",
+      "group": "drive",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          205.0,
+          -295.0,
+          0.0
+        ],
+        "toMm": [
+          295.0,
+          -205.0,
+          50.0
+        ]
+      }
+    },
+    {
+      "name": "module_bl",
+      "group": "drive",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -260.0,
+          205.0,
+          0.0
+        ],
+        "toMm": [
+          -170.0,
+          295.0,
+          50.0
+        ]
+      }
+    },
+    {
+      "name": "module_br",
+      "group": "drive",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -260.0,
+          -295.0,
+          0.0
+        ],
+        "toMm": [
+          -170.0,
+          -205.0,
+          50.0
+        ]
+      }
+    },
+    {
+      "name": "swerve_motor_fl",
+      "group": "drive",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          250.0,
+          240.0,
+          56.0
+        ],
+        "toMm": [
+          250.0,
+          240.0,
+          104.0
+        ],
+        "radiusMm": 24.0
+      }
+    },
+    {
+      "name": "swerve_motor_fr",
+      "group": "drive",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          250.0,
+          -240.0,
+          56.0
+        ],
+        "toMm": [
+          250.0,
+          -240.0,
+          104.0
+        ],
+        "radiusMm": 24.0
+      }
+    },
+    {
+      "name": "swerve_motor_bl",
+      "group": "drive",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          -215.0,
+          240.0,
+          56.0
+        ],
+        "toMm": [
+          -215.0,
+          240.0,
+          104.0
+        ],
+        "radiusMm": 24.0
+      }
+    },
+    {
+      "name": "swerve_motor_br",
+      "group": "drive",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          -215.0,
+          -240.0,
+          56.0
+        ],
+        "toMm": [
+          -215.0,
+          -240.0,
+          104.0
+        ],
+        "radiusMm": 24.0
+      }
+    },
+    {
+      "name": "battery_pack",
+      "group": "battery",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -230.0,
+          -86.0,
+          30.0
+        ],
+        "toMm": [
+          -80.0,
+          86.0,
+          106.0
+        ]
+      }
+    },
+    {
+      "name": "intake_arm_l",
+      "group": "coral_intake",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            327.53,
+            232.63
+          ],
+          [
+            313.77,
+            252.29
+          ],
+          [
+            283.44,
+            365.34
+          ],
+          [
+            361.75,
+            434.82
+          ],
+          [
+            395.82,
+            497.74
+          ],
+          [
+            385.0,
+            509.7
+          ],
+          [
+            250.98,
+            523.28
+          ],
+          [
+            229.68,
+            508.37
+          ],
+          [
+            129.75,
+            365.15
+          ],
+          [
+            299.35,
+            227.54
+          ]
+        ],
+        "fromMm": 205.0,
+        "toMm": 218.0
+      }
+    },
+    {
+      "name": "intake_arm_r",
+      "group": "coral_intake",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            327.53,
+            232.63
+          ],
+          [
+            313.77,
+            252.29
+          ],
+          [
+            283.44,
+            365.34
+          ],
+          [
+            361.75,
+            434.82
+          ],
+          [
+            395.82,
+            497.74
+          ],
+          [
+            385.0,
+            509.7
+          ],
+          [
+            250.98,
+            523.28
+          ],
+          [
+            229.68,
+            508.37
+          ],
+          [
+            129.75,
+            365.15
+          ],
+          [
+            299.35,
+            227.54
+          ]
+        ],
+        "fromMm": -218.0,
+        "toMm": -205.0
+      }
+    },
+    {
+      "name": "intake_scoop",
+      "group": "coral_intake",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            276.72,
+            367.96
+          ],
+          [
+            355.03,
+            437.44
+          ],
+          [
+            389.1,
+            500.36
+          ],
+          [
+            395.82,
+            497.74
+          ],
+          [
+            361.75,
+            434.82
+          ],
+          [
+            283.44,
+            365.34
+          ]
+        ],
+        "fromMm": -205.0,
+        "toMm": 205.0
+      }
+    },
+    {
+      "name": "intake_roller",
+      "group": "coral_intake",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          "=249.18 + intake_slot_mm",
+          -205.0,
+          504.93
+        ],
+        "toMm": [
+          "=249.18 + intake_slot_mm",
+          178.0,
+          504.93
+        ],
+        "radiusMm": 24.0
+      }
+    },
+    {
+      "name": "intake_upper_roller",
+      "group": "coral_intake",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          147.28,
+          -205.0,
+          362.78
+        ],
+        "toMm": [
+          147.28,
+          205.0,
+          362.78
+        ],
+        "radiusMm": 20.0
+      }
+    },
+    {
+      "name": "intake_roller_motor",
+      "group": "coral_intake",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          249.18,
+          180.0,
+          504.93
+        ],
+        "toMm": [
+          249.18,
+          205.0,
+          504.93
+        ],
+        "radiusMm": 16.0
+      }
+    },
+    {
+      "name": "stage1_rail_l",
+      "group": "elevator_stage1",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -62.0,
+          135.0,
+          120.0
+        ],
+        "toMm": [
+          -28.0,
+          155.0,
+          606.0
+        ]
+      }
+    },
+    {
+      "name": "stage1_rail_r",
+      "group": "elevator_stage1",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -62.0,
+          -155.0,
+          120.0
+        ],
+        "toMm": [
+          -28.0,
+          -135.0,
+          606.0
+        ]
+      }
+    },
+    {
+      "name": "stage1_cross_top",
+      "group": "elevator_stage1",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -62.0,
+          -135.0,
+          588.0
+        ],
+        "toMm": [
+          -32.0,
+          135.0,
+          606.0
+        ]
+      }
+    },
+    {
+      "name": "stage1_cross_bot",
+      "group": "elevator_stage1",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -62.0,
+          -135.0,
+          120.0
+        ],
+        "toMm": [
+          -32.0,
+          135.0,
+          138.0
+        ]
+      }
+    },
+    {
+      "name": "carriage_backplate",
+      "group": "carriage",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -28.0,
+          -188.0,
+          260.0
+        ],
+        "toMm": [
+          -12.0,
+          188.0,
+          575.0
+        ]
+      }
+    },
+    {
+      "name": "carriage_chute_floor",
+      "group": "carriage",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            -12.0,
+            400.0
+          ],
+          [
+            135.0,
+            400.0
+          ],
+          [
+            135.0,
+            410.0
+          ],
+          [
+            -12.0,
+            410.0
+          ]
+        ],
+        "fromMm": -162.0,
+        "toMm": 162.0
+      }
+    },
+    {
+      "name": "carriage_wall_l",
+      "group": "carriage",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            -12.0,
+            400.0
+          ],
+          [
+            135.0,
+            400.0
+          ],
+          [
+            135.0,
+            550.0
+          ],
+          [
+            -12.0,
+            550.0
+          ]
+        ],
+        "fromMm": 162.0,
+        "toMm": 172.0
+      }
+    },
+    {
+      "name": "carriage_wall_r",
+      "group": "carriage",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            -12.0,
+            400.0
+          ],
+          [
+            135.0,
+            400.0
+          ],
+          [
+            135.0,
+            550.0
+          ],
+          [
+            -12.0,
+            550.0
+          ]
+        ],
+        "fromMm": -172.0,
+        "toMm": -162.0
+      }
+    },
+    {
+      "name": "carriage_spit_roller",
+      "group": "carriage",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          110.0,
+          -162.0,
+          543.0
+        ],
+        "toMm": [
+          110.0,
+          162.0,
+          543.0
+        ],
+        "radiusMm": 24.0
+      }
+    },
+    {
+      "name": "carriage_spit_motor",
+      "group": "carriage",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          110.0,
+          172.0,
+          543.0
+        ],
+        "toMm": [
+          110.0,
+          196.0,
+          543.0
+        ],
+        "radiusMm": 16.0
+      }
+    },
+    {
+      "name": "algae_arm_l",
+      "group": "algae_arm",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -20.0,
+          174.0,
+          575.0
+        ],
+        "toMm": [
+          175.0,
+          188.0,
+          602.0
+        ]
+      }
+    },
+    {
+      "name": "algae_arm_r",
+      "group": "algae_arm",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -20.0,
+          -188.0,
+          575.0
+        ],
+        "toMm": [
+          175.0,
+          -174.0,
+          602.0
+        ]
+      }
+    },
+    {
+      "name": "algae_roller",
+      "group": "algae_arm",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          165.0,
+          -174.0,
+          590.0
+        ],
+        "toMm": [
+          165.0,
+          174.0,
+          590.0
+        ],
+        "radiusMm": 18.0
+      }
+    },
+    {
+      "name": "algae_wrist_motor",
+      "group": "algae_arm",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          12.0,
+          -202.0,
+          588.0
+        ],
+        "toMm": [
+          12.0,
+          -188.0,
+          588.0
+        ],
+        "radiusMm": 12.0
+      }
+    },
+    {
+      "name": "climber_rail_l",
+      "group": "climber",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -292.0,
+          88.0,
+          150.0
+        ],
+        "toMm": [
+          -258.0,
+          105.0,
+          560.0
+        ]
+      }
+    },
+    {
+      "name": "climber_rail_r",
+      "group": "climber",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -292.0,
+          -105.0,
+          150.0
+        ],
+        "toMm": [
+          -258.0,
+          -88.0,
+          560.0
+        ]
+      }
+    },
+    {
+      "name": "climber_hook_bar",
+      "group": "climber",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -292.0,
+          -105.0,
+          540.0
+        ],
+        "toMm": [
+          -248.0,
+          105.0,
+          565.0
+        ]
+      }
+    },
+    {
+      "name": "climber_winch_motor",
+      "group": "climber",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          -275.0,
+          -88.0,
+          180.0
+        ],
+        "toMm": [
+          -275.0,
+          -48.0,
+          180.0
+        ],
+        "radiusMm": 22.0
+      }
+    },
+    {
+      "name": "coral_staged",
+      "group": "payload",
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          160.0,
+          -150.81,
+          171.15
+        ],
+        "toMm": [
+          160.0,
+          150.81,
+          171.15
+        ],
+        "radiusMm": 57.15
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "field_carpet",
+      "group": "fixtures",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -1200.0,
+          -1200.0,
+          -20.0
+        ],
+        "toMm": [
+          1500.0,
+          1200.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "reef_post",
+      "group": "fixtures",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          660.0,
+          -45.0,
+          0.0
+        ],
+        "toMm": [
+          710.0,
+          45.0,
+          1750.0
+        ]
+      }
+    },
+    {
+      "name": "reef_branch_l4",
+      "group": "fixtures",
+      "shape": {
+        "kind": "prism",
+        "plane": "xz",
+        "outlineMm": [
+          [
+            660.0,
+            1650.0
+          ],
+          [
+            560.0,
+            1745.0
+          ],
+          [
+            560.0,
+            1775.0
+          ],
+          [
+            660.0,
+            1690.0
+          ]
+        ],
+        "fromMm": -22.0,
+        "toMm": 22.0
+      }
+    },
+    {
+      "name": "cage_support_post",
+      "group": "fixtures",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -560.0,
+          -30.0,
+          0.0
+        ],
+        "toMm": [
+          -520.0,
+          30.0,
+          815.0
+        ]
+      }
+    },
+    {
+      "name": "deep_cage_bar",
+      "group": "fixtures",
+      "shape": {
+        "kind": "box",
+        "fromMm": [
+          -520.0,
+          -30.0,
+          775.0
+        ],
+        "toMm": [
+          -270.0,
+          30.0,
+          815.0
+        ]
+      }
+    }
+  ],
+  "mounts": [
+    {
+      "group": "storage",
+      "member": "funnel_floor",
+      "on": "frame_cross_mid",
+      "atMm": [
+        15.0,
+        0.0,
+        106.0
+      ]
+    },
+    {
+      "group": "coral_intake",
+      "member": "intake_arm_l",
+      "on": "intake_pivot_bracket_l",
+      "atMm": [
+        310.0,
+        205.0,
+        235.0
+      ]
+    },
+    {
+      "group": "elevator_stage1",
+      "member": "stage1_rail_l",
+      "on": "elev_mast_l",
+      "atMm": [
+        -45.0,
+        155.0,
+        300.0
+      ]
+    },
+    {
+      "group": "carriage",
+      "member": "carriage_backplate",
+      "on": "stage1_rail_l",
+      "atMm": [
+        -28.0,
+        145.0,
+        380.0
+      ]
+    },
+    {
+      "group": "algae_arm",
+      "member": "algae_arm_l",
+      "on": "carriage_backplate",
+      "atMm": [
+        -16.0,
+        180.0,
+        575.0
+      ]
+    },
+    {
+      "group": "climber",
+      "member": "climber_rail_l",
+      "on": "climber_mount_l",
+      "atMm": [
+        -275.0,
+        105.0,
+        200.0
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "pair": [
+        "frame_belly_pan",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "frame_belly_pan",
+        "frame_cross_mid"
+      ]
+    },
+    {
+      "pair": [
+        "frame_perimeter_ring",
+        "frame_cross_mid"
+      ]
+    },
+    {
+      "pair": [
+        "frame_belly_pan",
+        "battery_tray_hanger_l"
+      ]
+    },
+    {
+      "pair": [
+        "frame_belly_pan",
+        "battery_tray_hanger_r"
+      ]
+    },
+    {
+      "pair": [
+        "battery_tray",
+        "battery_tray_hanger_l"
+      ]
+    },
+    {
+      "pair": [
+        "battery_tray",
+        "battery_tray_hanger_r"
+      ]
+    },
+    {
+      "pair": [
+        "battery_pack",
+        "battery_tray"
+      ]
+    },
+    {
+      "pair": [
+        "electronics_deck",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "module_fl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "module_fr",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "module_bl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "module_br",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "module_fl",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "module_fr",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "module_bl",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "module_br",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "swerve_motor_fl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "swerve_motor_fr",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "swerve_motor_bl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "swerve_motor_br",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_front",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_front",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_left",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_left",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_right",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_right",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_rear",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_rear",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_chamfer_rl",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_chamfer_rl",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_chamfer_rr",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_chamfer_rr",
+        "frame_belly_pan"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_front",
+        "bumper_left"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_front",
+        "bumper_right"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_left",
+        "bumper_chamfer_rl"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_right",
+        "bumper_chamfer_rr"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_rear",
+        "bumper_chamfer_rl"
+      ]
+    },
+    {
+      "pair": [
+        "bumper_rear",
+        "bumper_chamfer_rr"
+      ]
+    },
+    {
+      "pair": [
+        "elev_base_plate",
+        "frame_cross_mid"
+      ]
+    },
+    {
+      "pair": [
+        "elev_mast_l",
+        "elev_base_plate"
+      ]
+    },
+    {
+      "pair": [
+        "elev_mast_r",
+        "elev_base_plate"
+      ]
+    },
+    {
+      "pair": [
+        "elev_mast_top",
+        "elev_mast_l"
+      ]
+    },
+    {
+      "pair": [
+        "elev_mast_top",
+        "elev_mast_r"
+      ]
+    },
+    {
+      "pair": [
+        "elev_brace_l",
+        "elev_mast_l"
+      ]
+    },
+    {
+      "pair": [
+        "elev_brace_r",
+        "elev_mast_r"
+      ]
+    },
+    {
+      "pair": [
+        "elev_motor",
+        "elev_mast_r"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_floor",
+        "frame_cross_mid"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_floor",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_l",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_r",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_rear",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_front",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_l",
+        "funnel_wall_rear"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_r",
+        "funnel_wall_rear"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_l",
+        "funnel_wall_front"
+      ]
+    },
+    {
+      "pair": [
+        "funnel_wall_r",
+        "funnel_wall_front"
+      ]
+    },
+    {
+      "pair": [
+        "intake_ramp",
+        "funnel_wall_front"
+      ]
+    },
+    {
+      "pair": [
+        "intake_ramp",
+        "funnel_wall_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_ramp",
+        "funnel_wall_r"
+      ]
+    },
+    {
+      "pair": [
+        "intake_pivot_bracket_l",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "intake_pivot_bracket_r",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "intake_deploy_motor",
+        "intake_pivot_bracket_l"
+      ]
+    },
+    {
+      "pair": [
+        "coral_staged",
+        "funnel_floor"
+      ]
+    },
+    {
+      "pair": [
+        "intake_arm_l",
+        "intake_pivot_bracket_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_arm_r",
+        "intake_pivot_bracket_r"
+      ]
+    },
+    {
+      "pair": [
+        "intake_scoop",
+        "intake_arm_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_scoop",
+        "intake_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "intake_roller",
+        "intake_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "intake_roller_motor",
+        "intake_arm_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_upper_roller",
+        "intake_arm_l"
+      ]
+    },
+    {
+      "pair": [
+        "intake_upper_roller",
+        "intake_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_rail_l",
+        "elev_mast_l"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_rail_r",
+        "elev_mast_r"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_cross_top",
+        "stage1_rail_l"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_cross_top",
+        "stage1_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_cross_bot",
+        "stage1_rail_l"
+      ]
+    },
+    {
+      "pair": [
+        "stage1_cross_bot",
+        "stage1_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_backplate",
+        "stage1_rail_l"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_backplate",
+        "stage1_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_chute_floor",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_wall_l",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_wall_r",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_wall_l",
+        "carriage_chute_floor"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_wall_r",
+        "carriage_chute_floor"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_spit_roller",
+        "carriage_wall_l"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_spit_roller",
+        "carriage_wall_r"
+      ]
+    },
+    {
+      "pair": [
+        "carriage_spit_motor",
+        "carriage_wall_l"
+      ]
+    },
+    {
+      "pair": [
+        "algae_arm_l",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "algae_arm_r",
+        "carriage_backplate"
+      ]
+    },
+    {
+      "pair": [
+        "algae_roller",
+        "algae_arm_l"
+      ]
+    },
+    {
+      "pair": [
+        "algae_roller",
+        "algae_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "algae_wrist_motor",
+        "algae_arm_r"
+      ]
+    },
+    {
+      "pair": [
+        "climber_mount_l",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "climber_mount_r",
+        "frame_perimeter_ring"
+      ]
+    },
+    {
+      "pair": [
+        "climber_rail_l",
+        "climber_mount_l"
+      ]
+    },
+    {
+      "pair": [
+        "climber_rail_r",
+        "climber_mount_r"
+      ]
+    },
+    {
+      "pair": [
+        "climber_hook_bar",
+        "climber_rail_l"
+      ]
+    },
+    {
+      "pair": [
+        "climber_hook_bar",
+        "climber_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "climber_winch_motor",
+        "climber_rail_r"
+      ]
+    },
+    {
+      "pair": [
+        "reef_post",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "reef_branch_l4",
+        "reef_post"
+      ]
+    },
+    {
+      "pair": [
+        "cage_support_post",
+        "field_carpet"
+      ]
+    },
+    {
+      "pair": [
+        "deep_cage_bar",
+        "cage_support_post"
+      ]
+    }
+  ],
+  "pieces": {
+    "coral": {
+      "shape": {
+        "kind": "cylinder",
+        "fromMm": [
+          0.0,
+          -150.81,
+          0.0
+        ],
+        "toMm": [
+          0.0,
+          150.81,
+          0.0
+        ],
+        "radiusMm": 57.15
+      },
+      "massKg": {
+        "value": 0.6577,
+        "assumed": [
+          0.499,
+          0.8165
+        ]
+      }
+    }
+  },
+  "materials": {
+    "urethane_roller": {
+      "stiffnessNPerM": {
+        "value": 24000.0,
+        "assumed": [
+          18000.0,
+          30000.0
+        ]
+      },
+      "restitution": {
+        "value": 0.25,
+        "assumed": [
+          0.18,
+          0.32
+        ]
+      },
+      "friction": {
+        "value": 1.0,
+        "assumed": [
+          0.8,
+          1.2
+        ]
+      }
+    },
+    "polycarb_ramp": {
+      "stiffnessNPerM": {
+        "value": 65000.0,
+        "assumed": [
+          45000.0,
+          90000.0
+        ]
+      },
+      "restitution": {
+        "value": 0.22,
+        "assumed": [
+          0.15,
+          0.3
+        ]
+      },
+      "friction": {
+        "value": 0.28,
+        "assumed": [
+          0.22,
+          0.35
+        ]
+      }
+    },
+    "carpet_floor": {
+      "stiffnessNPerM": {
+        "value": 80000.0,
+        "assumed": [
+          55000.0,
+          110000.0
+        ]
+      },
+      "restitution": {
+        "value": 0.3,
+        "assumed": [
+          0.22,
+          0.38
+        ]
+      },
+      "friction": {
+        "value": 0.65,
+        "assumed": [
+          0.5,
+          0.8
+        ]
+      }
+    }
+  },
+  "motors": {
+    "kraken_x60": {
+      "note": "FOC brushless traction/elevator motor class (12 V nominal).",
+      "ktNmPerA": {
+        "value": 0.0194,
+        "assumed": [
+          0.018,
+          0.0208
+        ]
+      },
+      "ohm": {
+        "value": 0.0249,
+        "assumed": [
+          0.022,
+          0.03
+        ]
+      },
+      "keVsPerRad": {
+        "value": 0.0191,
+        "assumed": [
+          0.018,
+          0.0205
+        ]
+      }
+    },
+    "neo_550": {
+      "note": "Compact brushless mechanism motor class (12 V nominal).",
+      "ktNmPerA": {
+        "value": 0.0088,
+        "assumed": [
+          0.008,
+          0.0096
+        ]
+      },
+      "ohm": {
+        "value": 0.114,
+        "assumed": [
+          0.1,
+          0.135
+        ]
+      },
+      "keVsPerRad": {
+        "value": 0.0096,
+        "assumed": [
+          0.009,
+          0.0105
+        ]
+      }
+    }
+  },
+  "drives": {
+    "swerve_drive": {
+      "motor": "kraken_x60",
+      "motorSolid": "swerve_motor_fl",
+      "count": 4,
+      "gear": 6.12,
+      "efficiency": {
+        "value": 0.9,
+        "assumed": [
+          0.85,
+          0.94
+        ]
+      },
+      "supplyLimitA": 40,
+      "statorLimitA": 60,
+      "radiusMm": 50.8,
+      "movingKg": {
+        "value": 48.96,
+        "assumed": [
+          46.9,
+          51.02
+        ]
+      },
+      "turns": [
+        {
+          "solid": "module_fl",
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "solid": "module_fr",
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "solid": "module_bl",
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "solid": "module_br",
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "note": "Four L2-geared swerve modules carrying full loaded operating mass (49.30 kg dry + 0.66 kg CORAL payload)."
+    },
+    "intake_deploy": {
+      "motor": "kraken_x60",
+      "motorSolid": "intake_deploy_motor",
+      "gear": 30.0,
+      "efficiency": {
+        "value": 0.85,
+        "assumed": [
+          0.78,
+          0.9
+        ]
+      },
+      "supplyLimitA": 45,
+      "statorLimitA": 65,
+      "joint": {
+        "group": "coral_intake",
+        "kind": "rotation",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "originMm": [
+          310.0,
+          0.0,
+          235.0
+        ],
+        "travel": [
+          0.0,
+          130.0
+        ]
+      },
+      "note": "Over-bumper CORAL intake pivot deploy drive."
+    },
+    "intake_roller_drive": {
+      "motor": "kraken_x60",
+      "motorSolid": "intake_roller_motor",
+      "gear": 4.0,
+      "efficiency": {
+        "value": 0.88,
+        "assumed": [
+          0.82,
+          0.93
+        ]
+      },
+      "supplyLimitA": 35,
+      "statorLimitA": 55,
+      "radiusMm": 24.0,
+      "inertiaKgM2": {
+        "value": 0.0005,
+        "assumed": [
+          0.0003,
+          0.0008
+        ]
+      },
+      "turns": [
+        {
+          "solid": "intake_roller",
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "solid": "intake_upper_roller",
+          "axis": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "note": "Over-bumper CORAL acquisition rollers (+speed pulls floor CORAL up scoop over bumper)."
+    },
+    "elevator_stage1_drive": {
+      "motor": "kraken_x60",
+      "motorSolid": "elev_motor",
+      "count": 2,
+      "gear": 6.0,
+      "efficiency": {
+        "value": 0.88,
+        "assumed": [
+          0.82,
+          0.92
+        ]
+      },
+      "supplyLimitA": 45,
+      "statorLimitA": 65,
+      "joint": {
+        "group": "elevator_stage1",
+        "kind": "slide",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "perOutputTurn": 159.6,
+        "travel": [
+          0.0,
+          860.0
+        ]
+      },
+      "note": "Dual-motor continuous rigging stage 1 elevator drive (6:1)."
+    },
+    "carriage_drive": {
+      "motor": "kraken_x60",
+      "motorSolid": "elev_motor",
+      "gear": 6.0,
+      "efficiency": {
+        "value": 0.88,
+        "assumed": [
+          0.82,
+          0.92
+        ]
+      },
+      "supplyLimitA": 45,
+      "statorLimitA": 65,
+      "joint": {
+        "group": "carriage",
+        "kind": "slide",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "perOutputTurn": 159.6,
+        "travel": [
+          0.0,
+          860.0
+        ]
+      },
+      "note": "Continuous-rigged second-stage carriage lift (6:1)."
+    },
+    "carriage_spit_drive": {
+      "motor": "kraken_x60",
+      "motorSolid": "carriage_spit_motor",
+      "gear": 2.4,
+      "efficiency": {
+        "value": 0.88,
+        "assumed": [
+          0.82,
+          0.93
+        ]
+      },
+      "supplyLimitA": 40,
+      "statorLimitA": 60,
+      "radiusMm": 24.0,
+      "inertiaKgM2": {
+        "value": 0.0004,
+        "assumed": [
+          0.00025,
+          0.00065
+        ]
+      },
+      "turns": [
+        {
+          "solid": "carriage_spit_roller",
+          "axis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ],
+      "note": "Carriage CORAL spit-roller ejecting CORAL forward (+X) onto REEF branches."
+    },
+    "algae_wrist_drive": {
+      "motor": "kraken_x60",
+      "motorSolid": "algae_wrist_motor",
+      "gear": 45.0,
+      "efficiency": {
+        "value": 0.85,
+        "assumed": [
+          0.78,
+          0.9
+        ]
+      },
+      "supplyLimitA": 35,
+      "statorLimitA": 55,
+      "joint": {
+        "group": "algae_arm",
+        "kind": "rotation",
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "originMm": [
+          -10.0,
+          0.0,
+          588.0
+        ],
+        "travel": [
+          -30.0,
+          40.0
+        ]
+      },
+      "note": "Carriage-mounted ALGAE arm wrist pivot."
+    },
+    "climber_winch": {
+      "motor": "kraken_x60",
+      "motorSolid": "climber_winch_motor",
+      "gear": 12.0,
+      "efficiency": {
+        "value": 0.85,
+        "assumed": [
+          0.78,
+          0.9
+        ]
+      },
+      "supplyLimitA": 40,
+      "statorLimitA": 60,
+      "joint": {
+        "group": "climber",
+        "kind": "slide",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "perOutputTurn": 125.7,
+        "travel": [
+          0.0,
+          210.0
+        ]
+      },
+      "note": "Rear telescoping DEEP CAGE climber winch (12:1)."
+    }
+  },
+  "battery": {
+    "openCircuitV": {
+      "value": 12.6,
+      "assumed": [
+        12.1,
+        12.9
+      ]
+    },
+    "resistanceOhm": {
+      "value": 0.02,
+      "assumed": [
+        0.016,
+        0.028
+      ]
+    },
+    "note": "Competition 18 Ah SLA pack, leads and 120 A breaker impedance."
+  },
+  "adjustments": {
+    "intake_roller_slot": {
+      "input": "parameters.intake_slot_mm",
+      "kind": "mechanical",
+      "range": [
+        -3.0,
+        3.0
+      ],
+      "step": 1.5,
+      "note": "Slotted bearing blocks on over-bumper intake arms tune roller nip on 114.3 mm OD CORAL."
+    }
+  },
+  "interactions": {
+    "coral_floor_acquire": {
+      "piece": "coral",
+      "plane": {
+        "normal": "y",
+        "atMm": 0.0
+      },
+      "solids": [
+        "intake_roller",
+        "intake_scoop",
+        "bumper_front",
+        "intake_ramp"
+      ],
+      "guides": [
+        "funnel_wall_l",
+        "funnel_wall_r"
+      ],
+      "pieceAtMm": [
+        [
+          160.0,
+          0.0,
+          171.15
+        ]
+      ],
+      "motions": [
+        "acquire"
+      ],
+      "piecesAtOnce": 1,
+      "approach": {
+        "angleDeg": [
+          -8.0,
+          8.0
+        ],
+        "offsetMm": [
+          -15.0,
+          15.0
+        ]
+      },
+      "targetOffPlane": false
+    },
+    "coral_l4_place": {
+      "piece": "coral",
+      "plane": {
+        "normal": "y",
+        "atMm": 0.0
+      },
+      "solids": [
+        "carriage_chute_floor",
+        "carriage_spit_roller",
+        "reef_branch_l4"
+      ],
+      "guides": [
+        "carriage_wall_l",
+        "carriage_wall_r"
+      ],
+      "pieceAtMm": [
+        [
+          140.0,
+          0.0,
+          1920.0
+        ]
+      ],
+      "motions": [
+        "deliver_l4"
+      ],
+      "piecesAtOnce": 1,
+      "approach": {
+        "angleDeg": [
+          -10.0,
+          10.0
+        ],
+        "offsetMm": [
+          -15.0,
+          15.0
+        ]
+      },
+      "targetOffPlane": true
+    }
+  },
+  "trials": {
+    "coral_floor_acquire": {
+      "engine": "planar",
+      "assumes": [
+        {
+          "id": "square-coral-approach",
+          "text": "Robot drives forward at 1.2 m/s square to a stationary 114.3 mm OD CORAL lying across the intake path on carpet."
+        }
+      ],
+      "plane": {
+        "normal": "y",
+        "atMm": 0.0
+      },
+      "pose": "intake_deployed",
+      "stepS": 0.0005,
+      "durationS": 1.1,
+      "traceS": 0.01,
+      "fitToleranceMm": 4.0,
+      "piece": {
+        "use": "coral",
+        "start": {
+          "atMm": [
+            660.0,
+            57.15
+          ],
+          "velocityMps": [
+            -1.2,
+            0.0
+          ]
+        }
+      },
+      "surfaces": [
+        {
+          "name": "carpet_floor",
+          "material": "carpet_floor",
+          "segmentsMm": [
+            [
+              150.0,
+              0.0
+            ],
+            [
+              740.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "solid": "intake_roller",
+          "material": "urethane_roller"
+        },
+        {
+          "solid": "intake_upper_roller",
+          "material": "urethane_roller"
+        },
+        {
+          "solid": "intake_scoop",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "bumper_front",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "intake_ramp",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "funnel_wall_front",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "funnel_floor",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "funnel_wall_rear",
+          "material": "polycarb_ramp"
+        }
+      ],
+      "commands": {
+        "intake_roller_drive": {
+          "mode": "speed",
+          "setpointMps": 6.0,
+          "busV": 12.0
+        }
+      },
+      "events": [
+        {
+          "name": "acquired",
+          "when": {
+            "all": [
+              {
+                "signal": "xMm",
+                "below": 335.0
+              },
+              {
+                "signal": "zMm",
+                "below": 290.0
+              }
+            ]
+          },
+          "outcome": "acquired"
+        }
+      ],
+      "pass": {
+        "outcomes": [
+          "acquired"
+        ]
+      },
+      "adjustments": [
+        "intake_roller_slot"
+      ],
+      "control": {
+        "change": {
+          "commands.intake_roller_drive.busV": null
+        },
+        "note": "Unpowering the intake roller leaves floor CORAL outside the bumper instead of pulling it into the funnel bay."
+      }
+    },
+    "coral_l4_place": {
+      "engine": "mujoco",
+      "assumes": [
+        {
+          "id": "l4-chute-spit",
+          "text": "3D 114.3 mm OD x 301.6 mm CORAL is ejected from the raised two-stage carriage chute onto the 3D L4 REEF branch."
+        }
+      ],
+      "plane": {
+        "normal": "y",
+        "atMm": 0.0
+      },
+      "pose": "l4_scoring",
+      "stepS": 0.001,
+      "durationS": 0.9,
+      "traceS": 0.01,
+      "fitToleranceMm": 4.0,
+      "piece": {
+        "use": "coral",
+        "start": {
+          "atMm": [
+            45.0,
+            2002.5
+          ],
+          "velocityMps": [
+            0.8,
+            0.0
+          ]
+        }
+      },
+      "surfaces": [
+        {
+          "solid": "field_carpet",
+          "material": "carpet_floor"
+        },
+        {
+          "solid": "carriage_chute_floor",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "carriage_wall_l",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "carriage_wall_r",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "carriage_spit_roller",
+          "material": "urethane_roller"
+        },
+        {
+          "solid": "reef_branch_l4",
+          "material": "polycarb_ramp"
+        },
+        {
+          "solid": "reef_post",
+          "material": "polycarb_ramp"
+        }
+      ],
+      "commands": {
+        "carriage_spit_drive": {
+          "mode": "speed",
+          "setpointMps": 7.0,
+          "busV": 12.0
+        }
+      },
+      "events": [
+        {
+          "name": "placed",
+          "when": {
+            "all": [
+              {
+                "signal": "xMm",
+                "above": 540.0
+              },
+              {
+                "signal": "zMm",
+                "above": 1720.0
+              },
+              {
+                "signal": "zMm",
+                "below": 1960.0
+              }
+            ]
+          },
+          "outcome": "placed"
+        }
+      ],
+      "pass": {
+        "outcomes": [
+          "placed"
+        ]
+      },
+      "control": {
+        "change": {
+          "commands.carriage_spit_drive.setpointMps": 0.2
+        },
+        "note": "Stalled/low-speed carriage spit-roller drops CORAL short of the L4 REEF branch."
+      }
+    }
+  },
+  "poses": {
+    "stowed": {},
+    "intake_deployed": {
+      "coral_intake": [
+        {
+          "kind": "rotation",
+          "originMm": [
+            310.0,
+            0.0,
+            235.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "travelDeg": "=intake_deploy_deg"
+        }
+      ]
+    },
+    "l4_scoring": {
+      "elevator_stage1": [
+        {
+          "kind": "translation",
+          "travelMm": [
+            0.0,
+            0.0,
+            "=stage1_l4_mm"
+          ]
+        }
+      ],
+      "carriage": [
+        {
+          "kind": "translation",
+          "travelMm": [
+            0.0,
+            0.0,
+            "=carriage_l4_mm"
+          ]
+        }
+      ]
+    },
+    "net_scoring": {
+      "elevator_stage1": [
+        {
+          "kind": "translation",
+          "travelMm": [
+            0.0,
+            0.0,
+            "=stage1_net_mm"
+          ]
+        }
+      ],
+      "carriage": [
+        {
+          "kind": "translation",
+          "travelMm": [
+            0.0,
+            0.0,
+            "=carriage_net_mm"
+          ]
+        }
+      ],
+      "algae_arm": [
+        {
+          "kind": "rotation",
+          "originMm": [
+            -10.0,
+            0.0,
+            588.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "travelDeg": "=algae_net_deg"
+        }
+      ]
+    },
+    "climb_deployed": {
+      "climber": [
+        {
+          "kind": "translation",
+          "travelMm": [
+            0.0,
+            0.0,
+            "=climber_deploy_mm"
+          ]
+        }
+      ]
+    }
+  },
+  "motions": {
+    "acquire": {
+      "from": "stowed",
+      "drive": {
+        "intake_deploy": {
+          "to": "=intake_deploy_deg"
+        }
+      },
+      "alsoRunning": [
+        {
+          "drive": "intake_roller_drive",
+          "currentA": {
+            "value": 14.0,
+            "assumed": [
+              9.0,
+              20.0
+            ]
+          }
+        }
+      ],
+      "durationS": {
+        "value": 0.52,
+        "assumed": [
+          0.44,
+          0.62
+        ]
+      },
+      "note": "Deploy front over-bumper CORAL intake to sweep floor CORAL into funnel bay."
+    },
+    "retain": {
+      "from": {
+        "after": "acquire"
+      },
+      "drive": {
+        "intake_deploy": {
+          "to": 0.0
+        }
+      },
+      "durationS": {
+        "value": 0.5,
+        "assumed": [
+          0.42,
+          0.6
+        ]
+      },
+      "note": "Retract intake inside frame perimeter while retaining CORAL in funnel bay."
+    },
+    "transfer": {
+      "from": {
+        "after": "retain"
+      },
+      "drive": {
+        "elevator_stage1_drive": {
+          "to": 720.0
+        },
+        "carriage_drive": {
+          "to": 720.0
+        }
+      },
+      "durationS": {
+        "value": 1.0,
+        "assumed": [
+          0.9,
+          1.15
+        ]
+      },
+      "note": "Raise two-stage continuous elevator and carriage to L4 REEF approach height."
+    },
+    "deliver_l4": {
+      "from": {
+        "after": "transfer"
+      },
+      "drive": {
+        "elevator_stage1_drive": {
+          "to": "=stage1_l4_mm"
+        },
+        "carriage_drive": {
+          "to": "=carriage_l4_mm"
+        }
+      },
+      "alsoRunning": [
+        {
+          "drive": "carriage_spit_drive",
+          "currentA": {
+            "value": 12.0,
+            "assumed": [
+              8.0,
+              18.0
+            ]
+          }
+        }
+      ],
+      "durationS": {
+        "value": 0.35,
+        "assumed": [
+          0.28,
+          0.45
+        ]
+      },
+      "note": "Fine-position carriage to L4 REEF branch elevation and run spit-roller to score CORAL."
+    },
+    "deliver_net": {
+      "from": {
+        "after": "deliver_l4"
+      },
+      "drive": {
+        "elevator_stage1_drive": {
+          "to": "=stage1_net_mm"
+        },
+        "carriage_drive": {
+          "to": "=carriage_net_mm"
+        },
+        "algae_wrist_drive": {
+          "to": "=algae_net_deg"
+        }
+      },
+      "durationS": {
+        "value": 0.45,
+        "assumed": [
+          0.38,
+          0.55
+        ]
+      },
+      "note": "Extend two-stage elevator and pitch ALGAE arm to BARGE NET scoring elevation (<= 2350 mm)."
+    },
+    "reset": {
+      "from": {
+        "after": "deliver_net"
+      },
+      "drive": {
+        "elevator_stage1_drive": {
+          "to": 0.0
+        },
+        "carriage_drive": {
+          "to": 0.0
+        },
+        "algae_wrist_drive": {
+          "to": 0.0
+        }
+      },
+      "durationS": {
+        "value": 1.05,
+        "assumed": [
+          0.95,
+          1.2
+        ]
+      },
+      "note": "Lower elevator and fold ALGAE arm to stowed travel envelope (<= 610 mm)."
+    },
+    "endgame_climb": {
+      "from": {
+        "after": "reset"
+      },
+      "drive": {
+        "climber_winch": {
+          "to": "=climber_deploy_mm"
+        }
+      },
+      "durationS": {
+        "value": 1.2,
+        "assumed": [
+          1.0,
+          1.5
+        ]
+      },
+      "note": "Extend rear telescoping DEEP CAGE climber hook to 760 mm cage bar height."
+    },
+    "park": {
+      "from": {
+        "after": "endgame_climb"
+      },
+      "drive": {
+        "climber_winch": {
+          "to": 0.0
+        }
+      },
+      "durationS": {
+        "value": 1.1,
+        "assumed": [
+          0.95,
+          1.35
+        ]
+      },
+      "note": "Retract climber to stowed starting configuration (<= 610 mm)."
+    },
+    "service_carriage": {
+      "from": "stowed",
+      "by": "hand",
+      "moves": {
+        "carriage": [
+          {
+            "kind": "translation",
+            "travelMm": [
+              0.0,
+              0.0,
+              380.0
+            ]
+          }
+        ]
+      },
+      "note": "Unpin and slide carriage upward clear of outer mast for pit spit-roller service."
+    }
+  },
+  "cargo": {
+    "group": "payload",
+    "capacity": 1,
+    "pieceShape": "cylinder",
+    "pieceNarrowMm": 114.3,
+    "pieceVolumeMm3": 3094921.779,
+    "pieceDimensionsMm": [
+      114.3,
+      114.3,
+      301.625
+    ],
+    "pieceMassKg": {
+      "value": 0.6577,
+      "assumed": [
+        0.499,
+        0.8165
+      ]
+    },
+    "packingFactor": 0.65,
+    "bays": [
+      {
+        "name": "coral_funnel_bay",
+        "fromMm": [
+          23.0,
+          -172.0,
+          114.0
+        ],
+        "toMm": [
+          297.0,
+          172.0,
+          240.0
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "name": "coral_transit",
+        "waypointsMm": [
+          [
+            310.0,
+            0.0,
+            275.0
+          ],
+          [
+            200.0,
+            0.0,
+            270.0
+          ],
+          [
+            150.0,
+            0.0,
+            180.0
+          ]
+        ],
+        "ignoreSolids": [
+          "intake_scoop",
+          "intake_upper_roller"
+        ]
+      }
+    ],
+    "note": "Enclosed front CORAL funnel bay (274 x 494 x 131 mm) holding staged 114.3 x 301.625 mm CORAL."
+  }
+}

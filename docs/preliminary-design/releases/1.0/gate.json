@@ -1,0 +1,12 @@
+{
+  "schema": "agent-frc/stage-gate@1",
+  "phase": "preliminary-design",
+  "design": "1.0",
+  "verdict": "pass",
+  "date": "2026-12-31",
+  "commit": "4e3b4803165321b165cf5b3b8f2be425039a3b2c",
+  "elapsedSeconds": 18,
+  "planSha256": "10cd8c2848c0cb7c0dedacc118b0044fefb1a2dcf43c6a1c4a4a4172afade422",
+  "physics": "5510fa4ceca4ff67c54bc379e32c49df3d61e4b5e05974e52b55d8ed5a42b547",
+  "readinessReport": "Effective-readiness report for Reef and Net 1.0 (reef-and-net-1.0)\nThe stage gate marks a design effective only when every criterion is met.\n[met]     1. Whole mission cycle checked for clearance, weight and bus voltage\n[met]     2. Every deciding interaction meets the bar its screen verdict sets, and every mission case is backed by a passing trial\n            · coral_floor_acquire: planar is enough; trial coral_floor_acquire (planar): passed; leans most on drives.intake_roller_drive.efficiency\n            · coral_l4_place: needs 3D; trial coral_l4_place (mujoco): passed; leans most on drives.carriage_spit_drive.efficiency\n[met]     3. Every open risk closed by a design change or carried as a bench test with numbers\n            · coral-floor-acquire-risk: closed by Trial coral_floor_acquire (covered by adjustment intake_roller_slot +/-3 mm across all parameter brackets with half-step agreement and unpowered control rejection).\n            · coral-l4-place-risk: closed by 3D MuJoCo trial coral_l4_place (passed all parameter brackets with half-step agreement and low-speed spit-roller control rejection).\n            · algae-reef-pull-and-net-bench: bench test, Consecutive REEF ALGAE extraction and BARGE NET release success rate on full-height mock-up — pass 0.9, fail 0.7 ratio\n            · deep-cage-climb-latch-bench: bench test, Time to lift 51.5 kg chassis clear of floor while maintaining V_bus >= 9.0 V — pass 3.5, fail 5.5 s\nBench tests to carry as verification items (results are not required to mark the design effective): algae-reef-pull-and-net-bench, deep-cage-climb-latch-bench\nResult: 3 of 3 criteria met.\n"
+}
