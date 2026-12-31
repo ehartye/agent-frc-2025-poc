@@ -17,14 +17,14 @@
       "driver": "rookie"
     },
     "R1": {
-      "bot": "../../concepts/reef-and-net-shallow.json",
-      "behavior": "../../behaviors/shallow-climb-cycler.json",
-      "archetypeId": "reef-and-net-shallow",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
+      "archetypeId": "reef-and-net-hybrid",
       "driver": "rookie"
     },
     "R2": {
       "bot": "../bots/kit-workhorse.json",
-      "behavior": "../../behaviors/pin-defender.json",
+      "behavior": "../../behaviors/corridor-warden.json",
       "baselineControl": true,
       "driver": "rookie"
     },

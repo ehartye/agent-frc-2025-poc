@@ -1,0 +1,558 @@
+{
+  "schema": "agent-frc/concept-handoff@1",
+  "handoffId": "ch-reef-and-net-shallow-fe6cf2742a",
+  "createdAt": "2026-12-31T20:44:25.103Z",
+  "origin": {
+    "mode": "promoted",
+    "selectionFile": "kickoff/concept-selection.json",
+    "studyId": "ranking",
+    "candidateId": "reef-and-net-shallow",
+    "architectureName": "Reef and Net (Shallow Cage Reach)",
+    "basis": "Selected reef-and-net-shallow as the empirical #1 Pareto winner of the 2025 REEFSCAPE Championship conceptual design rerun (agent-frc v0.227.0, kernel 41c9d3dc, CP1->CP3b approved, 0 violations, fragile=false, leaderSeparatedFromRunnerUp=true): #1 in 5-context x 6-seed ranking (+55.63 mean margin, SE 16.91, CI95 [21.04, 90.22], worst -6.00, 3.933 mean RP, pareto=true; regional +44.33, strong-opponents -6.00, emergent-champion-mirror +1.00, best-counter +5.17, playoff-defense-pressure +233.67), outperforming reef-and-net (+49.87, pareto=false), algae-net-specialist (+49.13, pareto=true), l4-express (+45.00, worst -33.67), low-reef-sprinter (+44.30, worst -36.33), and median-reference (+38.87, worst -38.00); also #1 in 3D MuJoCo solo-scoring (+163.67, qcPassed=true, soloExpectation 6/6 allPassed). Primary preliminary-design premises to prototype first: 47.0-51.5 kg mass envelope (0.66 kg margin under 52.16 kg cap), 1.38 m SHALLOW CAGE hook clearance under the 1.602 m NET skirt, and evaluating whether a fast 2.2 s winch + under-bumper CORAL intake upgrade from reef-and-net lifts performance further.",
+    "actor": {
+      "kind": "students",
+      "who": "2025 Strategy Subteam"
+    }
+  },
+  "gameRef": {
+    "selectionFile": "kickoff/game-selection.json",
+    "season": "2025",
+    "snapshot": null
+  },
+  "conceptSnapshot": {
+    "schema": "frc-design-kernel/concept@1",
+    "id": "reef-and-net-shallow",
+    "name": "Reef and Net (Shallow Cage Reach)",
+    "basis": "Over-bumper intake and slower telescoping climber (4.5 s) variant of Reef-and-Net targeting the 1.375 m SHALLOW CAGE under the 1.602 m NET; anchors the over-bumper and climb-time trade-off comparison.",
+    "body": {
+      "frameLength": {
+        "value": 0.7,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded square swerve frame within 3.048 m perimeter limit"
+      },
+      "frameWidth": {
+        "value": 0.7,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded square swerve frame within 3.048 m perimeter limit"
+      },
+      "bumper": {
+        "value": 0.08,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded standard bumper depth"
+      },
+      "stowedHeight": {
+        "value": 0.62,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Within starting height limit (1.067 m)"
+      },
+      "maxHeight": {
+        "value": 2.35,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Elevator carriage reaches over the NET (2.20 m)"
+      },
+      "maxReach": {
+        "value": 0.25,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded intake/mechanism horizontal reach"
+      },
+      "groundClearance": {
+        "value": 0.05,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Seeded standard carpet clearance"
+      }
+    },
+    "mass": {
+      "min": 47,
+      "max": 51.5,
+      "unit": "kg",
+      "label": "assumed",
+      "basis": "Two mechanisms, telescoping climber and swerve: 90-99% of the 52.16 kg limit"
+    },
+    "drive": {
+      "type": "swerve",
+      "topSpeed": {
+        "value": 4,
+        "unit": "m/s",
+        "label": "assumed",
+        "basis": "Heavier robot (47-51.5 kg) with two mechanisms on the elevator"
+      },
+      "accel": {
+        "value": 4.2,
+        "unit": "m/s2",
+        "label": "assumed",
+        "basis": "Conservative acceleration for high-CG two-mechanism robot"
+      },
+      "rotation": {
+        "value": 240,
+        "unit": "deg/s",
+        "label": "assumed",
+        "basis": "Conservative yaw rate for tall two-mechanism robot"
+      }
+    },
+    "inputs": [
+      {
+        "id": "in",
+        "face": "front",
+        "mount": "over-bumper",
+        "pieces": [
+          "coral"
+        ],
+        "width": {
+          "value": 0.55,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Over-bumper front intake aperture retained for comparison against flush under-bumper option"
+        },
+        "extension": {
+          "value": 0.16,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Over-bumper intake deployment reach past bumper"
+        },
+        "headingTolerance": {
+          "value": 40,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Seeded acquisition heading tolerance"
+        },
+        "secondsPerPiece": {
+          "value": 0.3,
+          "unit": "s",
+          "label": "assumed",
+          "basis": "Seeded intake acquisition cadence"
+        },
+        "requiresStop": false,
+        "acquireHeight": {
+          "min": 0,
+          "max": 0.382,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Floor pickup height band"
+        }
+      },
+      {
+        "id": "algae-in",
+        "face": "front",
+        "mount": "over-bumper",
+        "pieces": [
+          "algae"
+        ],
+        "width": {
+          "value": 0.45,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Algae arm aperture between the coral rollers"
+        },
+        "extension": {
+          "value": 0.2,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Algae arm deploys past the bumper to the REEF"
+        },
+        "headingTolerance": {
+          "value": 30,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Square up to the REEF face"
+        },
+        "secondsPerPiece": {
+          "value": 0.6,
+          "unit": "s",
+          "label": "assumed",
+          "basis": "Pull an ALGAE off the REEF"
+        },
+        "requiresStop": true,
+        "acquireHeight": {
+          "min": 0,
+          "max": 1.45,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Floor ALGAE and both REEF ALGAE heights (1.05 m and 1.35 m)"
+        }
+      }
+    ],
+    "storage": {
+      "capacity": {
+        "coral": {
+          "value": 1,
+          "unit": "pieces",
+          "label": "assumed",
+          "basis": "Bounded by in-play per-robot possession limit (1) and clear hopper volume"
+        },
+        "algae": {
+          "value": 1,
+          "unit": "pieces",
+          "label": "assumed",
+          "basis": "One ALGAE in the arm alongside one CORAL"
+        }
+      },
+      "transferTime": {
+        "value": 0.65,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Internal CORAL/ALGAE handoff latency on shared two-mechanism carriage"
+      }
+    },
+    "outputs": [
+      {
+        "id": "out",
+        "face": "front",
+        "kind": "place",
+        "pieces": [
+          "coral"
+        ],
+        "secondsPerPiece": {
+          "value": 0.35,
+          "unit": "s",
+          "label": "assumed",
+          "basis": "Fast coral spit-roller placement"
+        },
+        "requiresStop": true,
+        "successFraction": {
+          "value": 0.96,
+          "unit": "1",
+          "label": "assumed",
+          "basis": "Seeded placement reliability"
+        },
+        "place": {
+          "standOff": {
+            "min": 0.05,
+            "max": 0.25,
+            "unit": "m",
+            "label": "assumed",
+            "basis": "Seeded placement standoff"
+          },
+          "headingTolerance": {
+            "value": 12,
+            "unit": "deg",
+            "label": "assumed",
+            "basis": "Seeded placement heading tolerance"
+          },
+          "releaseHeight": {
+            "min": 0.4,
+            "max": 1.95,
+            "unit": "m",
+            "label": "assumed",
+            "basis": "Coral end effector from L1 TROUGH to above L4"
+          },
+          "liftRate": {
+            "value": 3,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Two-stage continuous elevator (~0.40 s to L4)"
+          }
+        }
+      },
+      {
+        "id": "net-out",
+        "face": "front",
+        "kind": "place",
+        "pieces": [
+          "algae"
+        ],
+        "secondsPerPiece": {
+          "value": 0.6,
+          "unit": "s",
+          "label": "assumed",
+          "basis": "Algae arm flick into the NET or PROCESSOR"
+        },
+        "requiresStop": true,
+        "successFraction": {
+          "value": 0.92,
+          "unit": "1",
+          "label": "assumed",
+          "basis": "NET/PROCESSOR placement reliability"
+        },
+        "place": {
+          "standOff": {
+            "min": 0.05,
+            "max": 0.35,
+            "unit": "m",
+            "label": "assumed",
+            "basis": "Robot against the BARGE or PROCESSOR"
+          },
+          "headingTolerance": {
+            "value": 15,
+            "unit": "deg",
+            "label": "assumed",
+            "basis": "Square to the BARGE or PROCESSOR"
+          },
+          "releaseHeight": {
+            "min": 0.3,
+            "max": 2.3,
+            "unit": "m",
+            "label": "assumed",
+            "basis": "Arm spans PROCESSOR (0.43 m) through NET (2.20 m)"
+          },
+          "liftRate": {
+            "value": 2.4,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Shared elevator"
+          }
+        }
+      }
+    ],
+    "concurrency": {
+      "intakeWhileScoring": false
+    },
+    "endgame": {
+      "climbTime": {
+        "value": 4.5,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Slower telescoping SHALLOW CAGE climb retained to quantify mass/time trade-off against fast 1.8-2.5 s winch climbers"
+      },
+      "reachHeight": {
+        "value": 1.38,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Reaches 1.375 m SHALLOW CAGE (thing.cage blue 2) while clearing the 1.602 m NET overhead"
+      },
+      "targetKey": "thing.cage blue 2",
+      "periods": [
+        "TELEOP"
+      ]
+    }
+  },
+  "premises": [
+    {
+      "id": "ranking.reef-and-net-shallow.envelope.stowedHeight",
+      "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+      "scenarioId": "ranking",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope stowed height 0.62 m (620 mm), labelled assumed: Within starting height limit (1.067 m).",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          620
+        ]
+      },
+      "observes": "envelope.stowedHeightMm",
+      "betterDirection": "lower",
+      "base": 620,
+      "authored": {
+        "value": 0.62,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking.reef-and-net-shallow.envelope.maxHeight",
+      "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+      "scenarioId": "ranking",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope max height 2.35 m (2350 mm), labelled assumed: Elevator carriage reaches over the NET (2.20 m).",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          2350
+        ]
+      },
+      "observes": "envelope.maxHeightMm",
+      "betterDirection": "lower",
+      "base": 2350,
+      "authored": {
+        "value": 2.35,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking.reef-and-net-shallow.envelope.frameLength",
+      "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+      "scenarioId": "ranking",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope frame length 0.7 m (700 mm), labelled assumed: Seeded square swerve frame within 3.048 m perimeter limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          700
+        ]
+      },
+      "observes": "envelope.frameLengthMm",
+      "betterDirection": "lower",
+      "base": 700,
+      "authored": {
+        "value": 0.7,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking.reef-and-net-shallow.envelope.frameWidth",
+      "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+      "scenarioId": "ranking",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope frame width 0.7 m (700 mm), labelled assumed: Seeded square swerve frame within 3.048 m perimeter limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          700
+        ]
+      },
+      "observes": "envelope.frameWidthMm",
+      "betterDirection": "lower",
+      "base": 700,
+      "authored": {
+        "value": 0.7,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking.reef-and-net-shallow.envelope.maxReach",
+      "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+      "scenarioId": "ranking",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope max horizontal reach 0.25 m (250 mm), labelled assumed: Seeded intake/mechanism horizontal reach.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          250
+        ]
+      },
+      "observes": "envelope.maxReachMm",
+      "betterDirection": "lower",
+      "base": 250,
+      "authored": {
+        "value": 0.25,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking.reef-and-net-shallow.storage.capacity.coral",
+      "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+      "scenarioId": "ranking",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "storage",
+      "basis": "Conceptual storage capacity 1 pieces of coral, labelled assumed: Bounded by in-play per-robot possession limit (1) and clear hopper volume.",
+      "unit": "pieces",
+      "interfaces": [
+        "storage"
+      ],
+      "criterion": {
+        "range": [
+          1,
+          200
+        ]
+      },
+      "observes": "storage.capacity.coral",
+      "pointer": "/storage/capacity/coral/value",
+      "betterDirection": "higher",
+      "base": 1,
+      "authored": {
+        "value": 1,
+        "unit": "pieces"
+      }
+    },
+    {
+      "id": "ranking.reef-and-net-shallow.storage.capacity.algae",
+      "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+      "scenarioId": "ranking",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "storage",
+      "basis": "Conceptual storage capacity 1 pieces of algae, labelled assumed: One ALGAE in the arm alongside one CORAL.",
+      "unit": "pieces",
+      "interfaces": [
+        "storage"
+      ],
+      "criterion": {
+        "range": [
+          1,
+          200
+        ]
+      },
+      "observes": "storage.capacity.algae",
+      "pointer": "/storage/capacity/algae/value",
+      "betterDirection": "higher",
+      "base": 1,
+      "authored": {
+        "value": 1,
+        "unit": "pieces"
+      }
+    },
+    {
+      "id": "ranking.reef-and-net-shallow.massKg",
+      "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+      "scenarioId": "ranking",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "mass",
+      "basis": "Mass range 47–51.5 kg (47–51.5 kg), labelled assumed, from the concept document: Two mechanisms, telescoping climber and swerve: 90-99% of the 52.16 kg limit. The drive and rate assumptions of reef-and-net-shallow were made for a robot at most 51.5 kg.",
+      "unit": "kg",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          51.5
+        ]
+      },
+      "observes": "mass.rangeKg",
+      "betterDirection": "lower",
+      "base": 51.5,
+      "authored": {
+        "min": 47,
+        "max": 51.5,
+        "unit": "kg"
+      }
+    }
+  ],
+  "designCriteriaDefaults": {
+    "minBusV": 9,
+    "massAccountingHints": {}
+  }
+}

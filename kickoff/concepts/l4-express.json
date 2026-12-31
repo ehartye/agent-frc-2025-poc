@@ -2,7 +2,7 @@
   "schema": "frc-design-kernel/concept@1",
   "id": "l4-express",
   "name": "L4 Express",
-  "basis": "CORAL-only cycler with a fast two-stage elevator that reaches L4, and a DEEP CAGE climb.",
+  "basis": "CORAL-only specialist with a flush under-bumper zero-extension intake, fast two-stage L4 elevator, and fast winch DEEP CAGE climb (pre-2025 fast climb band 1.8-2.5 s).",
   "body": {
     "frameLength": {
       "value": 0.7,
@@ -48,51 +48,52 @@
     }
   },
   "mass": {
-    "min": 46.0,
-    "max": 51.0,
+    "min": 45.5,
+    "max": 50.5,
     "unit": "kg",
     "label": "assumed",
-    "basis": "Elevator, climber and swerve: 88-98% of the 52.16 kg limit"
+    "basis": "Two-stage elevator, fast winch climber and swerve: 87-97% of the 52.16 kg limit"
   },
   "drive": {
     "type": "swerve",
     "topSpeed": {
-      "value": 4.4,
+      "value": 4.8,
       "unit": "m/s",
       "label": "assumed",
-      "basis": "Seeded median swerve; the tall elevator limits harder acceleration"
+      "basis": "Competitive swerve tuned near pre-2025 drive-speed median (4.88 m/s)"
     },
     "accel": {
-      "value": 4.5,
+      "value": 5.2,
       "unit": "m/s2",
       "label": "assumed",
-      "basis": "Seeded swerve acceleration"
+      "basis": "Higher acceleration enabled by single-mechanism mass budget"
     },
     "rotation": {
-      "value": 280.0,
+      "value": 300.0,
       "unit": "deg/s",
       "label": "assumed",
-      "basis": "Seeded yaw rate"
+      "basis": "Crisp yaw alignment to REEF branches"
     }
   },
   "inputs": [
     {
       "id": "in",
       "face": "front",
+      "mount": "under-bumper",
       "pieces": [
         "coral"
       ],
       "width": {
-        "value": 0.55,
+        "value": 0.58,
         "unit": "m",
         "label": "assumed",
-        "basis": "Seeded front intake aperture"
+        "basis": "Wide flush under-bumper CORAL intake aperture"
       },
       "extension": {
-        "value": 0.16,
+        "value": 0.0,
         "unit": "m",
         "label": "assumed",
-        "basis": "Seeded intake deployment reach"
+        "basis": "Zero-extension under-bumper pass-through intake stays inside bumper perimeter"
       },
       "headingTolerance": {
         "value": 40.0,
@@ -101,10 +102,10 @@
         "basis": "Seeded acquisition heading tolerance"
       },
       "secondsPerPiece": {
-        "value": 0.3,
+        "value": 0.25,
         "unit": "s",
         "label": "assumed",
-        "basis": "Seeded intake acquisition cadence"
+        "basis": "Fast flush roller CORAL acquisition"
       },
       "requiresStop": false,
       "acquireHeight": {
@@ -129,7 +130,7 @@
       "value": 0.15,
       "unit": "s",
       "label": "assumed",
-      "basis": "Seeded internal transfer latency"
+      "basis": "Direct serial indexing to L4 carriage"
     }
   },
   "outputs": [
@@ -141,17 +142,17 @@
         "coral"
       ],
       "secondsPerPiece": {
-        "value": 0.4,
+        "value": 0.3,
         "unit": "s",
         "label": "assumed",
-        "basis": "Seeded placement cadence with a dedicated coral roller"
+        "basis": "Fast dedicated coral roller placement"
       },
       "requiresStop": true,
       "successFraction": {
-        "value": 0.96,
+        "value": 0.97,
         "unit": "1",
         "label": "assumed",
-        "basis": "Seeded placement reliability"
+        "basis": "High reliability on dedicated CORAL carriage"
       },
       "place": {
         "standOff": {
@@ -175,10 +176,10 @@
           "basis": "Coral end effector from L1 TROUGH to above L4"
         },
         "liftRate": {
-          "value": 2.2,
+          "value": 2.8,
           "unit": "m/s",
           "label": "assumed",
-          "basis": "Two-stage continuous elevator, about 0.8 s floor to L4"
+          "basis": "Fast two-stage continuous elevator (~0.5 s floor to L4)"
         }
       }
     }
@@ -188,10 +189,10 @@
   },
   "endgame": {
     "climbTime": {
-      "value": 4.0,
+      "value": 2.0,
       "unit": "s",
       "label": "assumed",
-      "basis": "DEEP CAGE winch climb after a latch"
+      "basis": "Fast DEEP CAGE winch/hook climb calibrated to pre-2025 fast climb band (1.8-2.5 s)"
     },
     "reachHeight": {
       "value": 0.75,

@@ -1,9 +1,9 @@
 {
   "schema": "agent-frc/role-selection@1",
   "role": "reef-and-net-hybrid",
-  "title": "High-Reef Coral + Algae Net Hybrid with Deep Cage Endgame",
+  "title": "High-Reef Coral + Algae Net Hybrid with Fast Winch Deep Cage",
   "status": "selected",
-  "recordedAt": "2026-12-30T05:31:27.911Z",
+  "recordedAt": "2026-12-31T19:44:49.525Z",
   "recordedBy": "2025 Strategy Subteam",
   "actor": {
     "kind": "students",
@@ -11,16 +11,16 @@
   },
   "upstreamArchetypeApproval": {
     "file": "archetype-approval.json",
-    "sha256": "654b1806a63555f06875b832d2446cd06642486e4dbbbf04b6b469a676b14ac3"
+    "sha256": "60cff538152d3fe57df23949e81b9aac4728977570914a470b958b17c3934e73"
   },
   "fallbackRole": "l4-coral-specialist",
-  "patternNarrative": "Across 45 kinematic meta matches on reefscape.json (5 alliances including CP2-approved specialists, 2 seeds), lane-separated CP2 specialist offense (split-lane-offense: l4-coral-specialist + reef-and-net-hybrid + low-reef-sprinter) swept 8-0 (+33.50 mean margin, nashWeight 0.9994), defeating corridor-denial (choke-control 6-2, +16.31) and pin-pressure (4-4, +9.12); dual-stream REEF ALGAE extraction gives an uncontested secondary scoring lane that resists choke and CORAL-supply pressure.",
+  "patternNarrative": "Across 186 kinematic meta matches on reefscape.json (6 alliances, 6 seeds, kernel 41c9d3dc), split-lane-offense swept 30-0 (+43.1±2.0, worst +11.1, nashWeight 100%), defeating choke-control (corridor_warden, 24-6, +29.1±1.1), pin-pressure (pin_and_release, 18-12, +11.8±1.4), baseline-cyclers (12-18, -7.5±1.7), feeder-synergy (5-25, -33.6±2.7), and station-denial (source_denier + algae-net-specialist, 1-29, -43.0±1.8).",
   "season": "2025",
-  "rationale": "Selected reef-and-net-hybrid to maximize alliance scoring resilience across both contested CORAL supply and corridor-pressure metas: refreshed CP3a meta-discover (5 alliances x 2 seeds, 9 approved archetype slots, 6 baseline control slots, 0 unmatched) showed split-lane-offense (8-0, +33.50, nashWeight 0.9994, worst margin +16.25) beats choke-control (6-2, +16.31, -23.50 vs split-lane-offense), pin-pressure (4-4, +9.12), symmetric baseline-cyclers (2-6, -12.94), and feeder-synergy (0-8, -46.00). Dual-stream REEF ALGAE (NET/PROCESSOR) scoring plus DEEP CAGE anchors the uncontested secondary lane. Fallback is l4-coral-specialist (l4-express) if dual-mechanism packaging exceeds 52.16 kg or ALGAE intake slips past 1.2 s/piece.",
+  "rationale": "Selected reef-and-net-hybrid after 6-seed CP3a meta-discover on kernel 41c9d3dc: split-lane-offense is the unique 100% Nash meta-staple (30-0, +43.1±2.0), holding +11.1 margin even against choke-control (corridor_warden). Re-approved after updating algae-net-specialist to an ALGAE-first hybrid with slower secondary L1-L4 CORAL fallback so finite-ALGAE depletion satisfies strict soloExpectation parity (note algae-net-specialist does not appear in winning split-lane-offense). Fallback is l4-coral-specialist (l4-express).",
   "evidence": [
     {
       "file": "meta-matrix.json",
-      "sha256": "f680cc840cd7a05b43674d81b6d6c4bb2c26130e18919823a9bf28c83f02e530"
+      "sha256": "ed064b9397c54cbddd8f364e9ef3ebeccdc0bb2a3dd49f099369587e38323b78"
     }
   ]
 }

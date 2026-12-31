@@ -1,0 +1,29 @@
+{
+  "id": "ranking.reef-and-net-shallow.storage.capacity.algae",
+  "scenario": "reef-and-net-shallow as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
+  "scenarioId": "ranking",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "storage",
+  "basis": "Conceptual storage capacity 1 pieces of algae, labelled assumed: One ALGAE in the arm alongside one CORAL.",
+  "unit": "pieces",
+  "interfaces": [
+    "storage"
+  ],
+  "criterion": {
+    "range": [
+      1,
+      200
+    ]
+  },
+  "observes": "storage.capacity.algae",
+  "pointer": "/storage/capacity/algae/value",
+  "betterDirection": "higher",
+  "base": 1,
+  "authored": {
+    "value": 1,
+    "unit": "pieces"
+  }
+}

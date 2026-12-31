@@ -2,15 +2,16 @@
   "valid": true,
   "feasible": true,
   "concept": "reef-and-net-shallow",
-  "digest": "e5cbec033923d8c13bec86690d8e767f023ccb8955ec1427c031f2505aa07744",
+  "digest": "d2957de3dc7b622f32fd13a27be6cff7fa7999d90deeeaa4c7937bacdf577b06",
   "labels": {
     "required": 0,
     "assumed": 38,
     "observed": 0
   },
+  "drivetrainAdvisories": [],
   "limits": {
     "basis": {
-      "kernelRevision": "972af0a4a0eeb21f1cde0302032cf483f664017f",
+      "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
       "season": "2025",
       "edition": [
         {
@@ -48,7 +49,9 @@
           }
         }
       ],
-      "events": [],
+      "events": [
+        "event.other"
+      ],
       "reading": null
     },
     "claims": [],
@@ -1459,17 +1462,17 @@
             {
               "rule": "limit.r704-a-bandwidth",
               "label": "7 Mbits/second for Vivid Hosting wireless bridge radios",
-              "status": "CANNOT_TELL",
+              "status": "DOES_NOT_APPLY",
               "margin": null,
-              "detail": "no claim for thing.robot-console-link DATA_RATE (MEASURED; per EACH_ITEM, from NOT_APPLICABLE, excluding []); when WHOLE_MATCH; only at event.outside-china",
+              "detail": "when WHOLE_MATCH; only at event.outside-china",
               "answers": []
             },
             {
               "rule": "limit.r704-b-bandwidth",
               "label": "4 Mbits/second for OpenMesh radios",
-              "status": "CANNOT_TELL",
+              "status": "DOES_NOT_APPLY",
               "margin": null,
-              "detail": "no claim for thing.robot-console-link DATA_RATE (MEASURED; per EACH_ITEM, from NOT_APPLICABLE, excluding []); when WHOLE_MATCH; only at event.china",
+              "detail": "when WHOLE_MATCH; only at event.china",
               "answers": []
             },
             {
@@ -2451,17 +2454,17 @@
             {
               "rule": "req.r616",
               "label": "radio power supplied by one of these",
-              "status": "NEEDS_JUDGMENT",
+              "status": "DOES_NOT_APPLY",
               "margin": null,
-              "detail": "INSPECTORS judge; when ALWAYS; only at event.outside-china",
+              "detail": "when ALWAYS; only at event.outside-china",
               "answers": []
             },
             {
               "rule": "req.r616-om5p",
               "label": "radio power supplied by one of these (OM5P radios)",
-              "status": "NEEDS_JUDGMENT",
+              "status": "DOES_NOT_APPLY",
               "margin": null,
-              "detail": "INSPECTORS judge; when ALWAYS; only at event.china",
+              "detail": "when ALWAYS; only at event.china",
               "answers": []
             },
             {
@@ -2523,33 +2526,33 @@
             {
               "rule": "req.r702",
               "label": "1 VH-109, configured with its team's key, the only device communicating with the ROBOT",
-              "status": "NEEDS_JUDGMENT",
+              "status": "DOES_NOT_APPLY",
               "margin": null,
-              "detail": "INSPECTORS judge; when WHOLE_MATCH; only at event.outside-china",
+              "detail": "when WHOLE_MATCH; only at event.outside-china",
               "answers": []
             },
             {
               "rule": "req.r702-china",
               "label": "events in China and Chinese Taipei: an OpenMesh radio",
-              "status": "NEEDS_JUDGMENT",
+              "status": "DOES_NOT_APPLY",
               "margin": null,
-              "detail": "INSPECTORS judge; when WHOLE_MATCH; only at event.china",
+              "detail": "when WHOLE_MATCH; only at event.china",
               "answers": []
             },
             {
               "rule": "req.r703",
               "label": "roboRIO Ethernet connected to the VH-109 RIO or AUX port",
-              "status": "NEEDS_JUDGMENT",
+              "status": "DOES_NOT_APPLY",
               "margin": null,
-              "detail": "INSPECTORS judge; when INSPECTION; only at event.outside-china",
+              "detail": "when INSPECTION; only at event.outside-china",
               "answers": []
             },
             {
               "rule": "req.r703-om5p",
               "label": "roboRIO Ethernet connected to the OpenMesh 18-24v PoE port",
-              "status": "NEEDS_JUDGMENT",
+              "status": "DOES_NOT_APPLY",
               "margin": null,
-              "detail": "INSPECTORS judge; when INSPECTION; only at event.china",
+              "detail": "when INSPECTION; only at event.china",
               "answers": []
             },
             {
@@ -3911,16 +3914,16 @@
           },
           {
             "rule": "limit.r704-a-bandwidth",
-            "status": "open",
+            "status": "not applicable",
             "reasons": [
-              "no claim for thing.robot-console-link DATA_RATE (MEASURED; per EACH_ITEM, from NOT_APPLICABLE, excluding []); when WHOLE_MATCH; only at event.outside-china"
+              "The explicitly selected event context falls outside this rule."
             ]
           },
           {
             "rule": "limit.r704-b-bandwidth",
-            "status": "open",
+            "status": "not applicable",
             "reasons": [
-              "no claim for thing.robot-console-link DATA_RATE (MEASURED; per EACH_ITEM, from NOT_APPLICABLE, excluding []); when WHOLE_MATCH; only at event.china"
+              "The explicitly selected event context falls outside this rule."
             ]
           },
           {
@@ -4779,16 +4782,16 @@
           },
           {
             "rule": "req.r616",
-            "status": "open",
+            "status": "not applicable",
             "reasons": [
-              "INSPECTORS judge; when ALWAYS; only at event.outside-china"
+              "The explicitly selected event context falls outside this rule."
             ]
           },
           {
             "rule": "req.r616-om5p",
-            "status": "open",
+            "status": "not applicable",
             "reasons": [
-              "INSPECTORS judge; when ALWAYS; only at event.china"
+              "The explicitly selected event context falls outside this rule."
             ]
           },
           {
@@ -4842,30 +4845,30 @@
           },
           {
             "rule": "req.r702",
-            "status": "open",
+            "status": "not applicable",
             "reasons": [
-              "INSPECTORS judge; when WHOLE_MATCH; only at event.outside-china"
+              "The explicitly selected event context falls outside this rule."
             ]
           },
           {
             "rule": "req.r702-china",
-            "status": "open",
+            "status": "not applicable",
             "reasons": [
-              "INSPECTORS judge; when WHOLE_MATCH; only at event.china"
+              "The explicitly selected event context falls outside this rule."
             ]
           },
           {
             "rule": "req.r703",
-            "status": "open",
+            "status": "not applicable",
             "reasons": [
-              "INSPECTORS judge; when INSPECTION; only at event.outside-china"
+              "The explicitly selected event context falls outside this rule."
             ]
           },
           {
             "rule": "req.r703-om5p",
-            "status": "open",
+            "status": "not applicable",
             "reasons": [
-              "INSPECTORS judge; when INSPECTION; only at event.china"
+              "The explicitly selected event context falls outside this rule."
             ]
           },
           {
@@ -5085,8 +5088,11 @@
       {
         "piece": "coral",
         "claimed": 1,
+        "stowedTheoreticalMax": 70,
+        "stowedRealisticMax": 22,
         "theoreticalMax": 70,
         "realisticMax": 22,
+        "expanded": false,
         "envelopeVolumeM3": 0.2793,
         "pieceVolumeM3": 0.00309492,
         "narrowMm": 114.3,
@@ -5097,8 +5103,11 @@
       {
         "piece": "algae",
         "claimed": 1,
+        "stowedTheoreticalMax": 5,
+        "stowedRealisticMax": 1,
         "theoreticalMax": 5,
         "realisticMax": 1,
+        "expanded": false,
         "envelopeVolumeM3": 0.2793,
         "pieceVolumeM3": 0.03681797,
         "narrowMm": 412.75,
@@ -5120,6 +5129,8 @@
       "launchObstructingStructures": [],
       "obstructingStructures": [],
       "unobstructedCapacityOk": true,
+      "isExpandable": false,
+      "stowedSlotCount": 2,
       "packedSlotCount": 2,
       "requiredCapacity": 2,
       "hopperBoundsM": {
@@ -5231,6 +5242,7 @@
       },
       "failures": []
     },
+    "drivetrainAdvisories": [],
     "massBudget": {
       "min": 103.617263,
       "max": 113.538065,
@@ -5240,7 +5252,7 @@
       "authoredMin": 47,
       "authoredMax": 51.5,
       "label": "assumed",
-      "basis": "Two mechanisms, climber and swerve: 90-99% of the 52.16 kg limit",
+      "basis": "Two mechanisms, telescoping climber and swerve: 90-99% of the 52.16 kg limit",
       "default": false
     }
   }

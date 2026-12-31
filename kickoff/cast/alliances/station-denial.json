@@ -1,0 +1,32 @@
+{
+  "schema": "agent-frc/concept-alliance@1",
+  "id": "station-denial",
+  "name": "Dual-Stream + Source Denier",
+  "authors": [
+    "2025 Strategy Subteam"
+  ],
+  "basis": "Pairs reef-and-net-hybrid and algae-net-specialist with a seeded source-denier control slot denying opponent CORAL STATION replenishment lanes.",
+  "members": [
+    {
+      "slot": 1,
+      "archetype": "reef-and-net-hybrid",
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
+      "driver": "veteran"
+    },
+    {
+      "slot": 2,
+      "baselineControl": true,
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../../behaviors/source-denier.json",
+      "driver": "veteran"
+    },
+    {
+      "slot": 3,
+      "archetype": "algae-net-specialist",
+      "bot": "../../concepts/algae-net-specialist.json",
+      "behavior": "../../behaviors/algae-net-specialist.json",
+      "driver": "veteran"
+    }
+  ]
+}

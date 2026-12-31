@@ -1,0 +1,38 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "playoff-defense-pressure",
+  "name": "Playoff Triple Defense Pressure (corridor + pin + source denial)",
+  "basis": "RED fields corridor_warden, pin_and_release, and source_denier simultaneously against B1 paired with reef-and-net-hybrid and l4-coral-specialist.",
+  "slots": {
+    "B2": {
+      "bot": "../../concepts/reef-and-net.json",
+      "behavior": "../../behaviors/algae-cycler.json",
+      "archetypeId": "reef-and-net-hybrid",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../../concepts/l4-express.json",
+      "behavior": "../../behaviors/coral-station-cycler.json",
+      "archetypeId": "l4-coral-specialist",
+      "driver": "veteran"
+    },
+    "R1": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../../behaviors/corridor-warden.json",
+      "baselineControl": true,
+      "driver": "elite"
+    },
+    "R2": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../../behaviors/pin-defender.json",
+      "baselineControl": true,
+      "driver": "elite"
+    },
+    "R3": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../../behaviors/source-denier.json",
+      "baselineControl": true,
+      "driver": "elite"
+    }
+  }
+}

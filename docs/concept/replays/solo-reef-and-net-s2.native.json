@@ -28,13 +28,13 @@
                   "achievement": "ach.alliance-algae-net",
                   "period": "period.auto",
                   "robot": null,
-                  "count": 3
+                  "count": 4
                 },
                 {
                   "achievement": "ach.alliance-algae-net",
                   "period": "period.teleop",
                   "robot": null,
-                  "count": 6
+                  "count": 5
                 },
                 {
                   "achievement": "ach.alliance-coral-l3",
@@ -211,6 +211,12 @@
                   "count": 1
                 },
                 {
+                  "achievement": "ach.leave",
+                  "period": "period.auto",
+                  "robot": 1,
+                  "count": 1
+                },
+                {
                   "achievement": "ach.on-cage",
                   "period": "period.auto",
                   "robot": 1,
@@ -293,8 +299,8 @@
             "BLUE": {
               "match_points": {
                 "q": "Points",
-                "si": 158.0,
-                "num": 158,
+                "si": 161.0,
+                "num": 161,
                 "den": 1,
                 "base": "match points",
                 "shown": "match points"
@@ -396,13 +402,26 @@
                   }
                 },
                 {
+                  "row": "award.leave",
+                  "term": "LEAVE",
+                  "label": "LEAVE",
+                  "amount": {
+                    "q": "Points",
+                    "si": 3.0,
+                    "num": 3,
+                    "den": 1,
+                    "base": "match points",
+                    "shown": "match points"
+                  }
+                },
+                {
                   "row": "award.net-auto",
                   "term": "scored in NET",
                   "label": "ALGAE in NET, AUTO",
                   "amount": {
                     "q": "Points",
-                    "si": 12.0,
-                    "num": 12,
+                    "si": 16.0,
+                    "num": 16,
                     "den": 1,
                     "base": "match points",
                     "shown": "match points"
@@ -414,8 +433,8 @@
                   "label": "ALGAE in NET, TELEOP",
                   "amount": {
                     "q": "Points",
-                    "si": 24.0,
-                    "num": 24,
+                    "si": 20.0,
+                    "num": 20,
                     "den": 1,
                     "base": "match points",
                     "shown": "match points"
@@ -450,7 +469,7 @@
             "alliance": "BLUE",
             "robot": null,
             "period": "period.auto",
-            "count": 3,
+            "count": 4,
             "asserted": true,
             "officials_call": true,
             "checks": [
@@ -462,7 +481,7 @@
             "alliance": "BLUE",
             "robot": null,
             "period": "period.teleop",
-            "count": 6,
+            "count": 5,
             "asserted": true,
             "officials_call": true,
             "checks": [
@@ -513,6 +532,18 @@
             "count": 1,
             "asserted": true,
             "officials_call": true
+          },
+          {
+            "achievement": "ach.leave",
+            "alliance": "BLUE",
+            "robot": "B1",
+            "period": "period.auto",
+            "count": 1,
+            "asserted": false,
+            "officials_call": false,
+            "checks": [
+              15
+            ]
           },
           {
             "achievement": "ach.on-cage",
@@ -586,6 +617,12 @@
             "at": 1.3
           },
           {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 1.3
+          },
+          {
             "state": "ach.alliance-algae-net",
             "holder": "BLUE",
             "change": "BEGIN",
@@ -598,28 +635,10 @@
             "at": 3.1
           },
           {
-            "state": "ach.in-own-barge-or-reef-zone",
+            "state": "ach.leave",
             "holder": "B1",
             "change": "BEGIN",
-            "at": 3.1
-          },
-          {
-            "state": "ach.park",
-            "holder": "B1",
-            "change": "END",
             "at": 15.0
-          },
-          {
-            "state": "ach.in-own-barge-or-reef-zone",
-            "holder": "B1",
-            "change": "END",
-            "at": 15.0
-          },
-          {
-            "state": "ach.park",
-            "holder": "B1",
-            "change": "BEGIN",
-            "at": 18.0
           },
           {
             "state": "ach.coral-scored-in-auto",
@@ -628,218 +647,248 @@
             "at": 18.0
           },
           {
-            "state": "ach.in-own-barge-or-reef-zone",
-            "holder": "B1",
-            "change": "BEGIN",
-            "at": 18.0
-          },
-          {
             "state": "ach.branch-l4-holding-coral",
             "holder": "thing.branch-l4 blue 12",
             "change": "BEGIN",
-            "at": 27.9
+            "at": 38.7
           },
           {
             "state": "ach.park",
             "holder": "B1",
             "change": "END",
-            "at": 27.9
+            "at": 38.7
           },
           {
             "state": "ach.in-own-barge-or-reef-zone",
             "holder": "B1",
             "change": "END",
-            "at": 27.9
+            "at": 38.7
+          },
+          {
+            "state": "ach.park",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 42.9
+          },
+          {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 42.9
           },
           {
             "state": "ach.branch-l4-holding-coral",
             "holder": "thing.branch-l4 blue 1",
             "change": "BEGIN",
-            "at": 30.9
-          },
-          {
-            "state": "ach.park",
-            "holder": "B1",
-            "change": "BEGIN",
-            "at": 34.8
-          },
-          {
-            "state": "ach.in-own-barge-or-reef-zone",
-            "holder": "B1",
-            "change": "BEGIN",
-            "at": 34.8
+            "at": 47.7
           },
           {
             "state": "ach.park",
             "holder": "B1",
             "change": "END",
-            "at": 40.5
-          },
-          {
-            "state": "ach.park",
-            "holder": "B1",
-            "change": "BEGIN",
-            "at": 46.5
-          },
-          {
-            "state": "ach.branch-l4-holding-coral",
-            "holder": "thing.branch-l4 blue 3",
-            "change": "BEGIN",
-            "at": 59.1
-          },
-          {
-            "state": "ach.park",
-            "holder": "B1",
-            "change": "END",
-            "at": 59.1
+            "at": 47.7
           },
           {
             "state": "ach.in-own-barge-or-reef-zone",
             "holder": "B1",
             "change": "END",
-            "at": 59.1
-          },
-          {
-            "state": "ach.branch-l4-holding-coral",
-            "holder": "thing.branch-l4 blue 4",
-            "change": "BEGIN",
-            "at": 62.1
-          },
-          {
-            "state": "ach.in-own-barge-or-reef-zone",
-            "holder": "B1",
-            "change": "BEGIN",
-            "at": 62.1
-          },
-          {
-            "state": "ach.branch-l4-holding-coral",
-            "holder": "thing.branch-l4 blue 2",
-            "change": "BEGIN",
-            "at": 65.4
-          },
-          {
-            "state": "ach.branch-l4-holding-coral",
-            "holder": "thing.branch-l4 blue 5",
-            "change": "BEGIN",
-            "at": 70.5
-          },
-          {
-            "state": "ach.in-own-barge-or-reef-zone",
-            "holder": "B1",
-            "change": "END",
-            "at": 70.5
-          },
-          {
-            "state": "ach.branch-l4-holding-coral",
-            "holder": "thing.branch-l4 blue 6",
-            "change": "BEGIN",
-            "at": 73.8
+            "at": 47.7
           },
           {
             "state": "ach.branch-l4-holding-coral",
             "holder": "thing.branch-l4 blue 11",
             "change": "BEGIN",
-            "at": 78.3
+            "at": 51.0
+          },
+          {
+            "state": "ach.branch-l4-holding-coral",
+            "holder": "thing.branch-l4 blue 2",
+            "change": "BEGIN",
+            "at": 54.0
           },
           {
             "state": "ach.in-own-barge-or-reef-zone",
             "holder": "B1",
             "change": "BEGIN",
-            "at": 78.3
+            "at": 54.0
           },
           {
             "state": "ach.branch-l4-holding-coral",
             "holder": "thing.branch-l4 blue 10",
             "change": "BEGIN",
-            "at": 82.2
+            "at": 57.3
           },
           {
             "state": "ach.branch-l4-holding-coral",
-            "holder": "thing.branch-l4 blue 8",
+            "holder": "thing.branch-l4 blue 3",
             "change": "BEGIN",
-            "at": 86.4
+            "at": 60.6
+          },
+          {
+            "state": "ach.park",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 66.6
+          },
+          {
+            "state": "ach.branch-l4-holding-coral",
+            "holder": "thing.branch-l4 blue 4",
+            "change": "BEGIN",
+            "at": 73.5
+          },
+          {
+            "state": "ach.park",
+            "holder": "B1",
+            "change": "END",
+            "at": 73.5
+          },
+          {
+            "state": "ach.branch-l4-holding-coral",
+            "holder": "thing.branch-l4 blue 5",
+            "change": "BEGIN",
+            "at": 76.8
+          },
+          {
+            "state": "ach.branch-l4-holding-coral",
+            "holder": "thing.branch-l4 blue 6",
+            "change": "BEGIN",
+            "at": 80.7
+          },
+          {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "END",
+            "at": 80.7
           },
           {
             "state": "ach.branch-l4-holding-coral",
             "holder": "thing.branch-l4 blue 7",
             "change": "BEGIN",
-            "at": 90.9
+            "at": 85.5
           },
           {
-            "state": "ach.branch-l3-holding-coral",
-            "holder": "thing.branch-l3 blue 3",
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
             "change": "BEGIN",
-            "at": 96.0
+            "at": 85.5
           },
           {
-            "state": "ach.alliance-coral-l3",
-            "holder": "BLUE",
+            "state": "ach.branch-l4-holding-coral",
+            "holder": "thing.branch-l4 blue 8",
             "change": "BEGIN",
-            "at": 96.0
-          },
-          {
-            "state": "ach.branch-l3-holding-coral",
-            "holder": "thing.branch-l3 blue 4",
-            "change": "BEGIN",
-            "at": 99.3
-          },
-          {
-            "state": "ach.branch-l3-holding-coral",
-            "holder": "thing.branch-l3 blue 1",
-            "change": "BEGIN",
-            "at": 102.6
-          },
-          {
-            "state": "ach.branch-l3-holding-coral",
-            "holder": "thing.branch-l3 blue 5",
-            "change": "BEGIN",
-            "at": 106.2
-          },
-          {
-            "state": "ach.branch-l3-holding-coral",
-            "holder": "thing.branch-l3 blue 2",
-            "change": "BEGIN",
-            "at": 109.8
-          },
-          {
-            "state": "ach.branch-l3-holding-coral",
-            "holder": "thing.branch-l3 blue 12",
-            "change": "BEGIN",
-            "at": 113.4
+            "at": 89.7
           },
           {
             "state": "ach.branch-l3-holding-coral",
             "holder": "thing.branch-l3 blue 11",
             "change": "BEGIN",
-            "at": 116.7
+            "at": 93.9
+          },
+          {
+            "state": "ach.alliance-coral-l3",
+            "holder": "BLUE",
+            "change": "BEGIN",
+            "at": 93.9
+          },
+          {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "END",
+            "at": 93.9
+          },
+          {
+            "state": "ach.branch-l3-holding-coral",
+            "holder": "thing.branch-l3 blue 2",
+            "change": "BEGIN",
+            "at": 96.9
+          },
+          {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 96.9
           },
           {
             "state": "ach.branch-l3-holding-coral",
             "holder": "thing.branch-l3 blue 10",
             "change": "BEGIN",
-            "at": 120.0
+            "at": 100.5
           },
           {
             "state": "ach.branch-l3-holding-coral",
-            "holder": "thing.branch-l3 blue 9",
+            "holder": "thing.branch-l3 blue 1",
             "change": "BEGIN",
-            "at": 123.6
+            "at": 103.8
           },
           {
             "state": "ach.branch-l3-holding-coral",
-            "holder": "thing.branch-l3 blue 8",
+            "holder": "thing.branch-l3 blue 12",
             "change": "BEGIN",
-            "at": 127.8
+            "at": 108.9
+          },
+          {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "END",
+            "at": 108.9
+          },
+          {
+            "state": "ach.branch-l3-holding-coral",
+            "holder": "thing.branch-l3 blue 3",
+            "change": "BEGIN",
+            "at": 112.5
+          },
+          {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 112.5
+          },
+          {
+            "state": "ach.branch-l3-holding-coral",
+            "holder": "thing.branch-l3 blue 4",
+            "change": "BEGIN",
+            "at": 116.7
+          },
+          {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "END",
+            "at": 116.7
+          },
+          {
+            "state": "ach.branch-l3-holding-coral",
+            "holder": "thing.branch-l3 blue 5",
+            "change": "BEGIN",
+            "at": 119.7
+          },
+          {
+            "state": "ach.in-own-barge-or-reef-zone",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 119.7
           },
           {
             "state": "ach.branch-l3-holding-coral",
             "holder": "thing.branch-l3 blue 6",
             "change": "BEGIN",
-            "at": 132.9
+            "at": 123.6
           },
           {
             "state": "ach.branch-l3-holding-coral",
             "holder": "thing.branch-l3 blue 7",
+            "change": "BEGIN",
+            "at": 127.5
+          },
+          {
+            "state": "ach.branch-l3-holding-coral",
+            "holder": "thing.branch-l3 blue 9",
+            "change": "BEGIN",
+            "at": 132.6
+          },
+          {
+            "state": "ach.branch-l3-holding-coral",
+            "holder": "thing.branch-l3 blue 8",
             "change": "BEGIN",
             "at": 137.7
           },
@@ -906,7 +955,7 @@
             "fact": "conditions.1",
             "missing": "ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
-            "last": 90.9,
+            "last": 89.7,
             "ticks": 24
           },
           {
@@ -915,7 +964,7 @@
             "fact": "conditions.1",
             "missing": "ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
-            "last": 90.9,
+            "last": 89.7,
             "ticks": 24
           },
           {
@@ -943,7 +992,7 @@
             "missing": "ach.alliance-coral-l1: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 18.0,
             "last": 156.0,
-            "ticks": 33
+            "ticks": 32
           },
           {
             "test": "ach.coral-scored-in-auto",
@@ -952,7 +1001,7 @@
             "missing": "ach.branch-l2-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 18.0,
             "last": 156.0,
-            "ticks": 33
+            "ticks": 32
           },
           {
             "test": "ach.coral-scored-in-auto",
@@ -961,7 +1010,7 @@
             "missing": "ach.branch-l3-holding-coral: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 18.0,
             "last": 156.0,
-            "ticks": 33
+            "ticks": 32
           },
           {
             "test": "ach.leave-not-bypassed",
@@ -1230,8 +1279,8 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 10.9,
-            "ticks": 5
+            "last": 14.8,
+            "ticks": 6
           },
           {
             "test": "req.g401-stay-behind-hsl",
@@ -1239,8 +1288,8 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 10.9,
-            "ticks": 5
+            "last": 14.8,
+            "ticks": 6
           },
           {
             "test": "req.g401-stay-coral-station-area",
@@ -1248,8 +1297,8 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 10.9,
-            "ticks": 5
+            "last": 14.8,
+            "ticks": 6
           },
           {
             "test": "req.g401-stay-processor-area",
@@ -1257,8 +1306,8 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 10.9,
-            "ticks": 5
+            "last": 14.8,
+            "ticks": 6
           },
           {
             "test": "req.g401-stay-technician-area",
@@ -1266,8 +1315,8 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 10.9,
-            "ticks": 5
+            "last": 14.8,
+            "ticks": 6
           },
           {
             "test": "req.g413-a",
@@ -1276,15 +1325,6 @@
             "missing": "where the touch of B1 and preload-b1-1 is made",
             "first": 0.0,
             "last": 0.0,
-            "ticks": 1
-          },
-          {
-            "test": "req.g413-a",
-            "holder": "B1",
-            "fact": "demands.1",
-            "missing": "where the touch of B1 and st-algae-on-reef-blue-6 is made",
-            "first": 18.0,
-            "last": 18.0,
             "ticks": 1
           },
           {
@@ -1303,15 +1343,6 @@
             "missing": "where the touch of B1 and preload-b1-1 is made",
             "first": 0.0,
             "last": 0.0,
-            "ticks": 1
-          },
-          {
-            "test": "req.g413-a-chute",
-            "holder": "B1",
-            "fact": "demands.1",
-            "missing": "where the touch of B1 and st-algae-on-reef-blue-6 is made",
-            "first": 18.0,
-            "last": 18.0,
             "ticks": 1
           },
           {

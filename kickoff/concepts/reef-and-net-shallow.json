@@ -2,7 +2,7 @@
   "schema": "frc-design-kernel/concept@1",
   "id": "reef-and-net-shallow",
   "name": "Reef and Net (Shallow Cage Reach)",
-  "basis": "Reef-and-Net variant with 1.38 m hook reach targeting the 1.375 m SHALLOW CAGE under the 1.602 m NET.",
+  "basis": "Over-bumper intake and slower telescoping climber (4.5 s) variant of Reef-and-Net targeting the 1.375 m SHALLOW CAGE under the 1.602 m NET; anchors the over-bumper and climb-time trade-off comparison.",
   "body": {
     "frameLength": {
       "value": 0.7,
@@ -52,7 +52,7 @@
     "max": 51.5,
     "unit": "kg",
     "label": "assumed",
-    "basis": "Two mechanisms, climber and swerve: 90-99% of the 52.16 kg limit"
+    "basis": "Two mechanisms, telescoping climber and swerve: 90-99% of the 52.16 kg limit"
   },
   "drive": {
     "type": "swerve",
@@ -79,6 +79,7 @@
     {
       "id": "in",
       "face": "front",
+      "mount": "over-bumper",
       "pieces": [
         "coral"
       ],
@@ -86,13 +87,13 @@
         "value": 0.55,
         "unit": "m",
         "label": "assumed",
-        "basis": "Seeded front intake aperture"
+        "basis": "Over-bumper front intake aperture retained for comparison against flush under-bumper option"
       },
       "extension": {
         "value": 0.16,
         "unit": "m",
         "label": "assumed",
-        "basis": "Seeded intake deployment reach"
+        "basis": "Over-bumper intake deployment reach past bumper"
       },
       "headingTolerance": {
         "value": 40.0,
@@ -118,6 +119,7 @@
     {
       "id": "algae-in",
       "face": "front",
+      "mount": "over-bumper",
       "pieces": [
         "algae"
       ],
@@ -285,7 +287,7 @@
       "value": 4.5,
       "unit": "s",
       "label": "assumed",
-      "basis": "SHALLOW CAGE climb using extended elevator/hook"
+      "basis": "Slower telescoping SHALLOW CAGE climb retained to quantify mass/time trade-off against fast 1.8-2.5 s winch climbers"
     },
     "reachHeight": {
       "value": 1.38,
