@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0f2447">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23142f63'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M197.3 88H314.7A86 86 0 0 0 424 197.3V314.7A86 86 0 0 0 314.7 424H197.3A86 86 0 0 0 88 314.7V197.3A86 86 0 0 0 197.3 88ZM256 134Q286 226 378 256Q286 286 256 378Q226 286 134 256Q226 226 256 134Z'/%3E%3Cpath fill='%23ff8c42' d='M256 168Q270 242 344 256Q270 270 256 344Q242 270 168 256Q242 242 256 168Z'/%3E%3Cpath stroke='%23ff8c42' stroke-width='54' stroke-linecap='round' d='M86.3 145.7 145.7 86.3M366.3 86.3 425.7 145.7M425.7 366.3 366.3 425.7M145.7 425.7 86.3 366.3'/%3E%3C/svg%3E">
   <title>Kickoff &amp; Concept Workbench · Agent FRC</title>
   <style>/* Theme fonts embedded from Agent FRC. Latin subsets as distributed by Fontsource 5.2.5.
 
@@ -214,10 +214,8 @@ body{margin:0;background-color:var(--paper);background-image:radial-gradient(rgb
 a{color:var(--blue)}
 header.site-header{background:var(--navy);color:#ffffff;border-bottom:1px solid rgba(255,255,255,.12)}
 .site-bar{max-width:78rem;margin:0 auto;padding:0 clamp(14px,3vw,40px);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px 20px}
-.site-brand{display:inline-flex;align-items:center;gap:.65rem;font:700 18px/1 var(--body);letter-spacing:-.025em;color:#ffffff}
-.site-mark{display:flex;align-items:flex-end;gap:2px;transform:skew(-14deg)}
-.site-mark i{display:block;width:5px;height:14px;background:var(--accent)}
-.site-mark i:nth-child(2){height:20px}.site-mark i:nth-child(3){height:10px}
+.site-brand{display:inline-flex;white-space:nowrap;align-items:center;gap:.65rem;font:700 18px/1 var(--body);letter-spacing:-.025em;color:#ffffff}
+.site-mark{display:block;flex:none;width:32px;height:32px}
 .site-bar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .site-context{font:500 .74rem var(--mono);color:#c6d8ec;letter-spacing:.02em}
 .site-top-link{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:3px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#ffffff;text-decoration:none;font:600 .74rem var(--mono)}
@@ -529,7 +527,7 @@ a.cp-step:focus-visible{outline:2px solid var(--accent,#ff8c42);outline-offset:-
 <body>
   <header class="site-header">
     <div class="site-bar">
-      <span class="site-brand"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent FRC</span>
+      <span class="site-brand"><svg class="site-mark" viewBox="56 56 400 400" aria-hidden="true"><path fill='#fff' fill-rule='evenodd' d='M197.3 88H314.7A86 86 0 0 0 424 197.3V314.7A86 86 0 0 0 314.7 424H197.3A86 86 0 0 0 88 314.7V197.3A86 86 0 0 0 197.3 88ZM256 134Q286 226 378 256Q286 286 256 378Q226 286 134 256Q226 226 256 134Z'/><path fill='#ff8c42' d='M256 168Q270 242 344 256Q270 270 256 344Q242 270 168 256Q242 242 256 168Z'/><path stroke='#ff8c42' stroke-width='54' stroke-linecap='round' d='M86.3 145.7 145.7 86.3M366.3 86.3 425.7 145.7M425.7 366.3 366.3 425.7M145.7 425.7 86.3 366.3'/></svg>Agent FRC</span>
       <div class="site-bar-right">
         <span class="site-context">Kickoff &amp; conceptual design · In progress</span>
         
