@@ -1,16 +1,16 @@
 {
   "schema": "agent-frc/kickoff-candidate-pool@1",
   "status": "approved",
-  "recordedAt": "2026-12-31T19:44:49.587Z",
+  "recordedAt": "2026-12-31T22:41:21.955294Z",
   "actor": {
     "kind": "students",
     "who": "2025 Strategy Subteam"
   },
   "upstreamRoleSelection": {
     "file": "role-selection.json",
-    "sha256": "19fd7064851bcf49e0e99b4694dd0b7e32c02af4e7fbec6f007d7b3b716c4d94"
+    "sha256": "a3cc3ddfe17d75992095e74e28a5db3617effdec7ff4f7348057b6a6a147f0b9"
   },
-  "rationale": "Locked 6 concept-checked (6/6 valid & feasible on kernel 41c9d3dc) candidates comparing flush zero-extension under-bumper intakes vs over-bumper arms, fast winch DEEP CAGE (1.8-2.2 s) vs slower telescoping SHALLOW CAGE (4.5 s), CORAL-fast vs ALGAE-first hybrids, dedicated specialists, and median-reference baseline control.",
+  "rationale": "Locked 6 concept-checked (6/6 valid & feasible on kernel f9e87f9) candidates comparing flush zero-extension under-bumper intakes vs over-bumper arms, fast winch DEEP CAGE (1.8-2.2 s) vs slower telescoping SHALLOW CAGE (4.5 s), CORAL-fast vs ALGAE-first hybrids, dedicated specialists, and median-reference baseline control.",
   "candidates": [
     {
       "id": "reef-and-net",

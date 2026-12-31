@@ -2637,7 +2637,18 @@
             -0.702,
             0.689
           ]
-        ]
+        ],
+        "awardIds": [
+          "award.deep-cage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 12.0
+        },
+        "minReachHeightM": 0.5,
+        "levelRank": 1
       },
       {
         "key": "thing.cage blue 2",
@@ -2648,20 +2659,31 @@
         "targetXYZ": [
           0.0,
           -2.143,
-          1.375
+          0.689
         ],
         "endsXYZ": [
           [
             0.0,
             -2.493,
-            1.375
+            0.689
           ],
           [
             0.0,
             -1.793,
-            1.375
+            0.689
           ]
-        ]
+        ],
+        "awardIds": [
+          "award.deep-cage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 12.0
+        },
+        "minReachHeightM": 0.5,
+        "levelRank": 1
       },
       {
         "key": "thing.cage blue 3",
@@ -2685,55 +2707,18 @@
             -2.891,
             0.689
           ]
-        ]
-      },
-      {
-        "key": "thing.cage-chain blue 1",
-        "approachXY": [
-          0.688,
-          -0.925
         ],
-        "targetXYZ": [
-          -0.0,
-          -1.053,
-          1.428
+        "awardIds": [
+          "award.deep-cage"
         ],
-        "endsXYZ": [
-          [
-            -0.0,
-            -1.403,
-            1.428
-          ],
-          [
-            -0.0,
-            -0.703,
-            1.428
-          ]
-        ]
-      },
-      {
-        "key": "thing.cage-chain blue 3",
-        "approachXY": [
-          0.609,
-          -2.888
+        "periods": [
+          "TELEOP"
         ],
-        "targetXYZ": [
-          0.0,
-          -3.234,
-          1.428
-        ],
-        "endsXYZ": [
-          [
-            0.0,
-            -3.584,
-            1.428
-          ],
-          [
-            0.0,
-            -2.884,
-            1.428
-          ]
-        ]
+        "pointsByPeriod": {
+          "TELEOP": 12.0
+        },
+        "minReachHeightM": 0.5,
+        "levelRank": 1
       }
     ],
     "RED": [
@@ -2759,7 +2744,18 @@
             1.403,
             0.689
           ]
-        ]
+        ],
+        "awardIds": [
+          "award.deep-cage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 12.0
+        },
+        "minReachHeightM": 0.5,
+        "levelRank": 1
       },
       {
         "key": "thing.cage red 2",
@@ -2770,20 +2766,31 @@
         "targetXYZ": [
           -0.007,
           2.136,
-          1.375
+          0.689
         ],
         "endsXYZ": [
           [
             -0.007,
             1.786,
-            1.375
+            0.689
           ],
           [
             -0.007,
             2.486,
-            1.375
+            0.689
           ]
-        ]
+        ],
+        "awardIds": [
+          "award.deep-cage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 12.0
+        },
+        "minReachHeightM": 0.5,
+        "levelRank": 1
       },
       {
         "key": "thing.cage red 3",
@@ -2807,55 +2814,18 @@
             3.577,
             0.689
           ]
-        ]
-      },
-      {
-        "key": "thing.cage-chain red 1",
-        "approachXY": [
-          -0.688,
-          0.925
         ],
-        "targetXYZ": [
-          0.0,
-          1.052,
-          1.428
+        "awardIds": [
+          "award.deep-cage"
         ],
-        "endsXYZ": [
-          [
-            0.0,
-            0.702,
-            1.428
-          ],
-          [
-            0.0,
-            1.402,
-            1.428
-          ]
-        ]
-      },
-      {
-        "key": "thing.cage-chain red 3",
-        "approachXY": [
-          -0.609,
-          2.888
+        "periods": [
+          "TELEOP"
         ],
-        "targetXYZ": [
-          0.0,
-          3.234,
-          1.428
-        ],
-        "endsXYZ": [
-          [
-            0.0,
-            2.884,
-            1.428
-          ],
-          [
-            0.0,
-            3.584,
-            1.428
-          ]
-        ]
+        "pointsByPeriod": {
+          "TELEOP": 12.0
+        },
+        "minReachHeightM": 0.5,
+        "levelRank": 1
       }
     ]
   },

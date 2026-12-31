@@ -2981,30 +2981,30 @@
     "targetXYZ": [
      0.0,
      -2.143,
-     1.375
+     0.689
     ],
     "endsXYZ": [
      [
       0.0,
       -2.493,
-      1.375
+      0.689
      ],
      [
       0.0,
       -1.793,
-      1.375
+      0.689
      ]
     ],
     "awardIds": [
-     "award.shallow-cage"
+     "award.deep-cage"
     ],
     "periods": [
      "TELEOP"
     ],
     "pointsByPeriod": {
-     "TELEOP": 6.0
+     "TELEOP": 12.0
     },
-    "minReachHeightM": 0.9,
+    "minReachHeightM": 0.5,
     "levelRank": 1
    }
   ],
@@ -3088,30 +3088,30 @@
     "targetXYZ": [
      -0.007,
      2.136,
-     1.375
+     0.689
     ],
     "endsXYZ": [
      [
       -0.007,
       1.786,
-      1.375
+      0.689
      ],
      [
       -0.007,
       2.486,
-      1.375
+      0.689
      ]
     ],
     "awardIds": [
-     "award.shallow-cage"
+     "award.deep-cage"
     ],
     "periods": [
      "TELEOP"
     ],
     "pointsByPeriod": {
-     "TELEOP": 6.0
+     "TELEOP": 12.0
     },
-    "minReachHeightM": 0.9,
+    "minReachHeightM": 0.5,
     "levelRank": 1
    }
   ]

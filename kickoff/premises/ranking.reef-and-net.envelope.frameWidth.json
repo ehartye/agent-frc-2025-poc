@@ -1,6 +1,6 @@
 {
   "id": "ranking.reef-and-net.envelope.frameWidth",
-  "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+  "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
   "scenarioId": "ranking",
   "phase": "conceptual-design",
   "source": {

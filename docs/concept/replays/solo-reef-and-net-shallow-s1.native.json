@@ -237,7 +237,7 @@
                   "count": 1
                 },
                 {
-                  "achievement": "ach.on-deep-cage",
+                  "achievement": "ach.on-shallow-cage",
                   "period": "period.teleop",
                   "robot": 1,
                   "count": 1
@@ -313,8 +313,8 @@
             "BLUE": {
               "match_points": {
                 "q": "Points",
-                "si": 163.0,
-                "num": 163,
+                "si": 157.0,
+                "num": 157,
                 "den": 1,
                 "base": "match points",
                 "shown": "match points"
@@ -364,13 +364,13 @@
               "result": "WIN",
               "lines": [
                 {
-                  "row": "award.deep-cage",
-                  "term": "off-the-ground via deep CAGE",
-                  "label": "off-the-ground via deep CAGE",
+                  "row": "award.shallow-cage",
+                  "term": "off-the-ground via shallow CAGE",
+                  "label": "off-the-ground via shallow CAGE",
                   "amount": {
                     "q": "Points",
-                    "si": 12.0,
-                    "num": 12,
+                    "si": 6.0,
+                    "num": 6,
                     "den": 1,
                     "base": "match points",
                     "shown": "match points"
@@ -594,7 +594,7 @@
             "officials_call": false
           },
           {
-            "achievement": "ach.on-deep-cage",
+            "achievement": "ach.on-shallow-cage",
             "alliance": "BLUE",
             "robot": "B1",
             "period": "period.teleop",
@@ -608,14 +608,14 @@
         ],
         "timeline": [
           {
-            "state": "ach.cage-deep",
-            "holder": "thing.cage blue 1",
+            "state": "ach.cage-shallow",
+            "holder": "thing.cage blue 2",
             "change": "BEGIN",
             "at": 0.0
           },
           {
             "state": "ach.cage-deep",
-            "holder": "thing.cage blue 2",
+            "holder": "thing.cage blue 1",
             "change": "BEGIN",
             "at": 0.0
           },
@@ -992,7 +992,7 @@
             "at": 153.0
           },
           {
-            "state": "ach.on-deep-cage",
+            "state": "ach.on-shallow-cage",
             "holder": "B1",
             "change": "BEGIN",
             "at": 153.0

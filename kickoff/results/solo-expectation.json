@@ -135,11 +135,11 @@
         92.5,
         171.9
       ],
-      "actualTotalPts": 163,
-      "deltaPts": 30.8,
+      "actualTotalPts": 157,
+      "deltaPts": 24.8,
       "autoPts": 23,
-      "teleopPts": 140,
-      "climbPts": 12,
+      "teleopPts": 134,
+      "climbPts": 6,
       "humanPts": 0,
       "captured": 34,
       "shots": 34,
@@ -162,7 +162,7 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 163.0 pts vs expected 132.2 [92.5, 171.9] (direct)."
+      "explanation": "PASS: actual 157.0 pts vs expected 132.2 [92.5, 171.9] (direct)."
     },
     {
       "runId": "solo-algae-net-specialist-s2",
