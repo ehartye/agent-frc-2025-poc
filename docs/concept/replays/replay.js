@@ -220,6 +220,35 @@
     return JSON.parse(new TextDecoder().decode(raw));
   }
 
+  async function decodeGlbBytes(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    if (u8.length >= 2 && u8[0] === 0x1f && u8[1] === 0x8b) {
+      if (typeof DecompressionStream === 'undefined') throw Error('Browser lacks DecompressionStream for .glb.gz');
+      const stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    return u8;
+  }
+
+  async function fetchFieldGlbWithFallback(run, manifest, validCadSha, { signal, onProgress } = {}) {
+    const candidates = [
+      run?.fieldGlb ? assetUrl(run.fieldGlb) : (manifest?.fieldGlb ? assetUrl(manifest.fieldGlb) : null),
+      validCadSha ? '../../field-cache/' + validCadSha + '/viewer-field.glb.gz' : null,
+      validCadSha ? './field-cache/' + validCadSha + '/viewer-field.glb.gz' : null,
+      validCadSha ? '/__field-cache/' + validCadSha + '/viewer-field.glb' : null,
+    ].filter(Boolean);
+    const urls = [...new Set(candidates)];
+    for (const url of urls) {
+      try {
+        const res = await fetchBytesWithProgress(url, { signal, onProgress });
+        if (res && res.ok && res.bytes && res.bytes.length >= 20) return res;
+      } catch (err) {
+        if (err?.name === 'AbortError') throw err;
+      }
+    }
+    return null;
+  }
+
   async function fetchTraceWithFallback(tracePath, { signal, onProgress } = {}) {
     const primary = await fetchBytesWithProgress(assetUrl(tracePath), { signal, onProgress });
     if (primary.ok || !String(tracePath || '').endsWith('.trace.json.gz')) {
@@ -542,8 +571,23 @@
 
   function canonicalAllianceToken(raw) {
     const tok = String(raw ?? '').trim().toLowerCase();
-    if (!tok || tok === 'not_applicable' || tok === 'na' || tok === 'null' || tok === 'undefined') return 'none';
+    if (!tok || tok === 'neutral' || tok === 'not_applicable' || tok === 'na' || tok === 'null' || tok === 'undefined') return 'none';
     return tok;
+  }
+
+  function bareWorldThing(raw) {
+    return String(raw ?? '').trim().toLowerCase().replace(/^(?:thing|zone)\./, '');
+  }
+
+  function shouldSkipWorldMesh(m, coveredKeys, coveredThingSides) {
+    if (m?.body !== 'world') return true;
+    const bareThing = bareWorldThing(m?.thing || m?.name);
+    if (String(m?.kind || '').toLowerCase() === 'carpet' || bareThing === 'carpet') return true;
+    const alTok = canonicalAllianceToken(m?.alliance);
+    const hasSpaceName = String(m?.name || '').includes(' ');
+    if (coveredKeys && (coveredKeys.has(normalizeWorldItemKey(m)) || (bareThing && !hasSpaceName && coveredKeys.has(`${bareThing} ${alTok} 1`)))) return true;
+    if (coveredThingSides && !hasSpaceName && (coveredThingSides.has(normalizeWorldThingSide(m)) || (bareThing && coveredThingSides.has(`${bareThing} ${alTok}`)))) return true;
+    return false;
   }
 
   function normalizeWorldItemKey(m) {
@@ -636,9 +680,13 @@
         ofName = m[1];
         al = canonicalAllianceToken(m[2]);
         const copy = m[3];
-        itemKey = `${ofName.toLowerCase()} ${al} ${copy}`;
+        const ofLower = ofName.toLowerCase();
+        const bareOf = bareWorldThing(ofLower);
+        itemKey = `${ofLower} ${al} ${copy}`;
         coveredKeys.add(itemKey);
-        coveredThingSides.add(`${ofName.toLowerCase()} ${al}`);
+        coveredKeys.add(`${bareOf} ${al} ${copy}`);
+        coveredThingSides.add(`${ofLower} ${al}`);
+        coveredThingSides.add(`${bareOf} ${al}`);
       }
       const ofLower = ofName.toLowerCase();
       const isCarpet = ofLower.includes('carpet') || ofLower.endsWith('.floor');
@@ -1630,9 +1678,7 @@
     const coveredKeys = activeFieldGlb?.coveredKeys || null;
     const coveredThingSides = activeFieldGlb?.coveredThingSides || null;
     for (const m of trace.viewerMeshes || []) {
-      if (m.body !== 'world') continue;
-      if (coveredKeys && coveredKeys.has(normalizeWorldItemKey(m))) continue;
-      if (coveredThingSides && !String(m?.name || '').includes(' ') && coveredThingSides.has(normalizeWorldThingSide(m))) continue;
+      if (shouldSkipWorldMesh(m, coveredKeys, coveredThingSides)) continue;
       const key = classifyWorldGroup(m);
       let span = null;
       if (Boolean(m.traversable) && Array.isArray(m.plan) && Array.isArray(m.band)) {
@@ -3747,10 +3793,7 @@
           if (err?.name === 'AbortError') throw err;
           return null;
         }) : Promise.resolve(null),
-        needGlbFetch ? fetchBytesWithProgress('/__field-cache/' + validCadSha + '/viewer-field.glb', { signal, onProgress: reportStream(2) }).catch(err => {
-          if (err?.name === 'AbortError') throw err;
-          return null;
-        }) : Promise.resolve(null),
+        needGlbFetch ? fetchFieldGlbWithFallback(run, manifest, validCadSha, { signal, onProgress: reportStream(2) }) : Promise.resolve(null),
       ]);
       if (seq !== activeLoadSeq || signal?.aborted) return;
       if (!traceRes.ok) throw Error(`HTTP ${traceRes.status} loading ${run.trace}`);
@@ -3784,7 +3827,8 @@
           activeFieldGlb = fieldGlbCache.get(validCadSha);
         } else if (glbRes && glbRes.ok && glbRes.bytes) {
           try {
-            const ab = glbRes.bytes.buffer.slice(glbRes.bytes.byteOffset, glbRes.bytes.byteOffset + glbRes.bytes.byteLength);
+            const rawGlb = await decodeGlbBytes(glbRes.bytes);
+            const ab = rawGlb.buffer.slice(rawGlb.byteOffset, rawGlb.byteOffset + rawGlb.byteLength);
             const parsed = parseFieldGlb(ab, trace.viewerMeshes);
             activeFieldGlb = uploadFieldGlb(parsed);
             fieldGlbCache.set(validCadSha, activeFieldGlb);
@@ -4195,6 +4239,9 @@
     buildRampPrismMesh,
     classifyWorldGroup,
     parseFieldGlb,
+    canonicalAllianceToken,
+    bareWorldThing,
+    shouldSkipWorldMesh,
     lookupScoreTimeline,
     lookupRankingPointsTimeline,
     formatClimbBadges,
@@ -4215,6 +4262,8 @@
     rayHitsAabb,
     expectedDecodedBytes,
     decodeTraceBytes,
+    decodeGlbBytes,
+    fetchFieldGlbWithFallback,
     fetchTraceWithFallback,
     formatTransferProgress,
     humanizeStudyId,

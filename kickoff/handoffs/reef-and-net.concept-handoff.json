@@ -1,14 +1,14 @@
 {
   "schema": "agent-frc/concept-handoff@1",
   "handoffId": "ch-reef-and-net-638adbd15d",
-  "createdAt": "2026-12-31T08:08:04.420Z",
+  "createdAt": "2027-01-01T16:15:19.302Z",
   "origin": {
     "mode": "promoted",
     "selectionFile": "kickoff/concept-selection.json",
     "studyId": "ranking",
     "candidateId": "reef-and-net",
     "architectureName": "Reef and Net",
-    "basis": "Selected reef-and-net as the 2025 REEFSCAPE conceptual design winner on kernel bbce5459 (CP1->CP3b approved, 0 checkpointWarnings): statistically separated #1 in 5-context ranking (+13.63 mean margin, 95% CI [+7.79, +19.48], worst -1.17 vs -35.33 for #2 l4-express, 4.033 mean RP, fragile=false, 0 violations; weak +19.17, mid +36.83, strong -1.17, emergent-champion-mirror +1.00, emergent-best-counter +12.33), #1 in 3D MuJoCo solo-scoring (+161.33 mean margin with algae-cycler.json, strictQc=true, 12/12 qcPassed, soloExpectation 4/4 allPassed). Four of 120 kinematic ranking trials flagged pre-existing path oscillation / defend_shadow stalls (low-reef-sprinter weak s2/s3/s6, reef-and-net emergent-best-counter B3 s4). Primary preliminary-design premise to hold and prototype first: the 47.0-51.5 kg mass envelope (0.66 kg margin under the 52.16 kg limit.r103 cap) alongside dual-stream CORAL + REEF ALGAE packaging.",
+    "basis": "Selected reef-and-net as the #1 leader (meanMargin +51.13, tiebreak worstMargin -7.33 vs -17.50, meanRp 3.700 vs 3.500, 0 focal QC failures) of the 2025 REEFSCAPE Wave 2 refresh (agent-frc v0.231.0, kernel e57861d, CP1-CP3b approved, 7 candidates including bi-directional reef-and-net-bidir with outputs[].faces front/back, soloFoundation.verified=true, 7/7 soloExpectation allPassed=true, totalViolations=0): reef-and-net (+51.13, worst -7.33, RP 3.700), algae-net-specialist (+51.13, worst -17.50, RP 3.500, pareto=true), reef-and-net-bidir (+50.87, best worstMargin -6.00, RP 3.600, paired gap +0.267 ± 2.065, t=0.129, #2 in 3D solo @ 162.67), l4-express (+45.67, worst -32.33, RP 3.700, pareto=true, paired gap +5.467 ± 3.878, t=1.410), reef-and-net-shallow (+45.50, worst -12.00, paired gap +5.633 ± 1.896, t=2.971 separated), low-reef-sprinter (+44.53, worst -32.67, pareto=true, paired gap +6.600 ± 4.213, t=1.567), and median-reference (+39.30, worst -36.33, paired gap +11.833 ± 3.719, t=3.182 separated). Statistical status: pareto-co-leaders (leaderSeparatedFromRunnerUp=false; 5 paired-t co-leaders including #3 reef-and-net-bidir).",
     "actor": {
       "kind": "students",
       "who": "2025 Strategy Subteam"
@@ -23,7 +23,7 @@
     "schema": "frc-design-kernel/concept@1",
     "id": "reef-and-net",
     "name": "Reef and Net",
-    "basis": "CORAL on every level plus REEF ALGAE pulled and placed in the NET or PROCESSOR, and a DEEP CAGE climb.",
+    "basis": "Dual-stream CORAL (L1-L4) plus REEF ALGAE (NET/PROCESSOR) hybrid with flush under-bumper CORAL intake, over-bumper REEF ALGAE arm, and fast winch DEEP CAGE climb (pre-2025 fast climb band 1.8-2.5 s).",
     "body": {
       "frameLength": {
         "value": 0.7,
@@ -69,28 +69,28 @@
       }
     },
     "mass": {
-      "min": 47,
+      "min": 47.5,
       "max": 51.5,
       "unit": "kg",
       "label": "assumed",
-      "basis": "Two mechanisms, climber and swerve: 90-99% of the 52.16 kg limit"
+      "basis": "Two mechanisms, fast winch climber and swerve: 91-99% of the 52.16 kg limit"
     },
     "drive": {
       "type": "swerve",
       "topSpeed": {
-        "value": 4,
+        "value": 4.3,
         "unit": "m/s",
         "label": "assumed",
-        "basis": "Heavier robot (47-51.5 kg) with two mechanisms on the elevator"
+        "basis": "Heavy dual-mechanism robot (47.5-51.5 kg); sits slightly below pre-2025 drive-speed p25 (4.47 m/s) due to high CG"
       },
       "accel": {
-        "value": 4.2,
+        "value": 4.6,
         "unit": "m/s2",
         "label": "assumed",
-        "basis": "Conservative acceleration for high-CG two-mechanism robot"
+        "basis": "Moderate acceleration for tall two-mechanism robot"
       },
       "rotation": {
-        "value": 240,
+        "value": 260,
         "unit": "deg/s",
         "label": "assumed",
         "basis": "Conservative yaw rate for tall two-mechanism robot"
@@ -100,20 +100,21 @@
       {
         "id": "in",
         "face": "front",
+        "mount": "under-bumper",
         "pieces": [
           "coral"
         ],
         "width": {
-          "value": 0.55,
+          "value": 0.58,
           "unit": "m",
           "label": "assumed",
-          "basis": "Seeded front intake aperture"
+          "basis": "Wide flush under-bumper CORAL intake aperture inside frame rail slot"
         },
         "extension": {
-          "value": 0.16,
+          "value": 0,
           "unit": "m",
           "label": "assumed",
-          "basis": "Seeded intake deployment reach"
+          "basis": "Zero-extension under-bumper pass-through intake stays inside bumper perimeter"
         },
         "headingTolerance": {
           "value": 40,
@@ -122,10 +123,10 @@
           "basis": "Seeded acquisition heading tolerance"
         },
         "secondsPerPiece": {
-          "value": 0.3,
+          "value": 0.25,
           "unit": "s",
           "label": "assumed",
-          "basis": "Seeded intake acquisition cadence"
+          "basis": "Fast flush roller pass-through CORAL pickup"
         },
         "requiresStop": false,
         "acquireHeight": {
@@ -139,6 +140,7 @@
       {
         "id": "algae-in",
         "face": "front",
+        "mount": "over-bumper",
         "pieces": [
           "algae"
         ],
@@ -152,7 +154,7 @@
           "value": 0.2,
           "unit": "m",
           "label": "assumed",
-          "basis": "Algae arm deploys past the bumper to the REEF"
+          "basis": "Over-bumper algae arm deploys past the bumper to extract ALGAE from the REEF"
         },
         "headingTolerance": {
           "value": 30,
@@ -161,7 +163,7 @@
           "basis": "Square up to the REEF face"
         },
         "secondsPerPiece": {
-          "value": 0.6,
+          "value": 0.55,
           "unit": "s",
           "label": "assumed",
           "basis": "Pull an ALGAE off the REEF"
@@ -192,10 +194,10 @@
         }
       },
       "transferTime": {
-        "value": 0.65,
+        "value": 0.45,
         "unit": "s",
         "label": "assumed",
-        "basis": "Internal CORAL/ALGAE handoff latency on shared two-mechanism carriage"
+        "basis": "Streamlined CORAL/ALGAE handoff latency within pre-2025 transfer-time p75 (0.50 s)"
       }
     },
     "outputs": [
@@ -207,7 +209,7 @@
           "coral"
         ],
         "secondsPerPiece": {
-          "value": 0.35,
+          "value": 0.3,
           "unit": "s",
           "label": "assumed",
           "basis": "Fast coral spit-roller placement"
@@ -256,14 +258,14 @@
           "algae"
         ],
         "secondsPerPiece": {
-          "value": 0.6,
+          "value": 0.5,
           "unit": "s",
           "label": "assumed",
           "basis": "Algae arm flick into the NET or PROCESSOR"
         },
         "requiresStop": true,
         "successFraction": {
-          "value": 0.92,
+          "value": 0.94,
           "unit": "1",
           "label": "assumed",
           "basis": "NET/PROCESSOR placement reliability"
@@ -290,10 +292,10 @@
             "basis": "Arm spans PROCESSOR (0.43 m) through NET (2.20 m)"
           },
           "liftRate": {
-            "value": 2.4,
+            "value": 2.5,
             "unit": "m/s",
             "label": "assumed",
-            "basis": "Shared elevator"
+            "basis": "Shared high-speed elevator"
           }
         }
       }
@@ -303,10 +305,10 @@
     },
     "endgame": {
       "climbTime": {
-        "value": 4.5,
+        "value": 2.2,
         "unit": "s",
         "label": "assumed",
-        "basis": "DEEP CAGE winch climb; extra mass slows it"
+        "basis": "Fast DEEP CAGE winch/hook climb calibrated to pre-2025 fast climb band (1.8-2.5 s; team p25 2.5 s)"
       },
       "reachHeight": {
         "value": 0.75,
@@ -319,7 +321,7 @@
   "premises": [
     {
       "id": "ranking.reef-and-net.envelope.stowedHeight",
-      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
       "scenarioId": "ranking",
       "phase": "conceptual-design",
       "source": {
@@ -347,7 +349,7 @@
     },
     {
       "id": "ranking.reef-and-net.envelope.maxHeight",
-      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
       "scenarioId": "ranking",
       "phase": "conceptual-design",
       "source": {
@@ -375,7 +377,7 @@
     },
     {
       "id": "ranking.reef-and-net.envelope.frameLength",
-      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
       "scenarioId": "ranking",
       "phase": "conceptual-design",
       "source": {
@@ -403,7 +405,7 @@
     },
     {
       "id": "ranking.reef-and-net.envelope.frameWidth",
-      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
       "scenarioId": "ranking",
       "phase": "conceptual-design",
       "source": {
@@ -431,7 +433,7 @@
     },
     {
       "id": "ranking.reef-and-net.envelope.maxReach",
-      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
       "scenarioId": "ranking",
       "phase": "conceptual-design",
       "source": {
@@ -459,7 +461,7 @@
     },
     {
       "id": "ranking.reef-and-net.storage.capacity.coral",
-      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
       "scenarioId": "ranking",
       "phase": "conceptual-design",
       "source": {
@@ -488,7 +490,7 @@
     },
     {
       "id": "ranking.reef-and-net.storage.capacity.algae",
-      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
       "scenarioId": "ranking",
       "phase": "conceptual-design",
       "source": {
@@ -517,14 +519,14 @@
     },
     {
       "id": "ranking.reef-and-net.massKg",
-      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional-weak-partners, regional-mid, strong-opponents, emergent-champion-mirror, emergent-best-counter.",
+      "scenario": "reef-and-net as the focal blue robot in concept study ranking, contexts regional, strong-opponents, emergent-champion-mirror, best-counter, playoff-defense-pressure.",
       "scenarioId": "ranking",
       "phase": "conceptual-design",
       "source": {
         "file": "kickoff/concept-selection.json"
       },
       "category": "mass",
-      "basis": "Mass range 47–51.5 kg (47–51.5 kg), labelled assumed, from the concept document: Two mechanisms, climber and swerve: 90-99% of the 52.16 kg limit. The drive and rate assumptions of reef-and-net were made for a robot at most 51.5 kg.",
+      "basis": "Mass range 47.5–51.5 kg (47.5–51.5 kg), labelled assumed, from the concept document: Two mechanisms, fast winch climber and swerve: 91-99% of the 52.16 kg limit. The drive and rate assumptions of reef-and-net were made for a robot at most 51.5 kg.",
       "unit": "kg",
       "interfaces": [
         "robot"
@@ -539,7 +541,7 @@
       "betterDirection": "lower",
       "base": 51.5,
       "authored": {
-        "min": 47,
+        "min": 47.5,
         "max": 51.5,
         "unit": "kg"
       }

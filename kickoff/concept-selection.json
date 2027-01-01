@@ -1,14 +1,14 @@
 {
   "schema": "agent-frc/concept-selection@1",
   "selected": "reef-and-net",
-  "basis": "Selected reef-and-net as the #1 leader (meanMargin +51.13, tiebreak worstMargin -7.33 vs -17.50, meanRp 3.700 vs 3.500, 0 focal QC failures) of the 2025 REEFSCAPE Option B Wave 3 rerun (agent-frc v0.229.1, kernel bdb1be7, CP1-CP3b approved, 7 candidates including bi-directional reef-and-net-bidir with outputs[].faces front/back populating the multi-face coverage cell, soloFoundation.verified=true, 7/7 soloExpectation allPassed=true, totalViolations=0): reef-and-net (+51.13, worst -7.33, RP 3.700, award.deep-cage=35.6), algae-net-specialist (+51.13, worst -17.50, RP 3.500, pareto=true at 50.0 kg), reef-and-net-bidir (+50.87, best worstMargin -6.00, RP 3.600, award.deep-cage=36.0, multiFaceOutput=true with outputPorts=2, 52.0 kg trimmed from 53.0 kg for R103 +0.163 kg margin, #2 in 3D solo @ 162.67), l4-express (+45.67, worst -32.33, RP 3.700, pareto=true), reef-and-net-shallow (+45.50, worst -12.00, deep=24.0 + shallow=5.8), low-reef-sprinter (+44.53, worst -32.67, pareto=true at 45.0 kg), and median-reference (+39.30, worst -36.33). Statistical status: pareto-co-leaders (leaderSeparatedFromRunnerUp=false; 3 Pareto co-leaders: algae-net-specialist, l4-express, low-reef-sprinter).",
+  "basis": "Selected reef-and-net as the #1 leader (meanMargin +51.13, tiebreak worstMargin -7.33 vs -17.50, meanRp 3.700 vs 3.500, 0 focal QC failures) of the 2025 REEFSCAPE Wave 2 refresh (agent-frc v0.231.0, kernel e57861d, CP1-CP3b approved, 7 candidates including bi-directional reef-and-net-bidir with outputs[].faces front/back, soloFoundation.verified=true, 7/7 soloExpectation allPassed=true, totalViolations=0): reef-and-net (+51.13, worst -7.33, RP 3.700), algae-net-specialist (+51.13, worst -17.50, RP 3.500, pareto=true), reef-and-net-bidir (+50.87, best worstMargin -6.00, RP 3.600, paired gap +0.267 ± 2.065, t=0.129, #2 in 3D solo @ 162.67), l4-express (+45.67, worst -32.33, RP 3.700, pareto=true, paired gap +5.467 ± 3.878, t=1.410), reef-and-net-shallow (+45.50, worst -12.00, paired gap +5.633 ± 1.896, t=2.971 separated), low-reef-sprinter (+44.53, worst -32.67, pareto=true, paired gap +6.600 ± 4.213, t=1.567), and median-reference (+39.30, worst -36.33, paired gap +11.833 ± 3.719, t=3.182 separated). Statistical status: pareto-co-leaders (leaderSeparatedFromRunnerUp=false; 5 paired-t co-leaders including #3 reef-and-net-bidir).",
   "actor": {
     "kind": "students",
     "who": "2025 Strategy Subteam"
   },
   "results": {
     "file": "kickoff/results/ranking.json",
-    "sha256": "07d4aeb42d1a17502be51f617e6fc5aba8a526f6efed0dbee105498fae195257"
+    "sha256": "55fd6438227f5b875bcd27de9893babd3323e243534487dee6444813922e6eb5"
   },
   "concept": {
     "id": "reef-and-net",
@@ -21,6 +21,25 @@
   "leaderDecidedBy": "worstMargin",
   "statisticalStatus": "pareto-co-leaders",
   "coLeaders": [
+    {
+      "id": "reef-and-net",
+      "concept": "reef-and-net",
+      "rank": 1,
+      "meanMargin": 51.1333333333,
+      "worstMargin": -7.33333333333,
+      "meanRp": 3.7,
+      "pairedSE": 16.753,
+      "marginCI95": [
+        16.863,
+        85.403
+      ],
+      "pareto": false,
+      "featureCount": 4,
+      "turret": false,
+      "massLbMax": 113.538065025,
+      "pairedGapFromLeader": 0,
+      "pairedGapSE": 0
+    },
     {
       "id": "algae-net-specialist",
       "concept": "algae-net-specialist",
@@ -36,7 +55,28 @@
       "pareto": true,
       "featureCount": 4,
       "turret": false,
-      "massLbMax": 110.231131092
+      "massLbMax": 110.231131092,
+      "pairedGapFromLeader": 0,
+      "pairedGapSE": 2.357
+    },
+    {
+      "id": "reef-and-net-bidir",
+      "concept": "reef-and-net-bidir",
+      "rank": 3,
+      "meanMargin": 50.8666666667,
+      "worstMargin": -6,
+      "meanRp": 3.6,
+      "pairedSE": 17.393,
+      "marginCI95": [
+        15.288,
+        86.446
+      ],
+      "pareto": false,
+      "featureCount": 4,
+      "turret": false,
+      "massLbMax": 114.640376336,
+      "pairedGapFromLeader": 0.267,
+      "pairedGapSE": 2.065
     },
     {
       "id": "l4-express",
@@ -53,7 +93,9 @@
       "pareto": true,
       "featureCount": 2,
       "turret": false,
-      "massLbMax": 111.333442403
+      "massLbMax": 111.333442403,
+      "pairedGapFromLeader": 5.467,
+      "pairedGapSE": 3.878
     },
     {
       "id": "low-reef-sprinter",
@@ -70,7 +112,9 @@
       "pareto": true,
       "featureCount": 2,
       "turret": false,
-      "massLbMax": 99.2080179832
+      "massLbMax": 99.2080179832,
+      "pairedGapFromLeader": 6.6,
+      "pairedGapSE": 4.213
     }
   ],
   "pareto": false,
@@ -142,6 +186,9 @@
       },
       "featureCount": 4,
       "pareto": false,
+      "pairedGapFromLeader": 0,
+      "pairedGapSE": 0,
+      "statisticallyTiedWithLeader": true,
       "massLb": {
         "min": 104.719575,
         "max": 113.538065,
@@ -222,6 +269,9 @@
       },
       "featureCount": 4,
       "pareto": true,
+      "pairedGapFromLeader": 0,
+      "pairedGapSE": 2.357,
+      "statisticallyTiedWithLeader": true,
       "massLb": {
         "min": 100.310329,
         "max": 110.231131,
@@ -303,6 +353,9 @@
       },
       "featureCount": 4,
       "pareto": false,
+      "pairedGapFromLeader": 0.267,
+      "pairedGapSE": 2.065,
+      "statisticallyTiedWithLeader": true,
       "massLb": {
         "min": 110.231131,
         "max": 114.640376,
@@ -382,6 +435,9 @@
       },
       "featureCount": 2,
       "pareto": true,
+      "pairedGapFromLeader": 5.467,
+      "pairedGapSE": 3.878,
+      "statisticallyTiedWithLeader": true,
       "massLb": {
         "min": 100.310329,
         "max": 111.333442,
@@ -464,6 +520,9 @@
       },
       "featureCount": 4,
       "pareto": false,
+      "pairedGapFromLeader": 5.633,
+      "pairedGapSE": 1.896,
+      "statisticallyTiedWithLeader": false,
       "massLb": {
         "min": 103.617263,
         "max": 113.538065,
@@ -543,6 +602,9 @@
       },
       "featureCount": 2,
       "pareto": true,
+      "pairedGapFromLeader": 6.6,
+      "pairedGapSE": 4.213,
+      "statisticallyTiedWithLeader": true,
       "massLb": {
         "min": 87.082594,
         "max": 99.208018,
@@ -623,6 +685,9 @@
       },
       "featureCount": 2,
       "pareto": false,
+      "pairedGapFromLeader": 11.833,
+      "pairedGapSE": 3.719,
+      "statisticallyTiedWithLeader": false,
       "massLb": {
         "min": 94.294355,
         "max": 105.793667,
@@ -725,8 +790,8 @@
         ]
       },
       "reading": null,
-      "modelVersion": 33,
-      "kernelRevision": "bdb1be7cb2ecc7df472d45d0aea21b8fd538e6cd"
+      "modelVersion": 34,
+      "kernelRevision": "e57861dea3c00d910391e976bfca399581a44055"
     },
     "mode": "kinematic",
     "seeds": [
@@ -737,7 +802,7 @@
       5,
       6
     ],
-    "workers": 3,
+    "workers": 4,
     "openAxes": [],
     "openRefereeTests": [
       {
@@ -7304,7 +7369,7 @@
   },
   "officialLimits": {
     "basis": {
-      "kernelRevision": "bdb1be7cb2ecc7df472d45d0aea21b8fd538e6cd",
+      "kernelRevision": "e57861dea3c00d910391e976bfca399581a44055",
       "season": "2025",
       "edition": [
         {
@@ -7350,7 +7415,7 @@
     "claims": [],
     "reply": {
       "format": "game_model robot",
-      "model_version": 33,
+      "model_version": 34,
       "statuses": {
         "PASS": "The claimed value obeys the limit (one of its ways, if it has several); margin is how far inside it.",
         "FAIL": "Every way to obey the limit has a claim, and each breaks it; margin is negative (or zero at a bound that breaks).",
