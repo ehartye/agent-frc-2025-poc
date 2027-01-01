@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/concept-study@2",
   "id": "solo-scoring",
-  "basis": "3D MuJoCo solo-robot scoring capability study (B1 only, full native 2025 field, seeds 1-3) on kernel f9e87f9. Verifies all 5 Championship-rerun candidates plus median-reference control across L1-L4 (maxPieces=1), NET, PROCESSOR, DEEP/SHALLOW CAGE, human-player QC, and expected-vs-actual parity.",
+  "basis": "3D MuJoCo solo-robot scoring capability study (B1 only, full native 2025 field, seeds 1-3) on kernel bdb1be7. Verifies all 6 candidates (including bi-directional reef-and-net-bidir) plus median-reference control across L1-L4 (maxPieces=1), NET, PROCESSOR, DEEP/SHALLOW CAGE, human-player QC, and expected-vs-actual parity.",
   "side": "blue",
   "mode": "physics3d",
   "seconds": 156,
@@ -10,7 +10,7 @@
     2,
     3
   ],
-  "kernelRevision": "f9e87f958d0b99003c23745cd15923ba0ba94f16",
+  "kernelRevision": "bdb1be7cb2ecc7df472d45d0aea21b8fd538e6cd",
   "roles": [
     {
       "id": "reef-and-net",
@@ -18,6 +18,18 @@
       "concept": {
         "file": "../concepts/reef-and-net.json",
         "sha256": "5cd381759d99d71d5276f874a79533bda216d5a8a472b709932ba3309982dc96"
+      },
+      "behavior": {
+        "file": "../behaviors/algae-cycler.json",
+        "sha256": "707d2f94c43a0c0c9e9e10d1a8c8e82d823cc21910536300ed72c99034086d23"
+      }
+    },
+    {
+      "id": "reef-and-net-bidir",
+      "basis": "Bi-directional dual-stream CORAL (L1-L4) + REEF ALGAE (NET/PROCESSOR) hybrid with front/back outputs[].faces, zero-extension under-bumper CORAL intake, 4.6 m/s swerve, 50.0-52.0 kg mass budget (trimmed for R103), and fast 1.8 s DEEP CAGE winch.",
+      "concept": {
+        "file": "../concepts/reef-and-net-bidir.json",
+        "sha256": "372a3e75ec3038f89d7fbb281fdb8d0c92185c394e8f84873c2921e692682cee"
       },
       "behavior": {
         "file": "../behaviors/algae-cycler.json",

@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/kickoff-candidate-pool@1",
   "status": "approved",
-  "recordedAt": "2026-12-31T22:41:21.955294Z",
+  "recordedAt": "2026-12-31T23:58:00.414Z",
   "actor": {
     "kind": "students",
     "who": "2025 Strategy Subteam"
@@ -10,7 +10,7 @@
     "file": "role-selection.json",
     "sha256": "a3cc3ddfe17d75992095e74e28a5db3617effdec7ff4f7348057b6a6a147f0b9"
   },
-  "rationale": "Locked 6 concept-checked (6/6 valid & feasible on kernel f9e87f9) candidates comparing flush zero-extension under-bumper intakes vs over-bumper arms, fast winch DEEP CAGE (1.8-2.2 s) vs slower telescoping SHALLOW CAGE (4.5 s), CORAL-fast vs ALGAE-first hybrids, dedicated specialists, and median-reference baseline control.",
+  "rationale": "Locked 7 concept-checked (7/7 valid & feasible on kernel bdb1be7) candidates adding bi-directional Reef and Net (front/back outputs[].faces, 4.6 m/s swerve, 50.0-52.0 kg mass trimmed for R103, 1.8 s DEEP CAGE) to populate the multi-face placement cell in morphological coverage (0 high-priority gaps).",
   "candidates": [
     {
       "id": "reef-and-net",
@@ -25,11 +25,35 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/reef-and-net.json",
-        "sha256": "232a586eb9710ac48e855aebb8a5c09ba204c50a87bf351be37ba69825f780c2",
+        "sha256": "0a90075197dc1a068b113ef7683dd9ad2ada60c4a60e015a9955df65dbd7ba27",
         "feasible": true
       },
       "betsOn": "Dual-stream CORAL (L1-L4, flush under-bumper intake) + REEF ALGAE (over-bumper arm, NET/PROCESSOR) with fast 2.2 s winch DEEP CAGE.",
       "givesUp": "Tightest mass margin (47.5-51.5 kg vs 52.16 kg limit, 0.66 kg headroom), slower 4.3 m/s cruise, and 0.45 s shared-carriage transfer.",
+      "kneeCitations": [
+        "l4-lift-rate@1.3",
+        "net-algae-intake@1.2",
+        "deep-cage-climb-time@10"
+      ]
+    },
+    {
+      "id": "reef-and-net-bidir",
+      "name": "Reef and Net (Bi-Directional)",
+      "concept": {
+        "file": "concepts/reef-and-net-bidir.json",
+        "sha256": "372a3e75ec3038f89d7fbb281fdb8d0c92185c394e8f84873c2921e692682cee"
+      },
+      "behavior": {
+        "file": "behaviors/algae-cycler.json",
+        "sha256": "707d2f94c43a0c0c9e9e10d1a8c8e82d823cc21910536300ed72c99034086d23"
+      },
+      "checkReceipt": {
+        "file": "concepts/checks/reef-and-net-bidir.json",
+        "sha256": "b5f617c20f7b24889f5db1a72ca8a41060c98b9b5bd971c1fb7ea6777105fe2d",
+        "feasible": true
+      },
+      "betsOn": "Dual-stream CORAL (L1-L4) + REEF ALGAE (NET/PROCESSOR) with bi-directional front/back output ports (multiFaceOutput without double port penalty), zero-extension flush under-bumper CORAL intake, 4.6 m/s swerve, and fast 1.8 s winch DEEP CAGE.",
+      "givesUp": "Tightest mass budget (50.0-52.0 kg, trimmed from 53.0 kg upper estimate to pass 52.16 kg R103; 0.16 kg headroom) and added pivoting carriage complexity.",
       "kneeCitations": [
         "l4-lift-rate@1.3",
         "net-algae-intake@1.2",
@@ -49,7 +73,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/l4-express.json",
-        "sha256": "66d703ee3e3d205a88d2af029a3b17ff9bb639b4c8bafe8ec550bc3a0adbd9cf",
+        "sha256": "556cd7f12d13186c589362bfaad8a8e5ac14af99ac5a47cb1db3870c9d92775b",
         "feasible": true
       },
       "betsOn": "Dedicated two-stage L4 CORAL elevator (2.8 m/s), flush under-bumper zero-extension intake, 4.8 m/s swerve, and fast 2.0 s winch DEEP CAGE.",
@@ -73,7 +97,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/low-reef-sprinter.json",
-        "sha256": "10fd311009956fd846e83e9df975b7948d3f98fe2070328cced271bb47e7639b",
+        "sha256": "2a5afaa864b62a9958b646974fc6676519a4de7ba53cdf2cec930a693519516a",
         "feasible": true
       },
       "betsOn": "Lowest mass (39.5-45.0 kg), fastest 5.2 m/s swerve, zero-extension pass-through L1 trough saturation + L2/L3 lift, and 1.8 s DEEP CAGE.",
@@ -97,7 +121,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/reef-and-net-shallow.json",
-        "sha256": "1229d71324184f48c499fcd55a962c717ed4e23178c9d5b13c0e80d91ec9201e",
+        "sha256": "f6e4adbf627bb968d1090d676d216df8b3b714f0e0360261bc97fec1f95bd930",
         "feasible": true
       },
       "betsOn": "Dual-stream comparison retaining over-bumper CORAL intake (0.16 m) and slower 4.5 s telescoping SHALLOW CAGE climber (1.38 m reach).",
@@ -120,7 +144,7 @@
       },
       "checkReceipt": {
         "file": "concepts/checks/algae-net-specialist.json",
-        "sha256": "5c64ff27346f253f6682b866737fde8d62fd1c42b7008b12717356651ad24e1f",
+        "sha256": "48c417aba389e799d1f8f3e38467e04f5230740ea7fbb38a29c0155bcf8c802e",
         "feasible": true
       },
       "betsOn": "ALGAE-first NET/PROCESSOR specialist (0.40 s intake, 0.35 s flick, 3.0 m/s lift, 4.7 m/s swerve, 45.5-50.0 kg, 2.0 s DEEP CAGE) with lighter secondary CORAL capability once finite ALGAE depletes.",
@@ -145,7 +169,7 @@
       "baselineControl": true,
       "checkReceipt": {
         "file": "concepts/checks/median-cycler.json",
-        "sha256": "b05a84bfa971a8492cac3def5df7dbe4ae5f37ceca3f0beccc340b369166fc57",
+        "sha256": "2846d40037575945e46f87df0ade225ac384c85e6349901a91dae4011f7e30bf",
         "feasible": true
       },
       "betsOn": "Repaired regional CORAL-only benchmark (4.4 m/s, over-bumper intake, 2.5 s DEEP CAGE) calibrating comparative studies.",
