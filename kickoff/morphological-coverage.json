@@ -1,0 +1,149 @@
+{
+  "schema": "agent-frc/morphological-coverage@1",
+  "conceptsDir": "concepts",
+  "conceptCount": 6,
+  "axes": {
+    "clearance": {
+      "low": 6,
+      "tall": 0
+    },
+    "aiming": {
+      "non-turret-moving": 0,
+      "turret-moving": 0,
+      "stationary": 6
+    },
+    "scoringFaces": {
+      "single-face": 5,
+      "multi-face": 1
+    },
+    "packaging": {
+      "standard": 6,
+      "expandable": 0,
+      "bumper-containment": 0,
+      "between-modules": 0
+    },
+    "endgame": {
+      "climb": 6,
+      "no-climb": 0
+    }
+  },
+  "populatedCells": [
+    {
+      "id": "algae-net-specialist",
+      "file": "algae-net-specialist.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.62,
+      "signature": "low + stationary + single-face + standard + climb"
+    },
+    {
+      "id": "l4-express",
+      "file": "l4-express.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.62,
+      "signature": "low + stationary + single-face + standard + climb"
+    },
+    {
+      "id": "low-reef-sprinter",
+      "file": "low-reef-sprinter.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.62,
+      "signature": "low + stationary + single-face + standard + climb"
+    },
+    {
+      "id": "reef-and-net-bidir",
+      "file": "reef-and-net-bidir.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "multi-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.62,
+      "signature": "low + stationary + multi-face + standard + climb"
+    },
+    {
+      "id": "reef-and-net-shallow",
+      "file": "reef-and-net-shallow.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.62,
+      "signature": "low + stationary + single-face + standard + climb"
+    },
+    {
+      "id": "reef-and-net",
+      "file": "reef-and-net.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.62,
+      "signature": "low + stationary + single-face + standard + climb"
+    }
+  ],
+  "missingHighValue": [
+    {
+      "id": "tall-clearance",
+      "label": "tall clearance (> 0.66 m)",
+      "priority": "medium",
+      "rationale": "No high-capacity or elevated candidate tests open-lane throughput against low-clearance compromises."
+    },
+    {
+      "id": "between-modules-packaging",
+      "label": "between-modules belly packaging",
+      "priority": "medium",
+      "rationale": "No candidate lowers the central bay between swerve modules to gain low-CG volume under low ceilings."
+    },
+    {
+      "id": "bumper-containment-packaging",
+      "label": "bumper-containment upper tray",
+      "priority": "medium",
+      "rationale": "No candidate uses a two-tier hopper extending over the bumper band above the bumper plane."
+    },
+    {
+      "id": "low+non-turret-moving+climb",
+      "label": "low + non-turret-moving + climb",
+      "priority": "low",
+      "rationale": "Missing compact all-rounder combining low clearance, simple non-turret moving shot, and endgame climb."
+    }
+  ],
+  "recommendations": [
+    "Consider adding a taller candidate (stowedHeight > 0.66 m) if open routes exist.",
+    "Evaluate `body.bellyPackaging: \"between-modules\"` on a swerve candidate (>= 0.50 m frame) if interior volume is tight.",
+    "Evaluate `storage.bumperContainment: true` if bulk storage volume inside the frame well is binding.",
+    "Test a `low + non-turret-moving + climb` concept to check whether a simpler low-profile build is Pareto-competitive."
+  ],
+  "complete": true,
+  "historicalCheck": {
+    "before": 2025,
+    "status": "review",
+    "exampleCount": 5,
+    "reason": null
+  }
+}

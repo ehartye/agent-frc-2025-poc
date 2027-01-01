@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/solo-expectation@1",
-  "passedCount": 6,
-  "totalCount": 6,
+  "passedCount": 7,
+  "totalCount": 7,
   "allPassed": true,
   "runs": [
     {
@@ -43,6 +43,46 @@
       "allChecksPassed": true,
       "failureCodes": [],
       "explanation": "PASS: actual 161.0 pts vs expected 136.6 [95.6, 177.6] (direct)."
+    },
+    {
+      "runId": "solo-reef-and-net-bidir-s3",
+      "studyId": "solo-scoring",
+      "contextId": "solo",
+      "candidateId": "reef-and-net-bidir",
+      "botId": "B1",
+      "expectedTotalPts": 142.9,
+      "expectedRangePts": [
+        100,
+        185.8
+      ],
+      "actualTotalPts": 164,
+      "deltaPts": 21.1,
+      "autoPts": 19,
+      "teleopPts": 145,
+      "climbPts": 12,
+      "humanPts": 0,
+      "captured": 34,
+      "shots": 35,
+      "placed": 35,
+      "banked": 0,
+      "primaryLane": "direct",
+      "laneSummary": "direct",
+      "sharpReversals": 26,
+      "uncommandedReversals": 4,
+      "minInwardFacingDot": 0.964,
+      "mannequinAlliances": [
+        "BLUE"
+      ],
+      "serialIntakeOk": true,
+      "pathSmoothnessOk": true,
+      "laneFidelityOk": true,
+      "climbDockingOk": true,
+      "routeExercisedOk": true,
+      "humanPlayersOk": true,
+      "expectedVsActualExplainedOk": true,
+      "allChecksPassed": true,
+      "failureCodes": [],
+      "explanation": "PASS: actual 164.0 pts vs expected 142.9 [100.0, 185.8] (direct)."
     },
     {
       "runId": "solo-l4-express-s2",

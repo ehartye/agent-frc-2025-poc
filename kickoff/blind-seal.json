@@ -1,0 +1,20 @@
+{
+  "schema": "agent-frc/kickoff-blind-seal@1",
+  "season": 2025,
+  "compendiumCutoffBefore": 2024,
+  "kernelRevision": "bdb1be7cb2ecc7df472d45d0aea21b8fd538e6cd",
+  "pluginVersion": "0.229.1",
+  "sealedAtUtc": "2027-01-01T01:35:24.632Z",
+  "files": {
+    "concept-selection.json": "f8307d95a78eb2d40f2bcb6c6e64ca07ef375ff4145768d374ca173431c94455",
+    "morphological-coverage.json": "ec5812bba5d2bc21a01350d4fd551e12fd3489ab8e2453ebfd3292be73aa9fd3",
+    "concepts/algae-net-specialist.json": "0e02c0176700688f9a9254d484877f9b39bd402e364f1f67050bbd2b63fcf869",
+    "concepts/l4-express.json": "b589830c3f614f9029000f553cb1cbd37d3c61fa9bf4c4fc24c199b0cb0a7c7d",
+    "concepts/low-reef-sprinter.json": "0dee7e54764c6690580229ceb01e23859e52fff1fc2c12db646309a528b19494",
+    "concepts/reef-and-net-bidir.json": "372a3e75ec3038f89d7fbb281fdb8d0c92185c394e8f84873c2921e692682cee",
+    "concepts/reef-and-net-shallow.json": "4a3ce9082906d92a392849fc88e7cf84ae183cdf9ae8691faa3d5aa2fadf434b",
+    "concepts/reef-and-net.json": "5cd381759d99d71d5276f874a79533bda216d5a8a472b709932ba3309982dc96",
+    "handoffs/reef-and-net-shallow.concept-handoff.json": "d08b0d076d1f82e960b14cffb6442c085006201b8431f46af1b9978493607bf2",
+    "handoffs/reef-and-net.concept-handoff.json": "42b97191fdcd5ef2eaddb161832dbd7061495b354a9e783c4ec86f6345796279"
+  }
+}
