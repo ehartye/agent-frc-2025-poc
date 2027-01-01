@@ -1,6 +1,6 @@
 {
   "schema": "agent-frc/concept-replay-manifest@1",
-  "seasonLabel": "ranking",
+  "seasonLabel": "2025",
   "runs": [
     {
       "id": "reef-and-net-net-priority-s1",
@@ -1039,8 +1039,8 @@
       "trace": "reef-and-net-s4.trace.json.gz",
       "native": "reef-and-net-s4.native.json",
       "score": {
-        "blue": 273.0,
-        "red": 221.0
+        "blue": 273,
+        "red": 221
       },
       "candidates": [
         {
@@ -1107,8 +1107,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 5.0,
-        "red": 2.0
+        "blue": 5,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -1146,7 +1146,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 3",
             "levelRank": 1,
-            "latchedAtS": 142.0,
+            "latchedAtS": 142,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -1203,8 +1203,8 @@
       "trace": "solo-median-reference-s2.trace.json.gz",
       "native": "solo-median-reference-s2.native.json",
       "score": {
-        "blue": 139.0,
-        "red": 0.0
+        "blue": 139,
+        "red": 0
       },
       "candidates": [
         {
@@ -1236,8 +1236,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -1249,7 +1249,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 1",
             "levelRank": 1,
-            "latchedAtS": 143.0,
+            "latchedAtS": 143,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -1274,11 +1274,11 @@
           80.4,
           149.2
         ],
-        "actualTotalPts": 139.0,
+        "actualTotalPts": 139,
         "deltaPts": 24.2,
-        "autoPts": 35.0,
-        "teleopPts": 104.0,
-        "climbPts": 12.0,
+        "autoPts": 35,
+        "teleopPts": 104,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 25,
         "shots": 26,
@@ -2147,8 +2147,8 @@
       "trace": "cp3a-split-lane-offense-vs-choke-control.trace.json.gz",
       "native": "cp3a-split-lane-offense-vs-choke-control.native.json",
       "score": {
-        "blue": 245.0,
-        "red": 242.0
+        "blue": 245,
+        "red": 242
       },
       "candidates": [
         {
@@ -2223,8 +2223,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 4.0,
-        "red": 2.0
+        "blue": 4,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -2300,8 +2300,8 @@
       "trace": "solo-algae-net-specialist-s2.trace.json.gz",
       "native": "solo-algae-net-specialist-s2.native.json",
       "score": {
-        "blue": 164.0,
-        "red": 0.0
+        "blue": 164,
+        "red": 0
       },
       "candidates": [
         {
@@ -2333,8 +2333,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -2369,13 +2369,13 @@
         "expectedTotalPts": 126.9,
         "expectedRangePts": [
           88.8,
-          165.0
+          165
         ],
-        "actualTotalPts": 164.0,
+        "actualTotalPts": 164,
         "deltaPts": 37.1,
-        "autoPts": 23.0,
-        "teleopPts": 141.0,
-        "climbPts": 12.0,
+        "autoPts": 23,
+        "teleopPts": 141,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 33,
         "shots": 34,
@@ -2408,8 +2408,8 @@
       "trace": "solo-reef-and-net-s2.trace.json.gz",
       "native": "solo-reef-and-net-s2.native.json",
       "score": {
-        "blue": 161.0,
-        "red": 0.0
+        "blue": 161,
+        "red": 0
       },
       "candidates": [
         {
@@ -2441,8 +2441,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -2479,11 +2479,11 @@
           95.6,
           177.6
         ],
-        "actualTotalPts": 161.0,
+        "actualTotalPts": 161,
         "deltaPts": 24.4,
-        "autoPts": 23.0,
-        "teleopPts": 138.0,
-        "climbPts": 12.0,
+        "autoPts": 23,
+        "teleopPts": 138,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 32,
         "shots": 33,
@@ -2516,8 +2516,8 @@
       "trace": "solo-reef-and-net-shallow-s1.trace.json.gz",
       "native": "solo-reef-and-net-shallow-s1.native.json",
       "score": {
-        "blue": 157.0,
-        "red": 0.0
+        "blue": 157,
+        "red": 0
       },
       "candidates": [
         {
@@ -2549,8 +2549,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -2587,11 +2587,11 @@
           92.5,
           171.9
         ],
-        "actualTotalPts": 157.0,
+        "actualTotalPts": 157,
         "deltaPts": 24.8,
-        "autoPts": 23.0,
-        "teleopPts": 134.0,
-        "climbPts": 6.0,
+        "autoPts": 23,
+        "teleopPts": 134,
+        "climbPts": 6,
         "humanPts": 0,
         "captured": 34,
         "shots": 34,
@@ -2624,8 +2624,8 @@
       "trace": "solo-l4-express-s2.trace.json.gz",
       "native": "solo-l4-express-s2.native.json",
       "score": {
-        "blue": 139.0,
-        "red": 0.0
+        "blue": 139,
+        "red": 0
       },
       "candidates": [
         {
@@ -2657,8 +2657,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -2695,11 +2695,11 @@
           89.9,
           166.9
         ],
-        "actualTotalPts": 139.0,
+        "actualTotalPts": 139,
         "deltaPts": 10.6,
-        "autoPts": 35.0,
-        "teleopPts": 104.0,
-        "climbPts": 12.0,
+        "autoPts": 35,
+        "teleopPts": 104,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 26,
         "shots": 26,
@@ -2732,8 +2732,8 @@
       "trace": "solo-low-reef-sprinter-s1.trace.json.gz",
       "native": "solo-low-reef-sprinter-s1.native.json",
       "score": {
-        "blue": 113.0,
-        "red": 0.0
+        "blue": 113,
+        "red": 0
       },
       "candidates": [
         {
@@ -2765,8 +2765,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -2801,13 +2801,13 @@
         "expectedTotalPts": 105.4,
         "expectedRangePts": [
           73.8,
-          137.0
+          137
         ],
-        "actualTotalPts": 113.0,
+        "actualTotalPts": 113,
         "deltaPts": 7.6,
-        "autoPts": 30.0,
-        "teleopPts": 83.0,
-        "climbPts": 12.0,
+        "autoPts": 30,
+        "teleopPts": 83,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 25,
         "shots": 26,
@@ -2840,8 +2840,8 @@
       "trace": "algae-net-specialist-s4.trace.json.gz",
       "native": "algae-net-specialist-s4.native.json",
       "score": {
-        "blue": 284.0,
-        "red": 223.0
+        "blue": 284,
+        "red": 223
       },
       "candidates": [
         {
@@ -2908,8 +2908,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 5.0,
-        "red": 2.0
+        "blue": 5,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -2947,7 +2947,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 3",
             "levelRank": 1,
-            "latchedAtS": 142.0,
+            "latchedAtS": 142,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -3004,8 +3004,8 @@
       "trace": "l4-express-s1.trace.json.gz",
       "native": "l4-express-s1.native.json",
       "score": {
-        "blue": 233.0,
-        "red": 231.0
+        "blue": 233,
+        "red": 231
       },
       "candidates": [
         {
@@ -3072,8 +3072,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 5.0,
-        "red": 2.0
+        "blue": 5,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3168,8 +3168,8 @@
       "trace": "reef-and-net-shallow-s2.trace.json.gz",
       "native": "reef-and-net-shallow-s2.native.json",
       "score": {
-        "blue": 271.0,
-        "red": 219.0
+        "blue": 271,
+        "red": 219
       },
       "candidates": [
         {
@@ -3236,8 +3236,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 5.0,
-        "red": 1.0
+        "blue": 5,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3331,8 +3331,8 @@
       "trace": "low-reef-sprinter-s2.trace.json.gz",
       "native": "low-reef-sprinter-s2.native.json",
       "score": {
-        "blue": 233.0,
-        "red": 229.0
+        "blue": 233,
+        "red": 229
       },
       "candidates": [
         {
@@ -3399,8 +3399,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 5.0,
-        "red": 2.0
+        "blue": 5,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3468,7 +3468,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage red 3",
             "levelRank": 1,
-            "latchedAtS": 147.0,
+            "latchedAtS": 147,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -3495,8 +3495,8 @@
       "trace": "median-reference-s5.trace.json.gz",
       "native": "median-reference-s5.native.json",
       "score": {
-        "blue": 227.0,
-        "red": 205.0
+        "blue": 227,
+        "red": 205
       },
       "candidates": [
         {
@@ -3557,8 +3557,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 5.0,
-        "red": 1.0
+        "blue": 5,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3652,8 +3652,8 @@
       "trace": "solo-reef-and-net-bidir-s3.trace.json.gz",
       "native": "solo-reef-and-net-bidir-s3.native.json",
       "score": {
-        "blue": 164.0,
-        "red": 0.0
+        "blue": 164,
+        "red": 0
       },
       "candidates": [
         {
@@ -3685,8 +3685,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 0.0
+        "blue": 3,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -3720,14 +3720,14 @@
         "botId": "B1",
         "expectedTotalPts": 142.9,
         "expectedRangePts": [
-          100.0,
+          100,
           185.8
         ],
-        "actualTotalPts": 164.0,
+        "actualTotalPts": 164,
         "deltaPts": 21.1,
-        "autoPts": 19.0,
-        "teleopPts": 145.0,
-        "climbPts": 12.0,
+        "autoPts": 19,
+        "teleopPts": 145,
+        "climbPts": 12,
         "humanPts": 0,
         "captured": 34,
         "shots": 35,
@@ -3760,8 +3760,8 @@
       "trace": "reef-and-net-bidir-s5.trace.json.gz",
       "native": "reef-and-net-bidir-s5.native.json",
       "score": {
-        "blue": 253.0,
-        "red": 231.0
+        "blue": 253,
+        "red": 231
       },
       "candidates": [
         {
@@ -3828,8 +3828,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 5.0,
-        "red": 2.0
+        "blue": 5,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3857,7 +3857,7 @@
             "period": "TELEOP",
             "targetKey": "thing.cage blue 2",
             "levelRank": 1,
-            "latchedAtS": 141.0,
+            "latchedAtS": 141,
             "unlatchedAtS": null,
             "awardId": "award.deep-cage"
           }
@@ -3909,5 +3909,6 @@
       }
     }
   ],
-  "fieldCadSha256": "19374bc5a48fda1b3ce0505ef604a47d227c904d1784b6514a2c7d654bf3d918"
+  "fieldCadSha256": "19374bc5a48fda1b3ce0505ef604a47d227c904d1784b6514a2c7d654bf3d918",
+  "fieldGlb": "../../field-cache/19374bc5a48fda1b3ce0505ef604a47d227c904d1784b6514a2c7d654bf3d918/viewer-field.glb.gz"
 }
